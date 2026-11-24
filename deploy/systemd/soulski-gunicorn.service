@@ -4,12 +4,14 @@ After=network.target mysql.service
 Wants=mysql.service
 
 [Service]
-User=soulski
+# You manage the server as root; the site itself runs as the built-in www-data account, so a bug in the
+# website can never act as root.
+User=www-data
 Group=www-data
-WorkingDirectory=/home/soulski/app
+WorkingDirectory=/srv/soulski
 RuntimeDirectory=soulski
 RuntimeDirectoryMode=0755
-ExecStart=/home/soulski/app/.venv/bin/gunicorn soulski.wsgi:application -c /home/soulski/app/deploy/gunicorn.conf.py
+ExecStart=/srv/soulski/.venv/bin/gunicorn soulski.wsgi:application -c /srv/soulski/deploy/gunicorn.conf.py
 ExecReload=/bin/kill -s HUP $MAINPID
 Restart=always
 RestartSec=5

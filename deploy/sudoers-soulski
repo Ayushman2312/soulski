@@ -1,3 +1,0 @@
-# Lets the "soulski" user restart the site from deploy.sh without a password, and nothing else.
-# Installed in DEPLOY.md step B12 as /etc/sudoers.d/soulski
-soulski ALL=(root) NOPASSWD: /usr/bin/systemctl restart soulski-gunicorn, /usr/bin/systemctl restart soulski-celery

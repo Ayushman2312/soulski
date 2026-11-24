@@ -4,10 +4,11 @@ After=network.target redis-server.service mysql.service
 Requires=redis-server.service
 
 [Service]
-User=soulski
-Group=soulski
-WorkingDirectory=/home/soulski/app
-ExecStart=/home/soulski/app/.venv/bin/celery -A soulski worker --loglevel=INFO --concurrency=2 --hostname=soulski@%H
+# Runs as the built-in www-data account, not root (see soulski-gunicorn.service)
+User=www-data
+Group=www-data
+WorkingDirectory=/srv/soulski
+ExecStart=/srv/soulski/.venv/bin/celery -A soulski worker --loglevel=INFO --concurrency=2 --hostname=soulski@%H
 Restart=always
 RestartSec=5
 KillSignal=SIGTERM

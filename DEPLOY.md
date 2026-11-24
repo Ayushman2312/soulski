@@ -13,13 +13,17 @@ Visitor ──HTTPS──▶ Nginx ──unix socket──▶ Gunicorn (Django) 
 - **MySQL** stores everything.
 - **Redis + Celery** send every email in the background: sign-in codes, booking confirmations, team alerts and contact messages. Failed sends are retried up to 5 times.
 
+**Who does what on the server:**
+- **You:** log in and run every command as **root**.
+- **The code** lives in **`/srv/soulski`**. Not `/root`: Nginx isn't allowed to read inside `/root`.
+- **The website and the email worker** run as **`www-data`**, a system account Ubuntu already has, so you don't create any user. If the website ever had a bug, it couldn't act as root.
+
 Placeholders used below. Replace them everywhere:
 
 | Placeholder | Example |
 |---|---|
 | `your-domain.com` | `soulski.in` |
 | `YOUR.SERVER.IP` | the IP shown in Hostinger hPanel → VPS |
-| `YOUR-GITHUB-USER/soulski` | your GitHub username / repository name |
 
 **Before you start, have these ready:**
 - **The VPS:** Hostinger **KVM 1** (or larger) with **Ubuntu 24.04**. In hPanel: VPS → OS & Panel → Operating System → *Ubuntu 24.04 (plain)*.
@@ -28,41 +32,30 @@ Placeholders used below. Replace them everywhere:
 
 ---
 
-## Part A · GitHub: a private repository (on your PC, once)
+## Part A · GitHub (done)
 
-**A1.** On github.com: **New repository** → name `soulski` → **Private** → do **not** add a README, .gitignore or licence → **Create**.
-
-**A2.** In PowerShell, in the project folder:
+The code is in the private repository **github.com/Ayushman2312/soulski**, branch `main`. To send changes from your PC:
 
 ```powershell
-git init
 git add .
-git status
+git commit -m "Describe the change"
+git push
 ```
 
-Check the `git status` list: **`.env`, `db.sqlite3` and `.venv` must NOT appear** (they're in `.gitignore`). Then:
-
-```powershell
-git commit -m "SOULSKI website"
-git branch -M main
-git remote add origin https://github.com/YOUR-GITHUB-USER/soulski.git
-git push -u origin main
-```
-
-The server reads this private repo with a **deploy key**: a key that can only read this one repository (step B7). You don't need to give the server your GitHub password or a personal token.
+The server reads this private repo with a **deploy key**: a key that can only read this one repository (step B6). You don't need to give the server your GitHub password or a token.
 
 ---
 
-## Part B · First-time server setup (once)
+## Part B · First-time server setup (once, as root)
 
-Run these over SSH. hPanel → VPS → **SSH access** shows the root login (`ssh root@YOUR.SERVER.IP`).
+Log in with `ssh root@YOUR.SERVER.IP` (hPanel → VPS → **SSH access** shows the details). Every command below runs as root.
 
 ### B1. Update the server, set the time zone, add swap
 
 ```bash
 apt update && apt -y upgrade
 timedatectl set-timezone Asia/Kolkata
-# 2 GB swap so builds and MySQL never run out of memory on a small plan
+# 2 GB swap so installs and MySQL never run out of memory on a small plan
 fallocate -l 2G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
 echo '/swapfile none swap sw 0 0' >> /etc/fstab
 ```
@@ -83,22 +76,14 @@ ufw --force enable
 
 Redis and MySQL only listen on 127.0.0.1 by default, so they are not reachable from the internet.
 
-### B4. Create the app user
+### B4. MySQL database
 
 ```bash
-adduser --disabled-password --gecos "" soulski
-usermod -aG www-data soulski
-chmod 755 /home/soulski        # lets Nginx read the static files
-```
-
-### B5. MySQL database
-
-```bash
-mysql_secure_installation      # answer Y to the questions; choose a strong password policy
+mysql_secure_installation      # answer Y to the questions
 mysql
 ```
 
-Inside the MySQL prompt (pick a strong password and keep it for step B10):
+Inside the MySQL prompt (pick a strong password and keep it for step B9):
 
 ```sql
 CREATE DATABASE soulski CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -108,58 +93,63 @@ FLUSH PRIVILEGES;
 EXIT;
 ```
 
-### B6. Redis (the email queue)
+(`soulski` here is only a MySQL login, not a Linux user.)
+
+### B5. Redis (the email queue)
 
 ```bash
 systemctl enable --now redis-server
 redis-cli ping                 # should answer PONG
 ```
 
-### B7. Deploy key: let the server read the private GitHub repo
+### B6. Deploy key: let the server read the private GitHub repo
 
 ```bash
-su - soulski
-ssh-keygen -t ed25519 -C "soulski-vps-deploy" -f ~/.ssh/soulski_deploy -N ""
-cat ~/.ssh/soulski_deploy.pub
+ssh-keygen -t ed25519 -C "soulski-vps-deploy" -f /root/.ssh/soulski_deploy -N ""
+cat /root/.ssh/soulski_deploy.pub
 ```
 
-Copy the line it prints. Then, on GitHub, open the repository → **Settings → Deploy keys → Add deploy key**:
+Copy the line it prints. Then, on GitHub, open **github.com/Ayushman2312/soulski → Settings → Deploy keys → Add deploy key**:
 - **Title:** `Hostinger VPS`
 - **Key:** paste the line
 - **Allow write access:** leave **unticked**, so the server can only read
 
-Back on the server (still as `soulski`):
+Back on the server:
 
 ```bash
-cat >> ~/.ssh/config <<'EOF'
+cat >> /root/.ssh/config <<'EOF'
 Host github-soulski
     HostName github.com
     User git
-    IdentityFile ~/.ssh/soulski_deploy
+    IdentityFile /root/.ssh/soulski_deploy
     IdentitiesOnly yes
 EOF
-chmod 600 ~/.ssh/config
-ssh -T github-soulski          # type "yes" once; expect: "Hi YOUR-GITHUB-USER/soulski! You've successfully authenticated"
+chmod 600 /root/.ssh/config
+ssh -T github-soulski          # type "yes" once; expect: "Hi Ayushman2312/soulski! You've successfully authenticated"
 ```
 
-### B8. Get the code
+### B7. Get the code
 
 ```bash
-git clone git@github-soulski:YOUR-GITHUB-USER/soulski.git ~/app
-cd ~/app
+git clone git@github-soulski:Ayushman2312/soulski.git /srv/soulski
+cd /srv/soulski
 ```
 
-### B9. Python environment
+From now on, the project is always in **`/srv/soulski`** (`cd /srv/soulski`).
+
+### B8. Python environment
 
 ```bash
+cd /srv/soulski
 python3 -m venv .venv
 .venv/bin/pip install --upgrade pip
 .venv/bin/pip install -r requirements.txt
 ```
 
-### B10. The `.env` file (secrets stay on the server only)
+### B9. The `.env` file (secrets stay on the server only)
 
 ```bash
+cd /srv/soulski
 cp .env.example .env
 python3 -c "import secrets; print(secrets.token_urlsafe(64))"     # copy this for DJANGO_SECRET_KEY
 nano .env
@@ -168,52 +158,51 @@ nano .env
 Fill in these values, then save with Ctrl+O and Enter, and exit with Ctrl+X:
 - `DJANGO_SECRET_KEY`
 - `DJANGO_ALLOWED_HOSTS` and `DJANGO_CSRF_TRUSTED_ORIGINS` (your domain and server IP)
-- `DB_PASSWORD` (from B5)
+- `DB_PASSWORD` (from B4)
 - `CELERY_BROKER_URL=redis://127.0.0.1:6379/0`
 - the `EMAIL_*` lines
 
-Then lock the file:
+Then let only root and the website read it:
 
 ```bash
-chmod 600 .env
+chown root:www-data .env
+chmod 640 .env
 ```
 
-### B11. Set up the database and content
+### B10. Set up the database and content
 
 ```bash
+cd /srv/soulski
 .venv/bin/python manage.py migrate
 .venv/bin/python manage.py load_soulski          # loads text, prices, FAQs etc. from data/soulski.json
 .venv/bin/python manage.py collectstatic --noinput
 .venv/bin/python manage.py createsuperuser       # your login for /admin/
 .venv/bin/python manage.py check --deploy
-exit                                             # back to root
 ```
 
-`check --deploy` warns about HSTS until step B15. That's expected.
+`check --deploy` warns about HSTS until step B14. That's expected.
 
-### B12. Start the website and the email worker (as root)
+### B11. Start the website and the email worker
 
 ```bash
-cp /home/soulski/app/deploy/systemd/soulski-gunicorn.service /etc/systemd/system/
-cp /home/soulski/app/deploy/systemd/soulski-celery.service   /etc/systemd/system/
-install -m 440 /home/soulski/app/deploy/sudoers-soulski /etc/sudoers.d/soulski
-visudo -c                                                     # must say "parsed OK"
+cp /srv/soulski/deploy/systemd/soulski-gunicorn.service /etc/systemd/system/
+cp /srv/soulski/deploy/systemd/soulski-celery.service   /etc/systemd/system/
 systemctl daemon-reload
 systemctl enable --now soulski-gunicorn soulski-celery
-systemctl status soulski-gunicorn soulski-celery --no-pager   # both "active (running)"
+systemctl status soulski-gunicorn soulski-celery --no-pager   # both "active (running)"; press q to leave
 ```
 
-### B13. Nginx
+### B12. Nginx
 
 ```bash
-cp /home/soulski/app/deploy/nginx/soulski.conf /etc/nginx/sites-available/soulski
+cp /srv/soulski/deploy/nginx/soulski.conf /etc/nginx/sites-available/soulski
 sed -i 's/your-domain.com/YOUR-REAL-DOMAIN/g' /etc/nginx/sites-available/soulski
 ln -s /etc/nginx/sites-available/soulski /etc/nginx/sites-enabled/soulski
 rm -f /etc/nginx/sites-enabled/default
 nginx -t && systemctl reload nginx
 ```
 
-### B14. Domain and HTTPS
+### B13. Domain and HTTPS
 
 1. **Point the domain at the server.** In your domain's DNS (hPanel → Domains → DNS / Nameservers, or your registrar), set:
    - an **A record** for `@` → `YOUR.SERVER.IP`
@@ -227,14 +216,14 @@ nginx -t && systemctl reload nginx
    certbot renew --dry-run        # checks automatic renewal
    ```
 
-### B15. Final hardening (once HTTPS works on both addresses)
+### B14. Final hardening (once HTTPS works on both addresses)
 
 ```bash
-su - soulski -c "sed -i 's/^SECURE_HSTS_SECONDS=.*/SECURE_HSTS_SECONDS=31536000/' ~/app/.env"
+sed -i 's/^SECURE_HSTS_SECONDS=.*/SECURE_HSTS_SECONDS=31536000/' /srv/soulski/.env
 systemctl restart soulski-gunicorn
 ```
 
-### B16. Test it end to end
+### B15. Test it end to end
 
 - Open `https://your-domain.com`. The intro, pages and images should load.
 - **Sign in** with your email. The 6-digit code should arrive within seconds. That proves Redis, Celery and SMTP all work.
@@ -245,20 +234,13 @@ systemctl restart soulski-gunicorn
 
 ## Part C · Updating the site later
 
-**On your PC**, after making changes:
+**On your PC**, after making changes: run `git add .`, `git commit -m "…"` and `git push`.
 
-```powershell
-git add .
-git commit -m "Describe the change"
-git push
-```
-
-**On the server**, then run one of these:
+**On the server**, then run one of these as root:
 
 ```bash
-ssh soulski@YOUR.SERVER.IP          # or: ssh root@... then su - soulski
-bash ~/app/deploy/deploy.sh                 # code changes
-bash ~/app/deploy/deploy.sh --content       # also reload data/soulski.json (prices, FAQs, itinerary…)
+bash /srv/soulski/deploy/deploy.sh                 # code changes
+bash /srv/soulski/deploy/deploy.sh --content       # also reload data/soulski.json (prices, FAQs, itinerary…)
 ```
 
 `deploy.sh` does all of the following:
@@ -272,23 +254,21 @@ It then reports whether both are running. Because CSS and JS file names change w
 
 > `--content` overwrites admin edits to packages, activities, stays, days, FAQs and policies with what's in `data/soulski.json`. Bookings, guests and messages are never touched.
 
-To SSH in as `soulski` directly, add your PC's public key to `/home/soulski/.ssh/authorized_keys`. Or keep logging in as root and use `su - soulski`.
-
 ---
 
-## Part D · Everyday commands
+## Part D · Everyday commands (as root)
 
 | Task | Command |
 |---|---|
 | Website logs | `journalctl -u soulski-gunicorn -f` |
 | Email worker logs | `journalctl -u soulski-celery -f` |
 | Nginx errors | `tail -f /var/log/nginx/soulski.error.log` |
-| Restart the website | `sudo systemctl restart soulski-gunicorn` |
-| Restart emails | `sudo systemctl restart soulski-celery` |
-| Is the worker alive? | `cd ~/app && .venv/bin/celery -A soulski inspect ping` |
-| Django shell | `cd ~/app && .venv/bin/python manage.py shell` |
+| Restart the website | `systemctl restart soulski-gunicorn` |
+| Restart emails | `systemctl restart soulski-celery` |
+| Is the worker alive? | `cd /srv/soulski && .venv/bin/celery -A soulski inspect ping` |
+| Django shell | `cd /srv/soulski && .venv/bin/python manage.py shell` |
 
-### Daily database backup (as root, once)
+### Daily database backup (once)
 
 ```bash
 mkdir -p /root/backups
@@ -309,8 +289,8 @@ This keeps the last 14 days. Download a copy now and then (e.g. with WinSCP), or
 
 GitHub → repository → **Settings → Secrets and variables → Actions → New repository secret**:
 - `VPS_HOST` = `YOUR.SERVER.IP`
-- `VPS_USER` = `soulski`
-- `VPS_SSH_KEY` = a **private** key whose public half is in `/home/soulski/.ssh/authorized_keys` on the server. Make a separate key pair for this.
+- `VPS_USER` = `root`
+- `VPS_SSH_KEY` = a **private** key whose public half is in `/root/.ssh/authorized_keys` on the server. Make a separate key pair just for this.
 
 Then add `.github/workflows/deploy.yml`:
 
@@ -328,7 +308,7 @@ jobs:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
-          script: bash ~/app/deploy/deploy.sh
+          script: bash /srv/soulski/deploy/deploy.sh
 ```
 
 ---
@@ -337,9 +317,10 @@ jobs:
 
 | Symptom | Likely cause and fix |
 |---|---|
-| **502 Bad Gateway** | Gunicorn isn't running: `journalctl -u soulski-gunicorn -n 50`. Usually a typo in `.env`. |
+| **`cd: /srv/soulski: No such file or directory`** | Step B7 (clone) hasn't been done yet. |
+| **502 Bad Gateway** | Gunicorn isn't running: `journalctl -u soulski-gunicorn -n 50`. Usually a typo in `.env`, or `.env` not readable by www-data (redo the `chown`/`chmod` in B9). |
 | **400 Bad Request** | The domain is missing from `DJANGO_ALLOWED_HOSTS` in `.env`. Restart Gunicorn after fixing. |
-| **Pages load but no styling** | Run `collectstatic` again, and check `chmod 755 /home/soulski`. |
+| **Pages load but no styling** | Run `.venv/bin/python manage.py collectstatic --noinput` in `/srv/soulski` again. |
 | **Sign-in code never arrives** | `journalctl -u soulski-celery -n 50`. Wrong SMTP password, or Gmail needs an App Password. |
 | **MySQL "Access denied" / "caching_sha2"** | Check `DB_*` in `.env`. The `cryptography` package must be installed (it's in `requirements.txt`). |
-| **`git pull` asks for a password** | The clone isn't using the deploy key. Run `git remote -v` and it must show `git@github-soulski:…`. |
+| **`git pull` asks for a password** | The clone isn't using the deploy key. Run `git remote -v` in `/srv/soulski` and it must show `git@github-soulski:…`. |
