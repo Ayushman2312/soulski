@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% load static soulski %}
+{% block title %}Packages · {{ festival.name }}{% endblock %}
+{% block content %}
+<section class="ihero">
+  <div class="bg"><img src="{% static 'img/photos/s-gondola.jpg' %}" alt="Gondola over a snowy forest" fetchpriority="high"></div>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'core:home' %}">Home</a><span>/</span><span>Packages</span></nav>
+    <div class="grid2">
+      <div>
+        <div class="idx"><span>Packages</span><i></i><span>Per person</span></div>
+        <h1>Choose <em>your week</em></h1>
+        <p class="lede">Three ways to do {{ festival.name }}: the full week with your stay sorted, the festival without a stay, or just the big night. Reserve with a deposit or pay in full, pay any balance {{ festival.balance_due_days }} days before the trip, and add any activity you like on top.</p>
+      </div>
+      <dl class="hmeta">
+        {% for p in packages %}<div><dt>{{ p.name }}</dt><dd>{{ p.price_per_person|inr }}</dd></div>{% endfor %}
+        <div><dt>Balance due</dt><dd>{{ festival.balance_due_days }} days before</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- 01 · the six arms -->
+<section class="sec deep six" id="included">
+  <div class="wrap">
+    <div class="split"><div><div class="idx"><span>01</span><i></i><span>What's included</span></div><h2 class="h-xl">Six arms. <em>Six things</em> we handle.</h2></div>
+      <p>Each arm of the {{ festival.name }} snowflake is one part of your week that we plan for you. Switch packages to see which arms light up.</p></div>
+    <div class="pgrid">
+      {% for p in pillars %}
+      <div class="pl" data-i="{{ forloop.counter }}" data-pk="{{ p.package_list|join:' ' }}">
+        <span class="no">{{ forloop.counter|stringformat:"02d" }}</span><b>{{ p.title }}</b><p>{{ p.body }}</p><span class="tagx">Not in this package</span>
+      </div>
+      {% endfor %}
+      <div class="fl" id="six-flake">
+        <div class="glow"></div><div class="ring"></div><div class="ring b"></div>
+        <svg class="fb" viewBox="-60 -60 120 120" aria-hidden="true">
+          <g fill="none" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+            {% for p in pillars %}<g class="arm" data-i="{{ forloop.counter }}" transform="rotate({% widthratio forloop.counter0 1 60 %})"><path d="M0 0V-46M-8.5 -41.5L0 -34L8.5 -41.5"/></g>{% endfor %}
+          </g>
+        </svg>
+        <canvas aria-label="The {{ festival.name }} snowflake. Lit arms are included in the selected package."></canvas>
+      </div>
+    </div>
+    <div class="pswitch">
+      <div class="tabs" role="tablist" aria-label="Choose a package">
+        {% for p in snow_packages %}<button type="button" role="tab" data-pk="{{ p.slug }}" data-name="{{ p.name }}" data-price="{{ p.price_now|inr }}" aria-selected="{% if p.is_popular %}true{% else %}false{% endif %}">{{ p.name }}</button>{% endfor %}
+      </div>
+      <p class="pprice" id="pprice" aria-live="polite"></p>
+    </div>
+    <div class="pnot">
+      {% for p in snow_packages %}<div data-ex="{{ p.slug }}" hidden style="display:contents"><strong>Not included:</strong><ul>{% for x in p.excludes_list %}<li>{{ x }}</li>{% endfor %}</ul></div>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 02 · the three packages in full -->
+<section class="sec" style="border-top:1px solid var(--glass-line)">
+  <div class="wrap">
+    <div class="split"><div><div class="idx"><span>02</span><i></i><span>The packages</span></div><h2 class="h-xl">Three ways in.</h2></div>
+      <p>Every line below is in the price. Extras like the snowmobile, ATV, ice skating and spa stay optional, so you never pay for what you won't use.</p></div>
+    <div class="pk n{{ packages|length }}">
+      {% for p in packages %}
+      <article class="pkc{% if p.is_popular %} pop{% endif %}" id="{{ p.slug }}" data-reveal>
+        {% if p.is_popular %}<span class="pill gold badge">Most chosen</span>{% endif %}
+        <span class="no" style="font:600 12px/1 var(--mono);letter-spacing:.14em;color:{% if p.is_popular %}var(--mute){% else %}var(--gold){% endif %}">{{ forloop.counter|stringformat:"02d" }}</span>
+        <h3 style="margin-top:12px">{{ p.name }}</h3><p class="tg">{{ p.tagline }}</p>
+        <div class="price"><b>{{ p.price_now|inr }}</b><span>per person</span></div>{% if p.on_offer %}<p class="offer"><s>{{ p.price_per_person|inr }}</s><em>{{ festival.early_bird_percent }}% early-bird price · book before {{ festival.early_bird_ends|date:"j M" }}</em></p>{% endif %}
+        <p class="dep">Reserve with {{ p.deposit_per_person|inr }} per person</p>
+        <p style="margin:0 0 18px;font-size:15px;line-height:1.6">{{ p.description }}</p>
+        <ul>{% for i in p.all_includes %}<li>{% icon 'check' %}<span>{{ i }}</span></li>{% endfor %}</ul>
+        {% if p.note %}<p class="pnote">{% icon 'pin' %}<span><b>Please note:</b> {{ p.note }}</span></p>{% endif %}
+        <p class="bf"><b>Best for:</b> {{ p.best_for }}</p>
+        <a class="btn {% if p.is_popular %}dk{% else %}gl{% endif %} block" href="{% url 'bookings:builder' %}?package={{ p.slug }}">Choose {{ p.name }}</a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 03 · comparison -->
+<section class="sec light">
+  <div class="wrap">
+    <div class="split"><div><div class="idx"><span>03</span><i></i><span>Side by side</span></div><h2 class="h-xl">Compare every line.</h2></div>
+      <p>A dot means it's in the price. A dash means you can still add it as a paid activity.</p></div>
+    <p class="swipe">Swipe the table →</p>
+    <div class="cmp2" id="compare" tabindex="0" role="region" aria-label="Package comparison">
+      <table>
+        <thead><tr><th scope="col"><span class="lab">What's included</span></th>{% for p in packages %}<th scope="col"{% if p.is_popular %} class="pop"{% endif %}>{{ p.name }}<small>{{ p.price_now|inr }} pp</small></th>{% endfor %}</tr></thead>
+        <tbody>
+          {% for row in table %}<tr><td>{{ row.item }}</td>{% for c in row.cells %}<td{% if forloop.counter0 == pop_index %} class="pop"{% endif %}>{% if c %}<span class="y" role="img" aria-label="Included"></span>{% else %}<span class="n" role="img" aria-label="Not included"></span>{% endif %}</td>{% endfor %}</tr>{% endfor %}
+          <tr><td>Deposit to reserve</td>{% for p in packages %}<td{% if p.is_popular %} class="pop"{% endif %}>{{ p.deposit_per_person|inr }}</td>{% endfor %}</tr>
+          <tr><td>Extra activities</td>{% for p in packages %}<td{% if p.is_popular %} class="pop"{% endif %}>Optional</td>{% endfor %}</tr>
+        </tbody>
+        <tfoot><tr><td></td>{% for p in packages %}<td><a class="btn sm {% if p.is_popular %}dk{% else %}gl{% endif %}" href="{% url 'bookings:builder' %}?package={{ p.slug }}">Choose</a></td>{% endfor %}</tr></tfoot>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 04 · add-ons -->
+<section class="sec" id="addons">
+  <div class="wrap">
+    <div class="split"><div><div class="idx"><span>04</span><i></i><span>Make it yours</span></div><h2 class="h-xl">Then add what moves you.</h2></div>
+      <p>Every add-on is priced on its own and works with any package. <a class="lnk" href="{% url 'catalog:activities' %}">See all activities</a></p></div>
+    <div class="arows">
+      {% for c in categories %}
+      <a class="arow" href="{% url 'catalog:activities' %}?c={{ c.key }}" data-img="{% static c.image %}">
+        <span class="n">{{ forloop.counter|stringformat:"02d" }}</span>
+        <span class="thumb"><img src="{% static c.image %}" alt="" loading="lazy"></span>
+        <span><h3>{{ c.label }}</h3><span class="mfrom">{{ c.items|length }} option{{ c.items|length|pluralize }} · from {{ c.from|inr }}</span></span>
+        <span class="names">{% for a in c.items %}{{ a.name }}{% if not forloop.last %} · {% endif %}{% endfor %}</span>
+        <span class="from">from<b>{{ c.from|inr }}</b></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      {% endfor %}
+    </div>
+    <div class="peek" aria-hidden="true"><img alt=""></div>
+  </div>
+</section>
+
+<!-- 05 · money questions -->
+<section class="sec light">
+  <div class="wrap faq2">
+    <div>
+      <div class="idx"><span>05</span><i></i><span>Money questions</span></div>
+      <h2 class="h-lg">Prices, deposits and refunds.</h2>
+      <div class="askb"><svg><use href="#barfi"/></svg><div><b>Ask Barfi</b><span>“Compare the passes in a table.”</span></div><button class="btn dk sm" type="button" data-open-chat style="margin-left:auto">Ask</button></div>
+      <p style="margin:22px 0 0"><a class="lnk" href="{% url 'core:legal' 'cancellation' %}">Read the cancellation policy</a></p>
+    </div>
+    <div class="faq">{% for f in faqs %}<details{% if forloop.first %} open{% endif %}><summary>{{ f.question }}</summary><div class="a">{{ f.answer|linebreaksbr }}</div></details>{% endfor %}</div>
+  </div>
+</section>
+{% endblock %}
+
+{% block libs %}<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>{% endblock %}

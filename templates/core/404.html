@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Lost in the snow · {{ festival.name }}{% endblock %}
+{% block footer %}{% endblock %}
+{% block content %}
+<section class="nf2">
+  <div class="bg"><img src="{% static 'img/photos/b01-hero.jpg' %}" alt=""></div>
+  <div class="wrap">
+    <div class="idx" style="color:var(--mint)"><span>Error 404</span><i></i><span>Off piste</span></div>
+    <span class="big" aria-hidden="true">404</span>
+    <h1>Lost in <em>the snow</em></h1>
+    <p class="lead" style="margin:0 0 28px">This page doesn't exist, or it melted. Let's get you back to the slopes.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="{% url 'core:home' %}">Back to home</a><a class="btn gl" href="{% url 'catalog:packages' %}">See packages</a></div>
+  </div>
+</section>
+{% endblock %}

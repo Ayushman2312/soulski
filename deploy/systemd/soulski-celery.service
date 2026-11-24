@@ -1,0 +1,17 @@
+[Unit]
+Description=SOULSKI background emails (Celery worker)
+After=network.target redis-server.service mysql.service
+Requires=redis-server.service
+
+[Service]
+User=soulski
+Group=soulski
+WorkingDirectory=/home/soulski/app
+ExecStart=/home/soulski/app/.venv/bin/celery -A soulski worker --loglevel=INFO --concurrency=2 --hostname=soulski@%H
+Restart=always
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=60
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load static soulski %}
+{% block title %}Enter your code · {{ festival.name }}{% endblock %}
+{% block footer %}{% endblock %}
+{% block content %}
+<section class="auth">
+  <div class="art"><img src="{% static 'img/photos/s-gondola.jpg' %}" alt="">
+    <div class="q"><p>“Your week in the mountains is one code away.”</p><span class="eyebrow">{{ festival.name }} · {{ festival.location }}</span></div></div>
+  <div class="pane">
+    <div class="box">
+      <div class="idx"><span>Step 2 of 2</span><i></i><span>Check your inbox</span></div>
+      <h1>Enter <em>your code</em></h1>
+      <p>We sent a 6-digit code to <b style="color:var(--ink)">{{ email }}</b>. It expires in {{ minutes }} minutes.</p>
+      <form method="post" class="form" novalidate>
+        {% csrf_token %}
+        <input type="hidden" name="code" id="id_code" value="">
+        <div class="otp" role="group" aria-label="6-digit code">
+          {% for i in "123456" %}<input type="text" inputmode="numeric" autocomplete="{% if forloop.first %}one-time-code{% else %}off{% endif %}" aria-label="Digit {{ forloop.counter }}">{% endfor %}
+        </div>
+        {% if form.code.errors %}<ul class="errorlist">{% for e in form.code.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+        <noscript><div class="field"><label for="code_nojs">Code</label><input id="code_nojs" name="code" inputmode="numeric"></div></noscript>
+        <button class="btn dk block" type="submit">Verify and continue</button>
+      </form>
+      <div class="alt">
+        <a href="{% url 'accounts:login' %}" class="lnk">Use a different email</a>
+        <form method="post" action="{% url 'accounts:resend' %}">{% csrf_token %}<button type="submit" data-wait="60">Send a new code</button></form>
+      </div>
+      <div class="secure">{% icon 'mail' %}<span>Can't find it? Check spam or promotions, or wait a minute and send a new one.</span></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

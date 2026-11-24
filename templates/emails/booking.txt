@@ -1,0 +1,14 @@
+{% load soulski %}Hi {{ user.first_name }},
+
+Thank you! Your SOULSKI booking request {{ b.ref }} is received. We'll confirm availability and send payment details within 24 hours.
+
+{% if b.package %}{{ b.package.name }}{% if b.week %} ({{ b.week_label }}){% endif %} · {{ b.package_unit_price|inr }} × {{ b.guests }} = {{ b.package_total|inr }}
+{% endif %}{% for l in b.lines.all %}{{ l.activity.name }} · {{ l.unit_price|inr }} {{ l.qty_label }} = {{ l.line_total|inr }}
+{% endfor %}
+Estimated total: {{ b.total|inr }}{% if b.deposit_total %}
+Deposit to reserve: {{ b.deposit_total|inr }}{% endif %}
+
+View your booking: {{ url }}
+
+See you on the snow,
+The {{ festival.organiser|default:"Social Ski Club" }} team

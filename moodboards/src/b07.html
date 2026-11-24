@@ -1,0 +1,185 @@
+<style>
+/* ---------- 07 Cinematic ---------- */
+.v07 .sheet{--s-bg:#0E0F10;--s-fg:#ECE8E1;--s-mute:#979996;--s-line:#2A2C2E;--s-card:#151718;--s-body:"Inter Tight",sans-serif;--s-title:900 clamp(70px,10vw,170px)/.82 "Big Shoulders Display","Barlow Condensed",sans-serif;--s-tt:uppercase;--s-ls:.005em;--s-aa:900 clamp(110px,11vw,170px) "Big Shoulders Display","Barlow Condensed",sans-serif;--s-r:0px;--s-gap:6px}
+.v07 .collage figure img{filter:saturate(.8) contrast(1.05)}
+.s07{background:#0B0C0D;color:#ECE8E1;font-family:"Inter Tight",sans-serif}
+.s07 .bs{font-family:"Big Shoulders Display","Barlow Condensed",sans-serif;font-weight:900;text-transform:uppercase;line-height:.84;letter-spacing:.005em}
+.s07 .mono{font:500 12px/1.5 "JetBrains Mono";letter-spacing:.18em;text-transform:uppercase;color:#979996}
+.s07 .btn{display:inline-flex;align-items:center;gap:.7em;font:600 14px/1 "Inter Tight";letter-spacing:.14em;text-transform:uppercase;padding:17px 26px;background:#ECE8E1;color:#0B0C0D;text-decoration:none;transition:background .3s}
+.s07 .btn:hover{background:#D8C7A2}
+.s07 .btn.ol{background:transparent;color:#ECE8E1;box-shadow:inset 0 0 0 1px #ECE8E1}
+.s07 .grain{position:absolute;inset:-6%;width:112%;height:112%;opacity:.22;mix-blend-mode:overlay;pointer-events:none;z-index:4;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr07 .5s steps(3) infinite}
+@keyframes gr07{33%{transform:translate(-2%,1%)}66%{transform:translate(1%,-2%)}}
+.h07{position:relative;height:calc(100vh - 54px);min-height:600px;overflow:hidden;background:#000}
+.h07 .ph{position:absolute;inset:0}
+.h07 .ph img{filter:saturate(.85) contrast(1.05)}
+.h07 .lb{position:absolute;left:0;right:0;height:11vh;background:#000;z-index:5}
+.h07 .lb.t{top:0}.h07 .lb.b{bottom:0}
+.n07{position:absolute;left:0;right:0;top:0;height:11vh;z-index:6;display:flex;align-items:center;gap:28px;padding:0 clamp(20px,3vw,44px);font:500 12px/1 "JetBrains Mono";letter-spacing:.18em;text-transform:uppercase}
+.n07 img{height:40px;width:auto}
+.n07 ul{display:flex;gap:26px;list-style:none;margin:0 0 0 auto;padding:0}
+.n07 .btn{padding:12px 18px;font-size:12px}
+@media (max-width:860px){.n07 ul{display:none}.n07 .btn{margin-left:auto}}
+.h07 .c{position:absolute;left:clamp(20px,5vw,80px);bottom:calc(11vh + 40px);z-index:6}
+.h07 h1{margin:0 0 26px;font-size:clamp(72px,10vw,180px)}
+.h07 .sub{position:absolute;left:0;right:0;bottom:calc(11vh + 14px);text-align:center;z-index:6;font:500 clamp(15px,1.3vw,19px)/1.4 "Inter Tight";color:#F5F0C8;text-shadow:0 2px 8px #000}
+.h07 .tc{position:absolute;right:clamp(20px,3vw,44px);top:calc(11vh + 20px);z-index:6;display:flex;gap:10px;align-items:center;font:600 13px/1 "JetBrains Mono";letter-spacing:.1em;font-variant-numeric:tabular-nums}
+.h07 .tc i{width:10px;height:10px;border-radius:50%;background:#E5483B;animation:bl07 1s steps(2) infinite}
+@keyframes bl07{50%{opacity:0}}
+.h07 .meta{position:absolute;left:0;right:0;bottom:0;height:11vh;z-index:6;display:flex;justify-content:space-between;align-items:center;padding:0 clamp(20px,3vw,44px)}
+.ch07{padding-block:clamp(80px,10vw,150px)}
+.ch07 .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(30px,5vw,80px);align-items:center}
+.ch07 .num{font-size:clamp(120px,16vw,260px);color:#D8C7A2;display:block}
+.ch07 h2{margin:6px 0 20px;font-size:clamp(48px,5.4vw,92px)}
+.ch07 p{margin:0;color:#B9B6B0;font-size:17px;line-height:1.7;max-width:42ch}
+.ch07 .scope{aspect-ratio:2.39/1;position:relative;overflow:hidden}
+.ch07 .scope .slate{position:absolute;left:14px;top:14px;z-index:2}
+@media (max-width:860px){.ch07 .in{grid-template-columns:minmax(0,1fr)}}
+.fs07{height:calc(100vh - 54px);min-height:560px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:28px;border-block:1px solid #1E2022}
+.fs07 .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.fs07 h2{margin:0;font-size:clamp(48px,5.4vw,92px)}
+.fs07 .strip{display:flex;width:max-content;background:#000;padding:30px 0;position:relative;margin-left:max(24px,calc((100vw - 1320px)/2 + 24px))}
+.fs07 .strip::before,.fs07 .strip::after{content:"";position:absolute;left:0;right:0;height:14px;background:repeating-linear-gradient(90deg,transparent 0 10px,#2A2C2E 10px 26px,transparent 26px 36px)}
+.fs07 .strip::before{top:8px}.fs07 .strip::after{bottom:8px}
+.fs07 .fr{width:min(440px,72vw);margin:0 8px;position:relative;flex-shrink:0}
+.fs07 .fr .ph{aspect-ratio:16/10}
+.fs07 .fr .ph img{filter:saturate(.8) contrast(1.05)}
+.fs07 .fr div.cap{display:flex;justify-content:space-between;align-items:baseline;padding:14px 4px 0}
+.fs07 .fr b{font:900 30px/1 "Big Shoulders Display","Barlow Condensed";text-transform:uppercase}
+.sb07{position:relative;height:calc(100vh - 54px);min-height:560px;overflow:hidden;background:#000}
+.sb07 .ph{position:absolute;inset:0}
+.sb07 .lines{position:absolute;left:0;right:0;bottom:12%;text-align:center;z-index:3;display:grid;gap:8px;justify-items:center;padding:0 20px}
+.sb07 .lines p{margin:0;font:500 clamp(18px,1.8vw,26px)/1.4 "Inter Tight";color:#F5F0C8;text-shadow:0 2px 10px #000;background:rgba(0,0,0,.35);padding:2px 10px}
+.sc07{padding-block:clamp(80px,10vw,150px)}
+.sc07 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:34px}
+.sc07 .sh{position:relative;aspect-ratio:16/10;overflow:hidden}
+.sc07 .sh .slate{position:absolute;left:0;bottom:0;background:#0B0C0D;padding:12px 16px;z-index:2;color:#ECE8E1}
+.sc07 .sh img{transition:transform 1.6s cubic-bezier(.2,.7,.2,1),filter .6s;filter:grayscale(.6)}
+.sc07 .sh:hover img{transform:scale(1.05);filter:none}
+@media (max-width:760px){.sc07 .grid{grid-template-columns:minmax(0,1fr)}}
+.cr07{height:80vh;min-height:520px;overflow:hidden;position:relative;border-top:1px solid #1E2022;-webkit-mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
+.cr07 .roll{position:absolute;left:0;right:0;top:100%;text-align:center;display:grid;gap:46px;padding-bottom:40px}
+.cr07 .roll div{display:grid;gap:8px}
+.cr07 .roll b{font:900 clamp(28px,3vw,44px)/1 "Big Shoulders Display","Barlow Condensed";text-transform:uppercase}
+.ns07{padding-block:clamp(70px,8vw,120px)}
+.marq07{position:relative;padding:clamp(30px,5vw,70px) clamp(20px,4vw,60px);text-align:center;background:#141516;border:10px solid #1E2022;box-shadow:inset 0 0 0 2px #D8C7A2}
+.marq07::before{content:"";position:absolute;inset:-10px;background:radial-gradient(circle,#FFE9A8 2.5px,transparent 3.5px) 0 0/22px 22px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;padding:10px;pointer-events:none;animation:bulb07 1.2s steps(2) infinite}
+@keyframes bulb07{50%{opacity:.55}}
+.marq07 h2{margin:16px 0 8px;font-size:clamp(60px,8vw,140px);color:#F5E7C0;text-shadow:0 0 30px rgba(255,220,150,.35)}
+.marq07 .cd{display:flex;justify-content:center;gap:clamp(16px,3vw,44px);margin:26px 0 34px;font-variant-numeric:tabular-nums}
+.marq07 .cd b{display:block;font:900 clamp(44px,5vw,80px)/1 "Big Shoulders Display","Barlow Condensed"}
+.f07{padding-block:50px 30px;border-top:1px solid #1E2022;color:#979996;font-size:14px}
+.f07 .in{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.f07 img{width:180px}
+.f07 ul{display:flex;gap:24px;list-style:none;margin:0;padding:0;font:500 12px/1 "JetBrains Mono";letter-spacing:.16em;text-transform:uppercase}
+</style>
+
+<article id="b07" class="board-view v07" data-view data-no="07" data-name="Cinematic" hidden>
+<header class="sheet"><div class="wrap">
+  <div class="sheet-intro">
+    <div><p class="sheet-no">Direction 07 / 10 · Moodboard</p><h1 class="sheet-title">Cinematic</h1></div>
+    <div><p class="sheet-line">The website plays like a film. Letterboxed scenes, film grain, a recording timecode and subtitles. The week is told in chapters, the days roll past as a real filmstrip, and partners appear as end credits. This direction depends on strong drone and festival footage, and rewards it.</p>
+      <ul class="sheet-tags"><li>Video-first</li><li>Moody</li><li>Dark</li><li>Storytelling</li></ul></div>
+  </div>
+  <div class="collage">
+    <figure class="c1"><img src="photos/b07-hero.jpg" alt="" loading="lazy"><figcaption>Blue hour, desaturated</figcaption></figure>
+    <figure class="c2"><img src="photos/b07-night.jpg" alt="" loading="lazy"><figcaption>Headlamp night shot</figcaption></figure>
+    <figure class="c3"><img src="photos/s-houseboat.jpg" alt="" loading="lazy"></figure>
+    <div class="c4" style="background:#E5483B;display:grid;place-items:center;font:600 13px 'JetBrains Mono';letter-spacing:.1em">● REC</div>
+    <figure class="c5"><img src="photos/s-4x4.jpg" alt="" loading="lazy"></figure>
+    <div class="c-type"><span class="aa">AA</span><p><b>Big Shoulders Display Black</b>, uppercase, for titles.<br><b>Inter Tight</b> for body, <b>JetBrains Mono</b> for slates and timecode.</p></div>
+    <figure class="c6"><img src="photos/b06-hero.jpg" alt="" loading="lazy" style="filter:saturate(.6) contrast(1.1)"></figure>
+    <div class="c-pal"><div style="--c:#0E0F10">Black Frame<em>#0E0F10</em></div><div style="--c:#ECE8E1;--t:#0E0F10">Bone<em>#ECE8E1</em></div><div style="--c:#D8C7A2;--t:#0E0F10">Film Beige<em>#D8C7A2</em></div><div style="--c:#979996">Overcast<em>#979996</em></div><div style="--c:#E5483B">Rec Red<em>#E5483B</em></div></div>
+  </div>
+  <div class="sheet-notes">
+    <div><h3>Signature moments</h3><ol><li>A full-screen letterboxed video hero with live grain, timecode and subtitles.</li><li>The seven days move sideways as a real filmstrip, with sprocket holes, while the page holds still.</li><li>Partners and team roll past like end credits.</li></ol></div>
+    <div><h3>Layout rhythm</h3><p>Chapters instead of sections. Wide 2.39:1 frames, scene slates on photos, lots of black between scenes. Smooth page-to-page transitions like a cut.</p></div>
+    <div><h3>Built with</h3><ul class="skills"><li>gsap-scrolltrigger</li><li>barba-js</li><li>locomotive-scroll</li></ul></div>
+  </div>
+</div></header>
+<div class="live-bar"><div class="wrap"><span><i class="dot"></i>Live homepage preview · scroll to explore</span><span class="url">soulski.in</span></div></div>
+
+<div class="site s07">
+  <section class="h07">
+    <div class="ph"><img src="photos/b07-hero.jpg" alt="Lone skier above misty mountains at blue hour" loading="lazy"></div>
+    <div class="grain"></div><div class="lb t"></div><div class="lb b"></div>
+    <nav class="n07"><img src="assets/logo-white.png" alt="SOULSKI"><ul><li>Chapters</li><li>The Week</li><li>Stay</li><li>Contact</li></ul><a class="btn" href="#b07">Book</a></nav>
+    <div class="tc" aria-hidden="true"><i></i>REC <span class="tcv">00:02:14:08</span></div>
+    <div class="c"><h1 class="bs">Seven days.<br>One mountain.</h1><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#b07">▶ Watch the Film</a><a class="btn ol" href="#b07">Book Your Seat</a></div></div>
+    <p class="sub">[wind across the ridge]</p>
+    <div class="meta mono"><span>SOULSKI · Gulmarg · 2027 · 4K</span><span>Scroll ↓</span></div>
+  </section>
+  <section class="ch07"><div class="in">
+    <div><span class="num bs">I</span><span class="mono">Chapter one</span><h2 class="bs">The arrival</h2><p>It starts on the water. A shikara across Dal Lake, a night on a carved houseboat, then the road up into the snow.</p></div>
+    <div class="scope ph"><img src="photos/s-houseboat.jpg" alt="Houseboat on Dal Lake in morning mist" loading="lazy"><span class="slate mono" style="color:#ECE8E1">Scene 01 · Srinagar</span></div>
+  </div></section>
+  <section class="fs07">
+    <div class="in head"><div><span class="mono">Chapter two</span><h2 class="bs" style="margin-top:10px">The week, frame by frame</h2></div><span class="mono">Keep scrolling →</span></div>
+    <div class="strip">
+      <div class="fr"><div class="ph"><img src="photos/s-4x4.jpg" alt="4x4 on snowy road" loading="lazy"></div><div class="cap"><b>Arrival</b><span class="mono">Day 01</span></div></div>
+      <div class="fr"><div class="ph"><img src="photos/s-powder.jpg" alt="Skier in powder" loading="lazy"></div><div class="cap"><b>First tracks</b><span class="mono">Day 02</span></div></div>
+      <div class="fr"><div class="ph"><img src="photos/s-gondola.jpg" alt="Gondola" loading="lazy"></div><div class="cap"><b>The gondola</b><span class="mono">Day 03</span></div></div>
+      <div class="fr"><div class="ph"><img src="photos/b06-hero.jpg" alt="Ski tourers on a ridge" loading="lazy"></div><div class="cap"><b>Backcountry</b><span class="mono">Day 04</span></div></div>
+      <div class="fr"><div class="ph"><img src="photos/s-apres.jpg" alt="Après party" loading="lazy"></div><div class="cap"><b>Festival night</b><span class="mono">Day 05</span></div></div>
+      <div class="fr"><div class="ph"><img src="photos/s-yoga.jpg" alt="Yoga at sunrise" loading="lazy"></div><div class="cap"><b>Slow day</b><span class="mono">Day 06</span></div></div>
+      <div class="fr"><div class="ph"><img src="photos/s-bonfire.jpg" alt="Bonfire" loading="lazy"></div><div class="cap"><b>Last light</b><span class="mono">Day 07</span></div></div>
+    </div>
+  </section>
+  <section class="sb07">
+    <div class="ph"><img src="photos/b07-night.jpg" alt="Snowboarder in a dark forest lit by a headlamp" loading="lazy"></div><div class="grain"></div>
+    <div class="lines"><p>— You hear that?</p><p>— Nothing. Just snow.</p><p>— That's why we came.</p></div>
+  </section>
+  <section class="sc07"><div class="in">
+    <span class="mono">Chapter three</span><h2 class="bs" style="margin:10px 0 0;font-size:clamp(48px,5.4vw,92px)">After the last lift</h2>
+    <div class="grid">
+      <div class="sh"><img src="photos/s-apres.jpg" alt="Crowd at an après party" loading="lazy"><span class="slate mono">Scene 14 · Take 2 · Main stage</span></div>
+      <div class="sh"><img src="photos/s-bonfire.jpg" alt="Friends around a fire under stars" loading="lazy"><span class="slate mono">Scene 15 · Take 1 · Fire circle</span></div>
+      <div class="sh"><img src="photos/s-interior.jpg" alt="Fireside room" loading="lazy"><span class="slate mono">Scene 16 · Interior · Chalet</span></div>
+      <div class="sh"><img src="photos/s-friends.jpg" alt="Friends on the slope" loading="lazy"><span class="slate mono">Scene 17 · The crew</span></div>
+    </div>
+  </div></section>
+  <section class="cr07" aria-label="Credits">
+    <div class="roll">
+      <div><span class="mono">A Social Ski Club production</span><b>SOULSKI 2027</b></div>
+      <div><span class="mono">Filmed on location</span><b>Gulmarg, Kashmir</b></div>
+      <div><span class="mono">In partnership with</span><b>Tourism Partner</b><b>Gondola Partner</b><b>Hotel Partner</b></div>
+      <div><span class="mono">Transport</span><b>Transfer Partner</b></div>
+      <div><span class="mono">Sound</span><b>Lineup TBA</b></div>
+      <div><span class="mono">Starring</span><b>You</b></div>
+    </div>
+  </section>
+  <section class="ns07"><div class="in"><div class="marq07">
+    <span class="mono" style="color:#D8C7A2">Now showing · 1–7 February 2027</span><h2 class="bs">SOULSKI</h2><span class="mono">Gulmarg · Kashmir · one week only</span>
+    <div class="cd" aria-label="Countdown to the festival"><div><b data-cd="d">72</b><span class="mono">Days</span></div><div><b data-cd="h">00</b><span class="mono">Hrs</span></div><div><b data-cd="m">00</b><span class="mono">Min</span></div><div><b data-cd="s">00</b><span class="mono">Sec</span></div></div>
+    <a class="btn" href="#b07">Book Your Seat</a></div></div></section>
+  <footer class="f07"><div class="in"><img src="assets/logo-white.png" alt="SOULSKI" loading="lazy"><ul><li>Chapters</li><li>Stay</li><li>FAQ</li><li>Contact</li><li>Instagram</li></ul><span>© 2027 Social Ski Club</span></div></footer>
+</div>
+</article>
+<script>
+BOARDS.b07={
+  init(root,q){
+    gsap.from(q('.h07 .lb.t'),{yPercent:-100,duration:1.4,ease:'power3.inOut',scrollTrigger:{trigger:'.h07',start:'top 75%'}});
+    gsap.from(q('.h07 .lb.b'),{yPercent:100,duration:1.4,ease:'power3.inOut',scrollTrigger:{trigger:'.h07',start:'top 75%'}});
+    gsap.from(q('.h07 h1, .h07 .c > div'),{y:60,opacity:0,stagger:.15,duration:1.3,ease:'power3.out',delay:.5,scrollTrigger:{trigger:'.h07',start:'top 75%'}});
+    gsap.to(q('.h07 .ph img'),{scale:1.15,ease:'none',scrollTrigger:{trigger:'.h07',start:'top 54px',end:'bottom top',scrub:true}});
+    gsap.to(q('.h07 .lb.t'),{height:'4vh',ease:'none',scrollTrigger:{trigger:'.h07',start:'top 54px',end:'bottom top',scrub:true}});
+    gsap.to(q('.h07 .lb.b'),{height:'4vh',ease:'none',scrollTrigger:{trigger:'.h07',start:'top 54px',end:'bottom top',scrub:true}});
+    gsap.from(q('.ch07 .scope'),{clipPath:'inset(0 50% 0 50%)',duration:1.6,ease:'power4.inOut',scrollTrigger:{trigger:'.ch07',start:'top 70%',once:true}});
+    gsap.from(q('.ch07 .num'),{opacity:0,y:60,duration:1.2,scrollTrigger:{trigger:'.ch07',start:'top 70%',once:true}});
+    const st=q('.fs07 .strip')[0];
+    gsap.to(st,{x:()=>-(st.scrollWidth-innerWidth+80),ease:'none',scrollTrigger:{trigger:'.fs07',start:'top 54px',end:()=>'+='+(st.scrollWidth-innerWidth+80),scrub:1,pin:true,invalidateOnRefresh:true}});
+    const tl=gsap.timeline({scrollTrigger:{trigger:'.sb07',start:'top 54px',end:'+=120%',scrub:1,pin:true}});
+    tl.from(q('.sb07 .ph img'),{scale:1.2,ease:'none',duration:3},0);
+    q('.sb07 .lines p').forEach((p,i)=>tl.from(p,{opacity:0,y:10,duration:.4},i*.9+.2));
+    gsap.from(q('.sc07 .sh'),{opacity:0,y:60,stagger:.1,duration:1,scrollTrigger:{trigger:'.sc07 .grid',start:'top 85%',once:true}});
+    const roll=q('.cr07 .roll')[0];
+    gsap.to(roll,{y:()=>-(roll.offsetHeight+root.querySelector('.cr07').offsetHeight),ease:'none',scrollTrigger:{trigger:'.cr07',start:'top 54px',end:'+=150%',scrub:true,pin:true,invalidateOnRefresh:true}});
+  },
+  live(root){
+    const el=root.querySelector('.tcv'),t0=performance.now();let raf=0;
+    const pad=n=>String(n).padStart(2,'0');
+    const loop=t=>{const f=Math.floor((t-t0)/1000*24)+3224;el.textContent=`00:${pad(Math.floor(f/1440)%60)}:${pad(Math.floor(f/24)%60)}:${pad(f%24)}`;raf=requestAnimationFrame(loop)};
+    if(!SK.RM)raf=requestAnimationFrame(loop);return()=>cancelAnimationFrame(raf);
+  }
+};
+</script>

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load static soulski %}
+{% block title %}Contact · {{ festival.name }}{% endblock %}
+{% block content %}
+<section class="ihero short">
+  {% include "partials/mark.html" %}
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'core:home' %}">Home</a><span>/</span><span>Contact</span></nav>
+    <div class="idx"><span>Contact</span><i></i><span>Reply within a day</span></div>
+    <h1>Talk to <em>a real person</em></h1>
+    <p class="lede">Questions about packages, groups, or anything else. We reply within a day, usually much sooner.</p>
+  </div>
+</section>
+
+<section class="sec light">
+  <div class="wrap contact2">
+    <div>
+      <div class="idx"><span>01</span><i></i><span>Reach us directly</span></div>
+      <dl class="reach">
+        {% if festival.whatsapp %}<div><dt>WhatsApp</dt><dd>{{ festival.whatsapp }}</dd></div>{% endif %}
+        {% if festival.phone %}<div><dt>Phone</dt><dd>{{ festival.phone }}</dd></div>{% endif %}
+        {% if festival.email %}<div><dt>Email</dt><dd>{{ festival.email }}</dd></div>{% endif %}
+        <div><dt>Festival</dt><dd>{{ festival.start_date|date:"j" }}–{{ festival.end_date|date:"j M Y" }}, {{ festival.location }}</dd></div>
+        {% if festival.address %}<div><dt>Office</dt><dd style="font:400 16px/1.6 var(--sans)">{{ festival.address }}</dd></div>{% endif %}
+      </dl>
+      <div class="askb"><svg><use href="#barfi"/></svg><div><b>Need it now?</b><span>Barfi answers package, activity and day-by-day questions instantly.</span></div><button class="btn dk sm" type="button" data-open-chat style="margin-left:auto">Ask</button></div>
+    </div>
+    <div class="formcard">
+      <div class="idx"><span>02</span><i></i><span>Send a message</span></div>
+      <h2>Write to the team</h2>
+      <form class="form" method="post" novalidate>
+        {% csrf_token %}
+        {% if form.non_field_errors %}<div class="errorlist">{{ form.non_field_errors }}</div>{% endif %}
+        <div class="row2">
+          <div class="field"><label for="{{ form.name.id_for_label }}">Name</label>{{ form.name }}{{ form.name.errors }}</div>
+          <div class="field"><label for="{{ form.email.id_for_label }}">Email</label>{{ form.email }}{{ form.email.errors }}</div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="{{ form.phone.id_for_label }}">Phone <span class="help">(optional)</span></label>{{ form.phone }}{{ form.phone.errors }}</div>
+          <div class="field"><label for="{{ form.topic.id_for_label }}">Topic</label>{{ form.topic }}{{ form.topic.errors }}</div>
+        </div>
+        <div class="field"><label for="{{ form.message.id_for_label }}">Message</label>{{ form.message }}{{ form.message.errors }}</div>
+        <div><button class="btn dk" type="submit">Send message <span class="arrow"></span></button></div>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

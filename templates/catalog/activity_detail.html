@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% load static soulski %}
+{% block title %}{{ a.name }} · {{ festival.name }}{% endblock %}
+{% block description %}{{ a.summary }} {% if a.is_addon %}{{ a.price_per_person|inr }} {{ a.price_unit }}, {% endif %}{{ a.duration }}.{% endblock %}
+{% block content %}
+<section class="ihero">
+  <div class="bg"><img src="{% static a.image %}" alt="{{ a.name }}" fetchpriority="high"></div>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'core:home' %}">Home</a><span>/</span><a href="{% url 'catalog:activities' %}">Activities</a><span>/</span><a href="{% url 'catalog:activities' %}?c={{ a.category }}">{{ a.get_category_display }}</a></nav>
+    <div class="grid2">
+      <div>
+        <div class="idx"><span>{{ a.get_category_display }}</span><i></i><span>{% with inc=a.included_packages %}{% if inc %}Included in {% for p in inc %}{{ p.name }}{% if not forloop.last %}, {% endif %}{% endfor %}{% else %}Paid add-on{% endif %}{% endwith %}</span></div>
+        <h1>{{ a.name }}</h1>
+        <p class="lede">{{ a.summary }}</p>
+      </div>
+      <dl class="hmeta">
+        <div><dt>Price</dt><dd>{% if a.is_addon %}{{ a.price_per_person|inr }}{% else %}Included{% endif %}</dd></div>
+        <div><dt>Duration</dt><dd>{{ a.duration }}</dd></div>
+        <div><dt>Level</dt><dd>{{ a.level }}</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap detail2">
+    <div>
+      <div class="idx"><span>01</span><i></i><span>What you'll do</span></div>
+      <p class="lead-xl">{{ a.description }}</p>
+      {% if a.highlights_list %}
+      <div class="idx"><span>02</span><i></i><span>Highlights</span></div>
+      <ol class="nlist dk">{% for h in a.highlights_list %}<li><div><b>{{ h }}</b></div></li>{% endfor %}</ol>
+      {% endif %}
+      <p class="rule-note">{% icon 'cloud' %}<span>Snow activities depend on weather and safety conditions, so a session may move to another day. <a class="lnk" href="{% url 'core:legal' 'terms' %}#section-5">How changes are handled</a></span></p>
+    </div>
+    <aside class="bookpanel" aria-label="Book {{ a.name }}">
+      {% if a.is_addon %}
+      <div class="idx"><span>Price</span><i></i><span>{{ a.price_unit }}</span></div>
+      <p class="big">{{ a.price_per_person|inr }}</p>
+      <p class="unit">{% with inc=a.included_packages %}{% if inc %}Already included in {% for p in inc %}{{ p.name }}{% if not forloop.last %}, {% endif %}{% endfor %}. Add it to any other package, or on its own.{% else %}Works with any package, or on its own.{% endif %}{% endwith %}</p>
+      <dl>
+        <div><dt>Duration</dt><dd>{{ a.duration }}</dd></div>
+        <div><dt>When</dt><dd>{{ a.when }}</dd></div>
+        <div><dt>Level</dt><dd>{{ a.level }}</dd></div>
+        <div><dt>Minimum age</dt><dd>{% if a.min_age %}{{ a.min_age }}+{% else %}All ages{% endif %}</dd></div>
+      </dl>
+      <a class="btn dk block" href="{% url 'bookings:builder' %}?add={{ a.slug }}">Add to my booking <span class="arrow"></span></a>
+      <p class="fine">Nothing is charged now. We confirm within 24 hours.</p>
+      {% else %}
+      {% with inc=a.included_packages %}
+      <div class="idx"><span>Price</span><i></i><span>Package</span></div>
+      <p class="big">Included</p>
+      <p class="unit">Part of {% for p in inc %}{{ p.name }}{% if not forloop.last %}, {% endif %}{% empty %}the festival package{% endfor %}. Not sold separately.</p>
+      <dl>
+        <div><dt>Duration</dt><dd>{{ a.duration }}</dd></div>
+        <div><dt>When</dt><dd>{{ a.when }}</dd></div>
+        <div><dt>Level</dt><dd>{{ a.level }}</dd></div>
+        <div><dt>Minimum age</dt><dd>{% if a.min_age %}{{ a.min_age }}+{% else %}All ages{% endif %}</dd></div>
+      </dl>
+      <a class="btn dk block" href="{% url 'catalog:packages' %}{% if inc %}#{{ inc.0.slug }}{% endif %}">See {% if inc %}{{ inc.0.name }}{% else %}the packages{% endif %} <span class="arrow"></span></a>
+      {% endwith %}
+      {% endif %}
+    </aside>
+  </div>
+</section>
+
+<section class="sec light">
+  <div class="wrap">
+    <div class="split"><div><div class="idx"><span>03</span><i></i><span>You might also like</span></div><h2 class="h-lg">More add-ons.</h2></div>
+      <p>Mix adventure with something slower. <a class="lnk" href="{% url 'catalog:activities' %}">All activities</a></p></div>
+    <div class="ecards">
+      {% for r in related %}
+      <a class="ecard" href="{{ r.get_absolute_url }}" data-reveal>
+        <div class="ph"><img src="{% static r.image %}" alt="{{ r.name }}" loading="lazy"><span class="tagc">{{ r.get_category_display }}</span></div>
+        <div class="b">
+          <div class="top"><h3>{{ r.name }}</h3>{% if r.is_addon %}<span class="pr">{{ r.price_per_person|inr }}<small>{{ r.price_unit }}</small></span>{% else %}<span class="pr">Included<small>with the package</small></span>{% endif %}</div>
+          <p>{{ r.summary }}</p>
+          <div class="efacts"><span>{{ r.duration }}</span><span>{{ r.when }}</span></div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

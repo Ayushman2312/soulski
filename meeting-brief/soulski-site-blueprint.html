@@ -1,0 +1,219 @@
+<title>SOULSKI Site Blueprint</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: one calm column like a site map on snow, the two-week timeline is the hero */
+:root{
+  --bg:#F6F8FA; --surface:#FFFFFF; --ink:#132235; --muted:#5A6B7E; --line:#DCE3EA;
+  --sun:#E8792B; --sun-soft:#FCEBDD; --ice:#3C7FB8; --ice-soft:#E2EEF8; --party:#7A4BC4; --party-soft:#EEE6FA;
+  --display:'Archivo','Arial Narrow',Arial,sans-serif; --body:'Inter',system-ui,-apple-system,sans-serif; --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0C1520; --surface:#14202E; --ink:#E8EEF4; --muted:#9AABBD; --line:#26364A;
+  --sun:#F29A55; --sun-soft:#3A2617; --ice:#7DB4E3; --ice-soft:#16304A; --party:#B596EC; --party-soft:#2A1F44; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0C1520; --surface:#14202E; --ink:#E8EEF4; --muted:#9AABBD; --line:#26364A;
+  --sun:#F29A55; --sun-soft:#3A2617; --ice:#7DB4E3; --ice-soft:#16304A; --party:#B596EC; --party-soft:#2A1F44; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.6 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto;padding-block:40px 80px;display:flex;flex-direction:column;gap:56px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:clamp(36px,6vw,64px);font-weight:900;letter-spacing:-.02em}
+h2{font-size:clamp(24px,3vw,32px);font-weight:700}
+h3{font-size:18px;font-weight:700}
+p{margin:0}
+.k{font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.lead{color:var(--muted);max-width:62ch;font-size:16px}
+section{display:flex;flex-direction:column;gap:20px}
+.sec-head{display:flex;flex-direction:column;gap:8px}
+header{display:flex;flex-direction:column;gap:14px}
+header .meta{display:flex;flex-wrap:wrap;gap:8px 20px}
+.sun{color:var(--sun)}
+
+/* moodboard picks */
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.pick{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.pick .no{font:500 12px var(--mono);color:var(--sun)}
+.pick p{color:var(--muted);font-size:14px}
+.rule{border-left:3px solid var(--sun);background:var(--sun-soft);padding:14px 16px;border-radius:0 8px 8px 0;max-width:80ch}
+
+/* timeline */
+.tl-box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;overflow-x:auto}
+.tl{display:grid;grid-template-columns:150px repeat(11,minmax(44px,1fr));gap:4px;min-width:680px;font-variant-numeric:tabular-nums}
+.tl .d{text-align:center;font:500 12px var(--mono);color:var(--muted);padding-bottom:4px}
+.tl .d.ov{color:var(--party);font-weight:700}
+.tl .lab{font:600 13px var(--body);align-self:center;padding-right:8px}
+.tl .lab small{display:block;font:400 12px var(--body);color:var(--muted)}
+.bar{border-radius:6px;padding:10px 8px;font:600 12px var(--body);display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px}
+.ski{background:var(--ice-soft);color:var(--ice)}
+.party{background:var(--party-soft);color:var(--party)}
+.tl .note{grid-column:5 / span 3;text-align:center;font:500 12px var(--mono);color:var(--party);padding-top:6px}
+.tl-foot{margin-top:14px;color:var(--muted);font-size:13px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px;display:flex;flex-direction:column;gap:4px}
+
+/* sitemap */
+.nav-mock{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;font:500 14px var(--body)}
+.nav-mock .logo{font:900 16px var(--display);letter-spacing:.18em;margin-right:auto}
+.nav-mock .btn{background:var(--ink);color:var(--bg);padding:7px 14px;border-radius:999px}
+.pages{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.page{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.page.wide{grid-column:1 / -1}
+.page .top{display:flex;align-items:baseline;gap:10px}
+.page .top .n{font:500 12px var(--mono);color:var(--sun)}
+.page ol{margin:0;padding-left:20px;color:var(--muted);font-size:14px;display:flex;flex-direction:column;gap:3px}
+.page ol b{color:var(--ink);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.tag{font:500 11px var(--mono);border:1px solid var(--line);border-radius:999px;padding:4px 9px;color:var(--muted)}
+.tag.key{border-color:var(--sun);color:var(--sun)}
+.home-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.wire{display:flex;flex-direction:column;gap:5px}
+.wire div{border:1px dashed var(--line);border-radius:6px;padding:8px 10px;font-size:13px;display:flex;justify-content:space-between;gap:10px}
+.wire div span:last-child{font:500 11px var(--mono);color:var(--muted);white-space:nowrap}
+.wire .hl{border:1px solid var(--party);background:var(--party-soft)}
+.wire .hero{padding-block:20px;border-style:solid;border-color:var(--sun);background:var(--sun-soft)}
+
+/* FAQ */
+.faq{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.faq .card.rec{border:2px solid var(--sun)}
+.badge{align-self:flex-start;font:500 11px var(--mono);background:var(--sun);color:var(--bg);padding:4px 8px;border-radius:4px;letter-spacing:.06em}
+.chat{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.q{align-self:flex-end;background:var(--ink);color:var(--bg);border-radius:12px 12px 2px 12px;padding:7px 11px;font-size:13px;max-width:85%}
+.a{align-self:flex-start;background:var(--ice-soft);color:var(--ink);border-radius:12px 12px 12px 2px;padding:7px 11px;font-size:13px;max-width:90%}
+.evs{display:flex;gap:6px;flex-wrap:wrap}
+.ev{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:5px 8px;font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:14px}
+
+/* questions */
+.qs{display:flex;flex-direction:column;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px}
+.qs label{display:flex;gap:12px;align-items:flex-start;padding:10px;border-radius:6px;cursor:pointer}
+.qs label:hover{background:var(--bg)}
+.qs input{margin-top:4px;accent-color:var(--sun);width:16px;height:16px;flex:none}
+.qs input:checked + span{color:var(--muted);text-decoration:line-through}
+.qs input:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+</style>
+
+<div class="wrap">
+
+<header>
+  <span class="k">Social Ski Club presents · Meeting brief · 22 Nov 2026</span>
+  <h1>SOULSKI <span class="sun">site blueprint</span></h1>
+  <p class="lead">How the website is structured, how the two festival weeks are shown without confusing anyone, and which moodboard each part borrows from. Everything here is a proposal to decide on together.</p>
+  <div class="meta"><span class="k">Gulmarg, Kashmir</span><span class="k">1–7 Feb &amp; 5–11 Feb 2027</span><span class="k">10 pages</span></div>
+</header>
+
+<section>
+  <div class="sec-head"><span class="k">Picked from the moodboards</span><h2>What each chosen direction brings</h2></div>
+  <div class="picks">
+    <div class="pick"><span class="no">01 · Above the Clouds</span><h3>The look of the whole site</h3><p>Entrance with the SOULSKI cut-out letters, navigation, fonts, colours and photo style.</p></div>
+    <div class="pick"><span class="no">04 · Glacier Glass</span><h3>Booking widget</h3><p>Week, guests and package picker with a live estimated total.</p></div>
+    <div class="pick"><span class="no">02 · Race Poster</span><h3>Countdown and footer</h3><p>Register Now countdown and the four-column footer with the checkered edge.</p></div>
+    <div class="pick"><span class="no">10 · Alpine Journal</span><h3>"Places are limited"</h3><p>Scarcity block with the opening-day countdown and email capture.</p></div>
+  </div>
+  <p class="rule"><b>Mixing rule:</b> fonts, colours and photos come from 01 everywhere. From 02, 04 and 10 we borrow the layout of the component, not its colours, so the site still looks like one brand.</p>
+</section>
+
+<section>
+  <div class="sec-head"><span class="k">The two batches</span><h2>Two weeks, one festival</h2>
+  <p class="lead">The weeks overlap on 5–7 Feb. Week one parties at the end, week two parties at the start, so both groups are at the same parties on those three nights. We show that overlap as the high point of the festival.</p></div>
+  <div class="tl-box">
+    <div class="tl" role="img" aria-label="Timeline: Ski-First week skis 1 to 4 February and parties 5 to 7 February. Party-First week parties 5 to 7 February and skis 8 to 11 February.">
+      <div></div>
+      <div class="d">1</div><div class="d">2</div><div class="d">3</div><div class="d">4</div><div class="d ov">5</div><div class="d ov">6</div><div class="d ov">7</div><div class="d">8</div><div class="d">9</div><div class="d">10</div><div class="d">11</div>
+      <div class="lab">Ski-First week<small>1–7 Feb</small></div>
+      <div class="bar ski" style="grid-column:span 4">Skiing</div>
+      <div class="bar party" style="grid-column:span 3">Après &amp; parties</div>
+      <div style="grid-column:span 4"></div>
+      <div class="lab">Party-First week<small>5–11 Feb</small></div>
+      <div style="grid-column:span 4"></div>
+      <div class="bar party" style="grid-column:span 3">Après &amp; parties</div>
+      <div class="bar ski" style="grid-column:span 4">Skiing</div>
+      <div></div><div class="note">↑ both weeks together</div>
+    </div>
+    <p class="tl-foot">Assumed split: 4 ski days and 3 party days in each week. To confirm with the client.</p>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3>Name the weeks by what's different</h3><ul><li><b>Ski-First Week</b> · 1–7 Feb</li><li><b>Party-First Week</b> · 5–11 Feb</li><li>Avoid "Batch 1 / Batch 2". Nobody can tell from those names what they're buying.</li></ul></div>
+    <div class="card"><h3>Make it hard to get wrong</h3><ul><li>Show this same timeline on Home, Programme and Book.</li><li>A "Your week" switch that stays set across the whole site.</li><li>Booking uses two week cards, not a free date picker.</li><li>Possible extra: an <b>Après-only pass</b> for the shared 5–7 Feb nights.</li></ul></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="k">Sitemap</span><h2>Ten pages</h2><p class="lead">Navigation follows the paper sketch. "Discover" was crossed out and became <b>Festival Guide</b>.</p></div>
+  <div class="nav-mock" aria-label="Navigation mock-up"><span class="logo">SSC · SOULSKI</span><span>Home</span><span>Festival Guide</span><span>Accommodation</span><span>FAQ</span><span>Contact</span><span class="btn">Book Now</span></div>
+
+  <div class="pages">
+    <div class="page wide">
+      <div class="top"><span class="n">P1</span><h3>Home</h3></div>
+      <div class="home-cols">
+        <div class="wire" aria-label="Home page sections in order">
+          <div><span>Nav bar</span><span>01</span></div>
+          <div class="hero"><span><b>SSC presents · SOULSKI</b><br>1–7 Feb &amp; 5–11 Feb 2027 · Gulmarg, Kashmir<br><i>quote line</i><br>[Buy Ticket] [Festival Guide]</span><span>01</span></div>
+          <div class="hl"><span><b>Two weeks, one festival</b> timeline + week cards</span><span>new</span></div>
+          <div><span>Discover SOULSKI tile grid</span><span>01</span></div>
+          <div><span>Countdown + Register Now</span><span>02</span></div>
+          <div><span>Places are limited + email</span><span>10</span></div>
+          <div><span>Gulmarg location</span><span>01 / 04</span></div>
+          <div><span>Instagram</span><span>01</span></div>
+          <div><span>Footer</span><span>02</span></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
+          <p style="color:var(--muted);font-size:14px">The hero is taken straight from the client's sketch. The timeline block sits right under it, so the two weeks are explained before anyone scrolls further.</p>
+          <p style="color:var(--muted);font-size:14px">The Discover tiles lead to Stay, Skiing, Après, Wellness, Activities and Kashmir. Each tile opens its page inside the Festival Guide.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="page"><div class="top"><span class="n">P2</span><h3>Festival Guide</h3></div><ol><li>Intro</li><li><b>Topic chips that stay on screen while scrolling</b></li><li>One wide band per topic, linking to its page</li><li>Download the guide as a PDF</li></ol><div class="tags"><span class="tag">01 "How SOULSKI moves you"</span></div></div>
+
+    <div class="page"><div class="top"><span class="n">P3</span><h3>Your Week · Programme</h3></div><ol><li><b>Week switch</b></li><li>11-day timeline</li><li>Day-by-day plan for the chosen week</li><li>Shared nights labelled "both weeks"</li><li><b>"Which week suits me?"</b> 3-question picker</li><li>Side-by-side comparison</li></ol><div class="tags"><span class="tag">04 "Seven days, one line"</span></div></div>
+
+    <div class="page"><div class="top"><span class="n">P4</span><h3>Skiing &amp; Snowboarding</h3></div><ol><li>Ability levels</li><li>Instructors and clinics</li><li>Gondola Phase 1 and 2 to Apharwat</li><li>Gear rental</li><li>Safety and altitude</li></ol><div class="tags"><span class="tag">02 Course profile</span><span class="tag">06 Topo map</span></div></div>
+
+    <div class="page"><div class="top"><span class="n">P5</span><h3>Après &amp; Parties</h3></div><ol><li>Night-by-night lineup</li><li>Shared nights labelled</li><li>Venues</li><li>DJs (to be announced)</li><li>The Après pass</li></ol><div class="tags"><span class="tag">03 layout in 01 colours</span></div></div>
+
+    <div class="page"><div class="top"><span class="n">P6</span><h3>Stay · Accommodation</h3></div><ol><li>Property cards</li><li>Room types</li><li>What's included</li><li>Map</li></ol><div class="tags"><span class="tag">04 "Warm rooms"</span></div></div>
+
+    <div class="page"><div class="top"><span class="n">P7</span><h3>Wellness</h3></div><ol><li>Spa and hammam</li><li>Sunrise yoga</li><li>Recovery sessions</li><li>Getting used to the altitude</li></ol><div class="tags"><span class="tag">05 Kashmir Craft</span></div></div>
+
+    <div class="page"><div class="top"><span class="n">P8</span><h3>Activities &amp; Kashmir</h3></div><ol><li>Snowshoeing, sledding, snowmobile</li><li>Gondola sightseeing</li><li>Wazwan food night</li><li>Srinagar and Dal Lake shikara add-on</li></ol><div class="tags"><span class="tag">07 Cinematic chapters</span></div></div>
+
+    <div class="page"><div class="top"><span class="n">P9</span><h3>Book Now</h3></div><ol><li><b>Pick your week</b></li><li>Package: Ski · Ride · Après only</li><li>Guests and room</li><li>Add-ons</li><li>Details, then pay or enquire</li></ol><div class="tags"><span class="tag key">04 widget</span><span class="tag key">10 scarcity</span></div></div>
+
+    <div class="page"><div class="top"><span class="n">P10</span><h3>FAQ + Contact</h3></div><ol><li><b>"Which week suits me?"</b> at the top</li><li>The FAQ (concepts below)</li><li>Contact form and WhatsApp</li><li>Terms</li></ol><div class="tags"><span class="tag key">02 footer</span></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="k">FAQ</span><h2>Three ways to make the FAQ special</h2><p class="lead">The client wants the FAQ to show the events too, so the answers include event cards.</p></div>
+  <div class="faq">
+    <div class="card rec"><span class="badge">RECOMMENDED</span><h3>Ask the Mountain</h3><p style="color:var(--muted);font-size:14px">A chat-style FAQ. Tap a suggested question and the answer appears with event cards.</p>
+      <div class="chat" aria-label="Example chat"><div class="q">I can't ski. Is this for me?</div><div class="a">Yes. Start with a beginner clinic, or skip the slopes entirely:</div><div class="evs"><span class="ev">Beginner clinic</span><span class="ev">Snowshoe walk</span><span class="ev">Spa day</span><span class="ev">Après pass</span></div></div></div>
+    <div class="card"><h3>Organised by stage of the trip</h3><p style="color:var(--muted);font-size:14px">Before you go → Getting there → On the mountain → After dark → Money and policies. A horizontal track, with event cards in each stage.</p></div>
+    <div class="card"><h3>Ticket stubs</h3><p style="color:var(--muted);font-size:14px">Each category is a perforated ticket that tears open to show its answers. Matches the Race Poster style.</p></div>
+  </div>
+  <div class="sec-head" style="margin-top:8px"><span class="k">Example events to confirm</span></div>
+  <div class="chips"><span class="chip">Opening ceremony</span><span class="chip">Torchlight descent</span><span class="chip">Fun slalom race</span><span class="chip">Bonfire night</span><span class="chip">Silent disco</span><span class="chip">Shared-nights big party</span><span class="chip">Wazwan feast</span><span class="chip">Sunrise gondola</span><span class="chip">Ski film night</span><span class="chip">Closing party</span></div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="k">For the meeting</span><h2>Questions for the client</h2><p class="lead">Tick them off as you go.</p></div>
+  <div class="qs">
+    <label><input type="checkbox" id="q1"><span>How many ski days and party days in each week? Do both weeks share the 5–7 Feb parties?</span></label>
+    <label><input type="checkbox" id="q2"><span>Can someone book both weeks, an Après-only pass, or a custom mix?</span></label>
+    <label><input type="checkbox" id="q3"><span>Is "Buy Ticket" the festival pass only, or a package with accommodation? Different price per week?</span></label>
+    <label><input type="checkbox" id="q4"><span>Same accommodation for both weeks? How many guests can each week take?</span></label>
+    <label><input type="checkbox" id="q5"><span>Is the Festival Guide a web page, a PDF, or both?</span></label>
+    <label><input type="checkbox" id="q6"><span>What is the exact quote line for the hero?</span></label>
+    <label><input type="checkbox" id="q7"><span>Logo order: Social Ski Club as presenter, SOULSKI as the festival?</span></label>
+    <label><input type="checkbox" id="q8"><span>Après page: use 03 Night Après, or keep everything in 01's light style?</span></label>
+  </div>
+</section>
+
+<footer>Proposal for discussion. Moodboard numbers refer to the ten directions in the SOULSKI moodboards file. Dates come from the client's sketch; day splits and events are assumptions.</footer>
+</div>

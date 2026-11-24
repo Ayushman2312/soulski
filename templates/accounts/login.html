@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load static soulski %}
+{% block title %}Sign in · {{ festival.name }}{% endblock %}
+{% block footer %}{% endblock %}
+{% block content %}
+<section class="auth">
+  <div class="art"><img src="{% static 'img/photos/s-chalet.jpg' %}" alt="">
+    <div class="q"><p>“Land, and everything is handled.”</p><span class="eyebrow">{{ festival.name }} · {{ festival.location }}</span></div></div>
+  <div class="pane">
+    <div class="box">
+      <div class="idx"><span>My trip</span><i></i><span>Sign in</span></div>
+      <h1>Sign in <em>with email</em></h1>
+      <p>Enter your email and we'll send a 6-digit code. No password needed. New here? This creates your account.</p>
+      <form method="post" class="form" novalidate>
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ next }}">
+        <div class="field"><label for="{{ form.email.id_for_label }}">Email address</label>{{ form.email }}{{ form.email.errors }}</div>
+        <button class="btn dk block" type="submit">Email me a code <span class="arrow"></span></button>
+      </form>
+      <div class="secure">{% icon 'lock' %}<span>Codes expire after a few minutes and work once. We never share your email.</span></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

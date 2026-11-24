@@ -1,0 +1,191 @@
+<style>
+/* ---------- 09 Retro Lodge ---------- */
+.v09 .sheet{--s-bg:#F3E4C8;--s-fg:#3B2416;--s-mute:#7A5A44;--s-line:#DFC9A4;--s-card:#F8EDD8;--s-body:"Work Sans",sans-serif;--s-title:900 clamp(64px,8.6vw,140px)/.88 "Fraunces",serif;--s-ls:-.03em;--s-aa:900 clamp(100px,10vw,160px) "Fraunces",serif;--s-r:18px}
+.v09 .sheet-title,.v09 .c-type .aa{font-variation-settings:"SOFT" 100,"WONK" 1}
+.v09 .collage figure img{filter:sepia(.15) saturate(1.1)}
+.s09{background:#F3E4C8;color:#3B2416;font-family:"Work Sans",sans-serif}
+.s09 .fr{font-family:"Fraunces",serif;font-weight:900;font-variation-settings:"SOFT" 100,"WONK" 1;letter-spacing:-.03em;line-height:.9}
+.s09 .btn{display:inline-flex;align-items:center;gap:.5em;font:600 15px/1 "Work Sans";letter-spacing:.06em;text-transform:uppercase;padding:17px 26px;border-radius:99px;background:#D4531C;color:#F3E4C8;text-decoration:none;transition:background .3s,transform .3s}
+.s09 .btn:hover{background:#3B2416;transform:rotate(-2deg)}
+.s09 .btn.ol{background:transparent;color:#3B2416;box-shadow:inset 0 0 0 2px #3B2416}
+.s09 .k{font:600 12px/1 "Work Sans";letter-spacing:.24em;text-transform:uppercase;color:#D4531C}
+.s09 h2{margin:0;font-size:clamp(48px,6vw,100px)}
+.stripes09{height:30px;background:linear-gradient(#D4531C 0 25%,#E0A526 25% 50%,#2E6B63 50% 75%,#3B2416 75%)}
+.n09{display:flex;align-items:center;gap:26px;padding:16px clamp(20px,3vw,40px);font:600 13px/1 "Work Sans";letter-spacing:.14em;text-transform:uppercase}
+.n09 img{height:46px;width:auto}
+.n09 ul{display:flex;gap:26px;list-style:none;margin:0 0 0 auto;padding:0}
+.n09 .btn{padding:13px 20px;font-size:13px}
+@media (max-width:860px){.n09 ul{display:none}.n09 .btn{margin-left:auto}}
+.h09{position:relative;overflow:hidden;padding-block:clamp(40px,5vw,80px) clamp(70px,8vw,120px)}
+.h09 svg.sw{position:absolute;left:-5%;top:10%;width:110%;height:90%;z-index:0}
+.h09 .in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center}
+.h09 h1{margin:20px 0 24px;font-size:clamp(64px,8.6vw,150px)}
+.h09 h1 em{font-style:italic;color:#D4531C}
+.h09 p{font-size:19px;line-height:1.55;margin:0 0 30px;max-width:36ch}
+.h09 .print{position:relative;background:#FBF3E4;padding:14px 14px 60px;border-radius:6px;box-shadow:0 30px 50px -30px rgba(59,36,22,.6);transform:rotate(2.5deg)}
+.h09 .print .ph{aspect-ratio:16/11;border-radius:3px}
+.h09 .print .ph img{filter:sepia(.1) saturate(1.1)}
+.h09 .print span{position:absolute;left:20px;bottom:18px;font:italic 500 22px/1 "Fraunces";color:#7A5A44}
+.badge09{position:absolute;right:-30px;top:-40px;width:160px;height:160px;z-index:3}
+.badge09 svg{width:100%;height:100%;animation:rot09 18s linear infinite}
+.badge09 b{position:absolute;inset:0;display:grid;place-items:center;font:900 34px/1 "Fraunces";font-variation-settings:"SOFT" 100,"WONK" 1;color:#F3E4C8}
+@keyframes rot09{to{transform:rotate(360deg)}}
+@media (max-width:860px){.h09 .in{grid-template-columns:minmax(0,1fr)}.badge09{right:0;width:120px;height:120px}}
+.pt09{padding-block:clamp(50px,6vw,90px);background:#2E6B63;color:#F3E4C8}
+.pt09 .row{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.patch{width:clamp(130px,15vw,190px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;padding:16px;font:900 clamp(18px,1.8vw,24px)/1 "Fraunces";font-variation-settings:"SOFT" 100,"WONK" 1;background:var(--c);color:var(--t,#3B2416);box-shadow:0 0 0 6px var(--c),0 0 0 8px #3B2416,0 14px 24px -10px rgba(0,0,0,.5);outline:2px dashed rgba(59,36,22,.5);outline-offset:-12px;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.patch small{display:block;font:600 10px/1.2 "Work Sans";letter-spacing:.18em;text-transform:uppercase;margin-top:6px;font-variation-settings:normal}
+.patch:hover{transform:rotate(-10deg) scale(1.06)}
+.mn09{padding-block:clamp(80px,9vw,140px)}
+.mn09 .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,5vw,80px);align-items:center}
+.menu{background:#3B2416;color:#F3E4C8;border-radius:22px;padding:clamp(26px,4vw,52px);box-shadow:inset 0 0 0 10px #3B2416,inset 0 0 0 12px #E0A526}
+.menu h3{margin:0 0 4px;text-align:center;font-size:clamp(40px,4vw,62px);color:#E0A526}
+.menu .sub{text-align:center;font:600 11px/1 "Work Sans";letter-spacing:.3em;text-transform:uppercase;margin-bottom:26px;opacity:.75}
+.menu h4{margin:22px 0 10px;font:italic 700 24px/1 "Fraunces";color:#E0A526}
+.menu dl{margin:0;display:grid;gap:9px}
+.menu dl div{display:flex;align-items:baseline;gap:10px;font-size:16px}
+.menu dl dt{white-space:nowrap}
+.menu dl i{flex:1;border-bottom:2px dotted rgba(243,228,200,.35);transform:translateY(-4px)}
+.menu dl dd{margin:0;font:600 15px/1 "Work Sans";font-variant-numeric:tabular-nums;color:#E0A526}
+@media (max-width:860px){.mn09 .in{grid-template-columns:minmax(0,1fr)}}
+.pc09{padding-block:clamp(60px,7vw,110px);background:#EAD5AF}
+.pc09 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:40px}
+.card09{position:relative;background:#FBF3E4;border-radius:6px;padding:12px;box-shadow:0 18px 30px -20px rgba(59,36,22,.6);transition:transform .4s}
+.card09:nth-child(odd){transform:rotate(-2deg)}.card09:nth-child(even){transform:rotate(2deg)}
+.card09:hover{transform:rotate(0) translateY(-8px)}
+.card09 .ph{aspect-ratio:4/3;border-radius:3px}
+.card09 .ph img{filter:sepia(.25) saturate(1.15)}
+.card09 .ttl{padding:12px 6px 4px;display:flex;justify-content:space-between;align-items:end;gap:10px}
+.card09 .ttl b{font:900 26px/1 "Fraunces";font-variation-settings:"SOFT" 100,"WONK" 1}
+.card09 .ttl small{font:600 11px/1 "Work Sans";letter-spacing:.2em;text-transform:uppercase;color:#D4531C}
+.card09 .stamp{position:absolute;right:20px;top:20px;width:52px;height:62px;background:#E0A526;border:3px dotted #FBF3E4;outline:2px solid #E0A526;display:grid;place-items:center;font:900 20px/1 "Fraunces";color:#3B2416;rotate:6deg}
+.card09.big{grid-column:span 2;grid-row:span 2}
+.card09.big .ph{aspect-ratio:auto;height:calc(100% - 52px)}
+.card09 .greet{position:absolute;left:24px;top:24px;font:italic 900 clamp(28px,3vw,46px)/.95 "Fraunces";color:#FBF3E4;text-shadow:3px 3px 0 #D4531C}
+@media (max-width:900px){.pc09 .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card09.big{grid-row:auto}.card09.big .ph{aspect-ratio:4/3;height:auto}}
+.ld09{padding-block:clamp(80px,9vw,140px)}
+.ld09 .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,5vw,80px);align-items:center}
+.ld09 .ph{aspect-ratio:3/4;border-radius:200px 200px 20px 20px;border:10px solid #FBF3E4;box-shadow:0 30px 50px -30px rgba(59,36,22,.6)}
+.ld09 p.l{font-size:18px;line-height:1.65;max-width:42ch;margin:20px 0 28px}
+.ld09 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ld09 .facts div{background:#FBF3E4;border-radius:16px;padding:18px;border:2px solid #3B2416}
+.ld09 .facts b{display:block;font:900 34px/1 "Fraunces";font-variation-settings:"SOFT" 100,"WONK" 1;color:#D4531C}
+.ld09 .facts span{font-size:13px}
+@media (max-width:860px){.ld09 .in{grid-template-columns:minmax(0,1fr)}}
+.cd09{background:#3B2416;color:#F3E4C8;padding-block:clamp(70px,8vw,120px);text-align:center}
+.cd09 h2{color:#E0A526}
+.flaps{display:flex;justify-content:center;align-items:flex-start;gap:clamp(10px,2vw,28px);margin:34px 0 40px;flex-wrap:wrap}
+.flaps .g{display:grid;gap:10px;justify-items:center}
+.flaps .g>div{display:flex;gap:6px}
+.flap{position:relative;width:clamp(48px,6vw,84px);height:clamp(70px,8.6vw,120px);perspective:400px;font:700 clamp(44px,5.6vw,80px)/1 "Work Sans";font-variant-numeric:tabular-nums;color:#F3E4C8}
+.flap span{position:absolute;inset:0;display:grid;place-items:center;background:#1F120A;border-radius:8px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.4)}
+.flap::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:#3B2416;z-index:3}
+.flap.go span{animation:flip09 .5s ease-in}
+@keyframes flip09{0%{transform:rotateX(0)}50%{transform:rotateX(-90deg)}100%{transform:rotateX(0)}}
+.flaps small{font:600 11px/1 "Work Sans";letter-spacing:.24em;text-transform:uppercase;opacity:.7}
+.f09 .in{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:30px;padding-block:50px 30px}
+.f09 img{width:200px}
+.f09 ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font:italic 700 22px/1.1 "Fraunces"}
+@media (max-width:760px){.f09 .in{grid-template-columns:1fr}}
+</style>
+
+<article id="b09" class="board-view v09" data-view data-no="09" data-name="Retro Lodge" hidden>
+<header class="sheet"><div class="wrap">
+  <div class="sheet-intro">
+    <div><p class="sheet-no">Direction 09 / 10 · Moodboard</p><h1 class="sheet-title">Retro Lodge</h1></div>
+    <div><p class="sheet-line">Ski like it's 1974. Warm faded film colours, soft chunky serif type, rainbow ski-suit stripes and embroidered patches. The week is told through vintage postcards, the experiences sit on a lodge menu board, and the countdown flips like an old airport split-flap sign. Nostalgic, fun and very shareable.</p>
+      <ul class="sheet-tags"><li>Nostalgic</li><li>Warm</li><li>Playful</li><li>Merch-friendly</li></ul></div>
+  </div>
+  <div class="collage">
+    <figure class="c1"><img src="photos/b09-hero.jpg" alt="" loading="lazy"><figcaption>Kodachrome crew shot</figcaption></figure>
+    <figure class="c2"><img src="photos/s-chalet.jpg" alt="" loading="lazy" style="filter:sepia(.35) saturate(1.2)"></figure>
+    <figure class="c3"><img src="photos/b09-lodge.jpg" alt="" loading="lazy"></figure>
+    <div class="c4" style="background:linear-gradient(#D4531C 0 25%,#E0A526 25% 50%,#2E6B63 50% 75%,#3B2416 75%)"></div>
+    <div class="c-type"><span class="aa">Aa</span><p><b>Fraunces Black</b> with the soft, wonky axes turned up for that 70s feel.<br><b>Work Sans</b> for body and labels.</p></div>
+    <figure class="c5"><img src="photos/s-gondola.jpg" alt="" loading="lazy" style="filter:sepia(.3) saturate(1.2) contrast(1.05)"><figcaption>Everything gets a warm film grade</figcaption></figure>
+    <figure class="c6"><img src="photos/s-friends.jpg" alt="" loading="lazy" style="filter:sepia(.35) saturate(1.15)"></figure>
+    <div class="c-pal"><div style="--c:#F3E4C8;--t:#3B2416">Lodge Cream<em>#F3E4C8</em></div><div style="--c:#3B2416">Cocoa<em>#3B2416</em></div><div style="--c:#D4531C">Burnt Orange<em>#D4531C</em></div><div style="--c:#E0A526;--t:#3B2416">Mustard<em>#E0A526</em></div><div style="--c:#2E6B63">Pine Teal<em>#2E6B63</em></div></div>
+  </div>
+  <div class="sheet-notes">
+    <div><h3>Signature moments</h3><ol><li>Rainbow ski-suit stripes swoop across the hero and draw in as you arrive.</li><li>Embroidered club patches that wobble when you hover them, ready to become real merch.</li><li>A split-flap countdown that flips every second.</li></ol></div>
+    <div><h3>Layout rhythm</h3><p>Photo prints, postcards and a menu board instead of plain cards. Everything slightly rotated, warm-graded and soft-cornered.</p></div>
+    <div><h3>Built with</h3><ul class="skills"><li>animejs</li><li>gsap-scrolltrigger</li><li>lottie-animations</li></ul></div>
+  </div>
+</div></header>
+<div class="live-bar"><div class="wrap"><span><i class="dot"></i>Live homepage preview · scroll to explore</span><span class="url">soulski.in</span></div></div>
+
+<div class="site s09">
+  <nav class="n09"><img src="assets/logo-black.png" alt="SOULSKI"><ul><li>The Lodge</li><li>The Week</li><li>Club</li><li>Contact</li></ul><a class="btn" href="#b09">Book a Bunk</a></nav>
+  <div class="stripes09"></div>
+  <section class="h09">
+    <svg class="sw" viewBox="0 0 1400 600" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke-width="34" stroke-linecap="round"><path class="s" d="M-20 520 C 300 520 420 160 760 200 S 1200 420 1440 120" stroke="#D4531C"/><path class="s" d="M-20 556 C 300 556 440 196 760 236 S 1210 456 1440 156" stroke="#E0A526"/><path class="s" d="M-20 592 C 300 592 460 232 760 272 S 1220 492 1440 192" stroke="#2E6B63"/></g></svg>
+    <div class="in">
+      <div><span class="k">SOULSKI · Gulmarg · Feb 2027</span><h1 class="fr">Ski like it's <em>1974.</em></h1><p>Seven days of powder, fondue-level cosiness and après that goes on a little too long. Bring your loudest ski suit.</p><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#b09">Book a Bunk</a><a class="btn ol" href="#b09">See the Week</a></div></div>
+      <div style="position:relative"><div class="print"><div class="ph"><img src="photos/b09-hero.jpg" alt="Vintage photo of skiers in retro suits outside a lodge" loading="lazy"></div><span>The gang, Gulmarg</span></div>
+        <div class="badge09" aria-hidden="true"><svg viewBox="0 0 160 160"><defs><path id="c09" d="M80 80m-62 0a62 62 0 1 1 124 0a62 62 0 1 1 -124 0"/></defs><circle cx="80" cy="80" r="78" fill="#D4531C"/><text font-family="Work Sans" font-weight="600" font-size="13" letter-spacing="4" fill="#F3E4C8"><textPath href="#c09">SOULSKI · EST. 2027 · GULMARG · </textPath></text></svg><b>✳</b></div></div>
+    </div>
+  </section>
+  <section class="pt09"><div class="in"><div class="row">
+    <div class="patch" style="--c:#E0A526">Powder<br>Club<small>Est. 2027</small></div>
+    <div class="patch" style="--c:#D4531C;--t:#F3E4C8">Après<br>Crew<small>Night shift</small></div>
+    <div class="patch" style="--c:#F3E4C8">Gondola<br>Gang<small>3,980 m</small></div>
+    <div class="patch" style="--c:#E0A526">Kahwa<br>Society<small>Daily 4 pm</small></div>
+    <div class="patch" style="--c:#F3E4C8">Fire<br>Circle<small>Members only</small></div>
+  </div></div></section>
+  <section class="mn09"><div class="in">
+    <div><span class="k">What's on</span><h2 class="fr" style="margin-top:16px">Today at<br>the lodge</h2><p style="font-size:18px;line-height:1.6;margin:20px 0 28px;max-width:38ch">Everything is included in your week. Pick from the board, or just follow the smell of kahwa.</p><a class="btn" href="#b09">Full Programme</a></div>
+    <div class="menu"><h3 class="fr">The Lodge Board</h3><div class="sub">Served daily · sample times</div>
+      <h4>On the mountain</h4><dl><div><dt>Morning ski school</dt><i></i><dd>09:30</dd></div><div><dt>Gondola to Apharwat</dt><i></i><dd>10:00</dd></div><div><dt>Guided powder laps</dt><i></i><dd>11:00</dd></div></dl>
+      <h4>Après</h4><dl><div><dt>Hot chocolate hour</dt><i></i><dd>16:00</dd></div><div><dt>Vinyl DJ in the lounge</dt><i></i><dd>18:30</dd></div><div><dt>Fire circle and folk</dt><i></i><dd>21:00</dd></div></dl>
+      <h4>Slow stuff</h4><dl><div><dt>Sunrise yoga</dt><i></i><dd>07:00</dd></div><div><dt>Kahwa and card games</dt><i></i><dd>All day</dd></div></dl></div>
+  </div></section>
+  <section class="pc09"><div class="in">
+    <span class="k">The week</span><h2 class="fr" style="margin-top:16px">Greetings from Gulmarg</h2>
+    <div class="grid">
+      <div class="card09 big"><div class="ph"><img src="photos/s-gondola.jpg" alt="Gondola over snowy forest" loading="lazy"></div><span class="greet">Greetings<br>from Gulmarg!</span><div class="ttl"><b>Days 1–7</b><small>Wish you were here</small></div></div>
+      <div class="card09"><div class="ph"><img src="photos/s-4x4.jpg" alt="4x4 on a snowy road" loading="lazy"></div><i class="stamp">01</i><div class="ttl"><b>The drive up</b><small>Day 1</small></div></div>
+      <div class="card09"><div class="ph"><img src="photos/s-powder.jpg" alt="Skier in powder" loading="lazy"></div><i class="stamp">02</i><div class="ttl"><b>First turns</b><small>Day 2</small></div></div>
+      <div class="card09"><div class="ph"><img src="photos/b09-lodge.jpg" alt="Friends with hot chocolate in a lodge" loading="lazy"></div><i class="stamp">05</i><div class="ttl"><b>Après o'clock</b><small>Day 5</small></div></div>
+      <div class="card09"><div class="ph"><img src="photos/s-bonfire.jpg" alt="Bonfire under stars" loading="lazy"></div><i class="stamp">07</i><div class="ttl"><b>Last fire</b><small>Day 7</small></div></div>
+    </div>
+  </div></section>
+  <section class="ld09"><div class="in">
+    <div class="ph"><img src="photos/b09-lodge.jpg" alt="Friends clinking mugs by a lodge fireplace" loading="lazy"></div>
+    <div><span class="k">The lodge</span><h2 class="fr" style="margin-top:16px">Wood, wool<br>and a warm fire</h2><p class="l">Our partner lodges are all timber, rugs and big windows. Boots off at the door, slippers on, mug in hand.</p>
+      <div class="facts"><div><b>5 min</b><span>to the gondola</span></div><div><b>24/7</b><span>kahwa on tap</span></div><div><b>1</b><span>very big fireplace</span></div></div></div>
+  </div></section>
+  <section class="cd09"><div class="in">
+    <span class="k" style="color:#E0A526">Departures</span><h2 class="fr" style="margin-top:16px">Next stop: Gulmarg</h2>
+    <div class="flaps" aria-label="Countdown to the festival">
+      <div class="g"><div class="fd" data-k="d"></div><small>Days</small></div><div class="g"><div class="fd" data-k="h"></div><small>Hours</small></div><div class="g"><div class="fd" data-k="m"></div><small>Minutes</small></div><div class="g"><div class="fd" data-k="s"></div><small>Seconds</small></div>
+      <span hidden><b data-cd="d"></b><b data-cd="h"></b><b data-cd="m"></b><b data-cd="s"></b></span></div>
+    <a class="btn" href="#b09">Book a Bunk</a>
+  </div></section>
+  <footer class="f09"><div class="stripes09"></div><div class="in">
+    <div><img src="assets/logo-black.png" alt="SOULSKI" loading="lazy"><p style="margin:14px 0 0;line-height:1.6">A Social Ski Club production. Loud suits encouraged.</p></div>
+    <ul><li>The Lodge</li><li>The Week</li><li>Club Merch</li></ul><ul><li>Instagram</li><li>WhatsApp</li><li>FAQ</li></ul>
+  </div></footer>
+</div>
+</article>
+<script>
+BOARDS.b09={
+  init(root,q){
+    q('.h09 path.s').forEach((p,i)=>{const L=p.getTotalLength();gsap.fromTo(p,{strokeDasharray:L,strokeDashoffset:L},{strokeDashoffset:0,duration:2,ease:'power2.inOut',delay:i*.15,scrollTrigger:{trigger:'.h09',start:'top 75%'}})});
+    gsap.from(q('.h09 .in > div:first-child > *'),{y:40,opacity:0,stagger:.1,duration:1,ease:'back.out(1.5)',scrollTrigger:{trigger:'.h09',start:'top 75%'}});
+    gsap.from(q('.h09 .print'),{rotate:-14,y:60,opacity:0,duration:1.3,ease:'back.out(1.4)',scrollTrigger:{trigger:'.h09',start:'top 75%'}});
+    gsap.from(q('.patch'),{scale:0,rotate:-40,stagger:.1,duration:.9,ease:'back.out(2)',scrollTrigger:{trigger:'.pt09',start:'top 80%',once:true}});
+    gsap.from(q('.menu dl div'),{x:-30,opacity:0,stagger:.06,duration:.6,scrollTrigger:{trigger:'.menu',start:'top 75%',once:true}});
+    gsap.from(q('.card09'),{y:100,rotate:()=>gsap.utils.random(-12,12),opacity:0,stagger:.1,duration:1,ease:'back.out(1.3)',scrollTrigger:{trigger:'.pc09 .grid',start:'top 85%',once:true}});
+    gsap.from(q('.ld09 .ph'),{y:80,opacity:0,duration:1.2,scrollTrigger:{trigger:'.ld09',start:'top 75%',once:true}});
+  },
+  live(root){
+    const groups=[...root.querySelectorAll('.fd')];
+    const build=(g,str)=>{if(g.children.length!==str.length){g.innerHTML=[...str].map(()=>'<div class="flap"><span></span></div>').join('')}
+      [...str].forEach((ch,i)=>{const f=g.children[i],s=f.firstChild;if(s.textContent!==ch){s.textContent=ch;if(!SK.RM){f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}}})};
+    const src={};root.querySelectorAll('.cd09 [data-cd]').forEach(b=>{src[b.dataset.cd]=b});
+    const upd=()=>groups.forEach(g=>{const v=src[g.dataset.k].textContent||'00';build(g,v.padStart(2,'0'))});
+    Object.values(src).forEach(b=>b.addEventListener('cd',upd));
+    setTimeout(upd,0);return()=>Object.values(src).forEach(b=>b.removeEventListener('cd',upd));
+  }
+};
+</script>

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% load static soulski %}
+{% block title %}Where you stay · {{ festival.name }}{% endblock %}
+{% block content %}
+<section class="ihero">
+  <div class="bg"><img src="{% static 'img/photos/s-chalet.jpg' %}" alt="Snowy wooden chalet with warm windows" fetchpriority="high"></div>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'core:home' %}">Home</a><span>/</span><span>Stay</span></nav>
+    <div class="grid2">
+      <div>
+        <div class="idx"><span>Where you stay</span><i></i><span>{{ festival.location }}</span></div>
+        <h1>Warm rooms, <em>close to the snow</em></h1>
+        <p class="lede">Included in the Comfort Pass: six nights at {{ stays.0.name }}, twin sharing, with breakfast and dinner every day.</p>
+      </div>
+      <dl class="hmeta">
+        <div><dt>Nights</dt><dd>Six</dd></div>
+        <div><dt>Rooms</dt><dd>Twin sharing</dd></div>
+        <div><dt>Meals</dt><dd>Breakfast + dinner</dd></div>
+        <div><dt>Hotel</dt><dd>{{ stays.0.name }}</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="sec light">
+  <div class="wrap">
+    <div class="split"><div><div class="idx"><span>01</span><i></i><span>The stays</span></div><h2 class="h-xl">Your base in {{ festival.location|cut:", Kashmir" }}.</h2></div>
+      <p>Where you sleep for the week, plus an optional extra night in Srinagar. Tell us your room preference in the booking notes and we'll match it.</p></div>
+    <div class="srows">
+      {% for s in stays %}
+      <article id="{{ s.slug }}" data-reveal>
+        <div class="ph"><img src="{% static s.image %}" alt="{{ s.name }}" loading="lazy"></div>
+        <div>
+          <span class="n">{{ forloop.counter|stringformat:"02d" }} · {{ s.kind }} · {{ s.location }}</span>
+          <h2>{{ s.name }}</h2>
+          <p class="lead">{{ s.description }}</p>
+          <span class="dist2">{% icon 'pin' %}{{ s.distance }} · {{ s.nights }}</span>
+          <div class="speclist">
+            <div><h4>Rooms</h4><ul>{% for r in s.room_list %}<li>{{ r }}</li>{% endfor %}</ul></div>
+            <div><h4>Included</h4><ul>{% for a in s.amenity_list %}<li>{{ a }}</li>{% endfor %}</ul></div>
+          </div>
+        </div>
+      </article>
+      {% include "catalog/_stay_gallery.html" with s=s %}
+      {% endfor %}
+    </div>
+    {% if extra_nights %}
+    <div class="xnights">
+      <div><span class="n">Staying longer?</span><h3>Add extra nights</h3><p>Arrive early or stay on after the festival. Priced per person, per night.</p></div>
+      <ul>{% for a in extra_nights %}<li><a href="{% url 'bookings:builder' %}?add={{ a.slug }}"><b>{{ a.name }}</b><span>{{ a.price_per_person|inr }} <small>{{ a.price_unit }}</small></span></a></li>{% endfor %}</ul>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="sec moss">
+  <div class="wrap">
+    <div class="split" style="margin-bottom:0"><div><div class="idx lt"><span>02</span><i></i><span>Comfort Pass</span></div><h2 class="h-xl">Land, and everything is handled.</h2></div>
+      <div><p style="color:var(--mint)">Your room with breakfast and dinner, 4x4 airport and daily slope transfers, four days of skiing with a personal instructor and gear, and the festival nights, in one price per person.</p>
+        <p style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="{% url 'bookings:builder' %}?package=comfort">Book the Comfort Pass</a><a class="btn gl" href="{% url 'catalog:packages' %}">Compare packages</a></p></div></div>
+  </div>
+</section>
+
+<section class="sec light">
+  <div class="wrap faq2">
+    <div>
+      <div class="idx"><span>03</span><i></i><span>Stay questions</span></div>
+      <h2 class="h-lg">Rooms, sharing and extras.</h2>
+      <div class="askb"><svg><use href="#barfi"/></svg><div><b>Ask Barfi</b><span>“Can I get a private room?” “Is there heating?”</span></div><button class="btn dk sm" type="button" data-open-chat style="margin-left:auto">Ask</button></div>
+    </div>
+    <div class="faq">{% for f in faqs %}<details{% if forloop.first %} open{% endif %}><summary>{{ f.question }}</summary><div class="a">{{ f.answer|linebreaksbr }}</div></details>{% endfor %}</div>
+  </div>
+</section>
+{% endblock %}

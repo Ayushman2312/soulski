@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load static soulski %}
+{% block title %}Booking {{ b.ref }} · {{ festival.name }}{% endblock %}
+{% block content %}
+<section class="ihero short">
+  {% include "partials/mark.html" %}
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'accounts:dashboard' %}">My trip</a><span>/</span><span>{{ b.ref }}</span></nav>
+    <div class="idx"><span>Booking</span><i></i><span class="status s-{{ b.status }}" style="letter-spacing:0;text-transform:none">{{ b.get_status_display }}</span></div>
+    <h1>Booking <em class="mono" style="font-style:normal;font-size:.62em;letter-spacing:0">{{ b.ref }}</em></h1>
+    <p class="lede">Sent {{ b.created_at|date:"j F Y, H:i" }}. We confirm every booking within 24 hours by email.</p>
+  </div>
+</section>
+<section class="sec light" style="padding-top:clamp(40px,5vw,70px)">
+  <div class="wrap acct">
+    {% include "accounts/_side.html" with active="" %}
+    <div style="min-width:0">
+      {% if b.status != 'cancelled' %}
+      <div class="panel"><div class="idx"><span>01</span><i></i><span>Progress</span></div>
+        <ol class="progress">
+          <li class="{% if b.step >= 1 %}done{% endif %}">Requested</li><li class="{% if b.step >= 2 %}done{% endif %}">Confirmed</li>
+          <li class="{% if b.step >= 3 %}done{% endif %}">Deposit paid</li><li class="{% if b.step >= 4 %}done{% endif %}">Paid in full</li>
+        </ol></div>
+      {% endif %}
+      <div class="panel">
+        <div class="idx"><span>02</span><i></i><span>What you booked</span></div>
+        <table class="lines">
+          <thead><tr><th>Item</th><th>Amount</th></tr></thead>
+          <tbody>
+            {% if b.package %}<tr><td><b>{{ b.package.name }}</b><br><span class="muted" style="font-size:13.5px">{{ b.package_unit_price|inr }} × {{ b.guests }} guest{{ b.guests|pluralize }}{% if b.week %} · {{ b.week_label }}{% endif %}</span></td><td>{{ b.package_total|inr }}</td></tr>{% endif %}
+            {% for l in b.lines.all %}<tr><td><b>{{ l.activity.name }}</b><br><span class="muted" style="font-size:13.5px">{{ l.unit_price|inr }} {{ l.activity.price_unit }} {{ l.qty_label }}</span></td><td>{{ l.line_total|inr }}</td></tr>{% endfor %}
+          </tbody>
+          <tfoot><tr><td>Estimated total</td><td>{{ b.total|inr }}</td></tr></tfoot>
+        </table>
+        {% if b.deposit_total %}<p class="rule-note" style="margin-top:22px">{% icon 'ticket' %}<span>Deposit to reserve: <b>{{ b.deposit_total|inr }}</b>. We'll email payment details once confirmed. Balance due {{ festival.balance_due_days }} days before the trip begins.</span></p>{% endif %}
+        {% if b.notes %}<p style="margin:18px 0 0"><b>Your notes:</b> {{ b.notes }}</p>{% endif %}
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn dk" href="{% url 'bookings:builder' %}?package={{ b.package.slug|default:'' }}&guests={{ b.guests }}">Add more activities</a>
+        <a class="btn gl" href="{% url 'core:contact' %}">Ask about this booking</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

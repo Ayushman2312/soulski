@@ -1,0 +1,210 @@
+<style>
+/* ---------- 08 Snow Pop ---------- */
+.v08 .sheet{--s-bg:#F3EEFF;--s-fg:#14164A;--s-mute:#55588A;--s-line:#D9CCFA;--s-card:#FFFFFF;--s-body:"Bricolage Grotesque",sans-serif;--s-title:800 clamp(60px,8vw,128px)/.9 "Bricolage Grotesque",sans-serif;--s-ls:-.055em;--s-aa:800 clamp(100px,10vw,150px) "Bricolage Grotesque",sans-serif;--s-r:26px}
+.v08 .collage>*{border:2.5px solid #14164A;box-shadow:5px 5px 0 #14164A}
+.v08 .collage .c3{transform:rotate(-3deg)}.v08 .collage .c6{transform:rotate(2deg)}
+.v08 .sheet-notes>div{border:2.5px solid #14164A;box-shadow:5px 5px 0 #14164A}
+.s08{background:#F3EEFF;color:#14164A;font-family:"Bricolage Grotesque",sans-serif}
+.s08 .btn{display:inline-flex;align-items:center;gap:.5em;font:700 16px/1 "Bricolage Grotesque";padding:16px 24px;border-radius:99px;background:#2F4BFF;color:#fff;text-decoration:none;border:2.5px solid #14164A;box-shadow:4px 4px 0 #14164A;transition:transform .15s,box-shadow .15s;cursor:pointer}
+.s08 .btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #14164A}
+.s08 .btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #14164A}
+.s08 .btn.y{background:#FFD43B;color:#14164A}
+.s08 .btn.p{background:#FF8DBA;color:#14164A}
+.s08 h2{margin:0;font:800 clamp(44px,5.6vw,92px)/.92 "Bricolage Grotesque";letter-spacing:-.055em}
+.s08 .hl{background:#FFD43B;padding:0 .14em;border-radius:.25em;display:inline-block;transform:rotate(-2deg)}
+.s08 .k{display:inline-block;font:700 13px/1 "Bricolage Grotesque";padding:8px 14px;border-radius:99px;background:#fff;border:2px solid #14164A}
+.n08{position:relative;z-index:10;display:flex;align-items:center;gap:18px;margin:18px clamp(16px,3vw,40px) 0;padding:10px 10px 10px 20px;border-radius:99px;background:#fff;border:2.5px solid #14164A;box-shadow:4px 4px 0 #14164A}
+.n08 img{height:38px;width:auto}
+.n08 ul{display:flex;gap:6px;list-style:none;margin:0 0 0 auto;padding:0;font:600 15px/1 "Bricolage Grotesque"}
+.n08 li{padding:10px 14px;border-radius:99px}
+.n08 li:hover{background:#ECE4FF}
+.n08 .btn{padding:12px 18px;font-size:14px}
+@media (max-width:860px){.n08 ul{display:none}.n08 .btn{margin-left:auto}}
+.h08{position:relative;padding-block:clamp(50px,6vw,90px) clamp(90px,10vw,150px);overflow:hidden}
+.h08 .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
+.h08 h1{margin:0 0 22px;font:800 clamp(56px,7.4vw,126px)/.9 "Bricolage Grotesque";letter-spacing:-.06em}
+.h08 p{margin:0 0 30px;font-size:19px;line-height:1.5;max-width:36ch}
+.h08 .row{display:flex;gap:12px;flex-wrap:wrap}
+.h08 .pic{position:relative}
+.h08 .pic .ph{aspect-ratio:1/1;border-radius:46% 54% 40% 60%/55% 45% 55% 45%;border:3px solid #14164A;box-shadow:10px 10px 0 #14164A;transform:rotate(3deg)}
+.stk08{position:absolute;z-index:4;display:grid;place-items:center;text-align:center;font:800 17px/1.05 "Bricolage Grotesque";border:2.5px solid #14164A;box-shadow:4px 4px 0 #14164A;cursor:grab;touch-action:none;user-select:none}
+.stk08.dragging{cursor:grabbing;box-shadow:8px 8px 0 #14164A}
+.stk08.a{left:-30px;top:8%;width:130px;height:130px;border-radius:50%;background:#FF8DBA;animation:wb08 4s ease-in-out infinite}
+.stk08.b{right:-14px;bottom:12%;padding:14px 18px;border-radius:18px;background:#FFD43B;animation:wb08b 5s ease-in-out infinite}
+.stk08.c{left:12%;bottom:-20px;width:90px;height:90px;border-radius:22px;background:#2F4BFF;color:#fff;animation:sp08 10s linear infinite}
+.stk08.c svg{width:62%;height:62%}
+@keyframes wb08{0%,100%{rotate:-8deg}50%{rotate:8deg}}
+@keyframes wb08b{0%,100%{rotate:6deg}50%{rotate:-6deg}}
+@keyframes sp08{to{rotate:360deg}}
+@media (max-width:860px){.h08 .in{grid-template-columns:minmax(0,1fr)}.stk08.a{left:0}}
+.mq08{position:relative;z-index:3;transform:rotate(-2.5deg);margin:-60px -2% 0;background:#14164A;color:#F3EEFF;padding:16px 0;--mq-dur:20s}
+.mq08 span{font:800 28px/1 "Bricolage Grotesque";letter-spacing:-.02em;padding-right:26px}
+.mq08 span::after{content:"✳";margin-left:26px;color:#FFD43B}
+.sq08{padding-block:clamp(90px,10vw,150px) clamp(60px,7vw,100px)}
+.sq08 .tabs{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0 26px}
+.sq08 .tabs button{font:700 17px/1 "Bricolage Grotesque";padding:14px 22px;border-radius:99px;border:2.5px solid #14164A;background:#fff;color:#14164A;cursor:pointer;box-shadow:3px 3px 0 #14164A}
+.sq08 .tabs button[aria-selected="true"]{background:var(--c);color:var(--t,#14164A)}
+.sq08 .panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:3px solid #14164A;border-radius:32px;overflow:hidden;background:var(--pc,#FFD43B);box-shadow:8px 8px 0 #14164A;transition:background .4s}
+.sq08 .panel .ph{min-height:420px;border-right:3px solid #14164A}
+.sq08 .panel .t{padding:clamp(24px,4vw,50px);display:flex;flex-direction:column;justify-content:center;gap:16px}
+.sq08 .panel h3{margin:0;font:800 clamp(40px,4.4vw,70px)/.95 "Bricolage Grotesque";letter-spacing:-.05em}
+.sq08 .panel p{margin:0;font-size:18px;line-height:1.5}
+.sq08 .panel ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.sq08 .panel li{font:600 16px/1.3 "Bricolage Grotesque";padding:10px 14px;background:#fff;border:2px solid #14164A;border-radius:14px}
+@media (max-width:860px){.sq08 .panel{grid-template-columns:minmax(0,1fr)}.sq08 .panel .ph{min-height:280px;border-right:0;border-bottom:3px solid #14164A}}
+.wk08{padding-block:clamp(60px,7vw,100px)}
+.wk08 .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px;margin-top:30px}
+.wk08 .d{aspect-ratio:3/4;border-radius:22px;border:2.5px solid #14164A;box-shadow:4px 4px 0 #14164A;padding:16px;display:flex;flex-direction:column;justify-content:space-between;background:var(--c);transition:transform .25s}
+.wk08 .d:hover{transform:rotate(-3deg) translateY(-6px)}
+.wk08 .d b{font:800 15px/1 "Bricolage Grotesque";opacity:.75}
+.wk08 .d strong{font:800 24px/1 "Bricolage Grotesque";letter-spacing:-.04em}
+.wk08 .d span{font-size:30px;line-height:1}
+@media (max-width:900px){.wk08 .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wk08 .d{aspect-ratio:auto;min-height:150px}}
+.pw08{padding-block:clamp(60px,7vw,100px);overflow:hidden}
+.pw08 .wall{position:relative;height:620px;margin-top:20px}
+.pol{position:absolute;width:260px;background:#fff;padding:12px 12px 46px;border:2px solid #14164A;box-shadow:5px 5px 0 #14164A;cursor:grab;touch-action:none;user-select:none}
+.pol.dragging{cursor:grabbing;z-index:20;box-shadow:12px 12px 0 #14164A}
+.pol .ph{aspect-ratio:1}
+.pol figcaption{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:600 17px/1 "Bricolage Grotesque"}
+@media (max-width:860px){.pw08 .wall{height:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.pol{position:relative;width:auto;left:auto!important;top:auto!important}}
+.fq08{padding-block:clamp(60px,7vw,100px)}
+.fq08 .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:start}
+.fq08 details{border:2.5px solid #14164A;border-radius:22px;background:#fff;margin-bottom:12px;box-shadow:4px 4px 0 #14164A;overflow:hidden}
+.fq08 summary{list-style:none;cursor:pointer;padding:20px 24px;font:700 20px/1.2 "Bricolage Grotesque";display:flex;justify-content:space-between;gap:16px;align-items:center}
+.fq08 summary::-webkit-details-marker{display:none}
+.fq08 summary::after{content:"+";flex-shrink:0;width:34px;height:34px;border-radius:50%;background:#FFD43B;border:2px solid #14164A;display:grid;place-items:center;font-size:22px;transition:transform .3s}
+.fq08 details[open] summary::after{transform:rotate(45deg);background:#FF8DBA}
+.fq08 details p{margin:0;padding:0 24px 22px;font-size:17px;line-height:1.55}
+@media (max-width:860px){.fq08 .in{grid-template-columns:minmax(0,1fr)}}
+.ct08{padding-block:0 clamp(80px,9vw,140px)}
+.ct08 .box{position:relative;background:#FFD43B;border:3px solid #14164A;border-radius:40px;box-shadow:10px 10px 0 #14164A;padding:clamp(30px,5vw,70px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:30px;align-items:center;overflow:hidden}
+.ct08 h2{font-size:clamp(50px,6.4vw,110px)}
+.ct08 .grp{background:#fff;border:2.5px solid #14164A;border-radius:28px;padding:24px;display:grid;gap:16px;box-shadow:5px 5px 0 #14164A}
+.ct08 .st{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ct08 .st button{width:52px;height:52px;border-radius:50%;border:2.5px solid #14164A;background:#FF8DBA;font:800 26px/1 "Bricolage Grotesque";color:#14164A;cursor:pointer;box-shadow:3px 3px 0 #14164A}
+.ct08 .st output{font:800 64px/1 "Bricolage Grotesque";letter-spacing:-.05em}
+.ct08 .msg{font:600 16px/1.4 "Bricolage Grotesque";min-height:2.8em}
+.ct08 .cdl{font:600 15px/1.4 "Bricolage Grotesque";margin-top:18px}
+@media (max-width:860px){.ct08 .box{grid-template-columns:minmax(0,1fr)}}
+.f08{background:#2F4BFF;color:#fff;padding-block:60px 30px;border-top:3px solid #14164A}
+.f08 .in{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+.f08 ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font:600 18px/1.2 "Bricolage Grotesque"}
+.f08 .big{grid-column:1/-1;font:800 clamp(80px,16vw,260px)/.8 "Bricolage Grotesque";letter-spacing:-.07em;margin-top:30px;color:#F3EEFF}
+@media (max-width:760px){.f08 .in{grid-template-columns:1fr 1fr}}
+</style>
+
+<article id="b08" class="board-view v08" data-view data-no="08" data-name="Snow Pop" hidden>
+<header class="sheet"><div class="wrap">
+  <div class="sheet-intro">
+    <div><p class="sheet-no">Direction 08 / 10 · Moodboard</p><h1 class="sheet-title">Snow Pop</h1></div>
+    <div><p class="sheet-line">The club side of Social Ski Club. Bright, friendly and a little cheeky, with chunky outlined buttons that press down, stickers you can drag around and a squad picker that tells first-timers exactly where they fit. It makes the festival feel like a group trip with friends, not an expensive holiday.</p>
+      <ul class="sheet-tags"><li>Playful</li><li>Community</li><li>First-timer friendly</li><li>Interactive</li></ul></div>
+  </div>
+  <div class="collage">
+    <figure class="c1"><img src="photos/b08-hero.jpg" alt="" loading="lazy"><figcaption>Flash, pastel, candid</figcaption></figure>
+    <figure class="c2"><img src="photos/s-friends.jpg" alt="" loading="lazy"></figure>
+    <figure class="c3"><img src="photos/s-jump.jpg" alt="" loading="lazy" style="object-position:50% 30%"></figure>
+    <div class="c4" style="background:#FF8DBA;display:grid;place-items:center;font:800 22px/1 'Bricolage Grotesque';text-align:center">All<br>levels!</div>
+    <div class="c-type"><span class="aa">Aa</span><p><b>Bricolage Grotesque ExtraBold</b> for headlines.<br><b>Bricolage Grotesque Regular</b> for body. Chunky, warm, a bit quirky.</p></div>
+    <figure class="c5"><img src="photos/s-apres.jpg" alt="" loading="lazy"></figure>
+    <figure class="c6"><img src="photos/s-yoga.jpg" alt="" loading="lazy"></figure>
+    <div class="c-pal"><div style="--c:#F3EEFF;--t:#14164A">Lilac Snow<em>#F3EEFF</em></div><div style="--c:#14164A">Night Ink<em>#14164A</em></div><div style="--c:#2F4BFF">Club Blue<em>#2F4BFF</em></div><div style="--c:#FFD43B;--t:#14164A">Sun<em>#FFD43B</em></div><div style="--c:#FF8DBA;--t:#14164A">Bubblegum<em>#FF8DBA</em></div></div>
+  </div>
+  <div class="sheet-notes">
+    <div><h3>Signature moments</h3><ol><li>Stickers and polaroids you can grab and drag around the page.</li><li>A squad picker (Beginner, Cruiser, Charger) that changes the photo, colour and plan.</li><li>A "bring your crew" counter that reacts as you add friends.</li></ol></div>
+    <div><h3>Layout rhythm</h3><p>Everything has a thick ink outline and a hard offset shadow. Shapes are blobby and slightly rotated. Lots of small interactions that reward clicking around.</p></div>
+    <div><h3>Built with</h3><ul class="skills"><li>react-spring-physics</li><li>motion-framer</li><li>rive-interactive</li></ul></div>
+  </div>
+</div></header>
+<div class="live-bar"><div class="wrap"><span><i class="dot"></i>Live homepage preview · scroll to explore</span><span class="url">soulski.in</span></div></div>
+
+<div class="site s08">
+  <nav class="n08"><img src="assets/logo-black.png" alt="SOULSKI"><ul><li>Squads</li><li>The Week</li><li>Stay</li><li>FAQ</li></ul><a class="btn" href="#b08">Join the Club</a></nav>
+  <section class="h08"><div class="in">
+    <div><span class="k">Gulmarg · Feb 2027 · all levels</span><h1 style="margin-top:20px">Snow's better with your <span class="hl">people.</span></h1><p>First time on skis or chasing powder, there's a crew for you. Seven days, one mountain, zero awkward solo lunches.</p><div class="row"><a class="btn" href="#b08">Join the Club</a><a class="btn y" href="#b08">Find My Squad</a></div></div>
+    <div class="pic"><div class="ph"><img src="photos/b08-hero.jpg" alt="Friends in pastel ski outfits throwing snow" loading="lazy"></div>
+      <div class="stk08 a" title="Drag me">First time?<br>We'll teach<br>you!</div><div class="stk08 b" title="Drag me">7 days of<br>snow &amp; sound</div><div class="stk08 c" title="Drag me"><svg><use href="#flake08"/></svg></div></div>
+  </div></section>
+  <div class="mq08 marquee" aria-hidden="true"><div><span>SOULSKI</span><span>Gulmarg</span><span>Social Ski Club</span><span>All levels welcome</span><span>Feb 2027</span><span>SOULSKI</span><span>Gulmarg</span><span>Social Ski Club</span><span>All levels welcome</span><span>Feb 2027</span></div></div>
+  <section class="sq08"><div class="in">
+    <span class="k">Pick your squad</span><h2 style="margin-top:18px">Where do you fit?</h2>
+    <div class="tabs" role="tablist" aria-label="Squads">
+      <button role="tab" aria-selected="true" data-s="0" style="--c:#FFD43B">Beginner</button><button role="tab" aria-selected="false" data-s="1" style="--c:#FF8DBA">Cruiser</button><button role="tab" aria-selected="false" data-s="2" style="--c:#2F4BFF;--t:#fff">Charger</button></div>
+    <div class="panel" role="tabpanel"><div class="ph"><img class="sqi" src="photos/s-friends.jpg" alt="" loading="lazy"></div>
+      <div class="t"><h3 class="sqh">Never skied? Perfect.</h3><p class="sqp">Small groups, patient instructors and a lot of laughing. You'll be linking turns by day three.</p><ul class="squl"><li>4 hours of lessons a day</li><li>Gear fitted on day one</li><li>Group of 6 max</li></ul></div></div>
+  </div></section>
+  <section class="wk08"><div class="in">
+    <span class="k">The week</span><h2 style="margin-top:18px">Seven days, <span class="hl" style="background:#FF8DBA">zero</span> boring ones</h2>
+    <div class="grid">
+      <div class="d" style="--c:#FFD43B"><b>Mon</b><span>✈️</span><strong>Arrive + fire</strong></div>
+      <div class="d" style="--c:#FF8DBA"><b>Tue</b><span>⛷️</span><strong>First turns</strong></div>
+      <div class="d" style="--c:#BBA6FF"><b>Wed</b><span>🚡</span><strong>Gondola day</strong></div>
+      <div class="d" style="--c:#7FE0C4"><b>Thu</b><span>🏔️</span><strong>Big mountain</strong></div>
+      <div class="d" style="--c:#2F4BFF;color:#fff"><b>Fri</b><span>🏁</span><strong>Race + party</strong></div>
+      <div class="d" style="--c:#FFB27A"><b>Sat</b><span>🧘</span><strong>Slow day</strong></div>
+      <div class="d" style="--c:#fff"><b>Sun</b><span>🎉</span><strong>Closing night</strong></div>
+    </div>
+  </div></section>
+  <section class="pw08"><div class="in">
+    <span class="k">Drag them around</span><h2 style="margin-top:18px">The club album</h2>
+    <div class="wall">
+      <figure class="pol" style="left:2%;top:40px;rotate:-6deg"><div class="ph"><img src="photos/s-friends.jpg" alt="Friends on the slope" loading="lazy"></div><figcaption>the whole crew</figcaption></figure>
+      <figure class="pol" style="left:20%;top:250px;rotate:5deg"><div class="ph"><img src="photos/s-jump.jpg" alt="Snowboarder jumping" loading="lazy" style="object-position:50% 25%"></div><figcaption>send it</figcaption></figure>
+      <figure class="pol" style="left:38%;top:20px;rotate:-2deg"><div class="ph"><img src="photos/s-apres.jpg" alt="Après party" loading="lazy"></div><figcaption>après o'clock</figcaption></figure>
+      <figure class="pol" style="left:56%;top:230px;rotate:7deg"><div class="ph"><img src="photos/s-bonfire.jpg" alt="Bonfire" loading="lazy"></div><figcaption>fire stories</figcaption></figure>
+      <figure class="pol" style="left:74%;top:50px;rotate:-5deg"><div class="ph"><img src="photos/s-yoga.jpg" alt="Yoga" loading="lazy"></div><figcaption>sunrise stretch</figcaption></figure>
+    </div>
+  </div></section>
+  <section class="fq08"><div class="in">
+    <div><span class="k">Questions</span><h2 style="margin-top:18px">Okay but<br>what if…</h2></div>
+    <div>
+      <details open><summary>I've never skied. Is that okay?</summary><p>Yes. Most of our Beginner squad is in the same spot. Lessons are included every day.</p></details>
+      <details><summary>Can I come alone?</summary><p>Absolutely. You're matched into a squad on day one, so you'll have a crew by lunch.</p></details>
+      <details><summary>Do I need my own gear?</summary><p>No. Skis, boots, poles and helmets are fitted on arrival. Bring warm layers.</p></details>
+      <details><summary>How do I get there?</summary><p>Fly into Srinagar. Our 4x4s pick you up and drive you to Gulmarg in about two hours.</p></details>
+    </div>
+  </div></section>
+  <section class="ct08"><div class="in"><div class="box">
+    <div><h2>Bring your crew.</h2><p style="font-size:19px;line-height:1.5;margin:16px 0 0;max-width:34ch">Book as a group and we keep you together all week. Larger squads get a better price.</p><p class="cdl">Festival starts in <b data-cd="d">72</b> days</p></div>
+    <div class="grp"><span style="font:700 14px/1 'Bricolage Grotesque'">How many of you?</span><div class="st"><button type="button" class="m" aria-label="Fewer people">−</button><output class="n">4</output><button type="button" class="p" aria-label="More people">+</button></div><div class="msg">Nice. A squad of 4 gets 5% off (sample offer).</div><a class="btn" href="#b08" style="justify-content:center">Book Our Squad</a></div>
+  </div></div></section>
+  <footer class="f08"><div class="in">
+    <div><img src="assets/logo-white.png" alt="SOULSKI" loading="lazy" style="width:200px"></div>
+    <ul><li>Squads</li><li>The Week</li><li>Stay</li></ul><ul><li>Instagram</li><li>WhatsApp</li><li>FAQ</li></ul>
+    <div class="big">see you on<br>the slopes</div>
+  </div></footer>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="flake08" viewBox="-50 -50 100 100"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><g id="arm08"><path d="M0 0V-44M-9 -40L0 -32L9 -40"/></g><use href="#arm08" transform="rotate(60)"/><use href="#arm08" transform="rotate(120)"/><use href="#arm08" transform="rotate(180)"/><use href="#arm08" transform="rotate(240)"/><use href="#arm08" transform="rotate(300)"/></g></symbol></svg>
+</div>
+</article>
+<script>
+BOARDS.b08={
+  init(root,q){
+    gsap.from(q('.h08 h1, .h08 .k, .h08 p, .h08 .row'),{y:50,opacity:0,stagger:.1,duration:.9,ease:'back.out(1.6)',scrollTrigger:{trigger:'.h08',start:'top 75%'}});
+    gsap.from(q('.h08 .pic .ph'),{scale:.6,rotate:-20,opacity:0,duration:1.2,ease:'elastic.out(1,.6)',scrollTrigger:{trigger:'.h08',start:'top 75%'}});
+    gsap.from(q('.stk08'),{scale:0,duration:.8,stagger:.15,delay:.5,ease:'back.out(3)',scrollTrigger:{trigger:'.h08',start:'top 75%'}});
+    gsap.from(q('.wk08 .d'),{y:80,rotate:()=>gsap.utils.random(-14,14),opacity:0,stagger:.07,duration:.8,ease:'back.out(1.8)',scrollTrigger:{trigger:'.wk08 .grid',start:'top 85%',once:true}});
+    gsap.from(q('.pol'),{y:120,opacity:0,stagger:.1,duration:.9,ease:'back.out(1.4)',scrollTrigger:{trigger:'.pw08 .wall',start:'top 80%',once:true}});
+    gsap.from(q('.fq08 details'),{x:60,opacity:0,stagger:.08,duration:.7,ease:'back.out(1.6)',scrollTrigger:{trigger:'.fq08',start:'top 75%',once:true}});
+    gsap.from(q('.ct08 .box'),{scale:.85,rotate:-3,opacity:0,duration:1,ease:'back.out(1.6)',scrollTrigger:{trigger:'.ct08',start:'top 85%',once:true}});
+  },
+  live(root){
+    const offs=[];
+    root.querySelectorAll('.stk08,.pol').forEach(el=>offs.push(SK.drag(el)));
+    const S=[{img:'photos/s-friends.jpg',h:'Never skied? Perfect.',p:"Small groups, patient instructors and a lot of laughing. You'll be linking turns by day three.",l:['4 hours of lessons a day','Gear fitted on day one','Group of 6 max'],c:'#FFD43B'},
+      {img:'photos/s-powder.jpg',h:'Comfy on blues, want more.',p:'Guided days around Kongdori with technique tips, then the gondola to the top once you are ready.',l:['Guided cruising every day','Gondola Phase 2 day','Video feedback session'],c:'#FF8DBA'},
+      {img:'photos/s-jump.jpg',h:'Here for the steep stuff.',p:'Backcountry days in the Apharwat bowls with certified guides, avalanche kit and a small group.',l:['2 guided backcountry days','Avalanche kit included','Group of 4 max'],c:'#9DAEFF'}];
+    const tabs=[...root.querySelectorAll('.sq08 .tabs button')],pan=root.querySelector('.sq08 .panel');
+    const sel=e=>{const i=+e.currentTarget.dataset.s,s=S[i];tabs.forEach((t,j)=>t.setAttribute('aria-selected',i===j));pan.style.setProperty('--pc',s.c);
+      root.querySelector('.sqi').src=s.img;root.querySelector('.sqh').textContent=s.h;root.querySelector('.sqp').textContent=s.p;root.querySelector('.squl').innerHTML=s.l.map(x=>`<li>${x}</li>`).join('');
+      if(window.gsap&&!SK.RM)gsap.fromTo(pan.querySelectorAll('.t > *, .ph img'),{y:20,opacity:0},{y:0,opacity:1,stagger:.05,duration:.5,ease:'back.out(2)'})};
+    tabs.forEach(t=>t.addEventListener('click',sel));offs.push(()=>tabs.forEach(t=>t.removeEventListener('click',sel)));
+    let n=4;const out=root.querySelector('.ct08 .n'),msg=root.querySelector('.ct08 .msg');
+    const up=()=>{out.textContent=n;const d=n>=10?15:n>=6?10:n>=4?5:0;msg.textContent=n===1?'Solo is fine too. We will match you with a squad.':d?`Nice. A squad of ${n} gets ${d}% off (sample offer).`:`A squad of ${n}. Add ${4-n} more for a group discount (sample).`;
+      if(window.gsap&&!SK.RM)gsap.fromTo(out,{scale:1.4},{scale:1,duration:.5,ease:'back.out(3)'})};
+    const m=()=>{n=Math.max(1,n-1);up()},p=()=>{n=Math.min(20,n+1);up()};
+    root.querySelector('.ct08 .m').addEventListener('click',m);root.querySelector('.ct08 .p').addEventListener('click',p);
+    offs.push(()=>{root.querySelector('.ct08 .m').removeEventListener('click',m);root.querySelector('.ct08 .p').removeEventListener('click',p)});
+    return offs;
+  }
+};
+</script>

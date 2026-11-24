@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load soulski %}
+{% block title %}{{ page.title }} · {{ festival.name }}{% endblock %}
+{% block content %}
+<section class="ihero short">
+  {% include "partials/mark.html" %}
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'core:home' %}">Home</a><span>/</span><span>{{ page.title }}</span></nav>
+    <div class="idx"><span>{% if page.accordion %}{{ festival.name }} {{ festival.start_date|date:"Y" }}{% else %}Legal{% endif %}</span><i></i><span>Updated {{ page.updated|date:"j M Y" }}</span></div>
+    <h1>{{ page.title }}</h1>
+  </div>
+</section>
+<section class="sec light">
+  <div class="wrap legal2">
+    <nav aria-label="Legal pages">
+      {% for p in pages %}<a href="{% url 'core:legal' p.slug %}"{% if p.slug == page.slug %} aria-current="page"{% endif %}>{{ p.title }}</a>{% endfor %}
+    </nav>
+    {% if page.accordion %}
+    {% with secs=page.sections %}
+    <div class="terms">
+      <div class="terms-h">
+        {% if page.intro %}<p>{{ page.intro }}</p>{% else %}<p>{{ secs|length }} sections. Open any one to read it in full.</p>{% endif %}
+        <button type="button" class="btn sm gl" data-terms-all aria-pressed="false">Open all</button>
+      </div>
+      <div class="terms-card">
+        {% for s in secs %}
+        <details class="tsec" id="section-{{ forloop.counter }}">
+          <summary><span class="ti">{% icon 'doc' %}</span><span class="tt"><span class="tn">{{ forloop.counter }}.</span> {{ s.title }}</span></summary>
+          <div class="tb">
+            {% for b in s.blocks %}{% if b.ul %}<ul>{% for i in b.ul %}<li>{{ i }}</li>{% endfor %}</ul>{% else %}<p>{{ b.p|linebreaksbr }}</p>{% endif %}{% endfor %}
+          </div>
+        </details>
+        {% endfor %}
+      </div>
+      <p class="rule-note" style="margin-top:30px"><span>Questions about these terms? <a class="lnk" href="{% url 'core:contact' %}">Contact the team</a></span></p>
+    </div>
+    {% endwith %}
+    {% else %}
+    <div class="prose">
+      {% for b in page.blocks %}{% if b.h %}<h2>{{ b.h }}</h2>{% elif b.ul %}<ul>{% for i in b.ul %}<li>{{ i }}</li>{% endfor %}</ul>{% else %}<p>{{ b.p|linebreaksbr }}</p>{% endif %}{% endfor %}
+      <p class="rule-note" style="margin-top:40px"><span>Questions about this page? <a class="lnk" href="{% url 'core:contact' %}">Contact the team</a></span></p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

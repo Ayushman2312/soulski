@@ -1,0 +1,98 @@
+/* Barfi — the SOULSKI FAQ chat widget. Renders the structured blocks returned by /api/chat/. */
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const chat = $("#chat"), buddy = $("#buddy");
+  if (!chat || !buddy) return;
+  const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const chm = $("#chm"), chq = $("#chq"), chf = $("#chf"), chi = $("#chi"), say = $("#say");
+  const endpoint = chat.dataset.endpoint;
+  const token = (chf.querySelector("[name=csrfmiddlewaretoken]") || {}).value || "";
+  const KEY = "barfi_history_v1";
+  let history = [];
+  try { history = JSON.parse(sessionStorage.getItem(KEY) || "[]"); } catch (e) { history = []; }
+  const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(history.slice(-40))); } catch (e) {} };
+
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>");
+  const safeUrl = (u) => (typeof u === "string" && u.startsWith("/") && !u.startsWith("//") ? u : "#");
+
+  const render = {
+    text: (b) => `<div class="blk-text">${md(b.text)}</div>`,
+    list: (b) => `<ul class="blk-list">${b.items.map((i) => `<li>${md(i)}</li>`).join("")}</ul>`,
+    steps: (b) => `<ol class="blk-steps">${b.items.map((i) => {
+      const wide = (i.title || "").length > 9;
+      return `<li class="${wide ? "wide" : ""}"><b>${esc(i.title)}</b><span>${md(i.text)}</span></li>`;
+    }).join("")}</ol>`,
+    table: (b) => `<div class="blk-table" tabindex="0"><table><thead><tr>${b.columns.map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${
+      b.rows.map((r) => `<tr>${r.map((c) => `<td>${md(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`,
+    cards: (b) => `<div class="blk-cards">${b.items.map((c) => `<article class="bcard">${c.image ? `<div class="im"><img src="${esc(c.image)}" alt="" loading="lazy">${c.badge ? `<span class="pill">${esc(c.badge)}</span>` : ""}</div>` : ""}
+      <div class="bd"><b>${esc(c.title)}</b>${c.price ? `<span class="pr">${esc(c.price)}</span>` : ""}${c.subtitle ? `<p>${md(c.subtitle)}</p>` : ""}
+      ${c.meta && c.meta.length ? `<ul>${c.meta.map((m) => `<li>${md(m)}</li>`).join("")}</ul>` : ""}
+      ${c.url ? `<a href="${safeUrl(c.url)}">${esc(c.cta || "Open")} →</a>` : ""}</div></article>`).join("")}</div>`,
+    links: (b) => `<div class="blk-links">${b.items.map((l) => `<a href="${safeUrl(l.url)}">${esc(l.label)} →</a>`).join("")}</div>`,
+  };
+
+  const addUser = (text, store = true) => {
+    const d = document.createElement("div"); d.className = "msg u"; d.textContent = text; chm.appendChild(d);
+    if (store) { history.push({ u: text }); save(); }
+    chm.scrollTop = chm.scrollHeight;
+  };
+  const addBot = (data, store = true) => {
+    const d = document.createElement("div"); d.className = "msg b";
+    d.innerHTML = (data.blocks || []).map((b) => (render[b.type] ? render[b.type](b) : "")).join("");
+    chm.appendChild(d);
+    setChips(data.suggestions || []);
+    if (store) { history.push({ b: data }); save(); }
+    requestAnimationFrame(() => (chm.scrollTop = d.offsetTop - 12));
+  };
+  const setChips = (list) => { chq.innerHTML = list.map((s) => `<button type="button">${esc(s)}</button>`).join(""); };
+
+  let busy = false;
+  const ask = async (message, showUser = true) => {
+    if (busy) return; busy = true;
+    if (showUser && message) addUser(message);
+    const ty = document.createElement("div"); ty.className = "typing"; ty.innerHTML = "<i></i><i></i><i></i>";
+    chm.appendChild(ty); chm.scrollTop = chm.scrollHeight;
+    const started = performance.now();
+    try {
+      const res = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json", "X-CSRFToken": token }, body: JSON.stringify({ message }), credentials: "same-origin" });
+      if (!res.ok) throw new Error(res.status);
+      const data = await res.json();
+      const delay = RM ? 0 : Math.max(0, 550 - (performance.now() - started));
+      setTimeout(() => { ty.remove(); addBot(data); busy = false; }, delay);
+    } catch (e) {
+      ty.remove(); busy = false;
+      addBot({ blocks: [{ type: "text", text: "I couldn't reach the snow station just now. Please try again, or use the Contact page." }], suggestions: [] }, false);
+    }
+  };
+
+  chq.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) ask(b.textContent); });
+  chf.addEventListener("submit", (e) => { e.preventDefault(); const v = chi.value.trim(); if (!v) return; chi.value = ""; ask(v); });
+
+  const open = (o) => {
+    chat.classList.toggle("off", !o); buddy.setAttribute("aria-expanded", o);
+    say.classList.add("off"); const p = $("#ping"); if (p) p.hidden = true;
+    if (o) {
+      if (!chm.children.length) {
+        if (history.length) history.forEach((h) => (h.u ? addUser(h.u, false) : addBot(h.b, false)));
+        else ask("", false);
+      }
+      setTimeout(() => chi.focus({ preventScroll: true }), 250);
+    }
+  };
+  buddy.addEventListener("click", () => open(chat.classList.contains("off")));
+  $("#chx").addEventListener("click", () => open(false));
+  $("#chr").addEventListener("click", () => { history = []; save(); chm.innerHTML = ""; ask("", false); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && !chat.classList.contains("off")) open(false); });
+  say.addEventListener("click", (e) => { if (e.target.id === "sayx") { say.classList.add("off"); stop = true; return; } open(true); });
+
+  /* the speech bubble pops up with a new line every few seconds */
+  const lines = ["Salaam! I'm Barfi ❄ Ask me anything.", "Never skied? Tap me, I'll explain 🎿", "Want to compare the packages? 📋", "Snowmobile, ATV or spa? I know the prices ✨", "What happens on day 1? Ask me!"];
+  let li = 0, stop = false;
+  const cycle = () => {
+    if (stop || !chat.classList.contains("off")) return;
+    say.classList.add("off");
+    setTimeout(() => { $("#sayt").textContent = lines[li++ % lines.length]; say.classList.remove("off"); setTimeout(() => say.classList.add("off"), 4200); }, 350);
+  };
+  setTimeout(cycle, 2200); setInterval(cycle, 8000);
+})();

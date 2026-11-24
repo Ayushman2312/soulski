@@ -1,0 +1,194 @@
+<style>
+/* ---------- 03 Night Après ---------- */
+.v03 .sheet{--s-bg:#0A0A18;--s-fg:#F1EDFF;--s-mute:#A7A2C4;--s-line:#2B2952;--s-card:#11112A;--s-body:"Outfit",sans-serif;--s-title:800 clamp(48px,6.6vw,104px)/.95 "Unbounded",sans-serif;--s-ls:-.03em;--s-aa:800 clamp(80px,8vw,124px) "Unbounded",sans-serif;--s-r:22px}
+.v03 .sheet-title{background:linear-gradient(90deg,#FF4FAE,#B26BFF 55%,#45E3FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.v03 .collage figure{box-shadow:0 0 0 1px #2B2952}
+.v03 .c-pal{border-radius:22px}
+.s03{background:#07070F;color:#F1EDFF;font-family:"Outfit",sans-serif}
+.s03 .btn{display:inline-flex;align-items:center;gap:.6em;font:600 15px/1 "Outfit";padding:16px 26px;border-radius:99px;background:linear-gradient(90deg,#FF4FAE,#8B5CFF);color:#fff;text-decoration:none;box-shadow:0 0 30px -6px rgba(255,79,174,.7);transition:box-shadow .3s,transform .3s}
+.s03 .btn:hover{box-shadow:0 0 50px -4px rgba(255,79,174,.95);transform:translateY(-2px)}
+.s03 .btn.gh{background:transparent;box-shadow:inset 0 0 0 1.5px #45E3FF;color:#45E3FF}
+.s03 .k{font:600 13px/1 "Outfit";letter-spacing:.28em;text-transform:uppercase;color:#45E3FF}
+.s03 .grad{background:linear-gradient(90deg,#FF4FAE,#B26BFF 55%,#45E3FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.s03 h2{font:800 clamp(38px,4.8vw,76px)/1 "Unbounded";letter-spacing:-.035em;margin:0}
+.n03{position:absolute;left:50%;top:20px;transform:translateX(-50%);z-index:20;width:min(1180px,calc(100% - 32px));display:flex;align-items:center;gap:24px;padding:10px 10px 10px 22px;border-radius:99px;background:rgba(10,10,24,.45);backdrop-filter:blur(16px) saturate(160%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.n03 img{height:36px;width:auto}
+.n03 ul{display:flex;gap:26px;list-style:none;margin:0 0 0 auto;padding:0;font:500 14px/1 "Outfit"}
+.n03 .btn{padding:12px 20px;font-size:14px}
+@media (max-width:860px){.n03 ul{display:none}.n03 .btn{margin-left:auto}}
+.h03{position:relative;height:calc(100vh - 54px);min-height:620px;overflow:hidden}
+.h03 .bg{position:absolute;inset:0}
+.h03 .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,7,15,.55),rgba(7,7,15,.05) 35%,rgba(7,7,15,.4) 65%,#07070F)}
+.h03 canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.h03 .c{position:absolute;left:clamp(20px,4vw,60px);right:clamp(20px,4vw,60px);bottom:clamp(40px,7vh,80px);z-index:3;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.h03 h1{margin:16px 0 28px;font:800 clamp(48px,7.4vw,124px)/.95 "Unbounded";letter-spacing:-.04em}
+.h03 h1 em{font-style:normal;filter:drop-shadow(0 0 30px rgba(255,79,174,.55))}
+.h03 .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.eq03{display:flex;gap:6px;align-items:flex-end;height:130px}
+.eq03 i{width:10px;height:100%;border-radius:5px;background:linear-gradient(#45E3FF,#FF4FAE);transform-origin:bottom;animation:eq03 1.1s ease-in-out infinite alternate;transform:scaleY(var(--h))}
+@keyframes eq03{0%{transform:scaleY(.12)}100%{transform:scaleY(1)}}
+@media (max-width:700px){.eq03{display:none}}
+.mq03{padding:28px 0;border-block:1px solid #1E1D3A;--mq-dur:30s}
+.mq03 span{font:800 clamp(40px,6vw,90px)/1 "Unbounded";letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1.5px #3B3870;padding-right:40px}
+.mq03 span:nth-child(2n){-webkit-text-stroke:0;color:#FF4FAE;text-shadow:0 0 24px rgba(255,79,174,.6)}
+.ln03{padding-block:clamp(80px,10vw,150px)}
+.ln03 .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,5vw,80px);align-items:start}
+.ln03 .dj{position:sticky;top:110px;border-radius:26px;overflow:hidden;aspect-ratio:3/4;box-shadow:0 0 0 1px rgba(255,79,174,.5),0 0 80px -20px rgba(255,79,174,.6)}
+.ln03 .dj span{position:absolute;left:18px;top:18px;font:600 12px/1 "Outfit";letter-spacing:.2em;text-transform:uppercase;background:rgba(7,7,15,.6);padding:8px 12px;border-radius:99px;backdrop-filter:blur(8px)}
+.ln03 .head{margin-bottom:30px}
+.ln03 .head p{color:#A7A2C4;margin:16px 0 0;font-size:16px;line-height:1.6;max-width:46ch}
+.ln03 ul{list-style:none;margin:0;padding:0}
+.ln03 li{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:18px;align-items:baseline;padding:26px 0;border-top:1px solid #1E1D3A;opacity:.35;transition:opacity .4s}
+.ln03 li.on{opacity:1}
+.ln03 li span{font:600 12px/1 "Outfit";letter-spacing:.24em;text-transform:uppercase;color:#A7A2C4}
+.ln03 li b{font:800 clamp(24px,2.8vw,44px)/1.05 "Unbounded";letter-spacing:-.035em}
+.ln03 li.on b{color:#FF7CC4;text-shadow:0 0 26px rgba(255,79,174,.7)}
+.ln03 li i{font-style:normal;color:#A7A2C4;font-size:14px;white-space:nowrap}
+@media (max-width:860px){.ln03 .in{grid-template-columns:minmax(0,1fr)}.ln03 .dj{position:relative;top:0;aspect-ratio:4/3}.ln03 li{grid-template-columns:60px minmax(0,1fr)}.ln03 li i{grid-column:2}}
+.nt03{height:calc(100vh - 54px);min-height:560px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:34px;background:radial-gradient(60% 60% at 80% 20%,rgba(139,92,255,.25),transparent 70%),#07070F}
+.nt03 .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.nt03 .track{display:flex;gap:20px;padding-left:max(24px,calc((100vw - 1320px)/2 + 24px));width:max-content}
+.nt03 .card{width:min(380px,78vw);aspect-ratio:3/4;border-radius:24px;overflow:hidden;position:relative;flex-shrink:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.nt03 .card img{position:absolute;inset:0;filter:saturate(1.2)}
+.nt03 .card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(7,7,15,.92)),linear-gradient(135deg,var(--g1),transparent 55%);mix-blend-mode:normal}
+.nt03 .card div{position:absolute;left:22px;right:22px;bottom:22px;z-index:2}
+.nt03 .card small{font:600 12px/1 "Outfit";letter-spacing:.24em;text-transform:uppercase;color:#45E3FF}
+.nt03 .card h3{margin:10px 0 8px;font:800 28px/1.05 "Unbounded";letter-spacing:-.03em}
+.nt03 .card p{margin:0;color:#C9C4E6;font-size:14px;line-height:1.5}
+.dy03{padding-block:clamp(80px,10vw,150px)}
+.dy03 .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:center}
+.dy03 .ph{border-radius:26px;aspect-ratio:5/4;transform:rotate(-2deg);box-shadow:0 0 0 1px rgba(69,227,255,.5),0 0 80px -20px rgba(69,227,255,.5)}
+.dy03 p.l{color:#A7A2C4;font-size:17px;line-height:1.6;margin:18px 0 26px;max-width:44ch}
+.dy03 .chips{display:flex;flex-wrap:wrap;gap:10px}
+.dy03 .chips span{padding:12px 18px;border-radius:99px;font:500 15px/1 "Outfit";box-shadow:inset 0 0 0 1.5px var(--c);color:var(--c);text-shadow:0 0 14px var(--c)}
+@media (max-width:860px){.dy03 .in{grid-template-columns:minmax(0,1fr)}}
+.tk03{padding-block:clamp(60px,8vw,120px)}
+.ticket{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);border-radius:28px;overflow:hidden;background:linear-gradient(120deg,#FF4FAE,#8B5CFF 55%,#45E3FF);color:#0A0A18;position:relative;box-shadow:0 30px 120px -30px rgba(255,79,174,.6)}
+.ticket .a{padding:clamp(28px,4vw,56px);position:relative}
+.ticket .a h2{color:#0A0A18;font-size:clamp(36px,4.6vw,72px)}
+.ticket .a p{margin:16px 0 26px;font-size:17px;line-height:1.5;max-width:40ch;font-weight:500}
+.ticket .a .cd{display:flex;gap:22px;font-variant-numeric:tabular-nums}
+.ticket .a .cd b{display:block;font:800 40px/1 "Unbounded"}
+.ticket .a .cd span{font:600 11px/1 "Outfit";letter-spacing:.2em;text-transform:uppercase}
+.ticket .b{background:#0A0A18;color:#F1EDFF;padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;justify-content:space-between;gap:24px;position:relative;border-left:3px dashed rgba(255,255,255,.35)}
+.ticket .b::before,.ticket .b::after{content:"";position:absolute;left:-20px;width:38px;height:38px;border-radius:50%;background:#07070F}
+.ticket .b::before{top:-19px}.ticket .b::after{bottom:-19px}
+.ticket .b .pr{font:800 44px/1 "Unbounded";letter-spacing:-.03em}
+.ticket .b .pr small{display:block;font:500 13px/1.4 "Outfit";letter-spacing:.06em;color:#A7A2C4;margin-bottom:8px}
+.ticket .b .bar{height:54px;background:repeating-linear-gradient(90deg,#F1EDFF 0 2px,transparent 2px 5px,#F1EDFF 5px 6px,transparent 6px 10px);opacity:.8}
+@media (max-width:860px){.ticket{grid-template-columns:minmax(0,1fr)}.ticket .b{border-left:0;border-top:3px dashed rgba(255,255,255,.35)}.ticket .b::before,.ticket .b::after{display:none}}
+.ig03{padding-block:0 clamp(80px,10vw,140px)}
+.ig03 .head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px;flex-wrap:wrap}
+.ig03 .grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.ig03 .t{position:relative;aspect-ratio:9/14;border-radius:18px;overflow:hidden}
+.ig03 .t img{filter:grayscale(1) contrast(1.15)}
+.ig03 .t::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,#FF4FAE,#45E3FF);mix-blend-mode:color;opacity:.9;transition:opacity .4s}
+.ig03 .t:hover::after{opacity:0}
+.ig03 .t:hover img{filter:none}
+@media (max-width:860px){.ig03 .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.f03{border-top:1px solid #1E1D3A;padding-block:60px 30px;color:#A7A2C4}
+.f03 .in{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:30px}
+.f03 img{width:220px;filter:drop-shadow(0 0 20px rgba(255,79,174,.5))}
+.f03 ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.f03 .legal{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px;margin-top:20px}
+</style>
+
+<article id="b03" class="board-view v03" data-view data-no="03" data-name="Night Après" hidden>
+<header class="sheet"><div class="wrap">
+  <div class="sheet-intro">
+    <div><p class="sheet-no">Direction 03 / 10 · Moodboard</p><h1 class="sheet-title">Night Après</h1></div>
+    <div><p class="sheet-line">The festival after dark. A midnight mountain under an aurora, live snowfall, neon pink and cyan, and type that glows. The site is built around the nights: a lineup that lights up as you scroll, seven themed nights that slide sideways, and a ticket you can almost tear off.</p>
+      <ul class="sheet-tags"><li>Party energy</li><li>Dark</li><li>Music-led</li><li>Younger crowd</li></ul></div>
+  </div>
+  <div class="collage">
+    <figure class="c1"><img src="photos/b03-hero.jpg" alt="" loading="lazy"><figcaption>Lasers, snow and aurora</figcaption></figure>
+    <figure class="c2"><img src="photos/s-apres.jpg" alt="" loading="lazy"></figure>
+    <figure class="c3"><img src="photos/b03-dj.jpg" alt="" loading="lazy"></figure>
+    <div class="c4" style="background:linear-gradient(160deg,#FF4FAE,#8B5CFF,#45E3FF)"></div>
+    <figure class="c5"><img src="photos/s-bonfire.jpg" alt="" loading="lazy"><figcaption>Firelit first nights</figcaption></figure>
+    <div class="c-type"><span class="aa">Aa</span><p><b>Unbounded ExtraBold</b> for headlines, often filled with the neon gradient.<br><b>Outfit</b> for body and labels.</p></div>
+    <figure class="c6"><img src="photos/s-friends.jpg" alt="" loading="lazy" style="filter:grayscale(1) contrast(1.1)"><figcaption>Duotone community shots</figcaption></figure>
+    <div class="c-pal"><div style="--c:#0A0A18">Midnight<em>#0A0A18</em></div><div style="--c:#FF4FAE">Neon Pink<em>#FF4FAE</em></div><div style="--c:#45E3FF;--t:#0A0A18">Glacier Cyan<em>#45E3FF</em></div><div style="--c:#8B5CFF">Ultraviolet<em>#8B5CFF</em></div><div style="--c:#F1EDFF;--t:#0A0A18">Frost<em>#F1EDFF</em></div></div>
+  </div>
+  <div class="sheet-notes">
+    <div><h3>Signature moments</h3><ol><li>Real-time snowfall over the night hero, with an equaliser that pulses.</li><li>The lineup lights up name by name as each one reaches the middle of the screen.</li><li>Seven themed nights slide sideways while the page holds still.</li></ol></div>
+    <div><h3>Layout rhythm</h3><p>Dark all the way through. Glowing outlines instead of boxes. Photos are duotoned pink and cyan, and show true colour on hover.</p></div>
+    <div><h3>Built with</h3><ul class="skills"><li>threejs-webgl</li><li>animated-component-libraries</li><li>gsap-scrolltrigger</li><li>lottie-animations</li></ul></div>
+  </div>
+</div></header>
+<div class="live-bar"><div class="wrap"><span><i class="dot"></i>Live homepage preview · scroll to explore</span><span class="url">soulski.in</span></div></div>
+
+<div class="site s03">
+  <section class="h03">
+    <nav class="n03"><img src="assets/logo-white.png" alt="SOULSKI"><ul><li>Lineup</li><li>Nights</li><li>Stay</li><li>Adventure</li><li>Contact</li></ul><a class="btn" href="#b03">Get Tickets</a></nav>
+    <div class="bg"><img src="photos/b03-hero.jpg" alt="Crowd dancing in neon light on snow under an aurora" loading="lazy"></div>
+    <canvas class="snow03" aria-hidden="true"></canvas>
+    <div class="c"><div><span class="k">Après · 7 nights · Gulmarg</span><h1>Ski by day.<br><em class="grad">Rave by night.</em></h1><div class="ctas"><a class="btn" href="#b03">Get the Après Pass</a><a class="btn gh" href="#b03">▶ Hear the Vibe</a></div></div>
+      <div class="eq03" aria-hidden="true"><i style="--h:.5;animation-delay:-.1s"></i><i style="--h:.8;animation-delay:-.6s"></i><i style="--h:.4;animation-delay:-.3s"></i><i style="--h:.9;animation-delay:-.9s"></i><i style="--h:.6;animation-delay:-.2s"></i><i style="--h:.7;animation-delay:-.7s"></i><i style="--h:.3;animation-delay:-.4s"></i><i style="--h:.85;animation-delay:-1s"></i><i style="--h:.55;animation-delay:-.5s"></i><i style="--h:.7;animation-delay:-.8s"></i><i style="--h:.45;animation-delay:-.25s"></i><i style="--h:.75;animation-delay:-.65s"></i></div></div>
+  </section>
+  <div class="mq03 marquee" aria-hidden="true"><div><span>Headliner TBA</span><span>Sufi House</span><span>Igloo Bass</span><span>Silent Disco</span><span>Fire &amp; Folk</span><span>Headliner TBA</span><span>Sufi House</span><span>Igloo Bass</span><span>Silent Disco</span><span>Fire &amp; Folk</span></div></div>
+  <section class="ln03"><div class="in">
+    <div class="ph dj"><img src="photos/b03-dj.jpg" alt="DJ hands on a controller inside a glowing igloo" loading="lazy"><span>Igloo Stage</span></div>
+    <div><div class="head"><span class="k">The lineup · sample</span><h2 style="margin-top:16px">After the<br><span class="grad">last lift</span></h2><p>Names are announced in December. Until then, here is the shape of the week.</p></div>
+      <ul>
+        <li><span>Mon</span><b>Fire &amp; Folk welcome</b><i>Fire Pit · 19:00</i></li>
+        <li><span>Tue</span><b>Igloo Bass</b><i>Igloo Stage · 21:00</i></li>
+        <li><span>Wed</span><b>Silent disco on snow</b><i>Kongdori · 19:30</i></li>
+        <li><span>Thu</span><b>Sufi-house live set</b><i>Gondola Base · 21:00</i></li>
+        <li><span>Fri</span><b>Headliner TBA</b><i>Main Stage · 22:00</i></li>
+        <li><span>Sat</span><b>Kashmir DJ collective</b><i>Rooftop · 20:00</i></li>
+        <li><span>Sun</span><b>Closing rave</b><i>Main Stage · 21:00</i></li>
+      </ul></div>
+  </div></section>
+  <section class="nt03">
+    <div class="in head"><div><span class="k">Seven nights</span><h2 style="margin-top:16px">Every night has<br>its own <span class="grad">colour</span></h2></div><p style="margin:0;color:#A7A2C4;max-width:36ch;line-height:1.6">Keep scrolling. The nights slide past while the page holds still.</p></div>
+    <div class="track">
+      <div class="card" style="--g1:rgba(255,140,60,.55)"><img src="photos/s-bonfire.jpg" alt="Bonfire under the stars" loading="lazy"><div><small>Night 01</small><h3>Fire &amp; Folk</h3><p>Welcome dinner, Kashmiri folk and a bonfire under the stars.</p></div></div>
+      <div class="card" style="--g1:rgba(69,227,255,.55)"><img src="photos/b03-dj.jpg" alt="DJ in an igloo" loading="lazy"><div><small>Night 02</small><h3>Igloo Bass</h3><p>Low ceilings, deep bass and ice walls lit up in cyan.</p></div></div>
+      <div class="card" style="--g1:rgba(139,92,255,.6)"><img src="photos/s-friends.jpg" alt="Friends on the slope" loading="lazy"><div><small>Night 03</small><h3>Silent Disco</h3><p>Three channels, one slope, everyone singing out loud.</p></div></div>
+      <div class="card" style="--g1:rgba(255,79,174,.55)"><img src="photos/s-apres.jpg" alt="Après party at dusk" loading="lazy"><div><small>Night 04</small><h3>Sufi House</h3><p>Live vocals over slow-building house as the sun goes down.</p></div></div>
+      <div class="card" style="--g1:rgba(255,212,80,.5)"><img src="photos/b03-hero.jpg" alt="Neon crowd under aurora" loading="lazy"><div><small>Night 05</small><h3>Headliner</h3><p>The big one. Lasers, snow cannons and the main stage.</p></div></div>
+      <div class="card" style="--g1:rgba(69,227,255,.45)"><img src="photos/s-chalet.jpg" alt="Chalet at dusk" loading="lazy"><div><small>Night 06</small><h3>Rooftop</h3><p>Small crowd, big views, a local DJ collective.</p></div></div>
+      <div class="card" style="--g1:rgba(255,79,174,.6)"><img src="photos/s-powder.jpg" alt="Powder spray" loading="lazy"><div><small>Night 07</small><h3>Closing Rave</h3><p>The last song of the week. Bring everything you have left.</p></div></div>
+    </div>
+  </section>
+  <section class="dy03"><div class="in">
+    <div class="ph"><img src="photos/s-powder.jpg" alt="Skier in powder" loading="lazy"></div>
+    <div><span class="k">And by day?</span><h2 style="margin-top:16px">The mountain<br>is <span class="grad">just as loud</span></h2><p class="l">Guided skiing and snowboarding for every level, with the gondola to 3,980 m right outside.</p>
+      <div class="chips"><span style="--c:#45E3FF">Ski school</span><span style="--c:#FF4FAE">Snowboard park</span><span style="--c:#B26BFF">Backcountry</span><span style="--c:#7CFFB2">Sunrise yoga</span><span style="--c:#FFD166">Chalet stays</span></div></div>
+  </div></section>
+  <section class="tk03"><div class="in">
+    <div class="ticket">
+      <div class="a"><span class="k" style="color:#0A0A18">Admit one · 1–7 Feb 2027</span><h2 style="margin-top:14px">The Après Pass</h2><p>Seven nights of music, plus guided skiing, stay and transfers, in one ticket.</p>
+        <div class="cd" aria-label="Countdown to the festival"><div><b data-cd="d">72</b><span>Days</span></div><div><b data-cd="h">00</b><span>Hrs</span></div><div><b data-cd="m">00</b><span>Min</span></div><div><b data-cd="s">00</b><span>Sec</span></div></div></div>
+      <div class="b"><div class="pr"><small>Early bird · sample price</small>₹ —,—</div><a class="btn" href="#b03" style="justify-content:center">Get the Après Pass</a><div class="bar" aria-hidden="true"></div></div>
+    </div>
+  </div></section>
+  <section class="ig03"><div class="in">
+    <div class="head"><h2>@soulski <span class="grad">after dark</span></h2><a class="btn gh" href="#b03">Follow on Instagram</a></div>
+    <div class="grid"><div class="t"><img src="photos/b03-hero.jpg" alt="" loading="lazy"></div><div class="t"><img src="photos/s-friends.jpg" alt="" loading="lazy"></div><div class="t"><img src="photos/b03-dj.jpg" alt="" loading="lazy"></div><div class="t"><img src="photos/s-bonfire.jpg" alt="" loading="lazy"></div><div class="t"><img src="photos/s-jump.jpg" alt="" loading="lazy"></div><div class="t"><img src="photos/s-apres.jpg" alt="" loading="lazy"></div></div>
+  </div></section>
+  <footer class="f03"><div class="in">
+    <div><img src="assets/logo-white.png" alt="SOULSKI" loading="lazy"><p style="margin:16px 0 0;max-width:34ch;line-height:1.6">Himalayan Ski Festival by Social Ski Club. Gulmarg, Kashmir.</p></div>
+    <ul><li>Lineup</li><li>Nights</li><li>Stay</li><li>Book</li></ul>
+    <ul><li>FAQ</li><li>Contact</li><li>Instagram</li><li>WhatsApp</li></ul>
+    <div class="legal"><span>© 2027 SOULSKI</span><span>Lineup shown is a sample</span></div>
+  </div></footer>
+</div>
+</article>
+<script>
+BOARDS.b03={
+  init(root,q){
+    gsap.from(q('.h03 h1, .h03 .k, .h03 .ctas'),{y:50,opacity:0,stagger:.12,duration:1.1,ease:'power3.out',delay:.1,scrollTrigger:{trigger:'.h03',start:'top 70%'}});
+    gsap.to(q('.h03 .bg img'),{scale:1.15,yPercent:8,ease:'none',scrollTrigger:{trigger:'.h03',start:'top 54px',end:'bottom top',scrub:true}});
+    q('.ln03 li').forEach(li=>ScrollTrigger.create({trigger:li,start:'top 60%',end:'bottom 40%',toggleClass:'on'}));
+    const tr=q('.nt03 .track')[0];
+    gsap.to(tr,{x:()=>-(tr.scrollWidth-innerWidth+48),ease:'none',scrollTrigger:{trigger:'.nt03',start:'top 54px',end:()=>'+='+(tr.scrollWidth-innerWidth+48),scrub:1,pin:true,invalidateOnRefresh:true}});
+    gsap.from(q('.dy03 .ph'),{rotate:-10,scale:.85,opacity:0,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:'.dy03',start:'top 75%',once:true}});
+    gsap.from(q('.dy03 .chips span'),{scale:.6,opacity:0,stagger:.07,duration:.6,ease:'back.out(2)',scrollTrigger:{trigger:'.dy03 .chips',start:'top 90%',once:true}});
+    gsap.from(q('.ticket'),{y:80,rotate:2,opacity:0,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:'.tk03',start:'top 80%',once:true}});
+    gsap.from(q('.ig03 .t'),{y:60,opacity:0,stagger:.06,duration:.8,scrollTrigger:{trigger:'.ig03 .grid',start:'top 90%',once:true}});
+  },
+  live(root){return SK.snow(root.querySelector('.snow03'),{n:140,color:'#ffffff',speed:1.2})}
+};
+</script>

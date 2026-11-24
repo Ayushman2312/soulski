@@ -1,0 +1,6 @@
+Django>=5.1,<5.3
+PyMySQL>=1.1
+cryptography>=42          # needed by PyMySQL for MySQL 8 logins
+python-dotenv>=1.0
+celery[redis]>=5.4,<6     # background emails
+gunicorn>=23              # production web server (Linux)

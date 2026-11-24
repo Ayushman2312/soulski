@@ -1,0 +1,219 @@
+<style>
+/* ---------- 06 Expedition Topo ---------- */
+.v06 .sheet{--s-bg:#DEDDD0;--s-fg:#1D231B;--s-mute:#585E4E;--s-line:#C4C3B2;--s-card:#E9E8DD;--s-body:"Barlow",sans-serif;--s-title:800 clamp(64px,9vw,150px)/.84 "Barlow Condensed",sans-serif;--s-tt:uppercase;--s-ls:0;--s-aa:800 clamp(100px,10vw,160px) "Barlow Condensed",sans-serif;--s-r:3px;--s-gap:8px}
+.v06 .collage figure{outline:1px solid #1D231B;outline-offset:-1px}
+.v06 .collage figure figcaption{font-family:"JetBrains Mono";color:#fff}
+.s06{background:#DEDDD0;color:#1D231B;font-family:"Barlow",sans-serif}
+.s06 .mono{font-family:"JetBrains Mono",monospace}
+.s06 .cond{font-family:"Barlow Condensed",sans-serif;font-weight:800;text-transform:uppercase;line-height:.86}
+.s06 .btn{display:inline-flex;align-items:center;gap:.6em;font:700 14px/1 "Barlow";letter-spacing:.12em;text-transform:uppercase;padding:16px 22px;background:#FF5A1F;color:#1D231B;text-decoration:none;border-radius:3px;transition:background .2s}
+.s06 .btn:hover{background:#1D231B;color:#DEDDD0}
+.s06 .btn.ol{background:transparent;box-shadow:inset 0 0 0 2px #1D231B}
+.s06 .k{font:600 12px/1 "JetBrains Mono";letter-spacing:.12em;text-transform:uppercase;color:#56653F}
+.s06 h2{margin:0;font-size:clamp(56px,7vw,116px)}
+.n06{display:flex;align-items:center;gap:26px;padding:16px clamp(20px,3vw,40px);border-bottom:2px solid #1D231B;font:600 12px/1 "JetBrains Mono";letter-spacing:.1em;text-transform:uppercase}
+.n06 img{height:42px;width:auto}
+.n06 ul{display:flex;gap:24px;list-style:none;margin:0 0 0 auto;padding:0}
+.n06 .co{color:#56653F}
+@media (max-width:960px){.n06 ul,.n06 .co{display:none}.n06 .btn{margin-left:auto}}
+.h06{position:relative;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);min-height:calc(100vh - 54px - 76px);border-bottom:2px solid #1D231B}
+.h06 canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.h06 .l{position:relative;z-index:1;padding:clamp(30px,4vw,60px);display:flex;flex-direction:column;justify-content:center;gap:24px}
+.h06 h1{margin:0;font-size:clamp(68px,8.4vw,150px)}
+.h06 h1 span{color:#FF5A1F}
+.h06 .l p{margin:0;font-size:18px;line-height:1.55;max-width:38ch}
+.h06 .r{position:relative;z-index:1;border-left:2px solid #1D231B;overflow:hidden}
+.h06 .r>img{position:absolute;inset:0}
+.h06 .r .hud{position:absolute;inset:18px;pointer-events:none;z-index:2}
+.h06 .r .hud i{position:absolute;width:34px;height:34px;border-color:#fff;border-style:solid}
+.h06 .r .hud i:nth-child(1){left:0;top:0;border-width:2px 0 0 2px}.h06 .r .hud i:nth-child(2){right:0;top:0;border-width:2px 2px 0 0}.h06 .r .hud i:nth-child(3){left:0;bottom:0;border-width:0 0 2px 2px}.h06 .r .hud i:nth-child(4){right:0;bottom:0;border-width:0 2px 2px 0}
+.h06 .r .cross{position:absolute;left:58%;top:30%;width:70px;height:70px;border:1.5px solid #FF5A1F;border-radius:50%;z-index:2;transform:translate(-50%,-50%)}
+.h06 .r .cross::before,.h06 .r .cross::after{content:"";position:absolute;background:#FF5A1F}
+.h06 .r .cross::before{left:50%;top:-16px;bottom:-16px;width:1.5px}.h06 .r .cross::after{top:50%;left:-16px;right:-16px;height:1.5px}
+.h06 .r .tag{position:absolute;z-index:2;font:600 11px/1.5 "JetBrains Mono";letter-spacing:.08em;color:#fff;background:rgba(29,35,27,.7);padding:8px 10px;backdrop-filter:blur(4px)}
+.h06 .alt{position:absolute;right:18px;top:70px;bottom:70px;width:86px;z-index:3;background:#1D231B;color:#DEDDD0;padding:12px;display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:6px}
+.h06 .alt small{font:600 10px/1 "JetBrains Mono";letter-spacing:.12em;color:#A9AE98}
+.h06 .alt b{font:800 26px/1 "Barlow Condensed";font-variant-numeric:tabular-nums}
+.h06 .alt .bar{position:relative;border-left:1.5px solid #56653F;background:repeating-linear-gradient(to top,#4A5244 0 1px,transparent 1px 14px)}
+.h06 .alt .bar i{position:absolute;left:0;bottom:0;width:42%;height:10%;background:#FF5A1F}
+@media (max-width:900px){.h06{grid-template-columns:minmax(0,1fr)}.h06 .r{min-height:460px;border-left:0;border-top:2px solid #1D231B}}
+.tk06{background:#1D231B;color:#DEDDD0;padding:14px 0;--mq-dur:34s}
+.tk06 span{font:600 13px/1 "JetBrains Mono";letter-spacing:.12em;text-transform:uppercase;padding-right:46px}
+.tk06 span b{color:#FF5A1F;font-weight:600}
+.mp06{position:relative;height:calc(100vh - 54px);min-height:600px;border-bottom:2px solid #1D231B;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.mp06 .map{position:relative;border-right:2px solid #1D231B;overflow:hidden;background:#E4E3D7}
+.mp06 .map canvas{position:absolute;inset:0;width:100%;height:100%}
+.mp06 .map>svg{position:absolute;inset:0;width:100%;height:100%}
+.mp06 .map .grid{position:absolute;inset:0;background:linear-gradient(#1D231B22 1px,transparent 1px) 0 0/100% 10%,linear-gradient(90deg,#1D231B22 1px,transparent 1px) 0 0/10% 100%}
+.mp06 .wp circle{fill:#DEDDD0;stroke:#1D231B;stroke-width:2;transition:fill .3s}
+.mp06 .wp.on circle{fill:#FF5A1F}
+.mp06 .wp text{font:600 13px "JetBrains Mono";fill:#1D231B;text-anchor:middle;dominant-baseline:central}
+.mp06 .side{padding:clamp(24px,3vw,44px);display:flex;flex-direction:column;justify-content:center;gap:10px;overflow:hidden}
+.mp06 .side h2{font-size:clamp(48px,5vw,84px);margin:12px 0 16px}
+.mp06 ol{list-style:none;margin:0;padding:0}
+.mp06 li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid #B9B8A6;opacity:.4;transition:opacity .3s}
+.mp06 li.on{opacity:1}
+.mp06 li b{font:600 12px/1.6 "JetBrains Mono";color:#56653F}
+.mp06 li strong{display:block;font:800 22px/1 "Barlow Condensed";text-transform:uppercase}
+.mp06 li span{font-size:14px;color:#585E4E}
+@media (max-width:900px){.mp06{grid-template-columns:minmax(0,1fr);height:auto}.mp06 .map{min-height:420px;border-right:0;border-bottom:2px solid #1D231B}.mp06 li{opacity:1}}
+.kt06{padding-block:clamp(70px,8vw,120px);border-bottom:2px solid #1D231B}
+.kt06 .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center}
+.kt06 .pic{position:relative;border:2px solid #1D231B;aspect-ratio:16/9}
+.kt06 .hs{position:absolute;width:34px;height:34px;border-radius:50%;background:#FF5A1F;color:#1D231B;font:700 13px/34px "JetBrains Mono";text-align:center;transform:translate(-50%,-50%);cursor:pointer;box-shadow:0 0 0 6px rgba(255,90,31,.3);transition:transform .2s}
+.kt06 .hs:hover,.kt06 .hs.on{transform:translate(-50%,-50%) scale(1.25)}
+.kt06 ul{list-style:none;margin:22px 0 0;padding:0}
+.kt06 li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;padding:13px 0;border-top:1px solid #B9B8A6;transition:background .2s}
+.kt06 li.on{background:#FF5A1F22}
+.kt06 li b{font:700 12px/1.5 "JetBrains Mono";color:#FF5A1F}
+.kt06 li span{font:600 16px/1.4 "Barlow"}
+.kt06 li em{font:500 12px/1.5 "JetBrains Mono";font-style:normal;color:#56653F}
+@media (max-width:900px){.kt06 .in{grid-template-columns:minmax(0,1fr)}}
+.lg06{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-bottom:2px solid #1D231B}
+.lg06 .ph{min-height:520px;border-right:2px solid #1D231B}
+.lg06 .c{padding:clamp(30px,4vw,60px);display:flex;flex-direction:column;justify-content:center}
+.lg06 .route{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:34px;position:relative}
+.lg06 .route::before{content:"";position:absolute;left:10px;right:10px;top:9px;height:2px;background:repeating-linear-gradient(90deg,#1D231B 0 8px,transparent 8px 14px)}
+.lg06 .route div{position:relative;padding-top:34px}
+.lg06 .route div::before{content:"";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:#DEDDD0;border:2px solid #1D231B}
+.lg06 .route div:last-child::before{background:#FF5A1F}
+.lg06 .route b{display:block;font:800 26px/1 "Barlow Condensed";text-transform:uppercase}
+.lg06 .route span{font:500 12px/1.5 "JetBrains Mono";color:#56653F}
+@media (max-width:900px){.lg06{grid-template-columns:minmax(0,1fr)}.lg06 .ph{min-height:320px;border-right:0;border-bottom:2px solid #1D231B}}
+.bc06{padding-block:clamp(70px,8vw,120px)}
+.bc06 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}
+.bc06 .card{border:2px solid #1D231B;background:#E9E8DD;display:grid}
+.bc06 .card .ph{aspect-ratio:4/3;border-bottom:2px solid #1D231B}
+.bc06 .card div.t{padding:18px;display:grid;gap:8px}
+.bc06 .card h3{margin:0;font:800 30px/1 "Barlow Condensed";text-transform:uppercase}
+.bc06 .card p{margin:0;font-size:15px;line-height:1.5;color:#3E453A}
+@media (max-width:900px){.bc06 .grid{grid-template-columns:minmax(0,1fr)}}
+.cd06{background:#1D231B;color:#DEDDD0;padding-block:clamp(70px,8vw,120px)}
+.cd06 .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:end}
+.cd06 .t{font:600 clamp(48px,8vw,130px)/1 "JetBrains Mono";letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin:18px 0 0}
+.cd06 .t span{color:#FF5A1F}
+.cd06 .k{color:#A9AE98}
+@media (max-width:900px){.cd06 .in{grid-template-columns:minmax(0,1fr)}}
+.f06{padding-block:50px 30px;border-top:2px solid #1D231B;font:500 13px/1.7 "JetBrains Mono";color:#3E453A}
+.f06 .in{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:30px}
+.f06 img{width:180px}
+.f06 ul{list-style:none;margin:0;padding:0;text-transform:uppercase;letter-spacing:.08em}
+@media (max-width:860px){.f06 .in{grid-template-columns:1fr 1fr}}
+</style>
+
+<article id="b06" class="board-view v06" data-view data-no="06" data-name="Expedition Topo" hidden>
+<header class="sheet"><div class="wrap">
+  <div class="sheet-intro">
+    <div><p class="sheet-no">Direction 06 / 10 · Moodboard</p><h1 class="sheet-title">Expedition Topo</h1></div>
+    <div><p class="sheet-line">A field map come to life, for people who care about the mountain. Contour lines, coordinates and instrument-style numbers set the tone. The page reads like an expedition briefing: a route map that draws the week day by day, a gear kit with hotspots and a T-minus countdown.</p>
+      <ul class="sheet-tags"><li>Adventure</li><li>Data-rich</li><li>Utility look</li><li>Expert audience</li></ul></div>
+  </div>
+  <div class="collage">
+    <figure class="c1"><img src="photos/b06-hero.jpg" alt="" loading="lazy"><figcaption>Ridge line, documentary</figcaption></figure>
+    <figure class="c2"><img src="photos/s-gear.jpg" alt="" loading="lazy"><figcaption>Field kit</figcaption></figure>
+    <figure class="c3"><img src="photos/s-4x4.jpg" alt="" loading="lazy"></figure>
+    <div class="c4" style="background:#FF5A1F;display:grid;place-items:center;font:600 14px/1.4 'JetBrains Mono';text-align:center;color:#1D231B">34.05°N<br>74.38°E</div>
+    <figure class="c5"><img src="photos/s-aerial.jpg" alt="" loading="lazy" style="filter:saturate(.7)"><figcaption>Aerial, muted</figcaption></figure>
+    <div class="c-type"><span class="aa">AA</span><p><b>Barlow Condensed ExtraBold</b> for headlines.<br><b>Barlow</b> for body, <b>JetBrains Mono</b> for data and labels.</p></div>
+    <figure class="c6"><img src="photos/s-bonfire.jpg" alt="" loading="lazy" style="filter:saturate(.75)"></figure>
+    <div class="c-pal"><div style="--c:#DEDDD0;--t:#1D231B">Survey Paper<em>#DEDDD0</em></div><div style="--c:#1D231B">Field Ink<em>#1D231B</em></div><div style="--c:#FF5A1F;--t:#1D231B">Signal Orange<em>#FF5A1F</em></div><div style="--c:#56653F">Moss<em>#56653F</em></div><div style="--c:#B9B8A6;--t:#1D231B">Contour<em>#B9B8A6</em></div></div>
+  </div>
+  <div class="sheet-notes">
+    <div><h3>Signature moments</h3><ol><li>An altitude meter climbs from 2,650 m to 3,980 m as you scroll past the hero.</li><li>The route map pins and draws the week, waypoint by waypoint, while the day list updates beside it.</li><li>A gear photo with numbered hotspots that link to a packing list.</li></ol></div>
+    <div><h3>Layout rhythm</h3><p>Hard 2 px rules, split panels and data strips. Paper background with live contour lines. Orange is only used for signals: routes, pins and the main button.</p></div>
+    <div><h3>Built with</h3><ul class="skills"><li>gsap-scrolltrigger</li><li>animejs</li><li>pixijs-2d</li></ul></div>
+  </div>
+</div></header>
+<div class="live-bar"><div class="wrap"><span><i class="dot"></i>Live homepage preview · scroll to explore</span><span class="url">soulski.in</span></div></div>
+
+<div class="site s06">
+  <nav class="n06"><img src="assets/logo-black.png" alt="SOULSKI"><span class="co">34.05° N · 74.38° E</span><ul><li>Route</li><li>Kit</li><li>Basecamp</li><li>Logistics</li><li>Contact</li></ul><a class="btn" href="#b06">Book Expedition</a></nav>
+  <section class="h06">
+    <canvas class="topo" data-seed="3" aria-hidden="true"></canvas>
+    <div class="l"><span class="k">Mission brief · SOULSKI 2027</span><h1 class="cond">Gulmarg.<br><span>2,650 m</span><br>and climbing.</h1><p>Seven guided days on one of the highest lift-served mountains in Asia, with everything from transfers to kit planned like an expedition.</p><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#b06">Plan Your Ascent</a><a class="btn ol" href="#b06">Route Map</a></div></div>
+    <div class="r ph"><img src="photos/b06-hero.jpg" alt="Ski tourers climbing a ridge toward a summit" loading="lazy"><div class="hud"><i></i><i></i><i></i><i></i></div><div class="cross"></div>
+      <span class="tag" style="left:calc(58% + 50px);top:calc(30% - 24px)">SUMMIT · APHARWAT<br>3,980 M</span><span class="tag" style="left:30px;bottom:30px">CAM 01 · RIDGE APPROACH</span>
+      <div class="alt" data-alt><small>ALTITUDE</small><b class="an">2,650</b><div class="bar"><i></i></div></div></div>
+  </section>
+  <div class="tk06 marquee" aria-hidden="true"><div><span>Temp <b>−9°C</b></span><span>Snow base <b>180 cm</b></span><span>Wind <b>12 km/h NW</b></span><span>Visibility <b>10 km</b></span><span>Gondola <b>Open</b></span><span>Sample data</span><span>Temp <b>−9°C</b></span><span>Snow base <b>180 cm</b></span><span>Wind <b>12 km/h NW</b></span><span>Visibility <b>10 km</b></span><span>Gondola <b>Open</b></span><span>Sample data</span></div></div>
+  <section class="mp06">
+    <div class="map"><canvas class="topo" data-seed="12" data-col="rgba(86,101,63,.55)" aria-hidden="true"></canvas><div class="grid"></div>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="rt" d="M10 88 L24 74 L38 70 L52 52 L66 40 L74 24 L88 14" fill="none" stroke="#FF5A1F" stroke-width=".7" vector-effect="non-scaling-stroke" style="stroke-width:3px"/></svg>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="overflow:visible"><g class="wps"></g></svg></div>
+    <div class="side"><span class="k">The route · 7 waypoints</span><h2 class="cond">The week<br>on one map</h2>
+      <ol><li><b>WP1</b><div><strong>Srinagar arrival</strong><span>4x4 transfer, gear fitting</span></div></li><li><b>WP2</b><div><strong>Kongdori slopes</strong><span>Groups split by level</span></div></li><li><b>WP3</b><div><strong>Gondola Phase 1</strong><span>Long blue runs</span></div></li><li><b>WP4</b><div><strong>Apharwat 3,980 m</strong><span>Gondola Phase 2</span></div></li><li><b>WP5</b><div><strong>Backcountry bowls</strong><span>Guided, advanced only</span></div></li><li><b>WP6</b><div><strong>Race and après</strong><span>Fun slalom, main stage</span></div></li><li><b>WP7</b><div><strong>Summit farewell</strong><span>Last runs, closing night</span></div></li></ol></div>
+  </section>
+  <section class="kt06"><div class="in">
+    <div class="pic ph"><img src="photos/s-gear.jpg" alt="Goggles, gloves, beanie, thermos and map on snow" loading="lazy">
+      <i class="hs" data-i="0" style="left:20%;top:25%">1</i><i class="hs" data-i="1" style="left:22%;top:72%">2</i><i class="hs" data-i="2" style="left:57%;top:30%">3</i><i class="hs" data-i="3" style="left:79%;top:24%">4</i><i class="hs" data-i="4" style="left:66%;top:74%">5</i></div>
+    <div><span class="k">Field kit</span><h2 class="cond" style="margin-top:12px;font-size:clamp(48px,5vw,84px)">What we<br>hand you</h2>
+      <ul><li><b>01</b><span>Goggles, fitted on day one</span><em>INCLUDED</em></li><li><b>02</b><span>Insulated leather gloves</span><em>INCLUDED</em></li><li><b>03</b><span>SOULSKI wool beanie</span><em>GIFT</em></li><li><b>04</b><span>Thermos of kahwa, refilled daily</span><em>DAILY</em></li><li><b>05</b><span>Printed route map and radio</span><em>GUIDED DAYS</em></li></ul></div>
+  </div></section>
+  <section class="lg06">
+    <div class="ph"><img src="photos/s-4x4.jpg" alt="4x4 driving a snowy mountain road" loading="lazy"></div>
+    <div class="c"><span class="k">Logistics</span><h2 class="cond" style="margin-top:12px;font-size:clamp(48px,5vw,84px)">Airport to<br>slope, sorted</h2><p style="margin:18px 0 0;font-size:17px;line-height:1.6;max-width:40ch">Private 4x4s with snow chains and drivers who know the road. About two hours door to door.</p>
+      <div class="route"><div><b>Srinagar</b><span>SXR · 0:00</span></div><div><b>Tangmarg</b><span>Chains on · 1:15</span></div><div><b>Gulmarg</b><span>Check-in · 2:00</span></div></div></div>
+  </section>
+  <section class="bc06"><div class="in">
+    <span class="k">Basecamp</span><h2 class="cond" style="margin-top:12px">Where you<br>recover</h2>
+    <div class="grid">
+      <div class="card"><div class="ph"><img src="photos/s-chalet.jpg" alt="Chalet at dusk" loading="lazy"></div><div class="t"><span class="k">BC-1 · 2,650 m</span><h3>Timber chalet</h3><p>Drying room, boot warmers, 5 minutes to the gondola.</p></div></div>
+      <div class="card"><div class="ph"><img src="photos/s-bonfire.jpg" alt="Bonfire under stars" loading="lazy"></div><div class="t"><span class="k">After dark</span><h3>Fire circle</h3><p>Stars, stories and route planning for tomorrow.</p></div></div>
+      <div class="card"><div class="ph"><img src="photos/s-yoga.jpg" alt="Yoga at sunrise" loading="lazy"></div><div class="t"><span class="k">Recovery</span><h3>Sunrise mobility</h3><p>Yoga and stretching before first lift.</p></div></div>
+    </div>
+  </div></section>
+  <section class="cd06"><div class="in">
+    <div><span class="k">T-minus to first lift</span><p class="t" aria-label="Countdown to the festival"><span data-cd="d">72</span>d <span data-cd="h">00</span>h <span data-cd="m">00</span>m <span data-cd="s">00</span>s</p></div>
+    <a class="btn" href="#b06">Book Expedition →</a>
+  </div></section>
+  <footer class="f06"><div class="in">
+    <div><img src="assets/logo-black.png" alt="SOULSKI" loading="lazy"><p style="margin:12px 0 0">Field notes from Social Ski Club.</p></div>
+    <ul><li>Route</li><li>Kit</li><li>Basecamp</li></ul><ul><li>FAQ</li><li>Contact</li><li>Terms</li></ul><ul><li>Instagram</li><li>YouTube</li><li>WhatsApp</li></ul>
+  </div></footer>
+</div>
+</article>
+<script>
+BOARDS.b06={
+  pts:[[10,88],[24,74],[38,70],[52,52],[66,40],[74,24],[88,14]],
+  init(root,q){
+    gsap.from(q('.h06 .l > *'),{x:-40,opacity:0,stagger:.1,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.h06',start:'top 75%'}});
+    const an=q('.h06 .an')[0],bar=q('.h06 .alt .bar i')[0],o={v:2650};
+    gsap.to(o,{v:3980,ease:'none',onUpdate:()=>{an.textContent=Math.round(o.v).toLocaleString('en-US');bar.style.height=((o.v-2400)/1800*100)+'%'},scrollTrigger:{trigger:'.h06',start:'top 54px',end:'bottom 30%',scrub:true}});
+    gsap.to(q('.h06 .r img'),{scale:1.12,ease:'none',scrollTrigger:{trigger:'.h06',start:'top 54px',end:'bottom top',scrub:true}});
+    const rt=q('.mp06 .rt')[0];const L=rt.getTotalLength();gsap.set(rt,{strokeDasharray:L,strokeDashoffset:L});
+    const wps=q('.mp06 .wp'),lis=q('.mp06 li');
+    const tl=gsap.timeline({scrollTrigger:{trigger:'.mp06',start:'top 54px',end:'+=140%',scrub:1,pin:true,
+      onUpdate:s=>{const n=Math.min(6,Math.floor(s.progress*7.2));wps.forEach((w,i)=>w.classList.toggle('on',i<=n));lis.forEach((l,i)=>l.classList.toggle('on',i===n))}}});
+    tl.to(rt,{strokeDashoffset:0,ease:'none'});
+    gsap.from(q('.kt06 .hs'),{scale:0,stagger:.1,duration:.5,ease:'back.out(3)',scrollTrigger:{trigger:'.kt06',start:'top 70%',once:true}});
+    gsap.from(q('.lg06 .route div'),{y:20,opacity:0,stagger:.2,duration:.7,scrollTrigger:{trigger:'.lg06 .route',start:'top 85%',once:true}});
+    gsap.from(q('.bc06 .card'),{y:60,opacity:0,stagger:.1,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.bc06 .grid',start:'top 85%',once:true}});
+  },
+  live(root){
+    const offs=[];
+    /* waypoints */
+    const g=root.querySelector('.wps');g.innerHTML=BOARDS.b06.pts.map((p,i)=>`<g class="wp${i===0?' on':''}" transform="translate(${p[0]} ${p[1]})"><g style="transform:scale(var(--sx),var(--sy))"></g></g>`).join('');
+    /* draw waypoints as HTML overlay instead (keeps circles round in a stretched svg) */
+    const map=root.querySelector('.mp06 .map');const lay=document.createElement('div');lay.style.cssText='position:absolute;inset:0;z-index:3;pointer-events:none';
+    lay.innerHTML=BOARDS.b06.pts.map((p,i)=>`<svg class="wp${i===0?' on':''}" width="34" height="34" viewBox="0 0 34 34" style="position:absolute;left:${p[0]}%;top:${p[1]}%;transform:translate(-50%,-50%);overflow:visible"><circle cx="17" cy="17" r="15"/><text x="17" y="17">${i+1}</text></svg>`).join('');
+    g.innerHTML='';map.appendChild(lay);offs.push(()=>lay.remove());
+    /* contour canvases */
+    const draw=cv=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;const d=Math.min(2,devicePixelRatio||1);cv.width=w*d;cv.height=h*d;const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);
+      let s=+cv.dataset.seed*977+11;const r=()=>(s=s*16807%2147483647)/2147483647;const B=[];for(let i=0;i<7;i++)B.push({x:r()*w,y:r()*h,s:(.1+r()*.22)*Math.max(w,h),a:.5+r()});
+      const st=Math.max(4,Math.round(w/160)),nx=Math.ceil(w/st)+1,ny=Math.ceil(h/st)+1,F=new Float32Array(nx*ny);let mn=1e9,mx=-1e9;
+      for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){let v=0;const px=i*st,py=j*st;for(const b of B){const dx=px-b.x,dy=py-b.y;v+=b.a*Math.exp(-(dx*dx+dy*dy)/(2*b.s*b.s))}F[j*nx+i]=v;if(v<mn)mn=v;if(v>mx)mx=v}
+      const S={1:[['L','B']],2:[['B','R']],3:[['L','R']],4:[['T','R']],5:[['T','R'],['L','B']],6:[['T','B']],7:[['T','L']],8:[['T','L']],9:[['T','B']],10:[['T','L'],['R','B']],11:[['T','R']],12:[['L','R']],13:[['R','B']],14:[['L','B']]};
+      x.strokeStyle=cv.dataset.col||'rgba(29,35,27,.28)';const lv=22;
+      for(let l=1;l<lv;l++){const t=mn+(mx-mn)*l/lv;x.beginPath();x.lineWidth=l%5===0?1.6:.75;
+        for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){const a=F[j*nx+i],b=F[j*nx+i+1],c=F[(j+1)*nx+i+1],dd=F[(j+1)*nx+i];const k=(a>t?8:0)|(b>t?4:0)|(c>t?2:0)|(dd>t?1:0);if(!k||k===15)continue;const x0=i*st,y0=j*st;
+          const P={T:[x0+st*(t-a)/((b-a)||1e-6),y0],R:[x0+st,y0+st*(t-b)/((c-b)||1e-6)],B:[x0+st*(t-dd)/((c-dd)||1e-6),y0+st],L:[x0,y0+st*(t-a)/((dd-a)||1e-6)]};
+          for(const [p,qq] of S[k]){x.moveTo(P[p][0],P[p][1]);x.lineTo(P[qq][0],P[qq][1])}}x.stroke()}};
+    const cvs=[...root.querySelectorAll('canvas.topo')];const ro=new ResizeObserver(es=>es.forEach(e=>draw(e.target)));cvs.forEach(c=>ro.observe(c));offs.push(()=>ro.disconnect());
+    /* gear hotspots */
+    const hs=[...root.querySelectorAll('.kt06 .hs')],li=[...root.querySelectorAll('.kt06 li')];
+    const on=e=>{const i=+e.currentTarget.dataset.i;hs.forEach((h,j)=>h.classList.toggle('on',i===j));li.forEach((l,j)=>l.classList.toggle('on',i===j))};
+    hs.forEach(h=>{h.addEventListener('mouseenter',on);h.addEventListener('click',on)});offs.push(()=>hs.forEach(h=>{h.removeEventListener('mouseenter',on);h.removeEventListener('click',on)}));
+    return offs;
+  }
+};
+</script>

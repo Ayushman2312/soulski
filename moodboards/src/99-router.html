@@ -1,0 +1,54 @@
+<script>
+(()=>{
+  const views=[...document.querySelectorAll('[data-view]')];
+  const boards=views.filter(v=>v.id!=='home');
+  const RM=SK.RM, hasG=!!(window.gsap&&window.ScrollTrigger);
+  if(hasG){gsap.registerPlugin(ScrollTrigger);gsap.ticker.lagSmoothing(0)}
+
+  /* top bar + end bar for every direction */
+  boards.forEach((b,i)=>{
+    const prev=boards[(i-1+boards.length)%boards.length],next=boards[(i+1)%boards.length];
+    const nav=document.createElement('nav');nav.className='topbar';nav.setAttribute('aria-label','Direction navigation');
+    nav.innerHTML=`<div class="wrap"><a class="tb-home" href="#home">← <span>All directions</span></a><span class="tb-title"><b>${b.dataset.no}</b>${b.dataset.name}</span><span class="tb-nav"><a href="#${prev.id}" aria-label="Previous direction: ${prev.dataset.name}">← ${prev.dataset.no}</a><a href="#${next.id}" aria-label="Next direction: ${next.dataset.name}">${next.dataset.no} →</a></span></div>`;
+    b.prepend(nav);
+    const end=document.createElement('div');end.className='end-note';
+    end.innerHTML=`<div class="wrap"><span>End of direction ${b.dataset.no}. Photos are AI concept images; copy, dates and names are samples.</span><span><a href="#home">All directions</a> &nbsp;·&nbsp; <a href="#${next.id}">Next: ${next.dataset.no} ${next.dataset.name} →</a></span></div>`;
+    b.append(end);
+  });
+
+  /* comparison dots */
+  document.querySelectorAll('.dots').forEach(el=>{const n=+el.dataset.n;el.setAttribute('role','img');el.setAttribute('aria-label',n+' of 5');el.innerHTML=Array.from({length:5},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')});
+
+  let ctx=null,cleanups=[];
+  function show(id){
+    if(!/^(home|b\d\d)$/.test(id)||!document.getElementById(id))id='home';
+    if(ctx){ctx.revert();ctx=null}
+    if(hasG)ScrollTrigger.getAll().forEach(t=>t.kill());
+    cleanups.forEach(f=>{try{f()}catch(e){}});cleanups=[];
+    views.forEach(v=>v.hidden=v.id!==id);
+    window.scrollTo(0,0);
+    const el=document.getElementById(id),B=BOARDS[id];
+    if(B){
+      if(B.live){const c=B.live(el);if(typeof c==='function')cleanups.push(c);else if(Array.isArray(c))cleanups.push(...c)}
+      cleanups.push(SK.countdown(el));
+      if(hasG&&!RM&&B.init){ctx=gsap.context(()=>{B.init(el,gsap.utils.selector(el));SK.counters(el)},el)}
+      else{el.querySelectorAll('[data-count]').forEach(c=>c.textContent=(+c.dataset.count).toLocaleString('en-US'))}
+      if(hasG){
+        requestAnimationFrame(()=>ScrollTrigger.refresh());
+        let t=0;const rf=()=>{clearTimeout(t);t=setTimeout(()=>ScrollTrigger.refresh(),180)};
+        el.querySelectorAll('img').forEach(i=>{if(!i.complete){i.addEventListener('load',rf,{once:true})}});
+      }
+    }
+  }
+  addEventListener('hashchange',()=>show(location.hash.slice(1)));
+  /* Taps on deck links (cards, top bar, table, end bar) always open their view,
+     even when the address already carries that hash. Mock buttons inside a live site are ignored. */
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href^="#"]');if(!a||a.closest('.site'))return;
+    const id=a.getAttribute('href').slice(1);if(!/^(home|b\d\d)$/.test(id))return;
+    if(location.hash.slice(1)===id){e.preventDefault();show(id)}
+  });
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>hasG&&ScrollTrigger.refresh());
+  show(location.hash.slice(1)||'home');
+})();
+</script>

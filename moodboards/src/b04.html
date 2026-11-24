@@ -1,0 +1,249 @@
+<style>
+/* ---------- 04 Glacier Glass ---------- */
+.v04 .sheet{--s-bg:#DCE9F2;--s-fg:#0B2133;--s-mute:#47606F;--s-line:#BFD3E2;--s-card:rgba(255,255,255,.6);--s-body:"Sora",sans-serif;--s-title:600 clamp(54px,7vw,112px)/.92 "Sora",sans-serif;--s-ls:-.06em;--s-aa:600 clamp(90px,9vw,140px) "Sora",sans-serif;--s-r:24px}
+.v04 .collage figure{box-shadow:0 20px 40px -24px rgba(11,33,51,.45)}
+.v04 .sheet-notes>div{backdrop-filter:blur(12px);border-color:rgba(255,255,255,.8)}
+.s04{background:#E6F0F7;color:#0B2133;font-family:"Sora",sans-serif}
+.s04 .btn{display:inline-flex;align-items:center;gap:.6em;font:400 15px/1 "Sora";padding:16px 24px;border-radius:16px;background:#0B2133;color:#EAF6FF;text-decoration:none;transition:transform .3s,box-shadow .3s}
+.s04 .btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(11,33,51,.6)}
+.s04 .btn.gl{background:rgba(255,255,255,.55);color:#0B2133;box-shadow:inset 0 0 0 1px rgba(255,255,255,.9);backdrop-filter:blur(12px)}
+.s04 .glass{background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.8);backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);box-shadow:0 24px 50px -28px rgba(11,33,51,.45);border-radius:24px}
+.s04 .k{font:400 13px/1 "Sora";letter-spacing:.04em;color:#47606F}
+.s04 h2{margin:0;font:600 clamp(38px,4.6vw,72px)/.98 "Sora";letter-spacing:-.06em}
+.n04{position:absolute;left:50%;top:20px;transform:translateX(-50%);z-index:20;width:min(1100px,calc(100% - 32px));display:flex;align-items:center;gap:20px;padding:10px 10px 10px 20px}
+.n04 img{height:38px;width:auto}
+.n04 ul{display:flex;gap:6px;list-style:none;margin:0 0 0 auto;padding:0;font:400 14px/1 "Sora"}
+.n04 li{padding:10px 14px;border-radius:12px}
+.n04 li:first-child{background:rgba(255,255,255,.6)}
+.n04 .btn{padding:12px 18px;font-size:14px;border-radius:12px}
+@media (max-width:860px){.n04 ul{display:none}.n04 .btn{margin-left:auto}}
+.h04{position:relative;height:calc(100vh - 54px);min-height:640px;overflow:hidden}
+.h04>.ph{position:absolute;inset:0}
+.h04>.ph img{object-position:60% 50%}
+.h04 canvas.flake{position:absolute;right:4%;top:12%;width:min(46vw,620px);height:min(46vw,620px);z-index:2}
+.h04 .c{position:absolute;left:clamp(20px,5vw,80px);top:28%;z-index:3;max-width:560px}
+.h04 h1{margin:18px 0 22px;font:600 clamp(52px,7vw,118px)/.92 "Sora";letter-spacing:-.065em}
+.h04 .c p{font:300 18px/1.6 "Sora";color:#24425A;margin:0 0 30px;max-width:40ch}
+.h04 .c .row{display:flex;gap:12px;flex-wrap:wrap}
+.h04 .w{position:absolute;z-index:4;padding:18px 22px;display:grid;gap:6px}
+.h04 .w small{font:400 12px/1 "Sora";color:#33536B;letter-spacing:.04em}
+.h04 .w b{font:600 38px/1 "Sora";letter-spacing:-.05em}
+.h04 .w span{font:300 13px/1.3 "Sora";color:#24425A}
+.h04 .w1{right:clamp(20px,5vw,80px);bottom:60px}
+.h04 .w2{right:calc(clamp(20px,5vw,80px) + 220px);bottom:100px}
+.h04 .w3{left:clamp(20px,5vw,80px);bottom:60px;display:flex;gap:18px;align-items:center}
+.h04 .w3 i{width:10px;height:10px;border-radius:50%;background:#2FD07A;box-shadow:0 0 0 5px rgba(47,208,122,.2)}
+@media (max-width:860px){.h04 canvas.flake{width:70vw;height:70vw;right:-10vw;top:auto;bottom:16%;opacity:.8}.h04 .w2{display:none}}
+.bn04{padding-block:clamp(80px,9vw,140px)}
+.bn04 .head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:34px;flex-wrap:wrap}
+.bn04 .head p{margin:0;max-width:40ch;color:#47606F;line-height:1.6;font-weight:300}
+.bn04 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:220px;gap:16px}
+.bn04 .t{position:relative;border-radius:24px;overflow:hidden}
+.bn04 .t.big{grid-column:span 2;grid-row:span 2}
+.bn04 .t.wide{grid-column:span 2}
+.bn04 .t .lab{position:absolute;left:14px;bottom:14px;right:14px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;font:600 18px/1.1 "Sora";letter-spacing:-.03em}
+.bn04 .t .lab span{font:300 13px/1.3 "Sora";letter-spacing:0;color:#24425A}
+.bn04 .t img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.bn04 .t:hover img{transform:scale(1.06)}
+.bn04 .st{padding:24px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(140deg,#FFFFFF,#CFE3F1)}
+.bn04 .st b{font:600 clamp(48px,5vw,76px)/1 "Sora";letter-spacing:-.06em}
+.bn04 .st.dk{background:#0B2133;color:#EAF6FF}
+.bn04 .st.dk .k{color:#8FB3CC}
+.bn04 .cdg{display:flex;gap:14px;font-variant-numeric:tabular-nums}
+.bn04 .cdg b{font-size:44px;display:block}
+.bn04 .cdg span{font:300 12px/1 "Sora";color:#8FB3CC}
+@media (max-width:900px){.bn04 .grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:180px}}
+.tl04{padding-block:clamp(70px,8vw,120px);background:linear-gradient(#E6F0F7,#D5E6F2)}
+.tl04 .head{text-align:center;margin-bottom:60px}
+.tl04 .wrapl{position:relative;max-width:1000px;margin:0 auto}
+.tl04 .line{position:absolute;left:50%;top:0;bottom:0;width:2px;background:rgba(11,33,51,.12);transform:translateX(-50%)}
+.tl04 .line i{position:absolute;inset:0 0 auto;height:0;background:linear-gradient(#1E8FD0,#0B2133)}
+.tl04 .it{position:relative;width:calc(50% - 46px);padding:22px 24px;margin-bottom:24px}
+.tl04 .it:nth-child(odd){margin-left:auto}
+.tl04 .it::before{content:"";position:absolute;top:30px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #1E8FD0}
+.tl04 .it:nth-child(odd)::before{left:-54px}.tl04 .it:nth-child(even)::before{right:-54px}
+.tl04 .it small{font:400 12px/1 "Sora";letter-spacing:.1em;text-transform:uppercase;color:#1E8FD0}
+.tl04 .it h3{margin:8px 0 6px;font:600 24px/1.15 "Sora";letter-spacing:-.04em}
+.tl04 .it p{margin:0;font:300 15px/1.55 "Sora";color:#24425A}
+@media (max-width:760px){.tl04 .line{left:12px}.tl04 .it{width:auto;margin-left:40px!important}.tl04 .it::before{left:-36px!important;right:auto!important}}
+.co04{position:relative;padding-block:clamp(90px,10vw,160px);overflow:hidden}
+.co04>.ph{position:absolute;inset:-10% 0}
+.co04 .in{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px;align-items:center}
+.co04 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.co04 .cards .glass{padding:22px}
+.co04 .cards b{display:block;font:600 40px/1 "Sora";letter-spacing:-.05em;margin-top:8px}
+.co04 .cards span{font:300 13px/1.4 "Sora";color:#24425A}
+.co04 .glass.big{padding:clamp(24px,3vw,40px)}
+.co04 .glass.big p{font:300 17px/1.6 "Sora";color:#24425A;margin:16px 0 0}
+@media (max-width:860px){.co04 .in{grid-template-columns:minmax(0,1fr)}}
+.sy04{padding-block:clamp(80px,9vw,140px)}
+.sy04 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:34px;perspective:1200px}
+.sy04 .card{position:relative;aspect-ratio:4/3;border-radius:28px;overflow:hidden;transform-style:preserve-3d;transition:transform .2s ease-out;box-shadow:0 30px 60px -30px rgba(11,33,51,.55)}
+.sy04 .card .glass{position:absolute;left:18px;right:18px;bottom:18px;padding:18px 20px;transform:translateZ(40px);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sy04 .card h3{margin:0;font:600 22px/1.1 "Sora";letter-spacing:-.04em}
+.sy04 .card p{margin:4px 0 0;font:300 13px/1.4 "Sora";color:#24425A}
+@media (max-width:760px){.sy04 .grid{grid-template-columns:minmax(0,1fr)}}
+.bk04{padding-block:0 clamp(80px,9vw,140px)}
+.bk04 .panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:30px;align-items:center;padding:clamp(24px,4vw,50px);background:linear-gradient(140deg,rgba(255,255,255,.7),rgba(207,227,241,.6));border-radius:32px;border:1px solid #fff;box-shadow:0 40px 80px -40px rgba(11,33,51,.5)}
+.bk04 .form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.bk04 .f{padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.75);border:1px solid #fff;display:grid;gap:8px}
+.bk04 .f label{font:400 12px/1 "Sora";color:#47606F}
+.bk04 .f .v{font:600 18px/1 "Sora";letter-spacing:-.03em;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bk04 .step{display:flex;align-items:center;gap:12px}
+.bk04 .step button{width:34px;height:34px;border-radius:10px;border:0;background:#0B2133;color:#fff;font:600 18px/1 "Sora";cursor:pointer}
+.bk04 .seg{grid-column:1/-1;display:flex;gap:6px;padding:6px;border-radius:16px;background:rgba(11,33,51,.06)}
+.bk04 .seg button{flex:1;padding:12px;border:0;border-radius:12px;background:transparent;font:400 14px/1 "Sora";color:#0B2133;cursor:pointer;transition:background .2s}
+.bk04 .seg button[aria-pressed="true"]{background:#fff;box-shadow:0 6px 14px -8px rgba(11,33,51,.5);font-weight:600}
+.bk04 .tot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding-top:8px}
+.bk04 .tot span{font:300 14px/1.4 "Sora";color:#47606F}
+@media (max-width:860px){.bk04 .panel{grid-template-columns:minmax(0,1fr)}}
+.f04{padding-block:60px 30px;border-top:1px solid #C7DAE7}
+.f04 .in{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:30px;font:300 15px/1.6 "Sora";color:#24425A}
+.f04 img{width:200px}
+.f04 h4{margin:0 0 12px;font:600 13px/1 "Sora";color:#0B2133}
+.f04 ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+@media (max-width:860px){.f04 .in{grid-template-columns:1fr 1fr}}
+</style>
+
+<article id="b04" class="board-view v04" data-view data-no="04" data-name="Glacier Glass" hidden>
+<header class="sheet"><div class="wrap">
+  <div class="sheet-intro">
+    <div><p class="sheet-no">Direction 04 / 10 · Moodboard</p><h1 class="sheet-title">Glacier Glass</h1></div>
+    <div><p class="sheet-line">Clean, icy and modern, like a premium tech brand that happens to run a ski festival. Frosted-glass panels float over soft-focus mountains, information sits in a tidy bento grid, and the SOULSKI snowflake turns in real 3D. Live widgets and a booking panel make it feel like a product, not a brochure.</p>
+      <ul class="sheet-tags"><li>Premium tech</li><li>Light</li><li>3D logo</li><li>Live widgets</li></ul></div>
+  </div>
+  <div class="collage">
+    <figure class="c1"><img src="photos/b04-hero.jpg" alt="" loading="lazy"><figcaption>Pale glacier, lots of space</figcaption></figure>
+    <figure class="c2"><img src="photos/b04-ice.jpg" alt="" loading="lazy"><figcaption>Ice texture</figcaption></figure>
+    <figure class="c3"><img src="photos/s-interior.jpg" alt="" loading="lazy" style="filter:saturate(.6) brightness(1.08)"></figure>
+    <div class="c4" style="background:linear-gradient(140deg,rgba(255,255,255,.9),rgba(207,227,241,.5));box-shadow:inset 0 0 0 1px #fff;display:grid;place-items:center;font:600 30px 'Sora';letter-spacing:-.05em">−9°</div>
+    <figure class="c5"><img src="photos/s-gondola.jpg" alt="" loading="lazy" style="filter:saturate(.75)"></figure>
+    <figure class="c6"><img src="photos/s-yoga.jpg" alt="" loading="lazy" style="filter:saturate(.6) hue-rotate(-10deg)"><figcaption>Cool, desaturated grade</figcaption></figure>
+    <div class="c-type"><span class="aa">Aa</span><p><b>Sora Semibold</b> for headlines, tracked tight.<br><b>Sora Light</b> for body. Geometric and calm.</p></div>
+    <div class="c-pal"><div style="--c:#DCE9F2;--t:#0B2133">Ice<em>#DCE9F2</em></div><div style="--c:#0B2133">Deep Glacier<em>#0B2133</em></div><div style="--c:#1E8FD0">Clear Sky<em>#1E8FD0</em></div><div style="--c:#FFFFFF;--t:#0B2133">Frost Glass<em>#FFF @ 45%</em></div><div style="--c:#47606F">Mist<em>#47606F</em></div></div>
+  </div>
+  <div class="sheet-notes">
+    <div><h3>Signature moments</h3><ol><li>The SOULSKI snowflake rendered in real-time 3D, turning toward your cursor and spinning as you scroll.</li><li>Stay cards tilt in 3D under your pointer, with the glass label floating above the photo.</li><li>A working booking panel: guests and package respond as you click.</li></ol></div>
+    <div><h3>Layout rhythm</h3><p>Bento grids and floating glass cards over soft backgrounds. Generous rounded corners (24 px), cool desaturated photos, a timeline that fills in as you scroll.</p></div>
+    <div><h3>Built with</h3><ul class="skills"><li>threejs-webgl</li><li>react-three-fiber</li><li>lightweight-3d-effects</li><li>motion-framer</li></ul></div>
+  </div>
+</div></header>
+<div class="live-bar"><div class="wrap"><span><i class="dot"></i>Live homepage preview · scroll to explore</span><span class="url">soulski.in</span></div></div>
+
+<div class="site s04">
+  <section class="h04">
+    <nav class="n04 glass"><img src="assets/logo-black.png" alt="SOULSKI"><ul><li>Home</li><li>Explore</li><li>Stay</li><li>Adventure</li><li>Contact</li></ul><a class="btn" href="#b04">Book Now</a></nav>
+    <div class="ph"><img src="photos/b04-hero.jpg" alt="Skier in white on a pale blue glacier" loading="lazy"></div>
+    <canvas class="flake" aria-label="3D SOULSKI snowflake"></canvas>
+    <div class="c"><span class="k">Himalayan Ski Festival · Gulmarg</span><h1>Winter,<br>crystal clear.</h1><p>A week of guided skiing, glass-walled stays and quiet mornings, planned down to the minute.</p><div class="row"><a class="btn" href="#b04">Explore the Week</a><a class="btn gl" href="#b04">Watch Film</a></div></div>
+    <div class="w w2 glass"><small>Festival opens in</small><b><span data-cd="d">72</span> days</b><span>1 February 2027</span></div>
+    <div class="w w1 glass"><small>Gulmarg now · sample</small><b>−9°C</b><span>Fresh snow 22 cm · Wind 8 km/h</span></div>
+    <div class="w w3 glass"><i></i><span>Gondola Phase 2 · <b style="font-size:13px;letter-spacing:0">Open</b></span></div>
+  </section>
+  <section class="bn04"><div class="in">
+    <div class="head"><div><span class="k">The experience</span><h2 style="margin-top:14px">Your week,<br>four ways</h2></div><p>Pick what matters to you. Everything else is planned, booked and waiting when you land.</p></div>
+    <div class="grid">
+      <div class="t big"><img src="photos/s-powder.jpg" alt="Skier in powder" loading="lazy"><div class="lab glass"><div>Mountain<br><span>Guided groups, every level</span></div>→</div></div>
+      <div class="t"><img src="photos/s-apres.jpg" alt="Après party" loading="lazy"><div class="lab glass"><div>Après<br><span>Live sets nightly</span></div>→</div></div>
+      <div class="t st"><span class="k">Top station</span><b data-count="3980" data-from="2650">3,980</b><span class="k">metres above sea level</span></div>
+      <div class="t"><img src="photos/s-interior.jpg" alt="Warm Kashmiri interior" loading="lazy"><div class="lab glass"><div>Stay<br><span>Chalets by the gondola</span></div>→</div></div>
+      <div class="t"><img src="photos/s-yoga.jpg" alt="Yoga at sunrise" loading="lazy"><div class="lab glass"><div>Wellness<br><span>Sunrise yoga</span></div>→</div></div>
+      <div class="t st dk wide"><span class="k">Countdown</span><div class="cdg" aria-label="Countdown to the festival"><div><b data-cd="d">72</b><span>days</span></div><div><b data-cd="h">00</b><span>hours</span></div><div><b data-cd="m">00</b><span>min</span></div><div><b data-cd="s">00</b><span>sec</span></div></div></div>
+    </div>
+  </div></section>
+  <section class="tl04"><div class="in">
+    <div class="head"><span class="k">The programme</span><h2 style="margin-top:14px">Seven days, one line</h2></div>
+    <div class="wrapl"><div class="line"><i></i></div>
+      <div class="it glass"><small>Day 01</small><h3>Arrive</h3><p>Private 4x4 from Srinagar, gear fitting and welcome dinner.</p></div>
+      <div class="it glass"><small>Day 02</small><h3>First tracks</h3><p>Groups by level with certified instructors.</p></div>
+      <div class="it glass"><small>Day 03</small><h3>Gondola Phase 2</h3><p>Long runs from 3,980 m on Apharwat.</p></div>
+      <div class="it glass"><small>Day 04</small><h3>Backcountry</h3><p>Guided bowls for confident riders.</p></div>
+      <div class="it glass"><small>Day 05</small><h3>Race and après</h3><p>A friendly slalom, then the big party.</p></div>
+      <div class="it glass"><small>Day 06</small><h3>Restore</h3><p>Yoga, sound baths, slow kahwa mornings.</p></div>
+      <div class="it glass"><small>Day 07</small><h3>Closing night</h3><p>Last runs, last set, see you next year.</p></div>
+    </div>
+  </div></section>
+  <section class="co04">
+    <div class="ph"><img src="photos/b04-ice.jpg" alt="" loading="lazy"></div>
+    <div class="in">
+      <div class="glass big"><span class="k">The location</span><h2 style="margin-top:14px;font-size:clamp(34px,4vw,60px)">Gulmarg,<br>Kashmir</h2><p>One of the highest lift-served ski areas in Asia, about two hours from Srinagar airport.</p></div>
+      <div class="cards"><div class="glass"><span>Village altitude</span><b><span data-count="2650" data-from="1500">2,650</span> m</b></div><div class="glass"><span>Top station</span><b><span data-count="3980" data-from="2650">3,980</span> m</b></div><div class="glass"><span>Coordinates</span><b style="font-size:26px">34.05° N<br>74.38° E</b></div><div class="glass"><span>From Srinagar</span><b>~2 h</b></div></div>
+    </div>
+  </section>
+  <section class="sy04"><div class="in">
+    <span class="k">Stay</span><h2 style="margin-top:14px">Warm rooms,<br>clear views</h2>
+    <div class="grid">
+      <div class="card tilt"><img src="photos/s-chalet.jpg" alt="Snowy chalet at dusk" loading="lazy"><div class="glass"><div><h3>The Chalet</h3><p>Wooden rooms, 5 minutes to the gondola</p></div><span class="btn" style="padding:12px 16px;font-size:13px">View</span></div></div>
+      <div class="card tilt"><img src="photos/s-interior.jpg" alt="Kashmiri room with fireplace" loading="lazy"><div class="glass"><div><h3>The Fireside</h3><p>Walnut wood, kahwa on arrival</p></div><span class="btn" style="padding:12px 16px;font-size:13px">View</span></div></div>
+    </div>
+  </div></section>
+  <section class="bk04"><div class="in">
+    <div class="panel">
+      <div><span class="k">Book</span><h2 style="margin-top:14px">Reserve your week</h2><p style="font:300 16px/1.6 'Sora';color:#24425A;margin:16px 0 0;max-width:36ch">Pick a package and group size. We confirm availability within 24 hours. Prices shown are samples.</p></div>
+      <div class="form">
+        <div class="f"><label>Dates</label><div class="v">1–7 Feb 2027</div></div>
+        <div class="f"><label id="g04l">Guests</label><div class="v step"><button type="button" class="dec" aria-label="Fewer guests">−</button><output class="gn" aria-labelledby="g04l">2</output><button type="button" class="inc" aria-label="More guests">+</button></div></div>
+        <div class="seg" role="group" aria-label="Package"><button type="button" aria-pressed="true" data-p="1">Ski week</button><button type="button" aria-pressed="false" data-p="1.15">Ride week</button><button type="button" aria-pressed="false" data-p=".55">Après only</button></div>
+        <div class="tot"><span>Estimated total · sample<br><b class="tv" style="font:600 28px/1.2 'Sora';color:#0B2133;letter-spacing:-.04em">₹ 1,90,000</b></span><a class="btn" href="#b04">Reserve →</a></div>
+      </div>
+    </div>
+  </div></section>
+  <footer class="f04"><div class="in">
+    <div><img src="assets/logo-black.png" alt="SOULSKI" loading="lazy"></div>
+    <div><h4>Festival</h4><ul><li>Explore</li><li>Stay</li><li>Adventure</li></ul></div>
+    <div><h4>Help</h4><ul><li>FAQ</li><li>Contact</li><li>Terms</li></ul></div>
+    <div><h4>Social</h4><ul><li>Instagram</li><li>YouTube</li><li>WhatsApp</li></ul></div>
+  </div></footer>
+</div>
+</article>
+<script>
+BOARDS.b04={
+  spin:{v:0},
+  init(root,q){
+    gsap.from(q('.h04 .c > *'),{y:40,opacity:0,stagger:.1,duration:1,ease:'power3.out',scrollTrigger:{trigger:'.h04',start:'top 70%'}});
+    gsap.from(q('.h04 .w'),{y:40,opacity:0,stagger:.12,duration:1,delay:.4,ease:'power3.out',scrollTrigger:{trigger:'.h04',start:'top 70%'}});
+    gsap.to(BOARDS.b04.spin,{v:Math.PI*2,ease:'none',scrollTrigger:{trigger:'.h04',start:'top 54px',end:'bottom top',scrub:true}});
+    gsap.from(q('.bn04 .t'),{y:50,opacity:0,scale:.96,stagger:.07,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.bn04 .grid',start:'top 85%',once:true}});
+    gsap.to(q('.tl04 .line i'),{height:'100%',ease:'none',scrollTrigger:{trigger:'.tl04 .wrapl',start:'top 60%',end:'bottom 60%',scrub:true}});
+    q('.tl04 .it').forEach((it,i)=>gsap.from(it,{x:i%2?-40:40,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:it,start:'top 85%',once:true}}));
+    gsap.to(q('.co04 > .ph'),{yPercent:12,ease:'none',scrollTrigger:{trigger:'.co04',start:'top bottom',end:'bottom top',scrub:true}});
+    gsap.from(q('.co04 .glass'),{y:50,opacity:0,stagger:.08,duration:.9,scrollTrigger:{trigger:'.co04',start:'top 70%',once:true}});
+    gsap.from(q('.bk04 .panel'),{y:60,opacity:0,duration:1,scrollTrigger:{trigger:'.bk04',start:'top 85%',once:true}});
+  },
+  live(root){
+    const offs=[];
+    /* tilt cards */
+    root.querySelectorAll('.tilt').forEach(c=>{const mv=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${x*12}deg) rotateX(${-y*10}deg)`},lv=()=>c.style.transform='';
+      c.addEventListener('pointermove',mv);c.addEventListener('pointerleave',lv);offs.push(()=>{c.removeEventListener('pointermove',mv);c.removeEventListener('pointerleave',lv)})});
+    /* booking panel */
+    const gn=root.querySelector('.gn'),tv=root.querySelector('.tv');let g=2,p=1;
+    const upd=()=>{gn.textContent=g;tv.textContent='₹ '+Math.round(95000*g*p).toLocaleString('en-IN')};
+    const dec=()=>{g=Math.max(1,g-1);upd()},inc=()=>{g=Math.min(12,g+1);upd()};
+    root.querySelector('.dec').addEventListener('click',dec);root.querySelector('.inc').addEventListener('click',inc);
+    const segs=[...root.querySelectorAll('.seg button')];const sel=e=>{segs.forEach(b=>b.setAttribute('aria-pressed',b===e.currentTarget));p=+e.currentTarget.dataset.p;upd()};
+    segs.forEach(b=>b.addEventListener('click',sel));upd();
+    offs.push(()=>{root.querySelector('.dec').removeEventListener('click',dec);root.querySelector('.inc').removeEventListener('click',inc);segs.forEach(b=>b.removeEventListener('click',sel))});
+    /* 3D snowflake (three.js) */
+    const cv=root.querySelector('canvas.flake');
+    if(window.THREE&&cv){
+      const T=THREE,r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});r.setPixelRatio(Math.min(2,devicePixelRatio||1));
+      const sc=new T.Scene(),cam=new T.PerspectiveCamera(35,1,.1,50);cam.position.set(0,0,7.2);
+      sc.add(new T.HemisphereLight(0xffffff,0x9cc4e4,1.1));const dl=new T.DirectionalLight(0xffffff,1.3);dl.position.set(3,4,5);sc.add(dl);const pl=new T.PointLight(0x7fd0ff,1.6,20);pl.position.set(-3,-2,4);sc.add(pl);
+      const mat=new T.MeshStandardMaterial({color:0xf4fbff,metalness:.35,roughness:.18,emissive:0x0a2a44,emissiveIntensity:.08});
+      const flake=new T.Group();const rod=(p,a,b,rad)=>{const v=new T.Vector3().subVectors(b,a),L=v.length(),m=new T.Mesh(new T.CylinderGeometry(rad,rad,L,20),mat);m.position.copy(a).add(b).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.normalize());p.add(m);const s=new T.Mesh(new T.SphereGeometry(rad,20,14),mat);s.position.copy(b);p.add(s)};
+      for(let i=0;i<6;i++){const g=new T.Group();const o=new T.Vector3(0,0,0),tip=new T.Vector3(0,2,0),v=new T.Vector3(0,1.55,0);
+        rod(g,o,tip,.085);rod(g,v,new T.Vector3(-.36,1.84,0),.085);rod(g,v,new T.Vector3(.36,1.84,0),.085);g.rotation.z=i*Math.PI/3;flake.add(g)}
+      const core=new T.Mesh(new T.SphereGeometry(.16,24,16),mat);flake.add(core);sc.add(flake);
+      let mx=0,my=0,raf=0,vis=true,t0=performance.now();
+      const pm=e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5};addEventListener('pointermove',pm);
+      const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};size();
+      const ro=new ResizeObserver(size);ro.observe(cv);const io=new IntersectionObserver(e=>vis=e[0].isIntersecting);io.observe(cv);
+      const loop=t=>{raf=requestAnimationFrame(loop);if(!vis)return;const s=(t-t0)/1000;
+        flake.rotation.y+=((SK.RM?0:s*.35)+mx*.9+BOARDS.b04.spin.v-flake.rotation.y)*.06;flake.rotation.x+=(my*.6-flake.rotation.x)*.06;flake.rotation.z=SK.RM?0:Math.sin(s*.4)*.15;r.render(sc,cam)};
+      raf=requestAnimationFrame(loop);
+      offs.push(()=>{cancelAnimationFrame(raf);removeEventListener('pointermove',pm);ro.disconnect();io.disconnect();r.dispose()});
+    }
+    return offs;
+  }
+};
+</script>

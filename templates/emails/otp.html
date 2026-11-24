@@ -1,0 +1,17 @@
+<!doctype html>
+<html><body style="margin:0;background:#F2F3EE;font-family:Arial,Helvetica,sans-serif;color:#14221C">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F2F3EE;padding:32px 12px">
+  <tr><td align="center">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:18px;overflow:hidden">
+      <tr><td style="background:#24453A;padding:26px 30px;color:#F2F3EE;font-family:Georgia,serif;font-size:24px;letter-spacing:4px">SOULSKI</td></tr>
+      <tr><td style="padding:30px">
+        <p style="margin:0 0 8px;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#5F7369">Your sign-in code</p>
+        <p style="margin:0 0 22px;font-family:'Courier New',monospace;font-size:40px;letter-spacing:12px;font-weight:bold;color:#24453A">{{ code }}</p>
+        <p style="margin:0 0 10px;font-size:15px;line-height:1.6">Enter this code on the {{ festival.name|default:"SOULSKI" }} website to sign in. It expires in {{ minutes }} minutes and works once.</p>
+        <p style="margin:0;font-size:13px;line-height:1.6;color:#5F7369">If you didn't ask for this code, you can safely ignore this email.</p>
+      </td></tr>
+      <tr><td style="padding:18px 30px;background:#E4E9E1;font-size:12px;color:#5F7369">{{ festival.name|default:"SOULSKI" }} · {{ festival.tagline|default:"Himalayan Ski Festival" }} · {{ festival.location|default:"Gulmarg, Kashmir" }}</td></tr>
+    </table>
+  </td></tr>
+</table>
+</body></html>

@@ -1,0 +1,43 @@
+{% load static %}
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="snowG" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#EEF4F0"/><stop offset="1" stop-color="#C9DCD2"/></radialGradient>
+    <symbol id="barfi" viewBox="0 0 120 124">
+      <ellipse cx="60" cy="116" rx="30" ry="5" fill="rgba(0,0,0,.25)"/>
+      <g class="b-body">
+        <path class="b-arm" d="M92 78 L112 58 M104 66 L110 70 M106 64 L104 56" stroke="#7A5A3E" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <path d="M28 80 L10 92 M16 88 L10 84" stroke="#7A5A3E" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <ellipse cx="60" cy="76" rx="38" ry="37" fill="url(#snowG)"/>
+        <path d="M24 58 Q60 6 96 58 Q60 46 24 58Z" fill="#24453A"/>
+        <path d="M26 57 Q60 45 94 57" stroke="#D6BE8A" stroke-width="3" fill="none" stroke-dasharray="2 4"/>
+        <circle cx="60" cy="20" r="7" fill="#D6BE8A"/>
+        <ellipse class="b-eye" cx="47" cy="74" rx="4.5" ry="6" fill="#12261F"/>
+        <ellipse class="b-eye" cx="73" cy="74" rx="4.5" ry="6" fill="#12261F"/>
+        <circle cx="48.5" cy="72" r="1.6" fill="#fff"/><circle cx="74.5" cy="72" r="1.6" fill="#fff"/>
+        <circle cx="38" cy="86" r="6" fill="#F2A7A0" opacity=".55"/><circle cx="82" cy="86" r="6" fill="#F2A7A0" opacity=".55"/>
+        <path d="M52 86 Q60 94 68 86" stroke="#12261F" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M58 80 l6 3 -6 2 z" fill="#E59A4A"/>
+        <path d="M26 96 Q60 112 94 96 L92 104 Q60 118 28 104Z" fill="#B9D3C6"/>
+        <path d="M78 104 l6 14 8 -4 -6 -12z" fill="#B9D3C6"/>
+      </g>
+      <g fill="#fff"><circle class="b-flake" cx="14" cy="18" r="2.4"/><circle class="b-flake" cx="104" cy="26" r="2"/><circle class="b-flake" cx="30" cy="4" r="1.6"/></g>
+    </symbol>
+  </defs>
+</svg>
+<div class="bot" id="bot">
+  <div class="say off" id="say" role="status"><button type="button" class="x" id="sayx" aria-label="Hide message">×</button><span id="sayt">Salaam! I'm Barfi ❄ Ask me anything about {{ festival.name }}.</span></div>
+  <button class="buddy" id="buddy" type="button" aria-label="Open chat with Barfi, the {{ festival.name }} helper" aria-expanded="false" aria-controls="chat"><svg><use href="#barfi"/></svg><i class="ping" id="ping"></i></button>
+</div>
+<section class="chat off" id="chat" role="dialog" aria-label="Chat with Barfi" data-endpoint="{% url 'chatbot:chat' %}">
+  <header class="ch-h">
+    <span class="av"><svg><use href="#barfi"/></svg></span>
+    <div><b>Barfi</b><span><i></i>{{ festival.name }} snow buddy · instant answers</span></div>
+    <div class="hb">
+      <button type="button" id="chr" aria-label="Start over" title="Start over"><svg class="ico" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v4h4"/></svg></button>
+      <button type="button" id="chx" aria-label="Close chat" title="Close">✕</button>
+    </div>
+  </header>
+  <div class="ch-m" id="chm" aria-live="polite"></div>
+  <div class="ch-q" id="chq"></div>
+  <form class="ch-f" id="chf">{% csrf_token %}<label for="chi" class="sr">Your question</label><input id="chi" type="text" maxlength="500" placeholder="Ask about packages, activities, travel…" autocomplete="off"><button type="submit">Send</button></form>
+</section>

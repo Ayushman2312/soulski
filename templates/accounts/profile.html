@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load soulski %}
+{% block title %}Profile · {{ festival.name }}{% endblock %}
+{% block content %}
+<section class="ihero short">
+  {% include "partials/mark.html" %}
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'accounts:dashboard' %}">My trip</a><span>/</span><span>Profile</span></nav>
+    <div class="idx"><span>My trip</span><i></i><span>Profile</span></div>
+    <h1>Your <em>details</em></h1>
+    <p class="lede">So your host can plan rooms, groups and meals for you.</p>
+  </div>
+</section>
+<section class="sec light" style="padding-top:clamp(40px,5vw,70px)">
+  <div class="wrap acct">
+    {% include "accounts/_side.html" with active="profile" %}
+    <form method="post" class="formcard form" novalidate>
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ next }}">
+      <div class="row2">
+        <div class="field"><label for="{{ form.full_name.id_for_label }}">Full name</label>{{ form.full_name }}{{ form.full_name.errors }}</div>
+        <div class="field"><label for="{{ form.phone.id_for_label }}">Phone / WhatsApp</label>{{ form.phone }}{{ form.phone.errors }}</div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="{{ form.city.id_for_label }}">City</label>{{ form.city }}{{ form.city.errors }}</div>
+        <div class="field"><label for="{{ form.ski_level.id_for_label }}">Ski level</label>{{ form.ski_level }}{{ form.ski_level.errors }}</div>
+      </div>
+      <div class="field"><label for="{{ form.dietary.id_for_label }}">Dietary needs</label>{{ form.dietary }}{{ form.dietary.errors }}</div>
+      <div class="field check">{{ form.marketing_ok }}<label for="{{ form.marketing_ok.id_for_label }}" style="font-weight:500;color:var(--ink)">Send me festival updates (lineup, early-bird dates)</label></div>
+      <div class="field"><label>Email</label><input type="email" value="{{ user.email }}" disabled><span class="help">You sign in with this email. To change it, contact us.</span></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn dk" type="submit">Save profile</button><a class="btn gl" href="{% url 'accounts:dashboard' %}">Cancel</a></div>
+    </form>
+  </div>
+</section>
+{% endblock %}

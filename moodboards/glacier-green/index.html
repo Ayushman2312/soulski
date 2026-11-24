@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12261F">
+<title>SOULSKI · Glacier Green</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&family=Public+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: Glacier Glass structure (glass panels, bento, 3D mark) dressed in the Alpine Journal Deodar Green palette and type.
+   Order: 01 hero entrance → 3D mark → bento → 7-day roadmap → booking → reserve → design notes → footer. Chatbot fixed right. */
+:root{
+  --pine:#12261F;      /* deepest green, page ground */
+  --deodar:#1F3D33;    /* section green */
+  --moss:#24453A;      /* the client's green (Alpine Journal) */
+  --sage:#B9D3C6;      /* italic accent on green */
+  --mint:#DCE9E2;      /* soft light green */
+  --paper:#F2F3EE;     /* ivory paper */
+  --stone:#E4E9E1;     /* light panel */
+  --gold:#D6BE8A;      /* champagne, used sparingly */
+  --ink:#14221C;       /* text on light */
+  --mute:#5F7369;      /* secondary on light */
+  --dmute:#9DB5AA;     /* secondary on dark */
+  --glass:rgba(242,243,238,.07);
+  --glass-line:rgba(220,233,226,.22);
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --sans:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--pine);color:var(--paper);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;touch-action:manipulation}
+button{font:inherit;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+.in{max-width:1280px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.eyebrow{font:500 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--dmute)}
+.light .eyebrow{color:var(--mute)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(40px,5.2vw,84px);line-height:.98}
+h2 em,h1 em,h3 em{font-style:italic;color:var(--sage)}
+.light h2 em,.light h3 em{color:var(--moss)}
+.ph{position:relative;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;font:500 15px/1 var(--sans);letter-spacing:.02em;padding:17px 26px;border-radius:14px;border:0;cursor:pointer;text-decoration:none;background:var(--paper);color:var(--pine);transition:transform .3s,box-shadow .3s,background .3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 30px -14px rgba(0,0,0,.5)}
+.btn.dk{background:var(--moss);color:var(--paper)}
+.btn.gl{background:var(--glass);color:var(--paper);box-shadow:inset 0 0 0 1px var(--glass-line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.glass{background:linear-gradient(150deg,rgba(242,243,238,.13),rgba(242,243,238,.04));border:1px solid var(--glass-line);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);box-shadow:0 24px 50px -28px rgba(0,0,0,.6);border-radius:22px}
+.light{background:var(--paper);color:var(--ink)}
+.light .glass{background:linear-gradient(150deg,rgba(255,255,255,.85),rgba(228,233,225,.6));border-color:#fff;box-shadow:0 30px 60px -36px rgba(18,38,31,.45)}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;left:50%;top:max(14px,env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:60;width:min(1180px,calc(100% - 28px));display:flex;align-items:center;gap:18px;padding:8px 8px 8px 18px;border-radius:18px}
+.nav.glass{background:rgba(18,38,31,.82)}
+.nav img{height:38px;width:auto}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0;font:400 14px/1 var(--sans)}
+.nav li a{display:block;padding:11px 14px;border-radius:12px;text-decoration:none;color:var(--mint)}
+.nav li a:hover{background:rgba(242,243,238,.1)}
+.nav .btn{padding:13px 18px;font-size:14px;border-radius:12px}
+@media (max-width:860px){.nav ul{display:none}.nav .btn{margin-left:auto}}
+
+/* ---------- 1. hero (entrance from 01 Above the Clouds) ---------- */
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:var(--pine)}
+.hero .bg{position:absolute;inset:0}
+.hero .bg img{object-position:50% 62%}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,38,31,.35),rgba(18,38,31,0) 40%,rgba(18,38,31,.25))}
+.hero .veil{position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 45%,#24453A,#12261F);opacity:0}
+.hero .copy{position:absolute;inset:auto 0 auto;top:max(120px,17vh);text-align:center;padding:0 20px;z-index:3}
+.hero .copy .eyebrow{color:var(--pine);opacity:.75}
+.hero h1{margin:18px auto 18px;font-size:clamp(46px,7.6vw,124px);line-height:.92;color:var(--pine);max-width:13ch}
+.hero h1 em{color:var(--moss)}
+.hero .copy p{margin:0 auto 28px;max-width:44ch;font:400 clamp(15px,1.3vw,18px)/1.55 var(--sans);color:#203a31}
+.hero .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hero .row .btn:first-child{background:var(--pine);color:var(--paper)}
+.hero .row .btn.gl{color:var(--pine);background:rgba(242,243,238,.45);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)}
+.hero .mark{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;z-index:4;opacity:0;pointer-events:none;padding:0 12px}
+.hero .mark b{font:800 clamp(64px,18vw,300px)/.9 var(--sans);letter-spacing:.06em;padding-left:.06em;color:transparent;background:url(../photos/b01-hero.jpg) center 60%/cover;-webkit-background-clip:text;background-clip:text}
+.hero .mark small{font:500 clamp(11px,1.3vw,17px)/1 var(--sans);letter-spacing:.55em;padding-left:.55em;color:var(--sage)}
+.hero .mark i{display:block;width:60px;height:1px;background:var(--gold);opacity:.7}
+.hero .scroll{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:5;font:500 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--pine);display:flex;flex-direction:column;align-items:center;gap:10px}
+.hero .scroll i{width:1px;height:34px;background:var(--pine);animation:drip 2s ease-in-out infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* ---------- 2. the 3D mark ---------- */
+.markx{position:relative;padding-block:clamp(90px,11vw,170px);background:radial-gradient(60% 70% at 78% 50%,rgba(36,69,58,.9),transparent 70%),var(--pine);overflow:hidden}
+.markx .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(30px,5vw,80px);align-items:center}
+.markx .txt>*{min-width:0}
+.markx p.big{margin:26px 0 30px;font:300 clamp(22px,2.1vw,30px)/1.4 var(--serif);color:var(--mint);max-width:30ch}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{padding:14px 18px;display:grid;gap:4px}
+.chip b{font:400 30px/1 var(--serif);color:var(--paper)}
+.chip>span{font:400 12px/1.2 var(--sans);color:var(--dmute)}
+.stage{position:relative;width:100%;max-width:620px;justify-self:center;aspect-ratio:1/1}
+.stage canvas{position:absolute;inset:6% 6% 14%;width:88%;height:80%;display:block}
+.stage .halo{position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle,rgba(185,211,198,.22),transparent 65%);filter:blur(10px)}
+.stage .ring{position:absolute;inset:8%;border-radius:50%;border:1px solid rgba(214,190,138,.25)}
+.stage .w{position:absolute;padding:16px 18px;display:grid;gap:6px;max-width:46%}
+.stage .w small{font:400 12px/1.2 var(--sans);color:var(--dmute)}
+.stage .w b{font:400 34px/1 var(--serif);color:var(--paper);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.stage .w>span{font:400 12.5px/1.35 var(--sans);color:var(--mint)}
+.stage .w1{left:0;bottom:2%}
+.stage .w2{right:0;bottom:2%}
+.stage .w3{right:2%;top:2%;display:flex;align-items:center;gap:10px;padding:12px 16px}
+.stage .w3 i{width:9px;height:9px;border-radius:50%;background:#7FD6A4;box-shadow:0 0 0 5px rgba(127,214,164,.2)}
+@media (max-width:900px){.markx .in{grid-template-columns:minmax(0,1fr)}.stage .w b{font-size:26px}}
+@media (max-width:420px){.stage .w{padding:12px 13px}.stage .w>span{display:none}}
+
+/* ---------- 3. bento ---------- */
+.bento{padding-block:0 clamp(90px,10vw,150px)}
+.bento .head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:34px;flex-wrap:wrap}
+.bento .head p{margin:0;max-width:40ch;color:var(--dmute);line-height:1.65}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:230px;gap:14px}
+.tile{position:relative;border-radius:24px;overflow:hidden;min-width:0}
+.tile.big{grid-column:span 2;grid-row:span 2}
+.tile.wide{grid-column:1/-1}
+.tile>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.tile:hover>img{transform:scale(1.06)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(18,38,31,.55))}
+.tile .lab{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;border-radius:16px}
+.tile .lab b{display:block;font:400 22px/1.1 var(--serif)}
+.tile .lab div>span{font:400 12.5px/1.3 var(--sans);color:var(--mint)}
+.tile.st{padding:24px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(150deg,#F2F3EE,#DCE9E2);color:var(--ink)}
+.tile.st::after{display:none}
+.tile.st b{font:400 clamp(56px,5vw,84px)/1 var(--serif);color:var(--moss);font-variant-numeric:lining-nums}
+.tile.st .eyebrow{color:var(--mute)}
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:190px}}
+@media (max-width:520px){.grid{grid-template-columns:minmax(0,1fr);grid-auto-rows:210px}.tile.big,.tile.wide{grid-column:auto;grid-row:auto}.tile.big{grid-row:span 1}}
+
+/* ---------- 4. roadmap ---------- */
+.road{padding-block:clamp(90px,10vw,150px) clamp(70px,8vw,120px)}
+.road .head{text-align:center;margin-bottom:clamp(40px,5vw,64px)}
+.road .head p{margin:16px auto 0;max-width:46ch;color:var(--mute);line-height:1.6}
+/* day 1 — layout from 06 Expedition Topo */
+.d1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:28px;overflow:hidden;background:var(--stone);border:1px solid #D3DBD3;margin-bottom:clamp(30px,4vw,48px)}
+.d1 .ph{min-height:440px}
+.d1 .c{padding:clamp(28px,4vw,60px);display:flex;flex-direction:column;justify-content:center;min-width:0}
+.d1 .tag{font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--moss)}
+.d1 h3{margin:16px 0 16px;font:500 clamp(38px,4.4vw,68px)/.95 var(--serif);text-transform:uppercase;letter-spacing:-.01em;color:var(--ink)}
+.d1 p{margin:0;font-size:17px;line-height:1.6;color:#33463D;max-width:40ch}
+.route{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:36px}
+.route::before{content:"";position:absolute;left:11px;right:0;top:10px;height:2px;background:repeating-linear-gradient(90deg,var(--ink) 0 8px,transparent 8px 14px);opacity:.75}
+.route .car{position:absolute;top:3px;left:0;width:16px;height:16px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px rgba(214,190,138,.3);z-index:2}
+.route div{position:relative;padding-top:36px;min-width:0}
+.route div::before{content:"";position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--stone);border:2px solid var(--ink)}
+.route div:last-of-type::before{background:var(--moss);border-color:var(--moss)}
+.route b{display:block;font:600 clamp(17px,1.7vw,24px)/1.1 var(--sans);text-transform:uppercase;letter-spacing:.01em;color:var(--ink)}
+.route span{font:500 12px/1.6 var(--mono);color:var(--mute)}
+@media (max-width:860px){.d1{grid-template-columns:minmax(0,1fr)}.d1 .ph{min-height:260px;aspect-ratio:16/10}}
+@media (max-width:600px){
+  .route{grid-template-columns:minmax(0,1fr);row-gap:20px}
+  .route::before{left:10px;right:auto;top:11px;bottom:30px;width:2px;height:auto;background:repeating-linear-gradient(180deg,var(--ink) 0 6px,transparent 6px 11px)}
+  .route .car{display:none}
+  .route div{padding:0 0 0 40px;min-height:24px}
+  .route div::before{top:1px}
+}
+/* days 2–7 timeline (structure from 04 Glacier Glass, pictures instead of text boxes) */
+.tl{position:relative}
+.tl .line{position:absolute;left:50%;top:0;bottom:0;width:2px;transform:translateX(-50%);background:rgba(20,34,28,.12);border-radius:2px}
+.tl .line i{position:absolute;inset:0 0 auto;height:0;background:linear-gradient(var(--sage),var(--moss));border-radius:2px}
+.day{display:grid;grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr);align-items:center;margin-bottom:22px}
+.day:last-child{margin-bottom:0}
+.day .node{position:relative;z-index:2;justify-self:center;width:20px;height:20px;border-radius:50%;background:var(--paper);box-shadow:0 0 0 4px #C9D4CC;transition:box-shadow .4s,background .4s}
+.day.on .node{background:var(--paper);box-shadow:0 0 0 4px var(--moss),0 0 0 10px rgba(36,69,58,.15)}
+.day .pic{border-radius:22px;aspect-ratio:16/10;box-shadow:0 26px 50px -30px rgba(18,38,31,.55)}
+.day .pic .n{position:absolute;left:14px;top:14px;font:600 12px/1 var(--mono);letter-spacing:.12em;color:var(--paper);background:rgba(18,38,31,.55);backdrop-filter:blur(8px);padding:8px 10px;border-radius:10px}
+.day .t{padding:6px clamp(4px,1.5vw,18px)}
+.day .t small{font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--moss)}
+.day .t h3{margin:10px 0 10px;font:400 clamp(28px,2.8vw,42px)/1.02 var(--serif);color:var(--ink)}
+.day .t p{margin:0 0 14px;font-size:16px;line-height:1.6;color:#33463D;max-width:38ch}
+.day .t ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.day .t li{font:500 12px/1 var(--sans);padding:8px 11px;border-radius:99px;background:var(--stone);color:var(--moss)}
+.day.r .pic{order:3}.day.r .node{order:2}.day.r .t{order:1;text-align:right}
+.day.r .t p{margin-left:auto}.day.r .t ul{justify-content:flex-end}
+@media (max-width:760px){
+  .tl .line{left:11px;transform:none}
+  .day,.day.r{grid-template-columns:24px minmax(0,1fr);column-gap:16px;row-gap:14px;align-items:start;margin-bottom:34px}
+  .day .node,.day.r .node{order:0;grid-column:1;grid-row:1;justify-self:start;margin-top:4px}
+  .day .pic,.day.r .pic{order:0;grid-column:2;grid-row:1}
+  .day .t,.day.r .t{order:0;grid-column:2;grid-row:2;text-align:left;padding:0}
+  .day.r .t p{margin-left:0}.day.r .t ul{justify-content:flex-start}
+}
+
+/* ---------- 5. booking (layout from 04, options per brief) ---------- */
+.book{padding-block:0 clamp(90px,10vw,150px)}
+.panel{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(24px,4vw,56px);border-radius:32px}
+.panel h2{font-size:clamp(40px,5vw,78px)}
+.panel .lead{margin:18px 0 0;color:var(--mute);font-size:17px;line-height:1.6;max-width:36ch}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-width:0}
+.f{padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.8);border:1px solid #fff;display:grid;gap:10px;min-width:0}
+.f label,.f .lb{font:400 12.5px/1 var(--sans);color:var(--mute)}
+.f .v{font:500 18px/1 var(--sans);color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.step button{width:38px;height:38px;border-radius:11px;border:0;background:var(--pine);color:var(--paper);font-size:20px;line-height:1;cursor:pointer}
+.step output{font:500 20px/1 var(--sans);min-width:2ch;text-align:center}
+.seg{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:6px;border-radius:18px;background:rgba(20,34,28,.07)}
+.seg button{padding:14px 8px;border:0;border-radius:13px;background:transparent;color:var(--ink);font:400 14.5px/1.15 var(--sans);cursor:pointer;transition:background .25s,box-shadow .25s;min-width:0}
+.seg button[aria-pressed="true"]{background:#fff;font-weight:600;box-shadow:0 8px 18px -10px rgba(18,38,31,.5)}
+.inc{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none;min-height:34px}
+.inc li{font:500 12.5px/1 var(--sans);padding:10px 12px;border-radius:99px;background:var(--stone);color:var(--moss)}
+.tot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:6px}
+.tot span{font:400 13px/1.4 var(--sans);color:var(--mute)}
+.tot b{display:block;font:400 clamp(30px,3vw,40px)/1.1 var(--serif);color:var(--ink);font-variant-numeric:lining-nums}
+@media (max-width:900px){.panel{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:460px){.form{grid-template-columns:minmax(0,1fr)}.seg{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- 6. reserve (the client's green, from 10 Alpine Journal) ---------- */
+.reserve{background:var(--moss);padding-block:clamp(90px,10vw,150px)}
+.reserve .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:center}
+.reserve h2{font-size:clamp(44px,5.6vw,92px);margin-top:16px}
+.reserve .eyebrow{color:var(--sage)}
+.reserve p.l{margin:26px 0 0;font:400 clamp(19px,1.6vw,22px)/1.55 var(--serif);color:#DCE6E0;max-width:38ch}
+.card{background:var(--paper);color:var(--ink);padding:clamp(26px,3.4vw,48px);box-shadow:14px 14px 0 #183229;min-width:0}
+.card .eyebrow{color:#8FB0A1}
+.cd{display:flex;gap:clamp(18px,3vw,40px);margin:16px 0 26px;font-variant-numeric:lining-nums tabular-nums;flex-wrap:wrap}
+.cd b{display:block;font:400 clamp(46px,5vw,72px)/1 var(--serif);color:var(--moss)}
+.cd span{font:500 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#8FB0A1}
+.em{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--ink);margin-bottom:22px}
+.em input{flex:1;min-width:0;border:0;background:transparent;padding:14px 0;font:400 16px var(--sans);color:var(--ink)}
+.em input::placeholder{color:#5F7369}
+.em input:focus{outline:none}
+.em button{border:0;background:none;font-size:20px;color:var(--ink);cursor:pointer;padding:8px}
+.card .btn{width:100%;background:var(--moss);color:var(--paper);border-radius:0}
+.card .ok{margin:14px 0 0;font:400 14px/1.4 var(--sans);color:var(--moss);min-height:1.4em}
+@media (max-width:900px){.reserve .in{grid-template-columns:minmax(0,1fr)}.card{box-shadow:10px 10px 0 #183229;margin-right:10px}}
+
+/* ---------- 7. design notes ---------- */
+.notes{padding-block:clamp(80px,9vw,130px)}
+.notes .head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:30px;flex-wrap:wrap}
+.notes .head p{margin:0;max-width:44ch;color:var(--dmute);line-height:1.6}
+.ng{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ng .glass{padding:22px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.ng small{font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.ng h4{margin:0;font:400 26px/1.1 var(--serif)}
+.ng p{margin:0;font-size:14px;line-height:1.55;color:var(--mint)}
+.sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:auto}
+.sw i{aspect-ratio:1;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.spec{font:400 46px/1 var(--serif);margin-top:auto}
+.spec i{color:var(--sage)}
+.spec span{font:600 22px/1 var(--sans);margin-left:8px;color:var(--mint)}
+@media (max-width:980px){.ng{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.ng{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid rgba(220,233,226,.14);padding-block:56px 120px;color:var(--dmute);font-size:14px;line-height:1.7}
+footer .in{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+footer img{width:190px;height:auto}
+footer h5{margin:0 0 10px;font:500 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--sage)}
+footer ul{list-style:none;margin:0;padding:0}
+@media (max-width:760px){footer .in{grid-template-columns:1fr 1fr}}
+
+/* ---------- floating: style badge (left) ---------- */
+.badge{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:55;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;text-decoration:none;font:500 12.5px/1.2 var(--sans);color:var(--mint);background:rgba(18,38,31,.72)}
+.badge i{display:flex;gap:3px}.badge i b{width:10px;height:10px;border-radius:50%}
+@media (max-width:760px){.badge{display:none}}
+
+/* ---------- floating: Barfi the FAQ snow buddy (right) ---------- */
+.bot{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:70;display:flex;align-items:flex-end;gap:10px;pointer-events:none}
+.bot>*{pointer-events:auto}
+.say{max-width:210px;margin-bottom:58px;padding:12px 14px;border-radius:16px 16px 4px 16px;background:var(--paper);color:var(--ink);font:500 14px/1.35 var(--sans);box-shadow:0 18px 40px -16px rgba(0,0,0,.6);transform-origin:100% 100%;transition:opacity .3s,transform .3s;cursor:pointer;position:relative}
+.say.off{opacity:0;transform:scale(.6) translateY(10px);pointer-events:none}
+.say button{position:absolute;top:-8px;left:-8px;width:22px;height:22px;border-radius:50%;border:0;background:var(--pine);color:var(--paper);font-size:12px;line-height:1;cursor:pointer}
+.buddy{position:relative;width:96px;height:104px;border:0;padding:0;background:none;cursor:pointer;filter:drop-shadow(0 14px 18px rgba(0,0,0,.45))}
+.buddy svg{width:100%;height:100%;overflow:visible}
+.buddy .ping{position:absolute;right:6px;top:10px;width:16px;height:16px;border-radius:50%;background:var(--gold);border:2px solid var(--pine);animation:ping 1.6s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(214,190,138,.7)}100%{box-shadow:0 0 0 14px rgba(214,190,138,0)}}
+.b-body{transform-origin:60px 112px;animation:hop 2.6s cubic-bezier(.5,0,.5,1) infinite}
+@keyframes hop{0%,55%,100%{transform:translateY(0) scale(1,1)}62%{transform:translateY(0) scale(1.08,.9)}72%{transform:translateY(-16px) scale(.94,1.07)}82%{transform:translateY(0) scale(1.06,.93)}90%{transform:scale(1,1)}}
+.b-arm{transform-origin:92px 78px;animation:wave 1.3s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(-42deg)}}
+.b-eye{transform-box:fill-box;transform-origin:center;animation:blink 4.2s infinite}
+@keyframes blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
+.b-flake{animation:fall 3.4s linear infinite;opacity:0}
+.b-flake:nth-of-type(2){animation-delay:-1.1s}.b-flake:nth-of-type(3){animation-delay:-2.3s}
+@keyframes fall{0%{transform:translateY(-6px);opacity:0}15%{opacity:1}100%{transform:translateY(40px);opacity:0}}
+.chat{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(max(14px,env(safe-area-inset-bottom,0px)) + 116px);z-index:71;width:min(380px,calc(100vw - 28px));height:min(560px,calc(100vh - 160px));height:min(560px,calc(100svh - 160px));display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:linear-gradient(160deg,rgba(36,69,58,.92),rgba(18,38,31,.96));border:1px solid var(--glass-line);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 40px 80px -30px rgba(0,0,0,.7);transform-origin:100% 100%;transition:opacity .3s,transform .35s cubic-bezier(.2,.9,.3,1.2)}
+.chat.off{opacity:0;transform:scale(.7) translateY(30px);pointer-events:none}
+.ch-h{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 16px;border-bottom:1px solid rgba(220,233,226,.14)}
+.ch-h .av{width:42px;height:42px;border-radius:50%;background:var(--paper);display:grid;place-items:center;flex-shrink:0}
+.ch-h .av svg{width:34px;height:34px}
+.ch-h b{display:block;font:400 20px/1.1 var(--serif)}
+.ch-h span{font:400 12px/1.2 var(--sans);color:var(--dmute)}
+.ch-h span i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#7FD6A4;margin-right:6px}
+.ch-h button{margin-left:auto;width:34px;height:34px;border-radius:10px;border:0;background:rgba(242,243,238,.1);color:var(--paper);font-size:16px;cursor:pointer;flex-shrink:0}
+.ch-m{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.msg{max-width:86%;padding:11px 14px;font:400 14.5px/1.5 var(--sans);border-radius:16px;overflow-wrap:anywhere;animation:pop .35s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}}
+.msg.b{align-self:flex-start;background:rgba(242,243,238,.1);border:1px solid rgba(220,233,226,.16);border-bottom-left-radius:4px;color:var(--paper)}
+.msg.u{align-self:flex-end;background:var(--paper);color:var(--ink);border-bottom-right-radius:4px}
+.typing{display:flex;gap:4px;padding:14px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--sage);animation:bob 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bob{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-5px);opacity:1}}
+.ch-q{display:flex;gap:8px;overflow-x:auto;padding:0 14px 12px;scrollbar-width:none}
+.ch-q::-webkit-scrollbar{display:none}
+.ch-q button{flex-shrink:0;padding:9px 12px;border-radius:99px;border:1px solid var(--glass-line);background:rgba(242,243,238,.06);color:var(--mint);font:500 13px/1 var(--sans);cursor:pointer;white-space:nowrap}
+.ch-q button:hover{background:rgba(242,243,238,.14)}
+.ch-f{display:flex;gap:8px;padding:12px 14px 14px;border-top:1px solid rgba(220,233,226,.14)}
+.ch-f input{flex:1;min-width:0;border-radius:12px;border:1px solid var(--glass-line);background:rgba(242,243,238,.08);color:var(--paper);padding:12px 14px;font:400 15px var(--sans)}
+.ch-f input::placeholder{color:var(--dmute)}
+.ch-f button{border:0;border-radius:12px;padding:0 16px;background:var(--paper);color:var(--pine);font:600 14px var(--sans);cursor:pointer}
+@media (max-width:520px){.say{display:none}.buddy{width:78px;height:86px}.chat{bottom:calc(max(14px,env(safe-area-inset-bottom,0px)) + 96px)}}
+
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav class="nav glass" aria-label="Main">
+  <img src="../assets/logo-white.png" alt="SOULSKI Himalayan Ski Festival" width="760" height="377">
+  <ul><li><a href="#mark">Festival</a></li><li><a href="#week">The Week</a></li><li><a href="#book">Packages</a></li><li><a href="#reserve">Reserve</a></li></ul>
+  <a class="btn" href="#book">Book Now</a>
+</nav>
+
+<main>
+  <!-- 1. Hero: entrance from 01 Above the Clouds -->
+  <section class="hero" aria-label="SOULSKI Himalayan Ski Festival">
+    <div class="bg ph"><img src="../photos/b01-hero.jpg" alt="Snowy Himalayan peak rising above a sea of clouds at dawn"></div>
+    <div class="veil"></div>
+    <div class="copy">
+      <span class="eyebrow">Gulmarg, Kashmir · 1–7 February 2027</span>
+      <h1>Find your line <em>above the clouds</em></h1>
+      <p>Seven days of Himalayan powder, music and mountain calm, hosted by Social Ski Club.</p>
+      <div class="row"><a class="btn" href="#book">Book Your Spot</a><a class="btn gl" href="#week">See the Week</a></div>
+    </div>
+    <div class="mark" aria-hidden="true"><b>SOULSKI</b><i></i><small>HIMALAYAN SKI FESTIVAL</small></div>
+    <div class="scroll" aria-hidden="true">Scroll<i></i></div>
+  </section>
+
+  <!-- 2. The 3D mark -->
+  <section class="markx" id="mark">
+    <div class="in">
+      <div class="txt">
+        <span class="eyebrow">The SOULSKI mark</span>
+        <h2 style="margin-top:18px">A winter,<br><em>cut like crystal.</em></h2>
+        <p class="big ink">Six arms, one centre. Our snowflake stands for the six things we plan for you, so the only thing left to choose is your line down the mountain.</p>
+        <div class="chips">
+          <div class="chip glass"><b><span data-count="2650">2,650</span> m</b><span>Village altitude</span></div>
+          <div class="chip glass"><b><span data-count="3980">3,980</span> m</b><span>Top of the gondola</span></div>
+          <div class="chip glass"><b>7</b><span>Days of festival</span></div>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="halo"></div><div class="ring"></div>
+        <canvas class="flake" aria-label="The SOULSKI snowflake in 3D"></canvas>
+        <div class="w w3 glass"><i></i><span>Gondola Phase 2 · Open</span></div>
+        <div class="w w1 glass"><small>Festival opens in</small><b><span data-cd="d">70</span> days</b><span>1 February 2027</span></div>
+        <div class="w w2 glass"><small>Gulmarg now · sample</small><b>−9°C</b><span>Fresh snow 22 cm</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Bento -->
+  <section class="bento">
+    <div class="in">
+      <div class="head"><div><span class="eyebrow">The experience</span><h2 style="margin-top:16px">Your week, <em>four ways</em></h2></div><p>Pick what matters to you. Everything else is planned, booked and waiting when you land in Srinagar.</p></div>
+      <div class="grid">
+        <div class="tile big"><img src="../photos/s-powder.jpg" alt="Skier carving through deep powder" loading="lazy"><div class="lab glass"><div><b>Mountain</b><span>Guided groups for every level</span></div><span aria-hidden="true">→</span></div></div>
+        <div class="tile"><img src="../photos/s-apres.jpg" alt="Après party on snow at dusk" loading="lazy"><div class="lab glass"><div><b>Après</b><span>Live sets nightly</span></div></div></div>
+        <div class="tile st"><span class="eyebrow">Top station</span><b><span data-count="3980" data-from="2650">3,980</span></b><span class="eyebrow">metres · Apharwat</span></div>
+        <div class="tile"><img src="../photos/s-interior.jpg" alt="Warm Kashmiri room with fireplace and kahwa" loading="lazy"><div class="lab glass"><div><b>Stay</b><span>Walnut-wood warmth</span></div></div></div>
+        <div class="tile"><img src="../photos/s-yoga.jpg" alt="Yoga in the snow at sunrise" loading="lazy"><div class="lab glass"><div><b>Wellness</b><span>Sunrise yoga</span></div></div></div>
+        <div class="tile wide"><img src="../photos/s-gondola.jpg" alt="Gondola cabin over snowy pine forest" loading="lazy"><div class="lab glass"><div><b>The Gondola</b><span>Two stages to 3,980 m on Apharwat</span></div><span aria-hidden="true">→</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Roadmap -->
+  <section class="road light" id="week">
+    <div class="in">
+      <div class="head"><span class="eyebrow">The programme</span><h2 style="margin-top:16px">Seven days, <em>one line</em></h2><p>Scroll the line to travel the week, from the airport to the last fire.</p></div>
+
+      <article class="d1">
+        <div class="ph"><img src="../photos/s-4x4.jpg" alt="Black 4x4 driving a winding snowy mountain road among pines" loading="lazy"></div>
+        <div class="c">
+          <span class="tag">Day 01 · Logistics</span>
+          <h3>Airport to slope, <em>sorted</em></h3>
+          <p>Private 4x4s with snow chains and drivers who know the road. About two hours door to door, then gear fitting and a welcome dinner by the fire.</p>
+          <div class="route" aria-label="Route: Srinagar, Tangmarg, Gulmarg">
+            <i class="car" aria-hidden="true"></i>
+            <div><b>Srinagar</b><span>SXR · 0:00</span></div>
+            <div><b>Tangmarg</b><span>Chains on · 1:15</span></div>
+            <div><b>Gulmarg</b><span>Check-in · 2:00</span></div>
+          </div>
+        </div>
+      </article>
+
+      <div class="tl">
+        <div class="line" aria-hidden="true"><i></i></div>
+        <div class="day"><div class="pic ph"><img src="../photos/s-powder.jpg" alt="Skier in fresh powder" loading="lazy"><span class="n">DAY 02</span></div><i class="node" aria-hidden="true"></i><div class="t"><small>Day 02</small><h3>First tracks</h3><p>Groups by level with certified instructors on the gentle slopes of Kongdori.</p><ul><li>Ski school</li><li>Gear included</li></ul></div></div>
+        <div class="day r"><div class="pic ph"><img src="../photos/s-gondola.jpg" alt="Gondola above snowy forest" loading="lazy"><span class="n">DAY 03</span></div><i class="node" aria-hidden="true"></i><div class="t"><small>Day 03</small><h3>Gondola Phase 2</h3><p>Long runs from 3,980 m on Apharwat, one of the highest lift-served points in Asia.</p><ul><li>3,980 m</li><li>Intermediate+</li></ul></div></div>
+        <div class="day"><div class="pic ph"><img src="../photos/b06-hero.jpg" alt="Ski tourers climbing a snowy ridge" loading="lazy"><span class="n">DAY 04</span></div><i class="node" aria-hidden="true"></i><div class="t"><small>Day 04</small><h3>Backcountry</h3><p>Guided bowls for confident riders, with avalanche kit. Lessons continue for everyone else.</p><ul><li>Guided</li><li>Advanced</li></ul></div></div>
+        <div class="day r"><div class="pic ph"><img src="../photos/s-apres.jpg" alt="Crowd at an après party at dusk" loading="lazy"><span class="n">DAY 05</span></div><i class="node" aria-hidden="true"></i><div class="t"><small>Day 05</small><h3>Festival night</h3><p>A friendly slalom in the morning, a long wazwan lunch, then the main stage.</p><ul><li>Fun race</li><li>Main stage</li></ul></div></div>
+        <div class="day"><div class="pic ph"><img src="../photos/s-yoga.jpg" alt="Group yoga at sunrise in the snow" loading="lazy"><span class="n">DAY 06</span></div><i class="node" aria-hidden="true"></i><div class="t"><small>Day 06</small><h3>Slow day</h3><p>Sunrise yoga, a sound bath and saffron kahwa by the window.</p><ul><li>Wellness</li><li>Free afternoon</li></ul></div></div>
+        <div class="day r"><div class="pic ph"><img src="../photos/s-bonfire.jpg" alt="Friends around a bonfire under the stars" loading="lazy"><span class="n">DAY 07</span></div><i class="node" aria-hidden="true"></i><div class="t"><small>Day 07</small><h3>Farewell fire</h3><p>Last runs together, a closing dinner and a fire under the Milky Way.</p><ul><li>Closing night</li><li>Departures</li></ul></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Booking -->
+  <section class="book light" id="book">
+    <div class="in">
+      <div class="panel glass">
+        <div><span class="eyebrow">Packages</span><h2 style="margin-top:16px">Reserve <em>your week</em></h2><p class="lead">Pick a package and group size. We confirm availability within 24 hours. Prices shown are samples.</p></div>
+        <div class="form">
+          <div class="f"><span class="lb">Dates</span><div class="v">1–7 Feb 2027</div></div>
+          <div class="f"><span class="lb" id="gl">Guests</span><div class="v step"><button type="button" id="gdec" aria-label="Fewer guests">−</button><output id="gn" aria-labelledby="gl">2</output><button type="button" id="ginc" aria-label="More guests">+</button></div></div>
+          <div class="seg" role="group" aria-label="Package">
+            <button type="button" aria-pressed="false" data-k="apres">Après only</button>
+            <button type="button" aria-pressed="true" data-k="ski">Ski pass</button>
+            <button type="button" aria-pressed="false" data-k="stay">Ski pass + stay</button>
+          </div>
+          <ul class="inc" id="inc" aria-live="polite"></ul>
+          <div class="tot"><span>Estimated total · sample<b id="tv">₹ 1,70,000</b></span><a class="btn dk" href="#reserve">Reserve →</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Reserve -->
+  <section class="reserve" id="reserve">
+    <div class="in">
+      <div><span class="eyebrow">Last call · Reserve</span><h2>Places for <em>SOULSKI 2027</em> are limited</h2><p class="l">SOULSKI is kept small on purpose, so every guest gets a guide who knows their name.</p></div>
+      <form class="card" id="rform" novalidate>
+        <span class="eyebrow">Opening day in</span>
+        <div class="cd" aria-label="Countdown to the festival"><div><b data-cd="d">70</b><span>Days</span></div><div><b data-cd="h">00</b><span>Hours</span></div><div><b data-cd="m">00</b><span>Minutes</span></div><div><b data-cd="s">00</b><span>Seconds</span></div></div>
+        <div class="em"><label for="remail" class="sr" hidden>Email</label><input id="remail" type="email" placeholder="Your email" autocomplete="email"><button type="submit" aria-label="Submit">→</button></div>
+        <button class="btn" type="submit">Reserve Your Place</button>
+        <p class="ok" id="rok" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- 7. Design notes: which moodboards this page follows -->
+  <section class="notes" id="notes">
+    <div class="in">
+      <div class="head"><div><span class="eyebrow">Built from your moodboards</span><h2 style="margin-top:16px">Glacier Glass, <em>in Deodar Green</em></h2></div><p>This page keeps the layout and effects of direction 04 and swaps its icy blues for the deep green from direction 10.</p></div>
+      <div class="ng">
+        <div class="glass"><small>Style · 04 Glacier Glass</small><h4>Glass, bento and a 3D mark</h4><p>Frosted panels, the bento grid, the timeline structure and the booking panel.</p></div>
+        <div class="glass"><small>Colour · 10 Alpine Journal</small><h4>Deodar Green</h4><p>Pine, moss, sage and ivory, with a little champagne gold.</p><div class="sw"><i style="background:#12261F"></i><i style="background:#24453A"></i><i style="background:#B9D3C6"></i><i style="background:#F2F3EE"></i></div></div>
+        <div class="glass"><small>Type · 10 Alpine Journal</small><h4>Newsreader + Public Sans</h4><p>An elegant serif for headlines and a clean sans for everything you read quickly.</p><div class="spec">Aa <i>Aa</i><span>Aa</span></div></div>
+        <div class="glass"><small>Moments · 01 and 06</small><h4>Borrowed signatures</h4><p>The hero entrance from 01 Above the Clouds, and the Day 01 route from 06 Expedition Topo.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="in">
+    <div><img src="../assets/logo-white.png" alt="SOULSKI" loading="lazy" width="760" height="377"><p style="margin:14px 0 0;max-width:34ch">Himalayan Ski Festival by Social Ski Club. Gulmarg, Kashmir. Photos are AI concept images; dates and prices are samples.</p></div>
+    <div><h5>Festival</h5><ul><li>The Week</li><li>Packages</li><li>Stay</li></ul></div>
+    <div><h5>Help</h5><ul><li>FAQ</li><li>Contact</li><li>Terms</li></ul></div>
+    <div><h5>Follow</h5><ul><li>Instagram</li><li>YouTube</li><li>WhatsApp</li></ul></div>
+  </div>
+</footer>
+
+<a class="badge glass" href="#notes"><i><b style="background:#24453A"></b><b style="background:#B9D3C6"></b><b style="background:#F2F3EE"></b></i>Glacier Glass × Deodar Green</a>
+
+<!-- Barfi, the FAQ snow buddy -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="snowG" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#EEF4F0"/><stop offset="1" stop-color="#C9DCD2"/></radialGradient>
+    <symbol id="barfi" viewBox="0 0 120 124">
+      <ellipse cx="60" cy="116" rx="30" ry="5" fill="rgba(0,0,0,.25)"/>
+      <g class="b-body">
+        <path class="b-arm" d="M92 78 L112 58 M104 66 L110 70 M106 64 L104 56" stroke="#7A5A3E" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <path d="M28 80 L10 92 M16 88 L10 84" stroke="#7A5A3E" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <ellipse cx="60" cy="76" rx="38" ry="37" fill="url(#snowG)"/>
+        <path d="M24 58 Q60 6 96 58 Q60 46 24 58Z" fill="#24453A"/>
+        <path d="M26 57 Q60 45 94 57" stroke="#D6BE8A" stroke-width="3" fill="none" stroke-dasharray="2 4"/>
+        <circle cx="60" cy="20" r="7" fill="#D6BE8A"/>
+        <ellipse class="b-eye" cx="47" cy="74" rx="4.5" ry="6" fill="#12261F"/>
+        <ellipse class="b-eye" cx="73" cy="74" rx="4.5" ry="6" fill="#12261F"/>
+        <circle cx="48.5" cy="72" r="1.6" fill="#fff"/><circle cx="74.5" cy="72" r="1.6" fill="#fff"/>
+        <circle cx="38" cy="86" r="6" fill="#F2A7A0" opacity=".55"/><circle cx="82" cy="86" r="6" fill="#F2A7A0" opacity=".55"/>
+        <path d="M52 86 Q60 94 68 86" stroke="#12261F" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M58 80 l6 3 -6 2 z" fill="#E59A4A"/>
+        <path d="M26 96 Q60 112 94 96 L92 104 Q60 118 28 104Z" fill="#B9D3C6"/>
+        <path d="M78 104 l6 14 8 -4 -6 -12z" fill="#B9D3C6"/>
+      </g>
+      <g fill="#fff"><circle class="b-flake" cx="14" cy="18" r="2.4"/><circle class="b-flake" cx="104" cy="26" r="2"/><circle class="b-flake" cx="30" cy="4" r="1.6"/></g>
+    </symbol>
+  </defs>
+</svg>
+<div class="bot">
+  <div class="say off" id="say" role="status"><button type="button" id="sayx" aria-label="Hide message">×</button><span id="sayt">Salaam! I'm Barfi ❄ Ask me anything about SOULSKI.</span></div>
+  <button class="buddy" id="buddy" type="button" aria-label="Open FAQ chat with Barfi" aria-expanded="false" aria-controls="chat"><svg><use href="#barfi"/></svg><i class="ping" id="ping"></i></button>
+</div>
+<section class="chat off" id="chat" aria-label="FAQ chat" role="dialog">
+  <header class="ch-h"><span class="av"><svg><use href="#barfi"/></svg></span><div><b>Barfi</b><span><i></i>SOULSKI snow buddy · replies instantly</span></div><button type="button" id="chx" aria-label="Close chat">✕</button></header>
+  <div class="ch-m" id="chm" aria-live="polite"></div>
+  <div class="ch-q" id="chq"></div>
+  <form class="ch-f" id="chf"><input id="chi" type="text" placeholder="Ask about gear, travel, packages…" autocomplete="off" aria-label="Your question"><button type="submit">Send</button></form>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(()=>{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>Math.round(n).toLocaleString('en-IN');
+
+/* ---------- countdown ---------- */
+const T=new Date('2027-02-01T09:00:00+05:30').getTime(),pad=n=>String(n).padStart(2,'0');
+const tick=()=>{const t=Math.max(0,T-Date.now())/1000,v={d:Math.floor(t/86400),h:Math.floor(t%86400/3600),m:Math.floor(t%3600/60),s:Math.floor(t%60)};
+  $$('[data-cd]').forEach(e=>{const k=e.dataset.cd;e.textContent=k==='d'?v.d:pad(v[k])})};
+tick();setInterval(tick,1000);
+
+/* ---------- booking ---------- */
+const P={apres:{p:38000,inc:['7 après nights','Festival wristband','Fire circle evenings']},
+         ski:{p:85000,inc:['6-day ski pass','Gondola Phase 1 + 2','Guided groups','Gear rental','All après nights']},
+         stay:{p:145000,inc:['Everything in Ski pass','7 nights chalet stay','Daily breakfast + dinner','Airport 4x4 transfers']}};
+let g=2,k='ski';
+const upd=()=>{$('#gn').textContent=g;$('#tv').textContent='₹ '+fmt(P[k].p*g);$('#inc').innerHTML=P[k].inc.map(x=>`<li>${x}</li>`).join('')};
+$('#gdec').onclick=()=>{g=Math.max(1,g-1);upd()};$('#ginc').onclick=()=>{g=Math.min(12,g+1);upd()};
+$$('.seg button').forEach(b=>b.onclick=()=>{$$('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));k=b.dataset.k;upd();
+  if(window.gsap&&!RM)gsap.fromTo('#inc li',{y:8,opacity:0},{y:0,opacity:1,stagger:.04,duration:.35})});
+upd();
+
+/* ---------- reserve form ---------- */
+$('#rform').addEventListener('submit',e=>{e.preventDefault();const v=$('#remail').value.trim();
+  $('#rok').textContent=/^\S+@\S+\.\S+$/.test(v)?'Thank you. Your place is held, we will email you within 24 hours (demo).':'Please enter an email address so we can hold your place.'});
+
+/* ---------- Barfi chatbot ---------- */
+const FAQ=[
+ {q:"I've never skied. Can I come?",k:['never','beginner','first','learn','new'],a:"Absolutely! Most guests in our Beginner squad are first-timers. You get daily lessons in small groups on the gentle Kongdori slopes, and by day three you'll be linking turns. ⛷️"},
+ {q:'How do I get to Gulmarg?',k:['get','reach','travel','airport','srinagar','flight','transfer'],a:"Fly into Srinagar (SXR). Our private 4x4s with snow chains pick you up and drive you to Gulmarg in about two hours, via Tangmarg."},
+ {q:"What's in each package?",k:['package','include','pass','price','cost','après','apres','stay'],a:"Three options: Après only (all 7 festival nights), Ski pass (6-day pass, gondola, guides, gear and après) and Ski pass + stay (everything plus 7 nights in a chalet, meals and transfers). Scroll to Packages to see a sample total."},
+ {q:'Do I need my own gear?',k:['gear','ski','boots','helmet','rent','equipment'],a:"No need. Skis or a snowboard, boots, poles and a helmet are fitted for you on day one. Just bring warm layers, gloves and sunglasses."},
+ {q:'How cold is it?',k:['cold','weather','temperature','snow','pack','wear'],a:"February in Gulmarg is properly cold, often well below freezing. Pack thermal base layers, a fleece, a waterproof jacket and a warm hat. Kahwa on tap helps too ☕"},
+ {q:'Can I come alone?',k:['alone','solo','single','friends','group'],a:"Of course. Solo travellers are matched into a squad on day one, so you'll have a crew by lunch. Groups can also book together and stay together."},
+ {q:'When is the festival?',k:['when','date','dates','february','week'],a:"SOULSKI runs from 1 to 7 February 2027 (sample dates). The countdown on this page shows exactly how long is left."},
+ {q:'Is the altitude a problem?',k:['altitude','height','breath','sick','high'],a:"The village is at 2,650 m and the gondola tops out at 3,980 m. Take the first evening slowly, drink plenty of water and you'll be fine. Our guides keep an eye on everyone."}];
+const chat=$('#chat'),buddy=$('#buddy'),chm=$('#chm');let opened=false;
+const add=(t,who)=>{const d=document.createElement('div');d.className='msg '+who;d.textContent=t;chm.appendChild(d);chm.scrollTop=chm.scrollHeight};
+const reply=t=>{const ty=document.createElement('div');ty.className='msg b typing';ty.innerHTML='<i></i><i></i><i></i>';chm.appendChild(ty);chm.scrollTop=chm.scrollHeight;
+  setTimeout(()=>{ty.remove();add(t,'b')},RM?0:750)};
+const answer=q=>{const s=q.toLowerCase();let best=null,sc=0;FAQ.forEach(f=>{const n=f.k.filter(w=>s.includes(w)).length;if(n>sc){sc=n;best=f}});
+  reply(best?best.a:"Good question! I'll pass that to the SOULSKI team on WhatsApp and they'll get back to you. Meanwhile, try one of the questions below ❄")};
+$('#chq').innerHTML=FAQ.map((f,i)=>`<button type="button" data-i="${i}">${f.q}</button>`).join('');
+$('#chq').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f=FAQ[+b.dataset.i];add(f.q,'u');reply(f.a)});
+$('#chf').addEventListener('submit',e=>{e.preventDefault();const v=$('#chi').value.trim();if(!v)return;add(v,'u');$('#chi').value='';answer(v)});
+const toggle=o=>{chat.classList.toggle('off',!o);buddy.setAttribute('aria-expanded',o);$('#say').classList.add('off');$('#ping').hidden=true;
+  if(o&&!opened){opened=true;add("Salaam! I'm Barfi, your snow buddy from Gulmarg ❄ What would you like to know?",'b')}if(o)setTimeout(()=>$('#chi').focus({preventScroll:true}),300)};
+buddy.onclick=()=>toggle(chat.classList.contains('off'));$('#chx').onclick=()=>toggle(false);
+$('#say').addEventListener('click',e=>{if(e.target.id==='sayx'){$('#say').classList.add('off');sayOn=false;return}toggle(true)});
+addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
+const lines=["Salaam! I'm Barfi ❄ Ask me anything about SOULSKI.","Never skied before? Tap me, I'll explain 🎿","Fresh snow in Gulmarg today! (well, I hope) ❄","Psst… want to know what's in each package?"];
+let li=0,sayOn=true;const cycle=()=>{if(!sayOn||!chat.classList.contains('off'))return;const s=$('#say');s.classList.add('off');setTimeout(()=>{$('#sayt').textContent=lines[li++%lines.length];s.classList.remove('off');setTimeout(()=>s.classList.add('off'),4200)},350)};
+setTimeout(cycle,1800);setInterval(cycle,7000);
+
+/* ---------- 3D snowflake (three.js) ---------- */
+let spin={v:0};
+const cv=$('canvas.flake');
+if(window.THREE&&cv){
+  const Tt=THREE,r=new Tt.WebGLRenderer({canvas:cv,antialias:true,alpha:true});r.setPixelRatio(Math.min(2,devicePixelRatio||1));
+  const sc=new Tt.Scene(),cam=new Tt.PerspectiveCamera(35,1,.1,50);cam.position.set(0,0,7.4);
+  sc.add(new Tt.HemisphereLight(0xF2F3EE,0x24453A,1.1));
+  const dl=new Tt.DirectionalLight(0xF6E2B4,1.4);dl.position.set(3,4,5);sc.add(dl);
+  const pl=new Tt.PointLight(0xB9D3C6,1.8,20);pl.position.set(-3,-2,4);sc.add(pl);
+  const mat=new Tt.MeshStandardMaterial({color:0xF4F6F1,metalness:.4,roughness:.16,emissive:0x1F3D33,emissiveIntensity:.12});
+  const flake=new Tt.Group();
+  const rod=(p,a,b,rad)=>{const v=new Tt.Vector3().subVectors(b,a),L=v.length(),m=new Tt.Mesh(new Tt.CylinderGeometry(rad,rad,L,24),mat);m.position.copy(a).add(b).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new Tt.Vector3(0,1,0),v.normalize());p.add(m);const s=new Tt.Mesh(new Tt.SphereGeometry(rad,24,16),mat);s.position.copy(b);p.add(s)};
+  for(let i=0;i<6;i++){const g=new Tt.Group(),o=new Tt.Vector3(),tip=new Tt.Vector3(0,2,0),v=new Tt.Vector3(0,1.55,0);
+    rod(g,o,tip,.09);rod(g,v,new Tt.Vector3(-.37,1.85,0),.09);rod(g,v,new Tt.Vector3(.37,1.85,0),.09);g.rotation.z=i*Math.PI/3;flake.add(g)}
+  flake.add(new Tt.Mesh(new Tt.SphereGeometry(.17,24,16),mat));sc.add(flake);
+  let mx=0,my=0,vis=true,t0=performance.now();
+  addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+  const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};size();
+  new ResizeObserver(size).observe(cv);new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);
+  const loop=t=>{requestAnimationFrame(loop);if(!vis)return;const s=(t-t0)/1000;
+    flake.rotation.y+=((RM?0:s*.35)+mx*.9+spin.v-flake.rotation.y)*.06;flake.rotation.x+=(my*.6-flake.rotation.x)*.06;flake.rotation.z=RM?0:Math.sin(s*.4)*.15;r.render(sc,cam)};
+  requestAnimationFrame(loop);
+}
+
+/* ---------- scroll motion (GSAP) ---------- */
+const counters=()=>$$('[data-count]').forEach(el=>{const end=+el.dataset.count;if(RM||!window.gsap){el.textContent=fmt(end);return}
+  const o={v:+(el.dataset.from||0)};el.textContent=fmt(o.v);gsap.to(o,{v:end,duration:1.8,ease:'power2.out',onUpdate:()=>el.textContent=fmt(o.v),scrollTrigger:{trigger:el,start:'top 90%',once:true}})});
+if(!window.gsap||!window.ScrollTrigger||RM){$$('.day').forEach(d=>d.classList.add('on'));$('.tl .line i').style.height='100%';counters();return}
+gsap.registerPlugin(ScrollTrigger);gsap.ticker.lagSmoothing(0);
+
+/* 1. hero entrance — from 01 Above the Clouds */
+const tl=gsap.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:'+=130%',scrub:1,pin:true}});
+tl.to('.hero .copy',{y:-80,opacity:0,filter:'blur(10px)',ease:'none',duration:.4})
+  .to('.hero .scroll',{opacity:0,duration:.1},0)
+  .to('.hero .bg img',{scale:1.25,ease:'none',duration:1},0)
+  .to('.hero .veil',{opacity:1,ease:'none',duration:.35},.35)
+  .fromTo('.hero .mark',{opacity:0,scale:2.2},{opacity:1,scale:1,ease:'power2.out',duration:.55},.4);
+gsap.from('.hero .copy > *',{y:30,opacity:0,stagger:.1,duration:1,ease:'power3.out'});
+
+/* 2. mark */
+const p=$('.ink');const words=p.textContent.split(/(\s+)/).map(w=>/^\s+$/.test(w)?w:`<span class="w">${w}</span>`).join('');p.innerHTML=words;
+gsap.fromTo('.ink .w',{opacity:.18},{opacity:1,stagger:.06,ease:'none',scrollTrigger:{trigger:'.ink',start:'top 80%',end:'bottom 50%',scrub:true}});
+gsap.from('.markx .chip',{y:30,opacity:0,stagger:.1,duration:.8,scrollTrigger:{trigger:'.markx .chips',start:'top 90%',once:true}});
+gsap.from('.stage .w',{y:30,opacity:0,stagger:.12,duration:.9,scrollTrigger:{trigger:'.stage',start:'top 75%',once:true}});
+gsap.to(spin,{v:Math.PI*2,ease:'none',scrollTrigger:{trigger:'.markx',start:'top bottom',end:'bottom top',scrub:true}});
+
+/* 3. bento */
+gsap.from('.tile',{y:50,opacity:0,scale:.97,stagger:.07,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.grid',start:'top 85%',once:true}});
+
+/* 4. roadmap */
+gsap.from('.d1 .ph',{clipPath:'inset(0 100% 0 0)',duration:1.3,ease:'power3.inOut',scrollTrigger:{trigger:'.d1',start:'top 75%',once:true}});
+gsap.from('.d1 .c > *',{x:30,opacity:0,stagger:.08,duration:.8,scrollTrigger:{trigger:'.d1',start:'top 70%',once:true}});
+const route=$('.route');
+gsap.fromTo('.route .car',{left:0},{left:()=>(route.clientWidth*2/3+3)+'px',ease:'none',scrollTrigger:{trigger:'.d1',start:'top 60%',end:'bottom 40%',scrub:true,invalidateOnRefresh:true}});
+gsap.from('.route div',{y:16,opacity:0,stagger:.2,duration:.6,scrollTrigger:{trigger:'.route',start:'top 88%',once:true}});
+gsap.to('.tl .line i',{height:'100%',ease:'none',scrollTrigger:{trigger:'.tl',start:'top 60%',end:'bottom 60%',scrub:true}});
+$$('.day').forEach(d=>{
+  ScrollTrigger.create({trigger:d,start:'top 62%',onEnter:()=>d.classList.add('on'),onLeaveBack:()=>d.classList.remove('on')});
+  gsap.from(d.querySelector('.pic'),{clipPath:'inset(12% 12% 12% 12% round 22px)',opacity:.2,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:d,start:'top 85%',once:true}});
+  gsap.from(d.querySelectorAll('.t > *'),{y:22,opacity:0,stagger:.07,duration:.7,scrollTrigger:{trigger:d,start:'top 80%',once:true}});
+});
+
+/* 5–7 */
+gsap.from('.panel',{y:60,opacity:0,duration:1,scrollTrigger:{trigger:'.book',start:'top 85%',once:true}});
+gsap.from('.reserve .card',{y:60,opacity:0,duration:1,scrollTrigger:{trigger:'.reserve',start:'top 75%',once:true}});
+gsap.from('.ng .glass',{y:40,opacity:0,stagger:.08,duration:.8,scrollTrigger:{trigger:'.ng',start:'top 88%',once:true}});
+counters();
+addEventListener('load',()=>ScrollTrigger.refresh());
+if(document.fonts)document.fonts.ready.then(()=>ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>

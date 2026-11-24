@@ -1,0 +1,233 @@
+<style>
+/* ---------- 01 Above the Clouds ---------- */
+.v01 .sheet{--s-bg:#EEF2F6;--s-fg:#1C2027;--s-mute:#5B6470;--s-line:#D6DEE6;--s-card:#F8FAFC;--s-body:"Inter Tight",sans-serif;--s-title:600 clamp(54px,7.4vw,116px)/.9 "Inter Tight",sans-serif;--s-ls:-.06em;--s-aa:600 clamp(90px,9vw,140px) "Inter Tight",sans-serif;--s-r:20px}
+.s01{background:#F6F8FA;color:#1C2027;font-family:"Inter Tight",sans-serif}
+.s01 .pill{display:inline-flex;align-items:center;gap:.55em;font:500 15px/1 "Inter Tight";padding:15px 24px;border-radius:99px;background:#1C2027;color:#fff;text-decoration:none;transition:transform .3s,background .3s}
+.s01 .pill:hover{transform:translateY(-2px);background:#000}
+.s01 .pill.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.s01 .pill.light{background:#fff;color:#1C2027}
+.s01 .eyeb{font:500 13px/1 "Inter Tight";letter-spacing:.02em;color:#6B7480}
+.n01{position:absolute;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:30px;padding:22px clamp(20px,3vw,44px)}
+.n01 img{height:46px;width:auto}
+.n01 ul{display:flex;gap:28px;list-style:none;margin:0 0 0 auto;padding:0;font:500 14px/1 "Inter Tight"}
+.n01 li span{opacity:.6;margin-left:4px;font-size:10px}
+@media (max-width:860px){.n01 ul{display:none}.n01 .pill{margin-left:auto}}
+.h01{position:relative;height:calc(100vh - 54px);min-height:560px;overflow:hidden;background:#EEF2F6}
+.h01-bg{position:absolute;inset:0}
+.h01-bg img{object-position:50% 62%}
+.h01-veil{position:absolute;inset:0;background:#EEF2F6;opacity:0}
+.h01-copy{position:absolute;inset:16% 0 auto;text-align:center;padding:0 20px;z-index:3}
+.h01-copy h1{margin:16px 0 18px;font:600 clamp(48px,7.4vw,118px)/.92 "Inter Tight";letter-spacing:-.06em;text-wrap:balance}
+.h01-copy p{margin:0 auto 26px;max-width:44ch;font-size:clamp(15px,1.2vw,18px);line-height:1.5;color:#3A424D}
+.h01-copy p b{color:#1C2027;font-weight:600}
+.h01-mark{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;z-index:4;opacity:0;pointer-events:none}
+.h01-mark span{font:800 clamp(80px,19vw,300px)/.9 "Inter Tight";letter-spacing:.04em;padding-left:.04em;color:transparent;background:url(photos/b01-hero.jpg) center 62%/cover;-webkit-background-clip:text;background-clip:text}
+.h01-mark small{font:600 clamp(11px,1.3vw,18px)/1 "Inter Tight";letter-spacing:.55em;padding-left:.55em;color:#1C2027}
+.h01-scroll{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:5;font:500 12px/1 "Inter Tight";letter-spacing:.2em;text-transform:uppercase;color:#1C2027;opacity:.7}
+.p01{border-bottom:1px solid #E1E6EB;background:#F6F8FA}
+.p01 .in{display:flex;align-items:center;gap:40px;padding-block:30px;flex-wrap:wrap;justify-content:space-between}
+.p01 span{font:600 15px/1 "Inter Tight";letter-spacing:-.01em;color:#8A929C}
+.p01 span:first-child{font:500 12px/1 "Inter Tight";letter-spacing:.14em;text-transform:uppercase;color:#5B6470}
+.st01{padding-block:clamp(90px,12vw,180px)}
+.st01 p{margin:0;max-width:22ch;font:500 clamp(34px,4.6vw,72px)/1.05 "Inter Tight";letter-spacing:-.045em}
+.st01 .eyeb{display:block;margin-bottom:28px}
+.band01{perspective:1400px;padding-bottom:clamp(80px,10vw,150px)}
+.band01 .ph{height:clamp(300px,46vw,640px);border-radius:28px;transform-origin:50% 0;box-shadow:0 60px 80px -50px rgba(28,32,39,.5)}
+.week01{padding-block:clamp(60px,8vw,120px);border-top:1px solid #E1E6EB}
+.week01 .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(30px,6vw,100px);align-items:start}
+.week01 .side{position:sticky;top:110px}
+.week01 h2{margin:0 0 30px;font:600 clamp(40px,5vw,76px)/.95 "Inter Tight";letter-spacing:-.055em}
+.week01 h2 span{color:#AEB6C1}
+.week01 ol{list-style:none;margin:0;padding:0;display:grid}
+.week01 li{display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px;padding:30px 0;border-top:1px solid #DDE3E9}
+.week01 li b{font:500 13px/1.8 "Inter Tight";color:#8A929C}
+.week01 li h3{margin:0 0 8px;font:600 clamp(22px,2.2vw,30px)/1.1 "Inter Tight";letter-spacing:-.035em}
+.week01 li p{margin:0;font-size:16px;line-height:1.55;color:#4A525D;max-width:48ch}
+@media (max-width:860px){.week01 .in{grid-template-columns:minmax(0,1fr)}.week01 .side{position:static}}
+.about01{padding-block:clamp(70px,9vw,140px)}
+.about01 .in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end}
+.about01 .a1{grid-column:2/span 3;aspect-ratio:3/4;border-radius:18px;margin-bottom:120px}
+.about01 .a2{grid-column:6/span 7;aspect-ratio:4/3;border-radius:18px}
+.about01 .txt{grid-column:6/span 6;margin-top:10px}
+.about01 .txt p{margin:0 0 26px;font:500 clamp(20px,1.8vw,26px)/1.4 "Inter Tight";letter-spacing:-.02em;color:#1C2027}
+.about01 .txt p span{color:#8A929C}
+@media (max-width:860px){.about01 .a1{grid-column:1/span 5;margin-bottom:0}.about01 .a2{grid-column:6/span 7}.about01 .txt{grid-column:1/-1}}
+.rows01{background:#15181D;color:#F2F4F6;padding-block:clamp(80px,9vw,140px) clamp(60px,7vw,100px);position:relative}
+.rows01 .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:end;margin-bottom:40px}
+.rows01 .head h2{margin:0;font:600 clamp(36px,4.4vw,64px)/1 "Inter Tight";letter-spacing:-.05em}
+.rows01 .head p{margin:0;color:#9BA3AD;font-size:16px;line-height:1.6;max-width:44ch;justify-self:end}
+.rows01 .row{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,1.4fr) 60px;align-items:center;gap:24px;padding:26px 0;border-top:1px solid #2A2F37;cursor:pointer}
+.rows01 .row:last-child{border-bottom:1px solid #2A2F37}
+.rows01 .row b{width:38px;height:38px;border:1px solid #3A414B;border-radius:50%;display:grid;place-items:center;font:500 13px "Inter Tight";color:#9BA3AD}
+.rows01 .row p{margin:0;font-size:15px;line-height:1.55;color:#9BA3AD;max-width:36ch}
+.rows01 .row h3{margin:0;font:600 clamp(56px,8.4vw,136px)/.9 "Inter Tight";letter-spacing:-.06em;color:#F2F4F6;transition:color .4s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.rows01 .row svg{width:44px;height:44px;stroke:#F2F4F6;fill:none;stroke-width:1.5;transition:transform .4s}
+.rows01 .row:hover h3{color:#E3854F;transform:translateX(16px)}
+.rows01 .row:hover svg{transform:rotate(-45deg)}
+.rows01 .peek{position:fixed;left:0;top:0;width:280px;aspect-ratio:4/5;border-radius:14px;overflow:hidden;pointer-events:none;z-index:30;opacity:0;transform:translate(-50%,-50%) scale(.8);transition:opacity .3s,scale .3s}
+.rows01 .peek.on{opacity:1;scale:1.0}
+@media (max-width:860px){.rows01 .head{grid-template-columns:minmax(0,1fr)}.rows01 .head p{justify-self:start}.rows01 .row{grid-template-columns:44px minmax(0,1fr) 40px}.rows01 .row p{display:none}.rows01 .peek{display:none}}
+.loc01{padding-block:clamp(80px,10vw,150px)}
+.loc01 .top{display:flex;justify-content:space-between;gap:30px;align-items:end;flex-wrap:wrap;margin-bottom:50px}
+.loc01 h2{margin:0;font:600 clamp(40px,5vw,76px)/.95 "Inter Tight";letter-spacing:-.055em}
+.loc01 .coord{font:500 14px/1.6 "Inter Tight";color:#6B7480;text-align:right}
+.loc01 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #1C2027}
+.loc01 .stats div{padding:26px 20px 0 0}
+.loc01 .stats b{display:block;font:600 clamp(40px,5vw,80px)/1 "Inter Tight";letter-spacing:-.05em}
+.loc01 .stats b small{font-size:.38em;letter-spacing:-.02em;margin-left:4px;color:#6B7480}
+.loc01 .stats span{display:block;margin-top:10px;font-size:14px;color:#5B6470}
+@media (max-width:760px){.loc01 .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 0}}
+.cards01{padding-block:0 clamp(80px,10vw,150px)}
+.cards01 .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:end;margin-bottom:34px}
+.cards01 h2{margin:0;font:600 clamp(36px,4.4vw,64px)/1 "Inter Tight";letter-spacing:-.05em}
+.cards01 .top p{margin:0;color:#5B6470;font-size:16px;line-height:1.6;max-width:44ch;justify-self:end}
+.cards01 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.cards01 article{position:relative;aspect-ratio:3/4;border-radius:20px;overflow:hidden;color:#fff}
+.cards01 article img{transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.cards01 article:hover img{transform:scale(1.06)}
+.cards01 article::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 35%,transparent 60%,rgba(0,0,0,.55))}
+.cards01 article h3{position:absolute;left:24px;top:22px;right:24px;margin:0;z-index:2;font:600 clamp(24px,2.2vw,32px)/1.05 "Inter Tight";letter-spacing:-.04em}
+.cards01 article .pill{position:absolute;left:24px;bottom:22px;z-index:2;font-size:13px;padding:11px 16px;background:rgba(255,255,255,.16);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+@media (max-width:860px){.cards01 .top{grid-template-columns:minmax(0,1fr)}.cards01 .top p{justify-self:start}.cards01 .grid{grid-template-columns:minmax(0,1fr)}.cards01 article{aspect-ratio:4/3}}
+.cta01{position:relative;min-height:min(86vh,760px);display:grid;place-items:center;text-align:center;color:#fff;overflow:hidden}
+.cta01 .ph{position:absolute;inset:0}
+.cta01 .ph::after{content:"";position:absolute;inset:0;background:rgba(20,24,30,.38)}
+.cta01 .c{position:relative;z-index:2;padding:80px 20px}
+.cta01 h2{margin:0 0 26px;font:600 clamp(42px,6vw,96px)/.95 "Inter Tight";letter-spacing:-.06em;text-wrap:balance}
+.cta01 .cd{display:flex;justify-content:center;gap:10px;margin-bottom:30px;flex-wrap:wrap}
+.cta01 .cd div{min-width:86px;padding:14px 10px;border-radius:14px;background:rgba(255,255,255,.14);backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.cta01 .cd b{display:block;font:600 34px/1 "Inter Tight";letter-spacing:-.04em}
+.cta01 .cd span{font:500 11px/1 "Inter Tight";letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.f01{background:#15181D;color:#C9CED4;padding-block:80px 30px}
+.f01 .grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+.f01 h4{margin:0 0 14px;font:500 12px/1 "Inter Tight";letter-spacing:.14em;text-transform:uppercase;color:#7D858F}
+.f01 ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15px}
+.f01 .nl p{margin:0 0 18px;font:500 22px/1.3 "Inter Tight";letter-spacing:-.02em;color:#F2F4F6}
+.f01 .nl div{display:flex;border-bottom:1px solid #3A414B;padding-bottom:10px;justify-content:space-between;color:#7D858F;font-size:15px}
+.f01 .big{margin-top:80px}
+.f01 .big img{width:100%;height:auto;max-width:none;opacity:.95}
+.f01 .legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:30px;font-size:13px;color:#7D858F}
+@media (max-width:860px){.f01 .grid{grid-template-columns:1fr 1fr}.f01 .nl{grid-column:1/-1}}
+</style>
+
+<article id="b01" class="board-view v01" data-view data-no="01" data-name="Above the Clouds" hidden>
+<header class="sheet"><div class="wrap">
+  <div class="sheet-intro">
+    <div><p class="sheet-no">Direction 01 / 10 · Moodboard</p><h1 class="sheet-title">Above the Clouds</h1></div>
+    <div><p class="sheet-line">The closest match to the reel. Quiet luxury: a dawn sky, one mountain rising out of the clouds, and tight, confident type. The page moves slowly and deliberately. The headline dissolves into the SOULSKI wordmark filled with the mountain, and text fills in from grey to black as you read.</p>
+      <ul class="sheet-tags"><li>Calm luxury</li><li>Light and airy</li><li>Photography leads</li><li>Scroll storytelling</li></ul></div>
+  </div>
+  <div class="collage">
+    <figure class="c1"><img src="photos/b01-hero.jpg" alt="" loading="lazy"><figcaption>Hero · dawn above the clouds</figcaption></figure>
+    <figure class="c2"><img src="photos/s-gondola.jpg" alt="" loading="lazy"><figcaption>The gondola</figcaption></figure>
+    <figure class="c3"><img src="photos/s-portrait.jpg" alt="" loading="lazy" style="object-position:50% 20%"></figure>
+    <figure class="c4"><img src="photos/s-aerial.jpg" alt="" loading="lazy"></figure>
+    <figure class="c5"><img src="photos/s-yoga.jpg" alt="" loading="lazy"><figcaption>Wellness at sunrise</figcaption></figure>
+    <figure class="c6"><img src="photos/s-friends.jpg" alt="" loading="lazy"><figcaption>The people</figcaption></figure>
+    <div class="c-type"><span class="aa">Aa</span><p><b>Inter Tight Semibold</b> for headlines, set tight at −6%.<br><b>Inter Tight Regular</b> for body text. One family, used with restraint.</p></div>
+    <div class="c-pal"><div style="--c:#EEF2F6;--t:#1C2027">Cloud<em>#EEF2F6</em></div><div style="--c:#1C2027">Ink<em>#1C2027</em></div><div style="--c:#E3854F">Dusk Peach<em>#E3854F</em></div><div style="--c:#9DB6D3;--t:#1C2027">Alpine Blue<em>#9DB6D3</em></div><div style="--c:#5B6470">Slate<em>#5B6470</em></div></div>
+  </div>
+  <div class="sheet-notes">
+    <div><h3>Signature moments</h3><ol><li>The hero pins while you scroll: the headline dissolves and the SOULSKI wordmark rises, filled with the mountain.</li><li>A tilted photo band straightens out as it reaches you.</li><li>Huge service words (Ride, Stay, Après, Restore) with a photo that follows your cursor.</li></ol></div>
+    <div><h3>Layout rhythm</h3><p>Big quiet hero, one statement line, then alternating light and dark sections with a lot of white space. A sticky heading leads the 7-day programme.</p></div>
+    <div><h3>Built with</h3><ul class="skills"><li>gsap-scrolltrigger</li><li>locomotive-scroll</li><li>modern-web-design</li></ul></div>
+  </div>
+</div></header>
+<div class="live-bar"><div class="wrap"><span><i class="dot"></i>Live homepage preview · scroll to explore</span><span class="url">soulski.in</span></div></div>
+
+<div class="site s01">
+  <section class="h01" aria-label="Hero">
+    <nav class="n01"><img src="assets/logo-black.png" alt="SOULSKI"><ul><li>Explore</li><li>Stay</li><li>Adventure</li><li>Après</li><li>Contact</li></ul><a class="pill" href="#b01">Book Now</a></nav>
+    <div class="h01-bg"><img src="photos/b01-hero.jpg" alt="Snowy peak rising above clouds at dawn" loading="lazy"></div>
+    <div class="h01-veil"></div>
+    <div class="h01-copy"><span class="eyeb">Gulmarg, Kashmir · 1–7 February 2027</span><h1>Find Your Line<br>Above the Clouds</h1><p><b>Seven days of Himalayan powder,</b> music and mountain calm, hosted by Social Ski Club.</p><a class="pill" href="#b01">Book Your Spot →</a></div>
+    <div class="h01-mark" aria-hidden="true"><span>SOULSKI</span><small>HIMALAYAN SKI FESTIVAL</small></div>
+    <div class="h01-scroll">Scroll</div>
+  </section>
+  <section class="p01" aria-label="Partners"><div class="in"><span>In partnership with</span><span>Tourism Partner</span><span>Gondola Partner</span><span>Hotel Partner</span><span>Media Partner</span><span>Transfer Partner</span></div></section>
+  <section class="st01"><div class="in"><span class="eyeb">About SOULSKI</span><p class="ink01">This isn't just a ski trip. It's seven days above everything else, with people who came for the same reason you did.</p></div></section>
+  <section class="band01"><div class="in"><div class="ph"><img src="photos/s-gondola.jpg" alt="Gondola over snowy pine forest" loading="lazy"></div></div></section>
+  <section class="week01"><div class="in">
+    <div class="side"><span class="eyeb">The programme</span><h2 style="margin-top:18px">Seven Days,<br><span>Above It All</span></h2><a class="pill" href="#b01">See Full Programme →</a></div>
+    <ol>
+      <li><b>Day 01</b><div><h3>Arrive in the clouds</h3><p>4x4 transfer from Srinagar, gear fitting and a welcome dinner by the fire.</p></div></li>
+      <li><b>Day 02</b><div><h3>First tracks</h3><p>Guided groups by level, from first turns to confident cruising.</p></div></li>
+      <li><b>Day 03</b><div><h3>The gondola</h3><p>Ride Phase 2 to 3,980 m for the long runs off Apharwat.</p></div></li>
+      <li><b>Day 04</b><div><h3>Backcountry</h3><p>Guided off-piste bowls for confident riders. Lessons continue for everyone else.</p></div></li>
+      <li><b>Day 05</b><div><h3>Race day</h3><p>A friendly slalom, a long lunch and the big après party.</p></div></li>
+      <li><b>Day 06</b><div><h3>Slow day</h3><p>Sunrise yoga, sound baths and Kashmiri kahwa by the window.</p></div></li>
+      <li><b>Day 07</b><div><h3>Closing night</h3><p>The final ride, the final set, and a goodbye that feels like see you next year.</p></div></li>
+    </ol>
+  </div></section>
+  <section class="about01"><div class="in">
+    <div class="ph a1"><img src="photos/s-portrait.jpg" alt="Smiling skier with goggles" loading="lazy" style="object-position:50% 25%"></div>
+    <div class="ph a2"><img src="photos/s-aerial.jpg" alt="Aerial view of a ski trail through snowy forest" loading="lazy"></div>
+    <div class="txt"><p>Social Ski Club started SOULSKI to give India a winter festival of its own. <span>We bring together riders, music and mountain hospitality, so the only thing you have to plan is which line to take.</span></p><a class="pill ghost" href="#b01">Our Story →</a></div>
+  </div></section>
+  <section class="rows01"><div class="in">
+    <div class="head"><h2>How SOULSKI<br>moves you</h2><p>Everything around the skiing is taken care of, so the week feels effortless from the airport to the last song.</p></div>
+    <div class="row" data-img="photos/s-powder.jpg"><b>1</b><p>Guided groups for every level, gear included, from Kongdori to the Apharwat bowls.</p><h3>Ride</h3><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    <div class="row" data-img="photos/s-chalet.jpg"><b>2</b><p>Wooden chalets and warm rooms a short walk from the gondola.</p><h3>Stay</h3><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    <div class="row" data-img="photos/s-apres.jpg"><b>3</b><p>Live sets every evening, from firelit folk to the closing-night party.</p><h3>Après</h3><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    <div class="row" data-img="photos/s-yoga.jpg"><b>4</b><p>Sunrise yoga, sound baths and slow mornings with kahwa.</p><h3>Restore</h3><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    <div class="peek"><img alt="" src="photos/s-powder.jpg"></div>
+  </div></section>
+  <section class="loc01"><div class="in">
+    <div class="top"><div><span class="eyeb">The location</span><h2 style="margin-top:18px">Gulmarg, Kashmir</h2></div><p class="coord">34.05° N, 74.38° E<br>About 2 hours from Srinagar airport</p></div>
+    <div class="stats"><div><b><span data-count="2650" data-from="1200">2,650</span><small>m</small></b><span>Village altitude</span></div><div><b><span data-count="3980" data-from="2650">3,980</span><small>m</small></b><span>Top of the gondola</span></div><div><b><span data-count="7">7</span></b><span>Days of festival</span></div><div><b><span data-count="4">4</span></b><span>Ways to spend them</span></div></div>
+  </div></section>
+  <section class="cards01"><div class="in">
+    <div class="top"><h2>Support beyond<br>the slopes</h2><p>The parts of the trip people usually have to figure out alone. We plan them for you.</p></div>
+    <div class="grid">
+      <article><img src="photos/s-4x4.jpg" alt="4x4 on a snowy mountain road" loading="lazy"><h3>Airport transfers by 4x4</h3><a class="pill" href="#b01">Learn More →</a></article>
+      <article><img src="photos/s-interior.jpg" alt="Kashmiri room with fireplace and kahwa" loading="lazy"><h3>Stays with Kashmiri warmth</h3><a class="pill" href="#b01">Learn More →</a></article>
+      <article><img src="photos/s-gear.jpg" alt="Ski goggles, gloves and beanie on snow" loading="lazy"><h3>Gear fitted on day one</h3><a class="pill" href="#b01">Learn More →</a></article>
+    </div>
+  </div></section>
+  <section class="cta01">
+    <div class="ph"><img src="photos/s-friends.jpg" alt="Friends hugging on a snowy slope" loading="lazy"></div>
+    <div class="c"><h2>Find Your Line.<br>We'll Get You There.</h2>
+      <div class="cd" aria-label="Countdown to the festival"><div><b data-cd="d">72</b><span>Days</span></div><div><b data-cd="h">00</b><span>Hours</span></div><div><b data-cd="m">00</b><span>Minutes</span></div><div><b data-cd="s">00</b><span>Seconds</span></div></div>
+      <a class="pill light" href="#b01">Book Your Spot →</a></div>
+  </section>
+  <footer class="f01"><div class="in">
+    <div class="grid"><div class="nl"><p>Subscribe for lineup news and early-bird dates.</p><div><span>Email address</span><span>→</span></div></div>
+      <div><h4>Festival</h4><ul><li>Explore</li><li>Stay</li><li>Adventure</li><li>Book Now</li></ul></div>
+      <div><h4>Help</h4><ul><li>FAQ</li><li>Contact</li><li>Terms</li></ul></div>
+      <div><h4>Follow</h4><ul><li>Instagram</li><li>YouTube</li><li>WhatsApp</li></ul></div></div>
+    <div class="big"><img src="assets/logo-white.png" alt="SOULSKI Himalayan Ski Festival" loading="lazy" style="width:min(100%,900px)"></div>
+    <div class="legal"><span>© 2027 SOULSKI by Social Ski Club</span><span>Gulmarg · Kashmir · India</span></div>
+  </div></footer>
+</div>
+</article>
+<script>
+BOARDS.b01={
+  init(root,q){
+    const hero=q('.h01')[0];
+    const tl=gsap.timeline({scrollTrigger:{trigger:hero,start:'top 54px',end:'+=130%',scrub:1,pin:true}});
+    tl.to(q('.h01-copy'),{y:-80,opacity:0,filter:'blur(10px)',ease:'none',duration:.4})
+      .to(q('.h01-scroll'),{opacity:0,duration:.1},0)
+      .to(q('.h01-bg img'),{scale:1.25,ease:'none',duration:1},0)
+      .to(q('.h01-veil'),{opacity:1,ease:'none',duration:.35},.35)
+      .fromTo(q('.h01-mark'),{opacity:0,scale:2.2},{opacity:1,scale:1,ease:'power2.out',duration:.55},.4);
+    const w=SK.split(q('.ink01')[0]);
+    gsap.fromTo(w,{opacity:.14},{opacity:1,stagger:.08,ease:'none',scrollTrigger:{trigger:'.ink01',start:'top 80%',end:'bottom 45%',scrub:true}});
+    gsap.fromTo(q('.band01 .ph'),{rotateX:24,scale:.86},{rotateX:0,scale:1,ease:'none',scrollTrigger:{trigger:'.band01',start:'top 95%',end:'top 25%',scrub:true}});
+    q('.week01 li').forEach(li=>gsap.fromTo(li,{opacity:.18},{opacity:1,ease:'none',scrollTrigger:{trigger:li,start:'top 80%',end:'top 55%',scrub:true}}));
+    gsap.from(q('.about01 .a1'),{yPercent:30,ease:'none',scrollTrigger:{trigger:'.about01',start:'top bottom',end:'bottom top',scrub:true}});
+    SK.up(q,'.about01 .txt');
+    q('.rows01 .row').forEach((r,i)=>gsap.from(r.querySelector('h3'),{yPercent:100,opacity:0,duration:1,ease:'power4.out',scrollTrigger:{trigger:r,start:'top 90%',once:true}}));
+    gsap.from(q('.cards01 article'),{y:80,opacity:0,stagger:.12,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:'.cards01 .grid',start:'top 85%',once:true}});
+    gsap.fromTo(q('.cta01 .ph img'),{scale:1.2},{scale:1,ease:'none',scrollTrigger:{trigger:'.cta01',start:'top bottom',end:'bottom top',scrub:true}});
+    SK.up(q,'.cta01 .c > *',{y:30});
+  },
+  live(root){
+    const peek=root.querySelector('.rows01 .peek'),img=peek.querySelector('img');let raf=0,x=0,y=0;
+    const mv=e=>{x=e.clientX;y=e.clientY;cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{peek.style.left=x+'px';peek.style.top=y+'px'})};
+    const rows=[...root.querySelectorAll('.rows01 .row')];
+    const en=e=>{img.src=e.currentTarget.dataset.img;peek.classList.add('on')},lv=()=>peek.classList.remove('on');
+    rows.forEach(r=>{r.addEventListener('mouseenter',en);r.addEventListener('mouseleave',lv);r.addEventListener('mousemove',mv)});
+    return()=>rows.forEach(r=>{r.removeEventListener('mouseenter',en);r.removeEventListener('mouseleave',lv);r.removeEventListener('mousemove',mv)});
+  }
+};
+</script>

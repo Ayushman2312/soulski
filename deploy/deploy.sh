@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Update the live site with the latest code from GitHub. Run on the VPS as the "soulski" user:
+#
+#   bash ~/app/deploy/deploy.sh             # code changes only
+#   bash ~/app/deploy/deploy.sh --content   # also reload text, prices, FAQs etc. from data/soulski.json
+#
+# --content overwrites anything edited in /admin/ for packages, activities, stays, days, FAQs and
+# policies with what is in data/soulski.json. Bookings, guests and messages are never touched.
+set -euo pipefail
+
+APP=/home/soulski/app
+cd "$APP"
+
+echo "==> Pulling the latest code"
+git pull --ff-only
+
+echo "==> Installing Python packages"
+.venv/bin/pip install --quiet -r requirements.txt
+
+echo "==> Database migrations"
+.venv/bin/python manage.py migrate --noinput
+
+if [[ "${1:-}" == "--content" ]]; then
+  echo "==> Loading content from data/soulski.json"
+  .venv/bin/python manage.py load_soulski
+fi
+
+echo "==> Collecting static files"
+.venv/bin/python manage.py collectstatic --noinput
+
+echo "==> Django checks"
+.venv/bin/python manage.py check --deploy --fail-level ERROR
+
+echo "==> Restarting the website and the email worker"
+sudo /usr/bin/systemctl restart soulski-gunicorn
+sudo /usr/bin/systemctl restart soulski-celery
+sleep 2
+systemctl is-active --quiet soulski-gunicorn && echo "    website: running" || { echo "    website: NOT running, see: journalctl -u soulski-gunicorn -n 50"; exit 1; }
+systemctl is-active --quiet soulski-celery && echo "    emails:  running" || { echo "    emails: NOT running, see: journalctl -u soulski-celery -n 50"; exit 1; }
+
+echo "Done. The site is live with the latest code."

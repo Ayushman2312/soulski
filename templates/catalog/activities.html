@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% load static soulski %}
+{% block title %}Activities · {{ festival.name }}{% endblock %}
+{% block description %}Adventure, wellness, culture and music at {{ festival.name }}: snowmobile, ATV, ice skating, extra ski days, extra hotel nights, snow yoga, Wazwan dinner and après parties. Some come with every pass; the rest are paid add-ons.{% endblock %}
+{% block content %}
+<section class="ihero">
+  <div class="bg"><img src="{% static 'img/photos/a-snowmobile.jpg' %}" alt="Snowmobile racing across a snowy meadow" fetchpriority="high"></div>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'core:home' %}">Home</a><span>/</span><span>Activities</span></nav>
+    <div class="grid2">
+      <div>
+        <div class="idx"><span>{{ count }} experiences</span><i></i><span>Extras &amp; inclusions</span></div>
+        <h1>Add what <em>moves you</em></h1>
+        <p class="lede">Add a few extras to your {{ festival.name }} experience and turn a great trip into an unforgettable one. Pick what suits you while booking, or later from your account. Anything marked “Included” already comes with your pass.</p>
+      </div>
+      <dl class="hmeta">
+        {% for g in groups %}<div><dt>{{ g.label }}</dt><dd>{% if g.from %}from {{ g.from|inr }}{% else %}Included{% endif %}</dd></div>{% endfor %}
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:clamp(40px,5vw,64px)">
+  <div class="wrap">
+    <div class="fbar">
+      <div class="tabs" role="tablist" aria-label="Filter activities" data-tabs data-active="{{ active }}">
+        <button type="button" role="tab" data-filter="" aria-selected="true">All</button>
+        {% for g in groups %}<button type="button" role="tab" data-filter="{{ g.key }}" aria-selected="false">{{ g.label }}</button>{% endfor %}
+      </div>
+    </div>
+
+    {% for g in groups %}
+    <div class="agroup" data-cat="{{ g.key }}" id="{{ g.key }}">
+      <div class="ghead"><span class="n">{{ forloop.counter|stringformat:"02d" }}</span><h2>{{ g.label }}</h2><p>{{ g.blurb }}</p></div>
+      <div class="ecards">
+        {% for a in g.items %}
+        <a class="ecard" href="{{ a.get_absolute_url }}" data-reveal>
+          <div class="ph"><img src="{% static a.image %}" alt="{{ a.name }}" loading="lazy"><span class="tagc">{{ a.level }}</span>{% for p in a.included_packages %}<span class="tagc inc">Included in {{ p.name }}</span>{% endfor %}</div>
+          <div class="b">
+            <div class="top"><h3>{{ a.name }}</h3>{% if a.is_addon %}<span class="pr">{{ a.price_per_person|inr }}<small>{{ a.price_unit }}</small></span>{% else %}<span class="pr">Included<small>with the package</small></span>{% endif %}</div>
+            <p>{{ a.summary }}</p>
+            <div class="efacts"><span>{{ a.duration }}</span><span>{{ a.when }}</span>{% if a.min_age %}<span>{{ a.min_age }}+ yrs</span>{% endif %}</div>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="sec light">
+  <div class="wrap faq2">
+    <div>
+      <div class="idx"><span>Good to know</span><i></i><span>Activities</span></div>
+      <h2 class="h-lg">Before you add.</h2>
+      <div class="askb"><svg><use href="#barfi"/></svg><div><b>Ask Barfi</b><span>“What's best for a beginner?” “What's on Day 4?”</span></div><button class="btn dk sm" type="button" data-open-chat style="margin-left:auto">Ask</button></div>
+      <p style="margin:22px 0 0"><a class="btn dk" href="{% url 'bookings:builder' %}">Add activities to a booking <span class="arrow"></span></a></p>
+    </div>
+    <div class="faq">{% for f in faqs %}<details{% if forloop.first %} open{% endif %}><summary>{{ f.question }}</summary><div class="a">{{ f.answer|linebreaksbr }}</div></details>{% endfor %}</div>
+  </div>
+</section>
+{% endblock %}

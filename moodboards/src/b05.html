@@ -1,0 +1,174 @@
+<style>
+/* ---------- 05 Kashmir Craft ---------- */
+.v05 .sheet{--s-bg:#24160F;--s-fg:#F3E6D3;--s-mute:#C2A98C;--s-line:#4A3324;--s-card:#2D1C13;--s-body:"DM Sans",sans-serif;--s-title:400 clamp(60px,8vw,128px)/.9 "Instrument Serif",serif;--s-ls:-.015em;--s-aa:400 clamp(100px,10vw,160px) "Instrument Serif",serif;--s-r:4px}
+.v05 .sheet-title{font-style:italic}
+.v05 .collage .c1,.v05 .collage .c5{border-radius:999px 999px 6px 6px/40% 40% 6px 6px}
+.v05 .collage .c3{border-radius:999px 999px 6px 6px/30% 30% 6px 6px}
+.s05{background:#24160F;color:#F3E6D3;font-family:"DM Sans",sans-serif}
+.s05 .serif{font-family:"Instrument Serif",serif;font-weight:400}
+.s05 em{color:#E3A33A}
+.s05 .btn{display:inline-flex;align-items:center;gap:.6em;font:500 14px/1 "DM Sans";letter-spacing:.14em;text-transform:uppercase;padding:17px 26px;background:#E3A33A;color:#24160F;text-decoration:none;border-radius:2px;transition:background .3s}
+.s05 .btn:hover{background:#F3E6D3}
+.s05 .btn.gh{background:transparent;color:#E3A33A;box-shadow:inset 0 0 0 1px #E3A33A}
+.s05 .k{font:500 12px/1 "DM Sans";letter-spacing:.3em;text-transform:uppercase;color:#E3A33A}
+.s05 h2{margin:0;font:400 clamp(44px,5.6vw,92px)/.95 "Instrument Serif";letter-spacing:-.01em}
+.n05{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:20px clamp(20px,3vw,44px);border-top:3px solid #E3A33A;border-bottom:1px solid #4A3324;font:500 12px/1 "DM Sans";letter-spacing:.24em;text-transform:uppercase}
+.n05 ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.n05 ul:last-child{justify-content:flex-end;align-items:center}
+.n05 img{height:54px;width:auto}
+@media (max-width:860px){.n05 ul li:not(:last-child){display:none}.n05{grid-template-columns:auto 1fr}.n05 ul:first-child{display:none}}
+.h05{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:clamp(50px,6vw,90px) clamp(60px,7vw,110px);overflow:hidden}
+.h05 h1{margin:22px 0 24px;font:400 clamp(58px,7.4vw,124px)/.9 "Instrument Serif";letter-spacing:-.015em}
+.h05 p{font-size:18px;line-height:1.65;color:#D9C3A6;max-width:40ch;margin:0 0 34px}
+.h05 .row{display:flex;gap:12px;flex-wrap:wrap}
+.h05 .archwrap{position:relative;justify-self:center;width:min(100%,520px)}
+.h05 .arch{aspect-ratio:3/4;border-radius:999px 999px 4px 4px/50% 50% 4px 4px;overflow:hidden;position:relative;z-index:2}
+.h05 .lat{position:absolute;inset:-14% -22% -6%;width:144%;height:120%;z-index:1;opacity:.55}
+.h05 .stamp{position:absolute;left:-40px;bottom:40px;z-index:3;width:130px;height:130px;border-radius:50%;background:#B43A2A;color:#F3E6D3;display:grid;place-items:center;text-align:center;font:italic 400 22px/1 "Instrument Serif";box-shadow:0 0 0 6px #24160F,0 0 0 7px #E3A33A}
+.kd5{fill:none;stroke:#E3A33A;stroke-width:1}
+@media (max-width:860px){.h05{grid-template-columns:minmax(0,1fr)}.h05 .stamp{left:0}}
+.in05{padding-block:clamp(70px,8vw,120px);text-align:center}
+.in05 .orn{width:120px;margin:0 auto 34px;display:block}
+.in05 p{max-width:30ch;margin:0 auto;font:400 clamp(28px,3vw,46px)/1.25 "Instrument Serif"}
+.in05 p::first-letter{font-size:2.2em;float:left;line-height:.8;margin:.06em .1em 0 0;color:#E3A33A}
+.ao05{position:relative;height:calc(100vh - 54px);min-height:560px;overflow:hidden}
+.ao05 .ph{position:absolute;inset:0;clip-path:inset(8% 34% 6% 34% round 400px 400px 6px 6px)}
+.ao05 .ov{position:absolute;inset:0;display:grid;place-items:end start;padding:clamp(24px,5vw,80px);z-index:2;background:linear-gradient(0deg,rgba(36,22,15,.85),transparent 55%);opacity:0}
+.ao05 .ov h2{max-width:14ch}
+.ex05{padding-block:clamp(80px,9vw,140px)}
+.ex05 .head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:46px;flex-wrap:wrap}
+.ex05 .head p{margin:0;max-width:38ch;color:#C2A98C;line-height:1.65}
+.ex05 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
+.ex05 .card{display:grid;gap:16px}
+.ex05 .card .ph{aspect-ratio:3/4.2;border-radius:999px 999px 4px 4px/45% 45% 4px 4px;outline:1px solid #E3A33A;outline-offset:8px;margin:8px}
+.ex05 .card img{transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.ex05 .card:hover img{transform:scale(1.08)}
+.ex05 .card small{font:500 11px/1 "DM Sans";letter-spacing:.3em;text-transform:uppercase;color:#E3A33A}
+.ex05 .card h3{margin:0;font:400 34px/1 "Instrument Serif"}
+.ex05 .card p{margin:0;color:#C2A98C;font-size:15px;line-height:1.55}
+@media (max-width:900px){.ex05 .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.jr05{padding-block:clamp(60px,7vw,110px);border-top:1px solid #4A3324}
+.jr05 .head{text-align:center;margin-bottom:70px}
+.jr05 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,100px);align-items:center;margin-bottom:clamp(60px,8vw,120px)}
+.jr05 .row:nth-child(even) .ph{order:2}
+.jr05 .row .ph{aspect-ratio:4/5;border-radius:999px 999px 4px 4px/40% 40% 4px 4px;max-width:460px;width:100%;justify-self:center}
+.jr05 .row h3{margin:18px 0 16px;font:400 clamp(40px,4.4vw,68px)/.95 "Instrument Serif"}
+.jr05 .row p{margin:0;color:#D9C3A6;font-size:17px;line-height:1.7;max-width:44ch}
+@media (max-width:860px){.jr05 .row{grid-template-columns:minmax(0,1fr)}.jr05 .row:nth-child(even) .ph{order:0}}
+.pb05{border-block:1px solid #4A3324;padding-block:10px;background:#2D1C13}
+.pb05 svg{display:block;width:100%;height:120px}
+.pl05{padding-block:clamp(80px,9vw,140px);text-align:center}
+.pl05 blockquote{margin:0 auto;max-width:24ch;font:italic 400 clamp(34px,4vw,62px)/1.15 "Instrument Serif"}
+.pl05 cite{display:block;margin-top:26px;font:500 12px/1 "DM Sans";letter-spacing:.3em;text-transform:uppercase;color:#E3A33A;font-style:normal}
+.rs05{padding-block:0 clamp(80px,9vw,140px)}
+.frame05{position:relative;padding:clamp(34px,6vw,90px) clamp(20px,5vw,80px);text-align:center;border:1px solid #E3A33A;outline:1px solid #E3A33A;outline-offset:-12px}
+.frame05 .cn{position:absolute;width:44px;height:44px;border:1px solid #E3A33A;background:#24160F;transform:rotate(45deg)}
+.frame05 .cn.a{left:-22px;top:-22px}.frame05 .cn.b{right:-22px;top:-22px}.frame05 .cn.c{left:-22px;bottom:-22px}.frame05 .cn.d{right:-22px;bottom:-22px}
+.frame05 .cd{display:flex;justify-content:center;gap:clamp(18px,4vw,60px);margin:34px 0 40px;font-variant-numeric:lining-nums tabular-nums}
+.frame05 .cd b{display:block;font:400 clamp(56px,7vw,110px)/1 "Instrument Serif";color:#E3A33A}
+.frame05 .cd span{font:500 11px/1 "DM Sans";letter-spacing:.3em;text-transform:uppercase;color:#C2A98C}
+.f05{background:#1A100B;padding-block:60px 30px;color:#C2A98C;position:relative;overflow:hidden}
+.f05 .in{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:30px;position:relative;z-index:2}
+.f05 img{width:220px}
+.f05 ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font:400 22px/1.1 "Instrument Serif";color:#F3E6D3}
+.f05 .legal{grid-column:1/-1;border-top:1px solid #4A3324;padding-top:18px;margin-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px}
+@media (max-width:760px){.f05 .in{grid-template-columns:1fr}}
+</style>
+
+<article id="b05" class="board-view v05" data-view data-no="05" data-name="Kashmir Craft" hidden>
+<header class="sheet"><div class="wrap">
+  <div class="sheet-intro">
+    <div><p class="sheet-no">Direction 05 / 10 · Moodboard</p><h1 class="sheet-title">Kashmir Craft</h1></div>
+    <div><p class="sheet-line">Rooted in the place. The site feels like walking into a walnut-wood Kashmiri home after a day on the mountain: saffron light, chinar red, pashmina textures, Mughal arches and khatamband ceiling patterns that draw themselves. It sells the warmth of Kashmir as much as the skiing.</p>
+      <ul class="sheet-tags"><li>Cultural</li><li>Warm</li><li>Hospitality-led</li><li>Dark</li></ul></div>
+  </div>
+  <div class="collage">
+    <figure class="c1"><img src="photos/b05-hero.jpg" alt="" loading="lazy"><figcaption>Pinjrakari window, saffron dusk</figcaption></figure>
+    <figure class="c2"><img src="photos/s-interior.jpg" alt="" loading="lazy"><figcaption>Walnut, fire and kahwa</figcaption></figure>
+    <figure class="c3"><img src="photos/s-houseboat.jpg" alt="" loading="lazy"></figure>
+    <div class="c4" style="background:#B43A2A"></div>
+    <figure class="c5"><img src="photos/b10-hands.jpg" alt="" loading="lazy"><figcaption>Kangri and pheran</figcaption></figure>
+    <div class="c-type"><span class="aa"><i>Aa</i></span><p><b>Instrument Serif</b>, roman and italic, for headlines.<br><b>DM Sans</b> for body; small caps-style labels tracked wide.</p></div>
+    <figure class="c6"><img src="photos/s-chalet.jpg" alt="" loading="lazy" style="filter:sepia(.25) saturate(1.1)"></figure>
+    <div class="c-pal"><div style="--c:#24160F">Walnut<em>#24160F</em></div><div style="--c:#E3A33A;--t:#24160F">Saffron<em>#E3A33A</em></div><div style="--c:#B43A2A">Chinar Red<em>#B43A2A</em></div><div style="--c:#F3E6D3;--t:#24160F">Pashmina<em>#F3E6D3</em></div><div style="--c:#C2A98C;--t:#24160F">Kangri Ash<em>#C2A98C</em></div></div>
+  </div>
+  <div class="sheet-notes">
+    <div><h3>Signature moments</h3><ol><li>A khatamband lattice draws itself line by line behind the hero arch.</li><li>An arch-shaped window opens up into a full-screen room as you scroll.</li><li>A pattern band along the page traces itself in saffron as you move through it.</li></ol></div>
+    <div><h3>Layout rhythm</h3><p>Centred, symmetrical and slow. Every photo sits inside a Mughal arch. Zig-zag storytelling for the journey, framed ornament for the booking call.</p></div>
+    <div><h3>Built with</h3><ul class="skills"><li>animejs</li><li>gsap-scrolltrigger</li><li>lottie-animations</li></ul></div>
+  </div>
+</div></header>
+<div class="live-bar"><div class="wrap"><span><i class="dot"></i>Live homepage preview · scroll to explore</span><span class="url">soulski.in</span></div></div>
+
+<div class="site s05">
+  <nav class="n05"><ul><li>Explore</li><li>Stay</li><li>Journey</li></ul><img src="assets/logo-white.png" alt="SOULSKI"><ul><li>Wellness</li><li>Contact</li><li><a class="btn" href="#b05" style="padding:12px 16px;font-size:11px">Reserve</a></li></ul></nav>
+  <section class="h05 in">
+    <div><span class="k">Gulmarg · Kashmir · February 2027</span><h1>The Himalaya,<br><em><i>served warm.</i></em></h1><p>Seven days of skiing in Gulmarg, with walnut-wood chalets, wazwan by the fire and a houseboat night on Dal Lake.</p><div class="row"><a class="btn" href="#b05">Reserve Your Stay</a><a class="btn gh" href="#b05">Our Story</a></div></div>
+    <div class="archwrap">
+      <svg class="lat" viewBox="0 0 400 480" aria-hidden="true"><g class="lat5"></g></svg>
+      <div class="arch ph"><img src="photos/b05-hero.jpg" alt="Kashmiri wooden bedroom with lattice window facing peaks" loading="lazy"></div>
+      <div class="stamp">Since<br>2027</div>
+    </div>
+  </section>
+  <section class="in05"><div class="in">
+    <svg class="orn" viewBox="0 0 120 30" aria-hidden="true"><path d="M0 15H45M75 15H120" stroke="#E3A33A"/><path d="M60 3c6 6 6 18 0 24c-6-6-6-18 0-24ZM48 15c6-5 18-5 24 0c-6 5-18 5-24 0Z" fill="none" stroke="#E3A33A"/></svg>
+    <p>Kashmiri hospitality has always been the best part of a winter here. We built SOULSKI around it, and added the mountain.</p>
+  </div></section>
+  <section class="ao05">
+    <div class="ph"><img src="photos/s-interior.jpg" alt="Kashmiri room with carved walnut walls and fireplace" loading="lazy"></div>
+    <div class="ov"><div><span class="k">Stay</span><h2 style="margin-top:16px">Where the mountain keeps its warmth</h2></div></div>
+  </section>
+  <section class="ex05"><div class="in">
+    <div class="head"><div><span class="k">The experience</span><h2 style="margin-top:16px">Four ways<br>to spend a <em><i>winter</i></em></h2></div><p>Every day balances the mountain with something slower. You choose how much of each.</p></div>
+    <div class="grid">
+      <div class="card"><div class="ph"><img src="photos/s-powder.jpg" alt="Skier in powder" loading="lazy"></div><small>I</small><h3>The Mountain</h3><p>Guided days from Kongdori to Apharwat.</p></div>
+      <div class="card"><div class="ph"><img src="photos/s-bonfire.jpg" alt="Bonfire under the stars" loading="lazy"></div><small>II</small><h3>The Evenings</h3><p>Fire, folk music and the après stage.</p></div>
+      <div class="card"><div class="ph"><img src="photos/s-chalet.jpg" alt="Chalet at dusk" loading="lazy"></div><small>III</small><h3>The Stay</h3><p>Walnut-wood chalets and a lake houseboat.</p></div>
+      <div class="card"><div class="ph"><img src="photos/s-yoga.jpg" alt="Yoga at sunrise" loading="lazy"></div><small>IV</small><h3>The Calm</h3><p>Sunrise yoga, sound baths and kahwa.</p></div>
+    </div>
+  </div></section>
+  <section class="jr05"><div class="in">
+    <div class="head"><span class="k">The journey</span><h2 style="margin-top:16px">Seven days, <em><i>four chapters</i></em></h2></div>
+    <div class="row"><div class="ph"><img src="photos/s-houseboat.jpg" alt="Houseboat on Dal Lake in morning mist" loading="lazy"></div><div><span class="k">Day 01</span><h3>Arrive by the lake</h3><p>Land in Srinagar, take a shikara across Dal Lake and spend your first night on a carved houseboat. The mountain can wait until morning.</p></div></div>
+    <div class="row"><div class="ph"><img src="photos/s-gondola.jpg" alt="Gondola over snowy forest" loading="lazy"></div><div><span class="k">Days 02 – 04</span><h3>Up the mountain</h3><p>A 4x4 drive to Gulmarg, then three days on the snow: lessons, the gondola to 3,980 m and guided bowls for those who want them.</p></div></div>
+    <div class="row"><div class="ph"><img src="photos/s-apres.jpg" alt="Après party at dusk" loading="lazy"></div><div><span class="k">Day 05</span><h3>The festival night</h3><p>A friendly race in the morning, a long wazwan lunch and the big night on the main stage.</p></div></div>
+    <div class="row"><div class="ph"><img src="photos/s-yoga.jpg" alt="Yoga in the snow" loading="lazy"></div><div><span class="k">Days 06 – 07</span><h3>Slow down, then farewell</h3><p>Sunrise yoga and sound baths, a last ride, and a goodbye dinner by the fire.</p></div></div>
+  </div></section>
+  <div class="pb05" aria-hidden="true"><svg viewBox="0 0 1200 120" preserveAspectRatio="xMidYMid slice"><g class="band5"></g></svg></div>
+  <section class="pl05"><div class="in"><blockquote>“Come for the snow. Leave with a second home in the mountains.”</blockquote><cite>The Social Ski Club promise</cite></div></section>
+  <section class="rs05"><div class="in"><div class="frame05"><i class="cn a"></i><i class="cn b"></i><i class="cn c"></i><i class="cn d"></i>
+    <span class="k">Reservations open</span><h2 style="margin-top:16px">Your place by the fire</h2>
+    <div class="cd" aria-label="Countdown to the festival"><div><b data-cd="d">72</b><span>Days</span></div><div><b data-cd="h">00</b><span>Hours</span></div><div><b data-cd="m">00</b><span>Minutes</span></div></div>
+    <a class="btn" href="#b05">Reserve Your Stay</a></div></div></section>
+  <footer class="f05"><div class="in">
+    <div><img src="assets/logo-white.png" alt="SOULSKI" loading="lazy"><p style="margin:16px 0 0;line-height:1.6;max-width:34ch">Himalayan Ski Festival by Social Ski Club.</p></div>
+    <ul><li>Explore</li><li>Stay</li><li>Journey</li><li>Reserve</li></ul>
+    <ul><li>FAQ</li><li>Contact</li><li>Instagram</li><li>WhatsApp</li></ul>
+    <div class="legal"><span>© 2027 SOULSKI</span><span>Gulmarg · Srinagar · Kashmir</span></div>
+  </div></footer>
+</div>
+</article>
+<script>
+(()=>{
+  const star=(x,y,r,S)=>{const q=r*1.414;return `M${x-r} ${y-r}H${x+r}V${y+r}H${x-r}ZM${x} ${y-q}L${x+q} ${y}L${x} ${y+q}L${x-q} ${y}ZM${x+q} ${y}H${x+S-q}M${x} ${y+q}V${y+S-q}`};
+  const lat=document.querySelector('#b05 .lat5');let s='';for(let y=20;y<=480;y+=44)for(let x=20;x<=400;x+=44)s+=`<path class="kd5" pathLength="1" d="${star(x,y,13,44)}"/>`;lat.innerHTML=s;
+  const band=document.querySelector('#b05 .band5');let b='';for(let x=30;x<=1200;x+=60)b+=`<path class="kd5" pathLength="1" d="${star(x,60,18,60)}"/>`;band.innerHTML=b;
+})();
+BOARDS.b05={
+  init(root,q){
+    const lat=q('.lat5 path');gsap.set(lat,{strokeDasharray:1,strokeDashoffset:1});
+    gsap.to(lat,{strokeDashoffset:0,duration:2.4,ease:'power2.inOut',stagger:{each:.012,from:'end'},scrollTrigger:{trigger:'.h05',start:'top 75%'}});
+    gsap.from(q('.h05 .arch'),{clipPath:'inset(100% 0 0 0 round 999px 999px 4px 4px)',duration:1.6,ease:'power3.inOut',scrollTrigger:{trigger:'.h05',start:'top 75%'}});
+    gsap.from(q('.h05 > div:first-child > *'),{y:40,opacity:0,stagger:.12,duration:1.1,ease:'power3.out',delay:.3,scrollTrigger:{trigger:'.h05',start:'top 75%'}});
+    gsap.from(q('.h05 .stamp'),{scale:0,rotate:-90,duration:1,ease:'back.out(1.8)',delay:1.1,scrollTrigger:{trigger:'.h05',start:'top 75%'}});
+    const w=SK.split(q('.in05 p')[0]);gsap.fromTo(w,{opacity:.15},{opacity:1,stagger:.05,ease:'none',scrollTrigger:{trigger:'.in05',start:'top 75%',end:'bottom 55%',scrub:true}});
+    const tl=gsap.timeline({scrollTrigger:{trigger:'.ao05',start:'top 54px',end:'+=120%',scrub:1,pin:true}});
+    tl.to(q('.ao05 .ph'),{clipPath:'inset(0% 0% 0% 0% round 0px 0px 0px 0px)',ease:'none'}).to(q('.ao05 .ov'),{opacity:1,duration:.3},'-=.25');
+    gsap.from(q('.ex05 .card'),{y:70,opacity:0,stagger:.12,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:'.ex05 .grid',start:'top 85%',once:true}});
+    q('.jr05 .row').forEach(r=>{gsap.from(r.querySelector('.ph'),{clipPath:'inset(100% 0 0 0 round 999px 999px 4px 4px)',duration:1.4,ease:'power3.inOut',scrollTrigger:{trigger:r,start:'top 80%',once:true}});gsap.from(r.querySelectorAll('.k,h3,p'),{y:30,opacity:0,stagger:.1,duration:1,scrollTrigger:{trigger:r,start:'top 75%',once:true}})});
+    const bp=q('.band5 path');gsap.set(bp,{strokeDasharray:1,strokeDashoffset:1});
+    gsap.to(bp,{strokeDashoffset:0,stagger:.05,ease:'none',scrollTrigger:{trigger:'.pb05',start:'top 90%',end:'bottom 30%',scrub:true}});
+    gsap.from(q('.frame05'),{scale:.94,opacity:0,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:'.rs05',start:'top 80%',once:true}});
+  }
+};
+</script>

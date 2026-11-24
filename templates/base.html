@@ -1,0 +1,114 @@
+{% load static soulski %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12261F">
+<title>{% block title %}{{ festival.name|default:"SOULSKI" }} · {{ festival.tagline|default:"Himalayan Ski Festival" }}{% endblock %}</title>
+<meta name="description" content="{% block description %}{{ festival.name }} {{ festival.edition }}: a {{ festival.days }}-day ski and snow festival in {{ festival.location }} by {{ festival.organiser }}. Packages, activities, stays and booking.{% endblock %}">
+<meta property="og:title" content="{{ festival.name }} · {{ festival.tagline }}">
+<meta property="og:image" content="{% static 'img/photos/b01-hero.jpg' %}">
+<link rel="icon" href="{% static 'img/logo-black.png' %}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&family=Public+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="{% static 'css/site.css' %}">
+<link rel="stylesheet" href="{% static 'css/editorial.css' %}">
+<link rel="stylesheet" href="{% static 'css/inner.css' %}">
+<link rel="stylesheet" href="{% static 'css/nav.css' %}">
+{% block head %}{% endblock %}
+</head>
+<body class="{% block bodyclass %}{% endblock %}">
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('soulskiIntro')==='seen')document.documentElement.classList.add('intro-seen')}catch(e){}window.SOULSKI={start:"{{ festival.start_date|date:'Y-m-d' }}T09:00:00+05:30"};</script>
+<a class="skip" href="#main">Skip to content</a>
+
+{% block nav %}
+<nav class="nav" id="nav" aria-label="Main">
+  <a class="logo" href="{% url 'core:home' %}" aria-label="{{ festival.name }} home"><img src="{% static 'img/logo-white.png' %}" alt="{{ festival.name }} {{ festival.tagline }}" width="760" height="377"></a>
+  <ul id="navlist">
+    {% for label, name in nav %}{% url name as u %}<li><a href="{{ u }}"{% if request.path == u %} aria-current="page"{% endif %}>{{ label }}</a></li>{% endfor %}
+  </ul>
+  {% if user.is_authenticated %}
+    <a class="acct" href="{% url 'accounts:dashboard' %}" aria-label="My account"><span class="av">{{ user|initials }}</span><span>My trip</span></a>
+  {% else %}
+    <a class="acct" href="{% url 'accounts:login' %}">{% icon 'user' %}<span>Sign in</span></a>
+  {% endif %}
+  <a class="btn sm nav-cta" href="{% url 'bookings:builder' %}"><span>Book now</span><span class="arrow" aria-hidden="true"></span></a>
+  <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span class="bl"><i></i><i></i></span><span class="bt" aria-hidden="true"><b>Menu</b><b>Close</b></span></button>
+  <i class="nav-prog" aria-hidden="true"></i>
+</nav>
+
+<!-- phone + tablet menu: full screen, opens from the burger -->
+<div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true" inert>
+  {% include "partials/mark.html" %}
+  <div class="mn-in">
+    <div class="idx mn-top"><span>{{ festival.edition }}</span><i></i><span>{{ festival.start_date|date:"j" }}–{{ festival.end_date|date:"j M Y" }}</span></div>
+    <ol class="mn-links">
+      <li style="--i:0"><a href="{% url 'core:home' %}"{% if request.path == '/' %} aria-current="page"{% endif %}><span class="n">00</span><span class="t">Home</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      {% for label, name in nav %}{% url name as u %}<li style="--i:{{ forloop.counter }}"><a href="{{ u }}"{% if request.path == u %} aria-current="page"{% endif %}><span class="n">{{ forloop.counter|stringformat:"02d" }}</span><span class="t">{{ label }}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>{% endfor %}
+    </ol>
+    <a class="mn-card" href="{% url 'catalog:packages' %}">
+      <img src="{% static 'img/photos/b01-hero.jpg' %}" alt="" loading="lazy">
+      <span><small>Packages from</small><b>{{ from_price|inr }} <em>per person</em></b></span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <div class="mn-foot">
+      <div class="mn-row">
+        <a class="btn gold" href="{% url 'bookings:builder' %}">Book now <span class="arrow"></span></a>
+        {% if user.is_authenticated %}<a class="btn gl" href="{% url 'accounts:dashboard' %}">My trip</a>{% else %}<a class="btn gl" href="{% url 'accounts:login' %}">Sign in</a>{% endif %}
+      </div>
+      <dl class="mn-meta">
+        <div><dt>Opens in</dt><dd><span data-cd="d">--</span> days</dd></div>
+        <div><dt>Places left</dt><dd>{{ festival.places_left }} of {{ festival.places_total }}</dd></div>
+        {% if festival.whatsapp %}<div><dt>WhatsApp</dt><dd>{{ festival.whatsapp }}</dd></div>{% endif %}
+      </dl>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% if messages %}
+<div class="toasts" role="status" aria-live="polite">
+  {% for m in messages %}<div class="toast {{ m.tags }}"><span>{{ m }}</span><button type="button" aria-label="Dismiss">×</button></div>{% endfor %}
+</div>
+{% endif %}
+
+<main id="main">{% block content %}{% endblock %}</main>
+
+{% block footer %}
+<footer class="foot">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <img class="logo" src="{% static 'img/logo-white.png' %}" alt="{{ festival.name }}" width="760" height="377" loading="lazy">
+        <p style="margin:16px 0 0;max-width:36ch;line-height:1.65">{{ festival.tagline }} by {{ festival.organiser }}. {{ festival.start_date|date:"j" }}–{{ festival.end_date|date:"j F Y" }}, {{ festival.location }}.</p>
+      </div>
+      <div><h5>Festival</h5><ul><li><a href="{% url 'catalog:week' %}">The Week</a></li><li><a href="{% url 'catalog:activities' %}">Activities</a></li><li><a href="{% url 'catalog:stay' %}">Stay</a></li><li><a href="{% url 'catalog:packages' %}">Packages</a></li><li><a href="{% url 'bookings:builder' %}">Book now</a></li></ul></div>
+      <div><h5>Help</h5><ul><li><a href="{% url 'core:faq' %}">FAQ</a></li><li><a href="{% url 'core:safety' %}">Safety &amp; promises</a></li><li><a href="{% url 'core:about' %}">About us</a></li><li><a href="{% url 'core:contact' %}">Contact</a></li><li><a href="{% url 'accounts:dashboard' %}">My account</a></li></ul></div>
+      <div><h5>Reach us</h5><ul>
+        {% if festival.whatsapp %}<li>WhatsApp {{ festival.whatsapp }}</li>{% endif %}
+        {% if festival.email %}<li>{{ festival.email }}</li>{% endif %}
+        {% if festival.instagram %}<li><a href="{{ festival.instagram }}" target="_blank" rel="noopener">Instagram</a></li>{% endif %}
+        {% if festival.youtube %}<li><a href="{{ festival.youtube }}" target="_blank" rel="noopener">YouTube</a></li>{% endif %}
+      </ul></div>
+    </div>
+    <div class="legal">
+      <span>© {{ festival.start_date|date:"Y" }} {{ festival.company_name|default:festival.organiser }}{% if festival.gst_number %} · GST {{ festival.gst_number }}{% endif %}</span>
+      <span><a href="{% url 'core:legal' 'terms' %}">Terms</a> · <a href="{% url 'core:legal' 'privacy' %}">Privacy</a> · <a href="{% url 'core:legal' 'cancellation' %}">Cancellation</a></span>
+    </div>
+    {% if festival.is_sample %}<p class="sample">Photos are AI concept images. Prices, dates, names and partners are samples until confirmed.</p>{% endif %}
+  </div>
+</footer>
+{% endblock %}
+
+{% include "partials/barfi.html" %}
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+{% block libs %}{% endblock %}
+<script src="{% static 'js/site.js' %}" defer></script>
+<script src="{% static 'js/barfi.js' %}" defer></script>
+<script src="{% static 'js/ui.js' %}" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

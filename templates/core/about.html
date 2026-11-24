@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% load static soulski humanize %}
+{% block title %}About · {{ festival.name }}{% endblock %}
+{% block content %}
+<section class="ihero">
+  <div class="bg"><img src="{% static 'img/photos/s-friends.jpg' %}" alt="Friends together on a snowy slope" fetchpriority="high"></div>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'core:home' %}">Home</a><span>/</span><span>About</span></nav>
+    <div class="grid2">
+      <div>
+        <div class="idx"><span>About</span><i></i><span>{{ festival.organiser }}</span></div>
+        <h1>A winter festival, <em>the Kashmiri way</em></h1>
+        <p class="lede">We built {{ festival.name }} around hospitality first and skiing second: the welcome, the food, the people, and then the mountain.</p>
+      </div>
+      <dl class="hmeta">
+        <div><dt>Edition</dt><dd>{{ festival.edition }}</dd></div>
+        <div><dt>Where</dt><dd>{{ festival.location }}</dd></div>
+        <div><dt>Hosted by</dt><dd>{{ festival.organiser }}</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- 01 · story -->
+<section class="sec light">
+  <div class="wrap">
+    <div class="idx"><span>01</span><i></i><span>Our story</span></div>
+    <div class="story">
+      <blockquote>Most visitors arrive, ski and leave without ever sitting by a <em>Kashmiri fire.</em> We start from the other end.</blockquote>
+      <div class="body">
+        <p>Gulmarg has drawn skiers for decades. {{ festival.name }} turns it into a week you live, not just ski: your first evening is a welcome night, your mornings start with kahwa, and your guides grew up on this mountain.</p>
+        <p>We keep the group small on purpose, so the people who plan your week are the people who host it, and every guest gets a guide who knows their name.</p>
+        <p class="rule-note" style="margin-top:26px">{% icon 'sparkle' %}<span>Sample story. Replace it with the founder's own words before launch.</span></p>
+      </div>
+    </div>
+    <div class="facts4">
+      <div><b>{{ festival.days }}</b><span>Days on the mountain</span></div>
+      <div><b>{{ festival.batch_size }}</b><span>Guests per batch, never more</span></div>
+      <div><b>{{ festival.top_altitude_m|intcomma }} m</b><span>Top of the gondola</span></div>
+      <div><b>{{ packages|length }}</b><span>Ways to join</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 · team -->
+<section class="sec">
+  <div class="wrap">
+    <div class="split"><div><div class="idx"><span>02</span><i></i><span>The team</span></div><h2 class="h-xl">Faces you'll meet.</h2></div>
+      <p>{{ festival.edition }} is small on purpose, so the people who plan your week are the people who host it.</p></div>
+    <div class="team2">
+      {% for m in team %}<article data-reveal><div class="ph"><img src="{% static m.photo %}" alt="{{ m.name }}" loading="lazy"></div><div class="b"><h3>{{ m.name }}</h3><small>{{ m.role }}</small><p>{{ m.bio }}</p></div></article>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 03 · partners -->
+<section class="sec stone">
+  <div class="wrap">
+    <div class="split"><div><div class="idx"><span>03</span><i></i><span>Partners</span></div><h2 class="h-xl">Who we work with.</h2></div>
+      <p>We only name partners once they've confirmed in writing. Everyone else stays “to be announced”.</p></div>
+    <div class="plist">
+      {% for p in partners %}
+      <div class="{% if not p.confirmed %}tba{% endif %}" data-reveal><span class="n">{{ forloop.counter|stringformat:"02d" }}</span><b>{% if p.confirmed %}{{ p.name }}{% else %}To be announced{% endif %}</b><span>{{ p.kind }}</span></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 04 · promises -->
+<section class="sec moss">
+  <div class="wrap">
+    <div class="split"><div><div class="idx lt"><span>04</span><i></i><span>Our promises</span></div><h2 class="h-xl">What you can count on.</h2></div>
+      <p style="color:var(--mint)">Written down before you pay. <a class="lnk" href="{% url 'core:safety' %}">How we keep you safe</a></p></div>
+    <div class="prom">{% for p in promises %}<div><small>{{ forloop.counter|stringformat:"02d" }}</small><b>{{ p.title }}</b><p>{{ p.body }}</p></div>{% endfor %}</div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% load soulski %}
+{% if packing %}
+<section class="sec stone" id="pack">
+  <div class="wrap">
+    <div class="split"><div><div class="idx"><span>Before you fly</span><i></i><span>Packing list</span></div><h2 class="h-xl">Things to carry.</h2></div>
+      <p>Gulmarg in February is properly cold, often well below freezing. Tick things off as you pack: your list stays saved on this device.</p></div>
+    <div class="pack" data-pack>
+      {% for g in packing %}
+      <div class="pg">
+        <div class="pg-h">{% icon g.icon %}<span class="n">{{ forloop.counter|stringformat:"02d" }}</span><h3>{{ g.title }}</h3></div>
+        <ul>{% for i in g.item_list %}<li><label><input type="checkbox" data-k="{{ g.order }}-{{ forloop.counter }}"><span>{{ i }}</span></label></li>{% endfor %}</ul>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}

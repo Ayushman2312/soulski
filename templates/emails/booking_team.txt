@@ -1,0 +1,12 @@
+{% load soulski %}New booking request {{ b.ref }}
+
+Guest: {{ user.full_name|default:"(no name yet)" }} <{{ user.email }}> {{ user.phone }}
+Ski level: {{ user.get_ski_level_display|default:"-" }} · Dietary: {{ user.dietary|default:"-" }}
+
+{% if b.package %}{{ b.package.name }}{% if b.week %} ({{ b.week_label }}){% endif %} × {{ b.guests }} = {{ b.package_total|inr }}
+{% endif %}{% for l in b.lines.all %}{{ l.activity.name }} {{ l.qty_label }} = {{ l.line_total|inr }}
+{% endfor %}
+Total: {{ b.total|inr }} · Deposit: {{ b.deposit_total|inr }}
+Notes: {{ b.notes|default:"-" }}
+
+Open in admin and set the status once confirmed.

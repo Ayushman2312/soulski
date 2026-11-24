@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load static soulski %}
+{% block title %}FAQ · {{ festival.name }}{% endblock %}
+{% block content %}
+<section class="ihero short">
+  {% include "partials/mark.html" %}
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'core:home' %}">Home</a><span>/</span><span>FAQ</span></nav>
+    <div class="idx"><span>Questions &amp; answers</span><i></i><span>{{ groups|length }} topics</span></div>
+    <h1>Everything <em>you asked</em></h1>
+    <p class="lede">Search below, or ask Barfi in the corner. He answers in seconds and can compare packages, list activities or walk you through any day.</p>
+    <div class="search">{% icon 'search' %}<label for="faqsearch" class="sr">Search questions</label><input id="faqsearch" type="search" placeholder="Search: refund, gear, altitude, kids…" autocomplete="off"></div>
+    <nav class="chips" aria-label="Topics">{% for g in groups %}<a href="#{{ g.key }}">{{ g.label }}</a>{% endfor %}</nav>
+  </div>
+</section>
+
+<section class="sec light">
+  <div class="wrap fgroups">
+    {% for g in groups %}
+    <section class="faqg" id="{{ g.key }}">
+      <div class="gt"><span class="n">{{ forloop.counter|stringformat:"02d" }} · {{ g.items|length }} question{{ g.items|length|pluralize }}</span><h2>{{ g.label }}</h2></div>
+      <div class="faq">{% for f in g.items %}<details><summary>{{ f.question }}</summary><div class="a">{{ f.answer|linebreaksbr }}</div></details>{% endfor %}</div>
+    </section>
+    {% endfor %}
+    <div class="askb" id="faqnone" hidden style="margin-top:0"><svg><use href="#barfi"/></svg><div><b>No answer found</b><span>Try another word, ask Barfi, or a real person will reply.</span></div><a class="btn dk sm" href="{% url 'core:contact' %}" style="margin-left:auto">Contact</a></div>
+  </div>
+</section>
+{% endblock %}

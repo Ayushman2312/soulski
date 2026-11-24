@@ -1,0 +1,60 @@
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+window.BOARDS={};
+window.SK=(()=>{
+  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const TARGET=new Date('2027-02-01T09:00:00+05:30').getTime();
+  const pad=n=>String(n).padStart(2,'0');
+  function countdown(root){
+    const els={d:root.querySelectorAll('[data-cd="d"]'),h:root.querySelectorAll('[data-cd="h"]'),m:root.querySelectorAll('[data-cd="m"]'),s:root.querySelectorAll('[data-cd="s"]')};
+    const tick=()=>{let t=Math.max(0,TARGET-Date.now())/1000;const v={d:Math.floor(t/86400),h:Math.floor(t%86400/3600),m:Math.floor(t%3600/60),s:Math.floor(t%60)};
+      for(const k in els)els[k].forEach(e=>{const nv=k==='d'?String(v.d):pad(v[k]);if(e.textContent!==nv){e.textContent=nv;e.dispatchEvent(new CustomEvent('cd'))}})};
+    tick();const id=setInterval(tick,1000);return()=>clearInterval(id);
+  }
+  function split(el,mode){
+    if(el.dataset.split)return el.querySelectorAll('.sw-i');
+    el.dataset.split=1;
+    const walk=n=>{[...n.childNodes].forEach(c=>{
+      if(c.nodeType===3){const frag=document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(tok=>{if(!tok)return;if(/^\s+$/.test(tok)){frag.appendChild(document.createTextNode(tok));return}
+          const o=document.createElement('span');o.className='sw';
+          if(mode==='chars'){[...tok].forEach(ch=>{const i=document.createElement('span');i.className='sw-i';i.textContent=ch;o.appendChild(i)})}
+          else{const i=document.createElement('span');i.className='sw-i';i.textContent=tok;o.appendChild(i)}
+          frag.appendChild(o)});
+        c.replaceWith(frag)}
+      else if(c.nodeType===1&&c.tagName!=='BR')walk(c)})};
+    walk(el);return el.querySelectorAll('.sw-i');
+  }
+  function snow(cv,o={}){
+    const n=o.n||90,col=o.color||'#fff',sp=o.speed||1,g=cv.getContext('2d');let w=0,h=0,raf=0,vis=true,last=performance.now();
+    let s=n*7+3;const r=()=>(s=s*16807%2147483647)/2147483647;
+    const ps=Array.from({length:n},()=>({x:r(),y:r(),z:.25+r()*.75,ph:r()*6.28}));
+    const size=()=>{const d=Math.min(2,devicePixelRatio||1);w=cv.clientWidth;h=cv.clientHeight;cv.width=w*d;cv.height=h*d;g.setTransform(d,0,0,d,0,0)};
+    const draw=(t,dt)=>{if(cv.clientWidth!==w||cv.clientHeight!==h)size();g.clearRect(0,0,w,h);g.fillStyle=col;
+      for(const p of ps){if(dt){p.y+=dt*.00004*sp*(.4+p.z);p.x+=Math.sin(t*.0007+p.ph)*.00022;if(p.y>1.02)p.y=-.02;if(p.x>1)p.x-=1;if(p.x<0)p.x+=1}
+        g.globalAlpha=.3+p.z*.65;g.beginPath();g.arc(p.x*w,p.y*h,(.6+p.z*1.8)*Math.max(.7,w/1200),0,6.283);g.fill()}g.globalAlpha=1};
+    const loop=t=>{const dt=Math.min(64,t-last);last=t;if(vis)draw(t,dt);raf=requestAnimationFrame(loop)};
+    const io=new IntersectionObserver(e=>{vis=e[0].isIntersecting});io.observe(cv);
+    size();draw(0,0);if(!RM)raf=requestAnimationFrame(loop);
+    return()=>{cancelAnimationFrame(raf);io.disconnect()};
+  }
+  function drag(el,bound){
+    let sx=0,sy=0,ox=0,oy=0,on=false;
+    const down=e=>{on=true;el.setPointerCapture(e.pointerId);sx=e.clientX;sy=e.clientY;ox=+el.dataset.x||0;oy=+el.dataset.y||0;el.classList.add('dragging')};
+    const move=e=>{if(!on)return;const x=ox+e.clientX-sx,y=oy+e.clientY-sy;el.dataset.x=x;el.dataset.y=y;el.style.translate=`${x}px ${y}px`};
+    const up=()=>{on=false;el.classList.remove('dragging')};
+    el.addEventListener('pointerdown',down);el.addEventListener('pointermove',move);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+    return()=>{el.removeEventListener('pointerdown',down);el.removeEventListener('pointermove',move);el.removeEventListener('pointerup',up)};
+  }
+  function counters(root){
+    root.querySelectorAll('[data-count]').forEach(el=>{const end=+el.dataset.count,fmt=v=>Math.round(v).toLocaleString('en-US');
+      if(RM||!window.gsap){el.textContent=fmt(end);return}
+      const o={v:+(el.dataset.from||0)};el.textContent=fmt(o.v);
+      gsap.to(o,{v:end,duration:1.8,ease:'power2.out',onUpdate:()=>el.textContent=fmt(o.v),scrollTrigger:{trigger:el,start:'top 88%',once:true}})});
+  }
+  function up(q,sel,o={}){q(sel).forEach(el=>gsap.from(el,{y:o.y??40,opacity:0,duration:o.d||1,ease:o.ease||'power3.out',delay:o.delay||0,scrollTrigger:{trigger:el,start:o.start||'top 88%',once:true}}))}
+  return{RM,countdown,split,snow,drag,counters,up,TOP:54};
+})();
+</script>

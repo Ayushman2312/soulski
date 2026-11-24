@@ -1,0 +1,1 @@
+{% load static %}{% if s.gallery_list %}<div class="sgal n{{ s.gallery_list|length }}" aria-label="Photos of {{ s.name }}">{% for g in s.gallery_list %}<figure><img src="{% static g %}" alt="{{ s.name }}, photo {{ forloop.counter }}" loading="lazy"></figure>{% endfor %}</div>{% endif %}

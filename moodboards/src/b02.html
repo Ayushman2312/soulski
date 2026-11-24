@@ -1,0 +1,213 @@
+<style>
+/* ---------- 02 Race Poster ---------- */
+.v02 .sheet{--s-bg:#F4F4F1;--s-fg:#0E0E0E;--s-mute:#55554F;--s-line:#D4D4CC;--s-card:#FFFFFF;--s-body:"Archivo",sans-serif;--s-title:900 extra-condensed clamp(70px,10vw,170px)/.82 "Archivo",sans-serif;--s-tt:uppercase;--s-ls:0;--s-aa:900 extra-condensed clamp(110px,11vw,170px) "Archivo",sans-serif;--s-r:0px;--s-gap:6px}
+.v02 .sheet-tags li{border-radius:0;border-color:#0E0E0E;font-weight:700;text-transform:uppercase;letter-spacing:.1em}
+.v02 .collage figure:nth-child(2) img,.v02 .collage figure:nth-child(4) img{filter:grayscale(1) contrast(1.2)}
+.s02{background:#F4F4F1;color:#0E0E0E;font-family:"Archivo",sans-serif}
+.s02 .cnd{font-stretch:62%;font-weight:900;text-transform:uppercase;line-height:.82}
+.s02 .btn{display:inline-flex;align-items:center;gap:.6em;font:800 15px/1 "Archivo";letter-spacing:.08em;text-transform:uppercase;padding:17px 26px;background:#E1252D;color:#fff;text-decoration:none;transition:background .2s}
+.s02 .btn:hover{background:#0E0E0E}
+.s02 .btn.blk{background:#0E0E0E}.s02 .btn.blk:hover{background:#E1252D}
+.s02 .lbl{font:700 12px/1 "Archivo";letter-spacing:.2em;text-transform:uppercase}
+.n02{display:flex;align-items:center;gap:30px;background:#0E0E0E;color:#fff;padding:0 0 0 clamp(20px,3vw,40px);height:72px}
+.n02 img{height:40px;width:auto}
+.n02 ul{display:flex;gap:30px;list-style:none;margin:0 0 0 auto;padding:0;font:700 13px/1 "Archivo";letter-spacing:.14em;text-transform:uppercase}
+.n02 .btn{height:100%;padding:0 30px}
+@media (max-width:860px){.n02 ul{display:none}.n02 .btn{margin-left:auto}}
+.h02{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);border-bottom:3px solid #0E0E0E}
+.h02 .l{padding:clamp(24px,3vw,44px);display:flex;flex-direction:column;justify-content:space-between;gap:30px;border-right:3px solid #0E0E0E}
+.h02 h1{margin:0;font-size:clamp(120px,17vw,300px);letter-spacing:-.01em}
+.h02 h1 span{display:block;overflow:hidden}
+.h02 h1 i{display:block;font-style:normal}
+.h02 h1 .r{color:#E1252D}
+.h02 dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border-top:3px solid #0E0E0E}
+.h02 dl div{padding:14px 14px 0 0}
+.h02 dt{font:700 11px/1 "Archivo";letter-spacing:.18em;text-transform:uppercase;color:#55554F;margin-bottom:8px}
+.h02 dd{margin:0;font:800 clamp(18px,1.8vw,26px)/1.1 "Archivo";font-stretch:75%}
+.h02 .r-col{position:relative;min-height:620px}
+.h02 .r-col img{position:absolute;inset:0}
+.h02 .bib{position:absolute;left:28px;top:28px;background:#fff;border:3px solid #0E0E0E;padding:14px 34px 12px;text-align:center;z-index:2;
+  background-image:radial-gradient(circle at 12px 12px,#0E0E0E 4px,transparent 4.5px),radial-gradient(circle at calc(100% - 12px) 12px,#0E0E0E 4px,transparent 4.5px),radial-gradient(circle at 12px calc(100% - 12px),#0E0E0E 4px,transparent 4.5px),radial-gradient(circle at calc(100% - 12px) calc(100% - 12px),#0E0E0E 4px,transparent 4.5px)}
+.h02 .bib small{display:block;font:800 12px/1 "Archivo";letter-spacing:.3em;color:#E1252D}
+.h02 .bib b{display:block;font:900 extra-condensed 84px/.9 "Archivo";font-variant-numeric:tabular-nums}
+.h02 .bib span{font:700 10px/1 "Archivo";letter-spacing:.2em}
+.h02 .r-col .btn{position:absolute;right:0;bottom:0;z-index:2;padding:24px 34px;font-size:17px}
+@media (max-width:900px){.h02{grid-template-columns:minmax(0,1fr)}.h02 .l{border-right:0;border-bottom:3px solid #0E0E0E}.h02 .r-col{min-height:420px}.h02 dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.t02{background:#E1252D;color:#fff;padding:14px 0;--mq-dur:22s}
+.t02 span{font:900 condensed 22px/1 "Archivo";letter-spacing:.06em;text-transform:uppercase;padding-right:28px}
+.t02 span::after{content:"✳";margin-left:28px}
+.sp02{border-bottom:3px solid #0E0E0E}
+.sp02 .in{display:grid;grid-template-columns:220px repeat(5,minmax(0,1fr));padding:0}
+.sp02 div{padding:30px 20px;border-right:1.5px solid #0E0E0E;font:800 condensed 18px/1.1 "Archivo";text-transform:uppercase;letter-spacing:.04em;display:flex;align-items:center}
+.sp02 div:first-child{font:700 12px/1.3 "Archivo";letter-spacing:.2em;color:#E1252D}
+.sp02 div:last-child{border-right:0}
+@media (max-width:900px){.sp02 .in{grid-template-columns:repeat(2,minmax(0,1fr))}.sp02 div{border-bottom:1.5px solid #0E0E0E}}
+.d02{padding-block:clamp(70px,8vw,120px)}
+.d02 .top{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:34px;flex-wrap:wrap}
+.d02 h2{margin:0;font-size:clamp(70px,9vw,150px)}
+.d02 .top p{margin:0;max-width:38ch;font-size:16px;line-height:1.55;color:#3A3A36}
+.d02 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:3px solid #0E0E0E}
+.d02 .blk{position:relative;padding:22px;border-right:3px solid #0E0E0E;display:flex;flex-direction:column;gap:18px;transition:background .3s,color .3s;cursor:pointer}
+.d02 .blk:last-child{border-right:0}
+.d02 .blk .ph{aspect-ratio:4/3;filter:grayscale(1) contrast(1.15);transition:filter .4s}
+.d02 .blk b{font:700 12px/1 "Archivo";letter-spacing:.2em;color:#E1252D}
+.d02 .blk h3{margin:0;font-size:clamp(54px,5.4vw,88px)}
+.d02 .blk p{margin:0;font-size:15px;line-height:1.5}
+.d02 .blk:hover{background:#0E0E0E;color:#fff}
+.d02 .blk:hover .ph{filter:none}
+@media (max-width:900px){.d02 .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.d02 .blk:nth-child(2){border-right:0}.d02 .blk:nth-child(-n+2){border-bottom:3px solid #0E0E0E}}
+.pg02{background:#0E0E0E;color:#F4F4F1;padding-block:clamp(70px,8vw,120px)}
+.pg02 .top{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:30px;flex-wrap:wrap}
+.pg02 h2{margin:0;font-size:clamp(70px,9vw,150px)}
+.pg02 .top .lbl{color:#E1252D}
+.pg02 .tw{overflow-x:auto}
+.pg02 table{width:100%;min-width:700px;border-collapse:collapse;font:500 17px/1.2 "Archivo";font-variant-numeric:tabular-nums}
+.pg02 th{font:700 11px/1 "Archivo";letter-spacing:.2em;text-transform:uppercase;text-align:left;color:#8C8C86;border-bottom:3px solid #F4F4F1;padding:14px 12px}
+.pg02 td{padding:20px 12px;border-bottom:1px solid #33332F}
+.pg02 td:first-child{font:900 extra-condensed 44px/1 "Archivo";color:#E1252D;width:90px}
+.pg02 td:nth-child(2){font:800 condensed 24px/1.1 "Archivo";text-transform:uppercase}
+.pg02 td:last-child{text-align:right;font-weight:700}
+.pg02 tr{background:linear-gradient(90deg,#E1252D 0 50%,transparent 50%) 100% 0/200% 100% no-repeat;transition:background-position .7s cubic-bezier(.7,0,.2,1)}
+.pg02 tr.on{background-position:0 0}
+.pg02 tr.on td{color:#fff}
+.cp02{padding-block:clamp(70px,8vw,120px);border-bottom:3px solid #0E0E0E}
+.cp02 .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:40px;align-items:center}
+.cp02 h2{margin:0 0 20px;font-size:clamp(64px,7.6vw,128px)}
+.cp02 p{margin:0 0 24px;font-size:16px;line-height:1.6;color:#3A3A36;max-width:40ch}
+.cp02 .nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:3px solid #0E0E0E}
+.cp02 .nums div{padding:14px 0}
+.cp02 .nums b{display:block;font:900 extra-condensed 56px/1 "Archivo";font-variant-numeric:tabular-nums}
+.cp02 svg{width:100%;height:auto;overflow:visible}
+.cp02 svg text{font:700 13px "Archivo";letter-spacing:.08em;fill:#0E0E0E}
+@media (max-width:900px){.cp02 .in{grid-template-columns:minmax(0,1fr)}}
+.ph02{display:grid;grid-template-columns:1.3fr 1fr 1fr;border-bottom:3px solid #0E0E0E}
+.ph02 figure{margin:0;position:relative;aspect-ratio:3/4;border-right:3px solid #0E0E0E;overflow:hidden}
+.ph02 figure:last-child{border-right:0}
+.ph02 figure:first-child{aspect-ratio:auto}
+.ph02 figcaption{position:absolute;left:0;bottom:0;background:#0E0E0E;color:#fff;padding:12px 16px;font:800 condensed 20px/1 "Archivo";text-transform:uppercase;letter-spacing:.04em}
+.ph02 figcaption b{color:#E1252D;margin-right:10px}
+@media (max-width:900px){.ph02{grid-template-columns:minmax(0,1fr)}.ph02 figure{border-right:0;border-bottom:3px solid #0E0E0E;aspect-ratio:4/3!important}}
+.cl02{background:#0E0E0E;color:#fff;padding-block:clamp(70px,8vw,120px);text-align:center}
+.cl02 .lbl{color:#E1252D}
+.cl02 .clock{display:flex;justify-content:center;align-items:flex-start;gap:clamp(6px,1.4vw,20px);margin:26px 0 40px;font-variant-numeric:tabular-nums}
+.cl02 .clock div{display:grid;gap:10px}
+.cl02 .clock b{font:900 extra-condensed clamp(84px,15vw,260px)/.82 "Archivo";color:#E1252D;display:block;min-width:1.1ch}
+.cl02 .clock b.flip{animation:flip02 .4s ease-out}
+@keyframes flip02{0%{transform:translateY(-12%);opacity:.3}100%{transform:none;opacity:1}}
+.cl02 .clock i{font:900 extra-condensed clamp(60px,10vw,170px)/.82 "Archivo";font-style:normal;color:#3A3A36}
+.cl02 .clock span{font:700 12px/1 "Archivo";letter-spacing:.2em;color:#8C8C86}
+.f02 .chk{height:28px;background:repeating-conic-gradient(#0E0E0E 0 25%,#F4F4F1 0 50%) 0 0/28px 28px}
+.f02 .in{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:30px;padding-block:60px 40px}
+.f02 h4{margin:0 0 14px;font:700 12px/1 "Archivo";letter-spacing:.2em;text-transform:uppercase;color:#E1252D}
+.f02 ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font:800 condensed 22px/1.1 "Archivo";text-transform:uppercase}
+.f02 img{width:200px;height:auto}
+.f02 .legal{grid-column:1/-1;display:flex;justify-content:space-between;border-top:3px solid #0E0E0E;padding-top:18px;font:700 12px/1 "Archivo";letter-spacing:.14em;text-transform:uppercase;flex-wrap:wrap;gap:10px}
+@media (max-width:860px){.f02 .in{grid-template-columns:1fr 1fr}}
+</style>
+
+<article id="b02" class="board-view v02" data-view data-no="02" data-name="Race Poster" hidden>
+<header class="sheet"><div class="wrap">
+  <div class="sheet-intro">
+    <div><p class="sheet-no">Direction 02 / 10 · Moodboard</p><h1 class="sheet-title">Race Poster</h1></div>
+    <div><p class="sheet-line">Inspired by alpine World Cup posters and start bibs. Giant condensed type, gate red on snow white, thick black rules and hard edges. Every section is built like a piece of race graphics: a sponsor board, a results table, a course profile and a race clock counting down to the start.</p>
+      <ul class="sheet-tags"><li>Sporty</li><li>Bold type</li><li>High contrast</li><li>Fast to build</li></ul></div>
+  </div>
+  <div class="collage">
+    <figure class="c1"><img src="photos/b02-hero.jpg" alt="" loading="lazy"><figcaption>Gate red, hard light</figcaption></figure>
+    <figure class="c2"><img src="photos/s-jump.jpg" alt="" loading="lazy" style="object-position:50% 30%"></figure>
+    <figure class="c3"><img src="photos/s-powder.jpg" alt="" loading="lazy"></figure>
+    <div class="c4" style="background:#E1252D;color:#fff;display:grid;place-items:center;font:900 extra-condensed 64px/1 'Archivo'">027</div>
+    <div class="c-type"><span class="aa">AA</span><p><b>Archivo Condensed Black</b>, uppercase, for headlines.<br><b>Archivo Regular</b> for body. Numbers always tabular.</p></div>
+    <figure class="c5"><img src="photos/s-friends.jpg" alt="" loading="lazy"><figcaption>Black and white crew shots</figcaption></figure>
+    <figure class="c6"><img src="photos/s-gear.jpg" alt="" loading="lazy"></figure>
+    <div class="c-pal"><div style="--c:#F4F4F1;--t:#0E0E0E">Snowfield<em>#F4F4F1</em></div><div style="--c:#0E0E0E">Race Black<em>#0E0E0E</em></div><div style="--c:#E1252D">Gate Red<em>#E1252D</em></div><div style="--c:#FFFFFF;--t:#0E0E0E">Bib White<em>#FFFFFF</em></div><div style="--c:#55554F">Graphite<em>#55554F</em></div></div>
+  </div>
+  <div class="sheet-notes">
+    <div><h3>Signature moments</h3><ol><li>Headline lines shoot up like a race start, with a bib number pinned to the hero photo.</li><li>Programme rows flash red one by one, like split times coming in.</li><li>A race clock in giant red digits counts down to the opening day.</li></ol></div>
+    <div><h3>Layout rhythm</h3><p>Hard grid with 3 px black rules. Sections butt up against each other with no rounded corners. Black-and-white photos turn to colour on hover.</p></div>
+    <div><h3>Built with</h3><ul class="skills"><li>animejs</li><li>gsap-scrolltrigger</li><li>scroll-reveal-libraries</li></ul></div>
+  </div>
+</div></header>
+<div class="live-bar"><div class="wrap"><span><i class="dot"></i>Live homepage preview · scroll to explore</span><span class="url">soulski.in</span></div></div>
+
+<div class="site s02">
+  <nav class="n02"><img src="assets/logo-white.png" alt="SOULSKI"><ul><li>Explore</li><li>Stay</li><li>Adventure</li><li>Après</li><li>Contact</li></ul><a class="btn" href="#b02">Register →</a></nav>
+  <section class="h02">
+    <div class="l"><h1 class="cnd"><span><i>Soul</i></span><span><i>Ski</i></span><span><i class="r">2027</i></span></h1>
+      <dl><div><dt>Venue</dt><dd>Gulmarg, Kashmir</dd></div><div><dt>Dates</dt><dd>1–7 Feb 2027</dd></div><div><dt>Base / Top</dt><dd>2,650 / 3,980 m</dd></div><div><dt>Riders</dt><dd>All levels</dd></div></dl></div>
+    <div class="r-col"><img src="photos/b02-hero.jpg" alt="Ski racer carving around red gates" loading="lazy" style="object-position:40% 50%"><div class="bib"><small>BIB</small><b>027</b><span>SOULSKI · GULMARG</span></div><a class="btn" href="#b02">Register Now →</a></div>
+  </section>
+  <div class="t02 marquee" aria-hidden="true"><div><span>Himalayan Ski Festival</span><span>Gulmarg · Kashmir</span><span>1–7 February 2027</span><span>Ski · Ride · Après · Stay</span><span>Himalayan Ski Festival</span><span>Gulmarg · Kashmir</span><span>1–7 February 2027</span><span>Ski · Ride · Après · Stay</span></div></div>
+  <section class="sp02"><div class="in"><div>Official<br>partners</div><div>Tourism Partner</div><div>Gondola Partner</div><div>Hotel Partner</div><div>Media Partner</div><div>Transfer Partner</div></div></section>
+  <section class="d02"><div class="in">
+    <div class="top"><h2 class="cnd">Four disciplines</h2><p>Every ticket covers the full week. Pick the parts you care about most and we plan the rest.</p></div>
+    <div class="grid">
+      <div class="blk"><div class="ph"><img src="photos/s-powder.jpg" alt="Skier in powder" loading="lazy"></div><b>01</b><h3 class="cnd">Ski</h3><p>Guided groups for every level, from first turns to Apharwat.</p></div>
+      <div class="blk"><div class="ph"><img src="photos/s-jump.jpg" alt="Snowboarder mid-air" loading="lazy" style="object-position:50% 30%"></div><b>02</b><h3 class="cnd">Ride</h3><p>Snowboard coaching, park sessions and backcountry days.</p></div>
+      <div class="blk"><div class="ph"><img src="photos/s-apres.jpg" alt="Après party on snow" loading="lazy"></div><b>03</b><h3 class="cnd">Après</h3><p>Live sets every night, closing with the big party.</p></div>
+      <div class="blk"><div class="ph"><img src="photos/s-chalet.jpg" alt="Snowy chalet at dusk" loading="lazy"></div><b>04</b><h3 class="cnd">Stay</h3><p>Chalets and hotels close to the gondola, all booked for you.</p></div>
+    </div>
+  </div></section>
+  <section class="pg02"><div class="in">
+    <div class="top"><h2 class="cnd">The Programme</h2><span class="lbl">Sample schedule · Feb 2027</span></div>
+    <div class="tw"><table><thead><tr><th>Day</th><th>Event</th><th>Where</th><th>Level</th><th>Start</th></tr></thead><tbody>
+      <tr><td>01</td><td>Arrival and gear fitting</td><td>Srinagar → Gulmarg</td><td>All</td><td>14:00</td></tr>
+      <tr><td>02</td><td>Ski school and group split</td><td>Kongdori</td><td>All</td><td>09:30</td></tr>
+      <tr><td>03</td><td>Gondola Phase 2 day</td><td>Apharwat</td><td>Intermediate+</td><td>08:45</td></tr>
+      <tr><td>04</td><td>Guided backcountry</td><td>Apharwat bowls</td><td>Advanced</td><td>08:00</td></tr>
+      <tr><td>05</td><td>SOULSKI fun slalom</td><td>Kongdori</td><td>All</td><td>10:00</td></tr>
+      <tr><td>06</td><td>Yoga and slow day</td><td>Village</td><td>All</td><td>11:00</td></tr>
+      <tr><td>07</td><td>Closing night party</td><td>Main stage</td><td>All</td><td>20:00</td></tr>
+    </tbody></table></div>
+  </div></section>
+  <section class="cp02"><div class="in">
+    <div><span class="lbl" style="color:#E1252D">Course profile</span><h2 class="cnd" style="margin-top:14px">Gulmarg to Apharwat</h2><p>Two gondola stages take you from the village to the top of Apharwat, one of the highest lift-served points in Asia.</p>
+      <div class="nums"><div><span class="lbl">Vertical</span><b data-count="1330">1,330</b></div><div><span class="lbl">Top (m)</span><b data-count="3980" data-from="2650">3,980</b></div></div></div>
+    <svg viewBox="0 0 800 380" role="img" aria-label="Elevation profile rising from 2,650 m at Gulmarg to 3,080 m at Kongdori and 3,980 m at Apharwat">
+      <g stroke="#D4D4CC" stroke-width="1"><line x1="40" y1="330" x2="780" y2="330"/><line x1="40" y1="230" x2="780" y2="230"/><line x1="40" y1="130" x2="780" y2="130"/><line x1="40" y1="30" x2="780" y2="30"/></g>
+      <g><text x="0" y="334">2.6k</text><text x="0" y="234">3.0k</text><text x="0" y="134">3.5k</text><text x="0" y="34">4.0k</text></g>
+      <path class="pf-fill" d="M60 330 L140 318 L260 250 L330 236 L420 205 L560 110 L680 52 L740 46 L740 340 L60 340Z" fill="#E1252D" opacity=".1"/>
+      <path class="pf" d="M60 330 L140 318 L260 250 L330 236 L420 205 L560 110 L680 52 L740 46" fill="none" stroke="#E1252D" stroke-width="5" stroke-linejoin="round"/>
+      <g fill="#0E0E0E"><circle cx="60" cy="330" r="8"/><circle cx="330" cy="236" r="8"/><circle cx="740" cy="46" r="8"/></g>
+      <text x="60" y="364" text-anchor="middle">GULMARG 2,650</text><text x="330" y="270" text-anchor="middle">KONGDORI 3,080</text><text x="740" y="22" text-anchor="end">APHARWAT 3,980</text>
+    </svg>
+  </div></section>
+  <section class="ph02">
+    <figure><img src="photos/s-powder.jpg" alt="Skier in deep powder" loading="lazy"><figcaption><b>Gate 01</b>Powder days</figcaption></figure>
+    <figure><img src="photos/s-jump.jpg" alt="Snowboarder in the air" loading="lazy" style="object-position:50% 30%"><figcaption><b>Gate 02</b>Big air</figcaption></figure>
+    <figure><img src="photos/s-bonfire.jpg" alt="Friends around a bonfire under stars" loading="lazy"><figcaption><b>Gate 03</b>Fire nights</figcaption></figure>
+  </section>
+  <section class="cl02"><div class="in">
+    <span class="lbl">Race clock · start in</span>
+    <div class="clock" aria-label="Countdown to the festival"><div><b data-cd="d">72</b><span>Days</span></div><i>:</i><div><b data-cd="h">00</b><span>Hrs</span></div><i>:</i><div><b data-cd="m">00</b><span>Min</span></div><i>:</i><div><b data-cd="s">00</b><span>Sec</span></div></div>
+    <a class="btn" href="#b02">Register Now →</a>
+  </div></section>
+  <footer class="f02"><div class="chk"></div><div class="in">
+    <div><img src="assets/logo-black.png" alt="SOULSKI" loading="lazy"></div>
+    <div><h4>Festival</h4><ul><li>Explore</li><li>Programme</li><li>Stay</li><li>Book</li></ul></div>
+    <div><h4>Help</h4><ul><li>FAQ</li><li>Contact</li><li>Terms</li></ul></div>
+    <div><h4>Follow</h4><ul><li>Instagram</li><li>YouTube</li><li>WhatsApp</li></ul></div>
+    <div class="legal"><span>© 2027 SOULSKI by Social Ski Club</span><span>Gulmarg · Kashmir</span></div>
+  </div></footer>
+</div>
+</article>
+<script>
+BOARDS.b02={
+  init(root,q){
+    gsap.from(q('.h02 h1 i'),{yPercent:110,duration:1.1,ease:'power4.out',stagger:.12,delay:.15,scrollTrigger:{trigger:'.h02',start:'top 75%'}});
+    gsap.from(q('.h02 .bib'),{y:-40,rotate:-8,opacity:0,duration:.9,ease:'back.out(2)',delay:.6,scrollTrigger:{trigger:'.h02',start:'top 75%'}});
+    gsap.from(q('.h02 dl div'),{y:20,opacity:0,stagger:.08,duration:.6,delay:.7,scrollTrigger:{trigger:'.h02',start:'top 75%'}});
+    gsap.from(q('.d02 .blk'),{y:60,opacity:0,stagger:.1,duration:.8,ease:'power3.out',scrollTrigger:{trigger:'.d02 .grid',start:'top 85%',once:true}});
+    q('.pg02 tbody tr').forEach((tr,i)=>ScrollTrigger.create({trigger:tr,start:'top 78%',onEnter:()=>{tr.classList.add('on');setTimeout(()=>tr.classList.remove('on'),900)}}));
+    const pf=q('.cp02 .pf')[0],L=pf.getTotalLength();gsap.set(pf,{strokeDasharray:L,strokeDashoffset:L});
+    gsap.to(pf,{strokeDashoffset:0,ease:'none',scrollTrigger:{trigger:'.cp02',start:'top 75%',end:'center 45%',scrub:true}});
+    gsap.from(q('.cp02 .pf-fill'),{opacity:0,scrollTrigger:{trigger:'.cp02',start:'center 60%',once:true}});
+    gsap.from(q('.ph02 figure img'),{scale:1.3,duration:1.4,ease:'power3.out',stagger:.1,scrollTrigger:{trigger:'.ph02',start:'top 80%',once:true}});
+  },
+  live(root){
+    const els=[...root.querySelectorAll('.cl02 [data-cd]')];
+    const f=e=>{const t=e.currentTarget;t.classList.remove('flip');void t.offsetWidth;t.classList.add('flip')};
+    els.forEach(e=>e.addEventListener('cd',f));return()=>els.forEach(e=>e.removeEventListener('cd',f));
+  }
+};
+</script>
