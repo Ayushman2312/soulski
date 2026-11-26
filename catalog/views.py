@@ -1,6 +1,6 @@
 from django.shortcuts import get_object_or_404, render
 
-from .models import FAQ, Activity, ItineraryDay, Package, Stay
+from .models import FAQ, Activity, ItineraryDay, Package, PackingGroup, Stay
 
 # Room categories at Grand Mumtaz Resorts Gulmarg, with the client's photos and wording only (WhatsApp, 26 Nov 2026).
 # Shown in the home Accommodation section and on the Stay page.
@@ -99,4 +99,4 @@ def stay(request):
 
 
 def week(request):
-    return render(request, "catalog/week.html", week_plan(request))
+    return render(request, "catalog/week.html", {**week_plan(request), "packing": PackingGroup.objects.all()})
