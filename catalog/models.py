@@ -99,6 +99,12 @@ class Package(models.Model):
     excludes = models.TextField(blank=True, help_text="One item per line")
     note = models.TextField(blank=True, help_text="Optional 'Please note' shown on the package card")
     early_bird = models.BooleanField(default=False, help_text="Gets the festival's early-bird discount until the early-bird date")
+    presale_price = models.PositiveIntegerField(
+        null=True, blank=True, help_text="INR. Fixed pre-sale price charged until the early-bird date, shown against the struck-out "
+        "price per person. Leave empty to use the festival's early-bird percentage instead.")
+    accommodation_price = models.PositiveIntegerField(
+        null=True, blank=True, help_text="INR. The stay's share of the price per person. When set, the pass shows its price as "
+        "'Festival pass ₹X + Accommodation cost ₹Y = Total'.")
     needs_batch = models.BooleanField(default=True, help_text="Guests choose a week (batch) and count towards its places")
     is_popular = models.BooleanField(default=False)
     image = models.CharField(max_length=200, default="img/photos/s-powder.jpg", help_text="Path inside /static/")
@@ -117,9 +123,28 @@ class Package(models.Model):
         return bool(self.early_bird and fest and fest.early_bird_active())
 
     @property
+    def festival_price(self):
+        """The festival part of the price, without the stay (₹1,05,500 − ₹42,000 = ₹63,500 for the Comfort Pass)."""
+        return self.price_per_person - (self.accommodation_price or 0)
+
+    @property
+    def offer_kind(self):
+        """What the reduced price is called on the site: "Pre-sale" for a fixed price, else "Early-bird"."""
+        return "Pre-sale" if self.presale_price else "Early-bird"
+
+    @property
+    def offer_label(self):
+        if self.presale_price:
+            return "Pre-sale price"
+        fest = Festival.current()
+        return f"{fest.early_bird_percent if fest else 0}% early-bird price"
+
+    @property
     def price_now(self):
-        """Price per person today, with the early-bird discount when it applies."""
+        """Price per person today: the pre-sale price (or early-bird discount) while the offer runs."""
         if self.on_offer:
+            if self.presale_price:
+                return self.presale_price
             return int(round(self.price_per_person * (100 - Festival.current().early_bird_percent) / 100))
         return self.price_per_person
 
@@ -274,7 +299,7 @@ class ItineraryDay(models.Model):
     number = models.PositiveSmallIntegerField(help_text="Day number within the week, 1–7")
     date = models.DateField(null=True, blank=True)
     title = models.CharField(max_length=80)
-    summary = models.TextField()
+    summary = models.TextField(blank=True, help_text="Not shown on the site: day cards show only the schedule lines (client content)")
     schedule = models.TextField(help_text="One line per item. Optionally add a time first:  07:30 | Breakfast at the chalet")
     tags = models.CharField(max_length=160, blank=True, help_text="Comma-separated")
     image = models.CharField(max_length=200, default="img/photos/s-powder.jpg")

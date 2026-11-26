@@ -55,6 +55,29 @@
   /* ---------- nav: floating pill at the top, full-width bar once scrolling starts ---------- */
   if (nav) {
     let stuck = null, tick = false;
+    /* Sticky tab bars ([data-dock]) float under the nav, then dock to it once they reach their sticking point.
+       A zero-height marker before each bar keeps its natural position, which sticking never moves. */
+    const root = document.documentElement;
+    const docks = $$("[data-dock]").map((el) => {
+      const mark = document.createElement("i");
+      mark.className = "dock-mark"; mark.setAttribute("aria-hidden", "true");
+      el.before(mark);
+      return { el, mark, on: false, float: 0 };
+    });
+    let dockTop = -1;
+    const dock = () => {
+      if (!docks.length) return;
+      const nb = nav.offsetTop + nav.offsetHeight;   // layout box: ignores the entrance slide-in
+      if (nb !== dockTop) { dockTop = nb; root.style.setProperty("--dock-top", nb + "px"); }
+      let any = false;
+      docks.forEach((d) => {
+        if (!d.on) d.float = parseFloat(getComputedStyle(d.el).top) || 0;   // where it sticks while floating
+        const on = !!stuck && !nav.classList.contains("open") && d.mark.getBoundingClientRect().top <= d.float;
+        if (on !== d.on) { d.on = on; d.el.classList.toggle("docked", on); }
+        any = any || on;
+      });
+      nav.classList.toggle("docking", any);
+    };
     const update = () => {
       tick = false;
       // a little hysteresis so the bar doesn't flicker around the threshold
@@ -62,9 +85,12 @@
       if (next !== stuck) { stuck = next; nav.classList.toggle("stuck", stuck); }
       const max = document.documentElement.scrollHeight - innerHeight;
       nav.style.setProperty("--p", max > 0 ? Math.min(1, y / max).toFixed(4) : 0);   // reading progress line
+      dock();
     };
     addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(update); } }, { passive: true });
     addEventListener("pageshow", update);
+    addEventListener("resize", update);
+    if (docks.length) ["transitionend", "animationend"].forEach((e) => nav.addEventListener(e, dock));   // the nav changes height as it settles
     update();
   }
 
@@ -252,7 +278,7 @@
           rows.push(`<tr><td>${a.name}<small>${inr(a.price)} × ${g} guest${g > 1 ? "s" : ""} × ${n} night${n > 1 ? "s" : ""}</small></td><td>${inr(t)}</td></tr>`);
         } else if (n > 0 && a) { total += a.price * n; rows.push(`<tr><td>${a.name}<small>${inr(a.price)} ${a.unit} × ${n}</small></td><td>${inr(a.price * n)}</td></tr>`); }
       });
-      sum.innerHTML = rows.length ? `<table>${rows.join("")}</table>` : `<p class="empty-s">Choose a package or add activities to see your total.</p>`;
+      sum.innerHTML = rows.length ? `<table>${rows.join("")}</table>` : `<p class="empty-s">Choose a pass or add activities to see your total.</p>`;
       tot.textContent = inr(total);
       dep.textContent = deposit ? `Pay ${inr(deposit)} deposit to reserve · balance due ${DATA.balanceDays} days before` : "Activities are paid after we confirm your booking";
       send.disabled = !rows.length;
@@ -275,19 +301,11 @@
       p.innerHTML = p.textContent.split(/(\s+)/).map((w) => (/^\s+$/.test(w) ? w : `<span class="w">${w}</span>`)).join("");
       gsap.fromTo($$(".w", p), { opacity: 0.18 }, { opacity: 1, stagger: 0.06, ease: "none", scrollTrigger: { trigger: p, start: "top 80%", end: "bottom 50%", scrub: true } });
     });
-    /* day 1 route */
-    if ($(".d1")) {
-      gsap.from(".d1 .ph", { clipPath: "inset(0 100% 0 0)", duration: 1.3, ease: "power3.inOut", scrollTrigger: { trigger: ".d1", start: "top 75%", once: true } });
-      const route = $(".route");
-      if (route && $(".route .car")) gsap.fromTo(".route .car", { left: 0 }, { left: () => route.clientWidth * 2 / 3 + 3 + "px", ease: "none", scrollTrigger: { trigger: ".d1", start: "top 60%", end: "bottom 40%", scrub: true, invalidateOnRefresh: true } });
-    }
     /* timeline */
     if ($(".tl")) {
       gsap.to(".tl .line i", { height: "100%", ease: "none", scrollTrigger: { trigger: ".tl", start: "top 60%", end: "bottom 60%", scrub: true } });
       $$(".day").forEach((d) => {
         ScrollTrigger.create({ trigger: d, start: "top 62%", onEnter: () => d.classList.add("on"), onLeaveBack: () => d.classList.remove("on") });
-        const pic = $(".pic", d);
-        if (pic) gsap.from(pic, { clipPath: "inset(12% 12% 12% 12% round 22px)", opacity: 0.2, duration: 1.1, ease: "power3.out", scrollTrigger: { trigger: d, start: "top 85%", once: true } });
       });
     }
     /* parallax on page heroes */

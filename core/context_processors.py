@@ -11,7 +11,7 @@ def site(request):
             ("The Week", "catalog:week"),
             ("Activities", "catalog:activities"),
             ("Stay", "catalog:stay"),
-            ("Packages", "catalog:packages"),
+            ("Passes", "catalog:packages"),
             ("About", "core:about"),
             ("FAQ", "core:faq"),
         ],

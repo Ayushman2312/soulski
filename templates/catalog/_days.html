@@ -1,0 +1,16 @@
+{% load static soulski %}
+{% comment %}Day-wise plan: one centre line, compact day cards alternating left and right (mood board b04).
+   Each day is only its date line, title and the client's bullet points (data/itinerary.txt, word for word): nothing of our own.
+   with ids=1 gives each card an id="day-N" for the Week page's day jump bar.{% endcomment %}
+<div class="tl">
+  <div class="line" aria-hidden="true"><i></i></div>
+  {% for d in days %}
+  <article class="day"{% if ids %} id="day-{{ d.number }}"{% endif %}>
+    <header>
+      <img class="th" src="{% static d.image %}" alt="" loading="lazy" width="56" height="56">
+      <div><small>Day {{ d.number }}{% if d.date %} · {{ d.date|fdate }}{% endif %}</small><h3>{{ d.title }}</h3></div>
+    </header>
+    <ul class="sched{% if not d.schedule_list.0.time %} plain{% endif %}">{% for s in d.schedule_list %}<li>{% if s.time %}<b>{{ s.time }}</b>{% endif %}<span>{{ s.item }}</span></li>{% endfor %}</ul>
+  </article>
+  {% endfor %}
+</div>

@@ -1,16 +1,14 @@
 {% extends "base.html" %}
 {% load static soulski %}
-{% block title %}Where you stay · {{ festival.name }}{% endblock %}
 {% block content %}
 <section class="ihero">
-  <div class="bg"><img src="{% static 'img/photos/s-chalet.jpg' %}" alt="Snowy wooden chalet with warm windows" fetchpriority="high"></div>
+  <div class="bg"><img src="{% static 'img/stay/grand-mumtaz-exterior-2.webp' %}" alt="Grand Mumtaz Resorts Gulmarg in the snow at dusk" width="1258" height="842" fetchpriority="high"></div>
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'core:home' %}">Home</a><span>/</span><span>Stay</span></nav>
     <div class="grid2">
       <div>
         <div class="idx"><span>Where you stay</span><i></i><span>{{ festival.location }}</span></div>
-        <h1>Warm rooms, <em>close to the snow</em></h1>
-        <p class="lede">Included in the Comfort Pass: six nights at {{ stays.0.name }}, twin sharing, with breakfast and dinner every day.</p>
+        <h1>Accommodation</h1>
       </div>
       <dl class="hmeta">
         <div><dt>Nights</dt><dd>Six</dd></div>
@@ -24,8 +22,8 @@
 
 <section class="sec light">
   <div class="wrap">
-    <div class="split"><div><div class="idx"><span>01</span><i></i><span>The stays</span></div><h2 class="h-xl">Your base in {{ festival.location|cut:", Kashmir" }}.</h2></div>
-      <p>Where you sleep for the week, plus an optional extra night in Srinagar. Tell us your room preference in the booking notes and we'll match it.</p></div>
+    <div class="split"><div><div class="idx"><span>01</span><i></i><span>The stay</span></div><h2 class="h-xl">Your base in {{ festival.location|cut:", Kashmir" }}.</h2></div>
+      <p>Where you sleep for the week. Tell us your room preference in the booking notes and we'll match it.</p></div>
     <div class="srows">
       {% for s in stays %}
       <article id="{{ s.slug }}" data-reveal>
@@ -42,6 +40,7 @@
         </div>
       </article>
       {% include "catalog/_stay_gallery.html" with s=s %}
+      {% if s.slug == "grand-mumtaz" %}<div class="srooms">{% include "catalog/_rooms.html" %}</div>{% endif %}
       {% endfor %}
     </div>
     {% if extra_nights %}
@@ -57,7 +56,7 @@
   <div class="wrap">
     <div class="split" style="margin-bottom:0"><div><div class="idx lt"><span>02</span><i></i><span>Comfort Pass</span></div><h2 class="h-xl">Land, and everything is handled.</h2></div>
       <div><p style="color:var(--mint)">Your room with breakfast and dinner, 4x4 airport and daily slope transfers, four days of skiing with a personal instructor and gear, and the festival nights, in one price per person.</p>
-        <p style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="{% url 'bookings:builder' %}?package=comfort">Book the Comfort Pass</a><a class="btn gl" href="{% url 'catalog:packages' %}">Compare packages</a></p></div></div>
+        <p style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="{% url 'bookings:builder' %}?package=comfort">Book the Comfort Pass</a><a class="btn gl" href="{% url 'catalog:packages' %}">Compare passes</a></p></div></div>
   </div>
 </section>
 

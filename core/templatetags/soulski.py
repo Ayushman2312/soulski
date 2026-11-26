@@ -4,6 +4,8 @@ from django import template
 from django.utils.html import format_html
 from django.utils.safestring import mark_safe
 
+from core import dates
+
 register = template.Library()
 
 
@@ -20,6 +22,24 @@ def inr(value):
         head = re.sub(r"(\d)(?=(\d\d)+$)", r"\1,", head)
         s = f"{head},{tail}"
     return f"{'-' if n < 0 else ''}₹{s}"
+
+
+@register.filter
+def fdate(d, flags=""):
+    """House date style: 1st February. Flags: w = weekday (Monday, 1st February), y = year, t = plain text (no <sup>)."""
+    return dates.nice(d, weekday="w" in flags, year="y" in flags, html="t" not in flags)
+
+
+@register.filter
+def frange(a, b):
+    """1st–7th February, or 28th February–2nd March."""
+    return dates.span(a, b, html=True)
+
+
+@register.filter
+def fweeks(weeks, flags=""):
+    """Every week's dates in one line: 1st–7th & 5th–11th February 2027. Flags: y = year."""
+    return dates.spans([(w["start"], w["end"]) for w in weeks or []], year="y" in flags, html=True)
 
 
 @register.filter

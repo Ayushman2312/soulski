@@ -1,6 +1,5 @@
 {% extends "base.html" %}
 {% load static soulski %}
-{% block title %}Booking {{ b.ref }} · {{ festival.name }}{% endblock %}
 {% block content %}
 <section class="ihero short">
   {% include "partials/mark.html" %}
@@ -8,7 +7,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'accounts:dashboard' %}">My trip</a><span>/</span><span>{{ b.ref }}</span></nav>
     <div class="idx"><span>Booking</span><i></i><span class="status s-{{ b.status }}" style="letter-spacing:0;text-transform:none">{{ b.get_status_display }}</span></div>
     <h1>Booking <em class="mono" style="font-style:normal;font-size:.62em;letter-spacing:0">{{ b.ref }}</em></h1>
-    <p class="lede">Sent {{ b.created_at|date:"j F Y, H:i" }}. We confirm every booking within 24 hours by email.</p>
+    <p class="lede">Sent {{ b.created_at|fdate:"y" }}, {{ b.created_at|date:"H:i" }}. We confirm every booking within 24 hours by email.</p>
   </div>
 </section>
 <section class="sec light" style="padding-top:clamp(40px,5vw,70px)">

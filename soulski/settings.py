@@ -33,6 +33,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "django.contrib.humanize",
+    "django.contrib.sitemaps",
     "accounts",
     "catalog",
     "bookings",
@@ -140,6 +141,14 @@ SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")  # Nginx tells Dja
 SECURE_SSL_REDIRECT = env_bool("SECURE_SSL_REDIRECT", False)  # Nginx already redirects http -> https
 SECURE_HSTS_SECONDS = int(env("SECURE_HSTS_SECONDS", "0"))  # set to 31536000 once HTTPS works everywhere
 SECURE_HSTS_INCLUDE_SUBDOMAINS = env_bool("SECURE_HSTS_INCLUDE_SUBDOMAINS", False)
+
+# ---------- SEO ----------
+# The public address of the site, without a trailing slash (e.g. https://soulski.in). Canonical links, Open Graph,
+# the sitemap and structured data use it. Empty: taken from each request (fine locally, set it in production).
+SITE_URL = env("SITE_URL", "").rstrip("/")
+GOOGLE_SITE_VERIFICATION = env("GOOGLE_SITE_VERIFICATION", "")  # Search Console "HTML tag" content value
+BING_SITE_VERIFICATION = env("BING_SITE_VERIFICATION", "")  # Bing Webmaster Tools msvalidate.01 content value
+INDEXNOW_KEY = env("INDEXNOW_KEY", "")  # 8-128 letters/digits; served at /<key>.txt for Bing/Yandex IndexNow
 
 # ---------- Celery (background emails) ----------
 # Production: Redis on the same server. With no broker set, tasks run immediately (local preview, tests).

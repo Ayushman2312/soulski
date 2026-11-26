@@ -65,7 +65,7 @@ def builder(request):
         draft = _parse(request.POST)
         problem = _batch_problem(draft)
         if not draft["package"] and not draft["acts"]:
-            messages.error(request, "Choose a package or at least one activity to continue.")
+            messages.error(request, "Choose a pass or at least one activity to continue.")
         elif problem:
             messages.error(request, problem)
         elif not request.user.is_authenticated:

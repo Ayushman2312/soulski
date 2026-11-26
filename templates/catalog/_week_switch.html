@@ -1,3 +1,3 @@
-{% if weeks|length > 1 %}<nav class="wksw" id="weeks" aria-label="Choose your week">
-  {% for w in weeks %}<a href="?w={{ w.n }}{{ anchor }}"{% if w.on %} class="on" aria-current="page"{% endif %}>Week {{ w.n }}{% if w.start %}<b>{{ w.start|date:"j" }}{% if w.start.month != w.end.month %} {{ w.start|date:"M" }}{% endif %}–{{ w.end|date:"j M" }}</b>{% endif %}</a>{% endfor %}
+{% load soulski %}{% if weeks|length > 1 %}<nav class="wksw" id="weeks" aria-label="Choose your week">
+  {% for w in weeks %}<a href="?w={{ w.n }}{{ anchor }}"{% if w.on %} class="on" aria-current="page"{% endif %}>Week {{ w.n }}{% if w.start %}<b>{{ w.start|frange:w.end }}</b>{% endif %}</a>{% endfor %}
 </nav>{% endif %}

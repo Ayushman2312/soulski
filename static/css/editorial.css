@@ -60,21 +60,63 @@ html.gate .h2o .content>*{opacity:0}
 @media (max-width:900px){.band .row{grid-template-columns:repeat(2,minmax(0,1fr))}.band .row>div{border-right:0;margin-right:0;border-bottom:1px solid var(--glass-line)}.band .row>div:last-child{grid-column:1/-1;border-bottom:0}}
 
 /* ---------- who it's for: expanding panels ---------- */
-.wpanels{display:flex;gap:10px;height:min(76vh,640px);min-height:520px}
-.wp{position:relative;flex:1 1 0;min-width:0;border-radius:24px;overflow:hidden;text-decoration:none;color:var(--paper);isolation:isolate;transition:flex-grow .75s cubic-bezier(.2,.7,.2,1)}
+/* Photo and words side by side, never on top of each other. A closed card shows its title on a slim
+   upright strip; the open card's strip widens into a full column, in step with the card's own widening. */
+.wpanels{display:flex;gap:10px;height:min(78vh,600px);min-height:540px;container-type:inline-size}
+.wp{position:relative;flex:1 1 0;min-width:0;display:flex;border-radius:24px;overflow:hidden;text-decoration:none;color:var(--paper);background:var(--pine);transition:flex-grow .75s cubic-bezier(.2,.7,.2,1)}
 .wp.on{flex-grow:2.5}
-.wp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.wp-img{position:relative;flex:1 1 auto;min-width:0;overflow:hidden}
+.wp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
 .wp.on img{transform:scale(1.04)}
-.wp::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(18,38,31,.15) 35%,rgba(18,38,31,.9))}
-.wp .in{position:absolute;left:0;right:0;bottom:0;padding:clamp(20px,2.2vw,30px);display:grid;gap:10px}
-.wp .n{font:600 12px/1 var(--mono);letter-spacing:.14em;color:var(--sage)}
-.wp h3{font-size:clamp(28px,2.6vw,40px);line-height:1.02}
-.wp .more{display:grid;gap:14px;max-height:0;opacity:0;overflow:hidden;transition:max-height .6s ease,opacity .4s ease}
-.wp.on .more{max-height:380px;opacity:1;transition-delay:.2s}
-.wp p{margin:0;max-width:40ch;color:var(--mint);line-height:1.6}
+.wp .in{position:relative;flex:0 0 auto;width:72px;overflow:hidden;transition:width .75s cubic-bezier(.2,.7,.2,1)}
+.wp.on .in{width:44%}
+.wp .vt{position:absolute;left:50%;bottom:clamp(22px,2.4vw,30px);display:flex;align-items:center;gap:14px;writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);font:400 24px/1 var(--serif);white-space:nowrap;transition:opacity .3s ease .35s}
+.wp .vt b{font:600 12px/1 var(--mono);letter-spacing:.14em;color:var(--gold);font-weight:600}
+.wp.on .vt{opacity:0;transition-delay:0s}
+/* sized to the open column (2 cards, open one grows 2.5x, column is 44% of it) so text never reflows mid-slide */
+.wp .full{position:absolute;top:0;bottom:0;left:0;width:calc((100cqw - 10px) * 2.5 / 3.5 * .44);display:flex;flex-direction:column;gap:12px;padding:clamp(22px,2.4vw,32px);opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s linear .25s}
+.wp.on .full{opacity:1;visibility:visible;transition:opacity .45s ease .45s,visibility 0s}
+.wp .n{font:600 12px/1 var(--mono);letter-spacing:.14em;color:var(--gold)}
+.wp h3{margin-top:auto;font-size:clamp(26px,2.3vw,36px);line-height:1.05}
+.wp .more{display:grid;gap:18px}
+.wp p{margin:0;font-size:14.5px;color:var(--mint);line-height:1.6}
 .wp .fit{display:inline-flex;align-items:center;gap:10px;justify-self:start;padding:12px 16px;border-radius:12px;background:var(--paper);color:var(--pine);font:600 14px/1 var(--sans)}
 .wp .fit small{font-weight:500;color:var(--mute)}
-@media (max-width:860px){.wpanels{flex-direction:column;height:auto;min-height:0}.wp{flex:none;height:440px}.wp .more{max-height:none;opacity:1}}
+@media (max-width:860px){
+  .wpanels{flex-direction:column;height:auto;min-height:0}
+  .wp{flex:none;flex-direction:column}
+  .wp-img{flex:none;aspect-ratio:16/10}
+  .wp .in,.wp.on .in{width:auto}
+  .wp .vt{display:none}
+  .wp .full,.wp.on .full{position:static;width:auto;opacity:1;visibility:visible}
+  .wp h3{margin-top:0}
+}
+
+/* SOULSKI highlight: explore grid, six tiles (3 x 2). The whole tile is the link (stretched from the title). */
+.xgrid{list-style:none;margin:clamp(30px,4vw,48px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,22px)}
+.xcard{position:relative;display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:rgba(242,243,238,.05);border:1px solid var(--glass-line);
+  transition:transform .45s cubic-bezier(.2,.7,.2,1),border-color .3s,background .3s}
+.xcard:hover,.xcard:focus-within{transform:translateY(-4px);border-color:rgba(242,243,238,.28);background:rgba(242,243,238,.08)}
+.x-img{position:relative;aspect-ratio:3/2;overflow:hidden}
+.x-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.xcard:hover .x-img img{transform:scale(1.05)}
+.x-n{position:absolute;left:14px;top:14px;padding:6px 10px;border-radius:999px;background:rgba(18,38,31,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  font:600 11px/1 var(--mono);letter-spacing:.14em;color:var(--paper)}
+.x-body{display:flex;flex-direction:column;gap:12px;flex:1;padding:clamp(18px,1.8vw,24px)}
+.x-body h3{margin:0;font:400 clamp(26px,2.2vw,32px)/1.05 var(--serif);color:var(--paper)}
+.x-body h3 a{color:inherit;text-decoration:none}
+.x-body h3 a::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit}
+.x-body h3 a:focus-visible{outline:none}
+.xcard:has(h3 a:focus-visible){outline:2px solid var(--gold);outline-offset:3px}
+.x-body p{margin:0;font-size:15px;line-height:1.6;color:var(--mint)}
+.x-tags{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.x-tags li{padding:6px 11px;border-radius:999px;border:1px solid var(--glass-line);font-size:13px;line-height:1.2;color:var(--paper)}
+.x-cta{margin-top:auto;padding-top:8px;display:inline-flex;align-items:center;gap:8px;font:600 14px/1 var(--sans);color:var(--gold)}
+.x-cta svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+.xcard:hover .x-cta svg{transform:translateX(4px)}
+@media (max-width:960px){.xgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.xgrid{grid-template-columns:minmax(0,1fr)}.x-img{aspect-ratio:16/9}}
+@media (prefers-reduced-motion:reduce){.xcard,.x-img img,.x-cta svg{transition:none}.xcard:hover{transform:none}.xcard:hover .x-img img{transform:none}}
 
 /* ---------- the six arms (what's included) ---------- */
 .six .pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,440px) minmax(0,1fr);
@@ -116,6 +158,34 @@ svg.fb .arm.off{stroke:var(--leaf);opacity:.5}
   .pl,.pl[data-i]{justify-self:stretch;text-align:left;max-width:none}
 }
 @media (max-width:440px){.six .pgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"fl" "p1" "p2" "p3" "p4" "p5" "p6"}}
+
+/* home: "What is SOULSKI, exactly?" — six parts of the week as photo cards */
+.parts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.2vw,28px)}
+.parts li{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:var(--glass);box-shadow:inset 0 0 0 1px var(--glass-line)}
+.parts img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.parts li>div{padding:22px 24px 26px}
+.parts .no{font:600 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.parts h3{margin:10px 0 8px;font:400 clamp(22px,2vw,28px)/1.1 var(--serif)}
+.parts p{margin:0;font-size:14.5px;line-height:1.6;color:var(--mint)}
+@media (max-width:980px){.parts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.parts{grid-template-columns:minmax(0,1fr)}.parts img{aspect-ratio:16/9}}
+.aday{margin-top:clamp(48px,6vw,80px);padding-top:clamp(30px,4vw,44px);border-top:1px solid var(--glass-line)}
+.aday h3{margin:0 0 22px;font:600 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dmute)}
+.aday ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.aday li{position:relative;padding:26px 22px 0 0}
+.aday li::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,var(--gold),rgba(214,190,138,.15))}
+.aday li::after{content:"";position:absolute;left:0;top:-4px;width:9px;height:9px;border-radius:50%;background:var(--pine);box-shadow:inset 0 0 0 2px var(--gold)}
+.aday .t{display:block;font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.aday b{display:block;margin:10px 0 6px;font:400 clamp(22px,2vw,28px)/1.1 var(--serif)}
+.aday li p{margin:0;font-size:14.5px;line-height:1.55;color:var(--mint);max-width:26ch}
+.aday-note{margin:28px 0 0;font-size:14.5px;color:var(--dmute)}
+@media (max-width:760px){
+  .aday ol{grid-template-columns:minmax(0,1fr);gap:0;padding-left:18px}
+  .aday li{padding:0 0 24px 22px}
+  .aday li::before{left:0;right:auto;top:6px;bottom:0;width:1px;height:auto;background:linear-gradient(180deg,var(--gold),rgba(214,190,138,.15))}
+  .aday li:last-child::before{display:none}
+  .aday li::after{left:-4px;top:2px}
+}
 
 /* ---------- activities: big rows with a photo that follows the cursor ---------- */
 .arows{border-top:1px solid var(--glass-line)}
@@ -175,14 +245,13 @@ svg.fb .arm.off{stroke:var(--leaf);opacity:.5}
 @media (max-width:860px){.safe{grid-template-columns:minmax(0,1fr)}.safe .stick{position:static}.safe .stick .ph{aspect-ratio:16/10}}
 
 /* ---------- promises: four ruled statements ---------- */
-.prom{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(220,233,226,.28)}
+.prom{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(220,233,226,.28)}
 .prom>div{padding:28px 26px 0 0;margin-right:26px;border-right:1px solid rgba(220,233,226,.18);min-width:0}
 .prom>div:last-child{border-right:0;margin-right:0}
 .prom small{font:600 12px/1 var(--mono);color:var(--gold);letter-spacing:.12em}
 .prom b{display:block;margin:14px 0 10px;font:400 clamp(24px,2.2vw,30px)/1.1 var(--serif)}
 .prom p{margin:0;color:var(--mint);font-size:15px;line-height:1.65}
-@media (max-width:980px){.prom{grid-template-columns:repeat(2,minmax(0,1fr))}.prom>div{border-right:0;margin-right:0;padding-bottom:26px;border-bottom:1px solid rgba(220,233,226,.18)}}
-@media (max-width:560px){.prom{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.prom{grid-template-columns:minmax(0,1fr)}.prom>div{border-right:0;margin-right:0;padding-bottom:26px;border-bottom:1px solid rgba(220,233,226,.18)}}
 
 /* ---------- how booking works: one line, four stops ---------- */
 .hsteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;margin:0;padding:0;position:relative}
@@ -217,20 +286,16 @@ svg.fb .arm.off{stroke:var(--leaf);opacity:.5}
 .marq::before{left:0;background:linear-gradient(90deg,var(--pine),transparent)}
 .marq::after{right:0;background:linear-gradient(-90deg,var(--pine),transparent)}
 .mq-track{display:flex;width:max-content;animation:mq 70s linear infinite}
-.marq:hover .mq-track,.marq:focus-within .mq-track{animation-play-state:paused}
 .mq-set{display:flex;align-items:center;list-style:none;margin:0;padding:0;flex-shrink:0}
 .mq-set li{flex-shrink:0}
-.mq-set a{display:flex;align-items:center;gap:16px;padding:6px 10px;border-radius:99px;text-decoration:none;color:var(--paper);transition:background .3s}
-.mq-set a:hover{background:rgba(242,243,238,.07)}
+.mq-i{display:flex;align-items:center;gap:16px;padding:6px 10px;color:var(--paper)}
 .mq-set img{width:56px;height:56px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px var(--glass-line)}
-.mq-t b{display:block;font:400 clamp(24px,2.2vw,34px)/1.05 var(--serif);letter-spacing:-.015em;white-space:nowrap;transition:color .3s}
-.mq-set a:hover b{color:var(--gold)}
-.mq-t small{display:block;margin-top:6px;font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dmute);white-space:nowrap}
+.mq-t{display:block;font:400 clamp(24px,2.2vw,34px)/1.05 var(--serif);letter-spacing:-.015em;white-space:nowrap}
 .mq-sep{padding:0 clamp(22px,3vw,44px)}
-.mq-sep svg{display:block;width:22px;height:22px;fill:none;stroke:var(--gold);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;animation:mqspin 14s linear infinite}
+.mq-sep svg{display:block;width:12px;height:12px;fill:var(--gold)}  /* the goggle's gold sun, as a separator */
 @keyframes mq{to{transform:translateX(-50%)}}
 @keyframes mqspin{to{transform:rotate(360deg)}}
-@media (max-width:700px){.marq{padding:12px 0}.mq-set img{width:44px;height:44px}.mq-set a{gap:12px}.mq-track{animation-duration:55s}}
+@media (max-width:700px){.marq{padding:12px 0}.mq-set img{width:44px;height:44px}.mq-i{gap:12px}.mq-track{animation-duration:55s}}
 @media (prefers-reduced-motion:reduce){.mq-track,.mq-sep svg{animation:none}.marq{overflow-x:auto}}
 
 /* ---------- tilt the snowflake (phones + tablets) ---------- */
@@ -294,3 +359,21 @@ svg.fb .arm.off{stroke:var(--leaf);opacity:.5}
   .addon-sheet{margin-top:-34px;border-radius:28px 28px 0 0;padding-top:76px}
   .addon-sheet::after{top:12px}
 }
+
+/* ---------- The Week: "The SOULSKI experience" explore cards (client wording, four elements) ---------- */
+.xp .h-xl{max-width:none;font-size:clamp(38px,5vw,76px)}
+.xp-grid{list-style:none;margin:clamp(32px,4.5vw,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.6vw,22px)}
+.xp-card>*{min-width:0}
+.xp-card{display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:16px;align-content:start;padding:clamp(22px,2vw,30px);border-radius:22px;background:rgba(242,243,238,.05);border:1px solid var(--glass-line);
+  transition:transform .45s cubic-bezier(.2,.7,.2,1),border-color .3s,background .3s}
+.xp-card:hover{transform:translateY(-4px);border-color:rgba(242,243,238,.28);background:rgba(242,243,238,.08)}
+.xp-card h3{margin:0;font:600 clamp(15px,1.15vw,17px)/1.3 var(--sans);letter-spacing:.12em;color:var(--paper)}
+.xp-n{display:block;margin-bottom:14px;font:400 clamp(40px,3.6vw,56px)/1 var(--serif);letter-spacing:0;color:var(--gold)}
+.xp-card p{margin:0;font-size:15px;line-height:1.6;color:var(--mint)}
+.xp-card ul{list-style:none;margin:0;align-self:start;padding:16px 0 0;border-top:1px solid var(--glass-line);display:grid;gap:10px}
+.xp-card ul li{position:relative;padding-left:18px;font:400 clamp(17px,1.35vw,19px)/1.3 var(--serif);color:var(--paper)}
+.xp-card ul li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+@media (max-width:1100px){.xp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.xp-grid{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.xp-card{transition:none}.xp-card:hover{transform:none}}
+.split p.stay-sub{margin-top:clamp(16px,2vw,24px);max-width:52ch}

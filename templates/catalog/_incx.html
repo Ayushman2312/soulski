@@ -1,0 +1,19 @@
+{% load soulski %}{# Inclusions & exclusions: one tab per pass. Shown on the home page and the Passes page (same content). #}
+<section class="sec deep" id="inclusions">
+  <div class="wrap">
+    <div class="split"><div><h2 class="h-xl">Inclusions &amp; exclusions.</h2></div>
+      <p>Exactly what each pass covers, and what it doesn't. Please read these carefully before you book. <a class="lnk" href="{% url 'catalog:packages' %}#compare">Compare them side by side</a></p></div>
+    <div class="incx" data-incx>
+      <div class="tabs" role="tablist" aria-label="Choose a pass">
+        {% for p in packages %}<button type="button" role="tab" data-p="{{ p.slug }}" aria-selected="{% if p.is_popular %}true{% else %}false{% endif %}">{{ p.name }}</button>{% endfor %}
+      </div>
+      {% for p in packages %}
+      <div class="incx-p" data-p="{{ p.slug }}" role="tabpanel" aria-label="{{ p.name }}"{% if not p.is_popular %} hidden{% endif %}>
+        <div class="col yes"><h3>Included <small>{% if p.on_offer %}<s>{{ p.price_per_person|inr }}</s> {% endif %}{{ p.price_now|inr }} pp</small></h3><ul>{% for i in p.all_includes %}<li>{% icon 'check' %}<span>{{ i }}</span></li>{% endfor %}</ul></div>
+        <div class="col no"><h3>Not included</h3><ul>{% for x in p.excludes_list %}<li>{% icon 'x' %}<span>{{ x }}</span></li>{% endfor %}</ul>
+          {% if p.note %}<p class="pnote">{% icon 'pin' %}<span><b>Please note:</b> {{ p.note }}</span></p>{% endif %}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

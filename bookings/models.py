@@ -6,6 +6,7 @@ from django.conf import settings
 from django.db import models
 
 from catalog.models import Activity, ItineraryDay, Package
+from core.dates import span
 
 
 def new_ref():
@@ -59,7 +60,7 @@ class Booking(models.Model):
         if not dates:
             return f"Week {self.week}"
         a, b = min(dates), max(dates)
-        return f"Week {self.week} · {a.day}–{b.day} {b:%b %Y}"
+        return f"Week {self.week} · {span(a, b, year=True)}"
 
     @property
     def step(self):

@@ -10,8 +10,8 @@ class FestivalAdmin(admin.ModelAdmin):
 
 @admin.register(Package)
 class PackageAdmin(admin.ModelAdmin):
-    list_display = ("name", "price_per_person", "deposit_per_person", "is_popular", "order")
-    list_editable = ("price_per_person", "deposit_per_person", "is_popular", "order")
+    list_display = ("name", "price_per_person", "accommodation_price", "presale_price", "deposit_per_person", "is_popular", "order")
+    list_editable = ("price_per_person", "accommodation_price", "presale_price", "deposit_per_person", "is_popular", "order")
     prepopulated_fields = {"slug": ("name",)}
 
 

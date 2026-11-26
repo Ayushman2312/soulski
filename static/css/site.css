@@ -102,7 +102,7 @@ h1 em,h2 em,h3 em{font-style:italic;color:var(--sage)}
 .nav{position:fixed;left:50%;top:max(12px,env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:60;width:min(1240px,calc(100% - 24px));
   display:flex;align-items:center;gap:14px;padding:8px 8px 8px 16px;border-radius:18px;background:rgba(18,38,31,.84);border:1px solid var(--glass-line);
   backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);box-shadow:0 20px 40px -24px rgba(0,0,0,.6)}
-.nav .logo img{height:40px;width:auto}
+.nav .logo img{height:30px;width:auto}  /* Social Ski Club wordmark, 4.4:1 */
 .nav ul{display:flex;gap:2px;list-style:none;margin:0 0 0 auto;padding:0}
 .nav ul a{display:block;padding:11px 12px;border-radius:11px;text-decoration:none;font-size:14px;color:var(--mint)}
 .nav ul a:hover,.nav ul a[aria-current="page"]{background:rgba(242,243,238,.1);color:var(--paper)}
@@ -123,7 +123,7 @@ h1 em,h2 em,h3 em{font-style:italic;color:var(--sage)}
   .nav .acct{margin-left:auto}
   .nav .acct span{display:none}
 }
-@media (max-width:420px){.nav .btn{padding:0 14px}.nav .logo img{height:34px}}
+@media (max-width:420px){.nav .btn{padding:0 14px}.nav .logo img{height:28px}}
 
 /* ---------- messages ---------- */
 .toasts{position:fixed;left:50%;top:calc(var(--nav-h) + 24px);transform:translateX(-50%);z-index:80;display:grid;gap:8px;width:min(520px,calc(100% - 24px))}
@@ -249,43 +249,20 @@ h1 em,h2 em,h3 em{font-style:italic;color:var(--sage)}
 .agroup .gh h2{font-size:clamp(32px,3.4vw,52px)}
 
 /* ---------- roadmap ---------- */
-.d1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:28px;overflow:hidden;background:var(--stone);border:1px solid var(--line-l);margin-bottom:clamp(30px,4vw,48px);color:var(--ink)}
-.d1 .ph{min-height:460px}
-.d1 .c{padding:clamp(28px,4vw,60px);display:flex;flex-direction:column;justify-content:center;min-width:0}
-.d1 .tag{font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--moss)}
-.d1 h3{margin:16px 0;font:500 clamp(38px,4.4vw,68px)/.95 var(--serif);text-transform:uppercase;letter-spacing:-.01em}
-.d1 h3 em{color:var(--moss)}
-.d1 p{margin:0;font-size:17px;line-height:1.6;color:#33463D;max-width:42ch}
-.route{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:34px}
-.route::before{content:"";position:absolute;left:11px;right:0;top:10px;height:2px;background:repeating-linear-gradient(90deg,var(--ink) 0 8px,transparent 8px 14px);opacity:.75}
-.route .car{position:absolute;top:3px;left:0;width:16px;height:16px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px rgba(214,190,138,.3);z-index:2}
-.route div{position:relative;padding-top:36px;min-width:0}
-.route div::before{content:"";position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--stone);border:2px solid var(--ink)}
-.route div:last-of-type::before{background:var(--moss);border-color:var(--moss)}
-.route b{display:block;font:600 clamp(16px,1.6vw,22px)/1.1 var(--sans);text-transform:uppercase}
-.route span{font:500 12px/1.6 var(--mono);color:var(--mute)}
-@media (max-width:860px){.d1{grid-template-columns:minmax(0,1fr)}.d1 .ph{min-height:0;aspect-ratio:16/10}}
-@media (max-width:600px){.route{grid-template-columns:minmax(0,1fr);row-gap:20px}.route::before{left:10px;right:auto;top:11px;bottom:30px;width:2px;height:auto;background:repeating-linear-gradient(180deg,var(--ink) 0 6px,transparent 6px 11px)}.route .car{display:none}.route div{padding:0 0 0 40px;min-height:24px}.route div::before{top:1px}}
-.tl{position:relative}
-.tl .line{position:absolute;left:50%;top:0;bottom:0;width:2px;transform:translateX(-50%);background:rgba(20,34,28,.12);border-radius:2px}
-.tl .line i{position:absolute;inset:0 0 auto;height:0;background:linear-gradient(var(--sage),var(--moss));border-radius:2px}
-.day{display:grid;grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr);align-items:center;margin-bottom:22px;color:var(--ink)}
-.day:last-child{margin-bottom:0}
-.day .node{position:relative;z-index:2;justify-self:center;width:20px;height:20px;border-radius:50%;background:var(--paper);box-shadow:0 0 0 4px #C9D4CC;transition:box-shadow .4s}
-.day.on .node{box-shadow:0 0 0 4px var(--moss),0 0 0 10px rgba(36,69,58,.15)}
-.day .pic{border-radius:22px;aspect-ratio:16/10;box-shadow:0 26px 50px -30px rgba(18,38,31,.55)}
-.day .pic .n{position:absolute;left:14px;top:14px;font:600 12px/1 var(--mono);letter-spacing:.12em;color:var(--paper);background:rgba(18,38,31,.55);backdrop-filter:blur(8px);padding:8px 10px;border-radius:10px}
-.day .t{padding:6px clamp(4px,1.5vw,18px);min-width:0}
-.day .t small{font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--moss)}
-.day .t h3{margin:10px 0}
-.day .t p{margin:0 0 14px;line-height:1.6;color:#33463D;max-width:40ch}
-.day .t ul.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
-.day .t ul.tags li{font:600 12px/1 var(--sans);padding:8px 11px;border-radius:99px;background:var(--stone);color:var(--moss)}
-.day details{margin-top:14px}
-.day summary{cursor:pointer;list-style:none;font:600 14px var(--sans);color:var(--moss);display:inline-flex;align-items:center;gap:6px}
-.day summary::-webkit-details-marker{display:none}
-.day summary::after{content:"+";font-size:18px;line-height:1}
-.day details[open] summary::after{content:"−"}
+.tl{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:72px;row-gap:20px;padding-bottom:64px}
+.tl>.line{position:absolute;left:50%;top:0;bottom:0;width:2px;transform:translateX(-50%);background:rgba(20,34,28,.12);border-radius:2px}
+.tl>.line i{position:absolute;inset:0 0 auto;height:0;background:linear-gradient(var(--sage),var(--moss));border-radius:2px}
+/* right-hand days sit half a step lower, so the cards zig-zag down the line */
+.day{position:relative;align-self:start;padding:18px 20px 20px;border-radius:20px;background:var(--paper);border:1px solid var(--line-l);color:var(--ink);box-shadow:0 18px 40px -32px rgba(18,38,31,.45)}
+.day:nth-of-type(even){margin:64px 0 -64px}
+.day::before{content:"";position:absolute;top:30px;right:-44px;z-index:2;width:16px;height:16px;border-radius:50%;background:var(--paper);box-shadow:0 0 0 4px #C9D4CC;transition:box-shadow .4s}
+.day:nth-of-type(even)::before{right:auto;left:-44px}
+.day.on::before{box-shadow:0 0 0 4px var(--moss),0 0 0 9px rgba(36,69,58,.15)}
+.day header{display:flex;align-items:center;gap:14px}
+.day .th{flex-shrink:0;width:56px;height:56px;border-radius:14px;object-fit:cover}
+.day small{display:block;font:600 11.5px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--moss)}
+.day h3{margin:5px 0 0;font:400 clamp(21px,1.9vw,26px)/1.1 var(--serif);letter-spacing:-.01em}
+.day .sched{margin-top:14px}
 .sched{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
 .sched li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;font-size:14.5px;line-height:1.45}
 .sched li b{font:600 13px/1.45 var(--mono);color:var(--moss)}
@@ -298,16 +275,11 @@ h1 em,h2 em,h3 em{font-style:italic;color:var(--sage)}
 .wksw a:hover{color:var(--moss)}
 .wksw a.on{background:var(--moss);color:var(--sage)}
 .wksw a.on b{color:var(--paper)}
-.day.r .pic{order:3}.day.r .node{order:2}.day.r .t{order:1;text-align:right}
-.day.r .t p{margin-left:auto}.day.r .t ul.tags{justify-content:flex-end}
-.day.r .sched li{text-align:left}
 @media (max-width:760px){
-  .tl .line{left:11px;transform:none}
-  .day,.day.r{grid-template-columns:24px minmax(0,1fr);column-gap:16px;row-gap:14px;align-items:start;margin-bottom:34px}
-  .day .node,.day.r .node{order:0;grid-column:1;grid-row:1;justify-self:start;margin-top:4px}
-  .day .pic,.day.r .pic{order:0;grid-column:2;grid-row:1}
-  .day .t,.day.r .t{order:0;grid-column:2;grid-row:2;text-align:left;padding:0}
-  .day.r .t p{margin-left:0}.day.r .t ul.tags{justify-content:flex-start}
+  .tl{grid-template-columns:minmax(0,1fr);row-gap:16px;padding:0 0 0 34px}
+  .tl>.line{left:7px;transform:none}
+  .day:nth-of-type(even){margin:0}
+  .day::before,.day:nth-of-type(even)::before{left:-34px;right:auto;top:26px}
 }
 
 /* ---------- stays ---------- */
@@ -711,3 +683,37 @@ table.cmp{width:100%;min-width:720px;border-collapse:collapse;color:var(--ink);f
 #weekstep[hidden]{display:none}
 .reserve .places+.places{margin-top:12px}
 .reserve .was{text-decoration:line-through;opacity:.7}
+
+/* ordinal date suffix: 1st February (core/dates.py) */
+sup.ord{font-size:.62em;line-height:0;vertical-align:.5em;margin-left:.04em;text-transform:lowercase;letter-spacing:.02em}
+
+/* Pre-sale price (Comfort Pass): the full price large but struck out, then what is actually charged */
+.pkc .price.was b{opacity:.6}
+.pkc .price.was s,.popt strong.was s{text-decoration-thickness:2px;text-decoration-color:var(--gold)}
+.pkc .presale{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:14px 0 12px}
+.pkc .presale span{font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.pkc .presale b{font:400 clamp(30px,2.6vw,40px)/1 var(--serif);font-variant-numeric:lining-nums}
+.pkc .presale em{flex-basis:100%;font:normal 600 13px/1.4 var(--sans);color:var(--gold)}
+.pkc.pop .presale span,.pkc.pop .presale em{color:#8A6A2A}
+.popt strong.was{opacity:.6}
+.popt .offer b{font:400 20px/1 var(--serif);color:var(--moss)}
+.cmp thead th small s,.cmp2 thead th small s{opacity:.6;margin-right:4px}
+/* price breakdown: Festival pass ₹63,500 + Accommodation cost ₹42,000 = Total */
+.pkc .pbreak{display:flex;flex-wrap:wrap;gap:2px 8px;margin:14px 0 -4px;font-size:13.5px;line-height:1.5;color:var(--dmute)}
+.pkc.pop .pbreak{color:var(--mute)}
+.pkc .pbreak b{font-weight:600;color:inherit;filter:brightness(1.25)}
+.pkc.pop .pbreak b{filter:none;color:var(--ink)}
+.pkc .price .tot{align-self:center;font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.popt .pbreak{font-size:12.5px;color:var(--mute);margin-top:6px}
+.popt strong.was small{font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+
+/* Room photos: never cropped. Each frame has its photo's own aspect ratio and grows in proportion to it,
+   so the photos in a row share one height and each shows in full. Phones stack them full width. */
+.rgal{display:grid;gap:clamp(8px,1vw,14px);margin:0 0 clamp(36px,4vw,56px)}
+.rgal-row{display:flex;gap:clamp(8px,1vw,14px)}
+.rgal figure{flex:calc(var(--w) / var(--h)) 1 0%;min-width:0;aspect-ratio:var(--w) / var(--h);margin:0;border-radius:18px;overflow:hidden;background:var(--stone)}
+.rgal img{display:block;width:100%;height:100%;object-fit:contain}
+@media (max-width:760px){.rgal-row{flex-direction:column}.rgal figure{flex:none;width:100%}}
+/* booking: per-person deposit, first thing in each pass box */
+.popt .pdep{align-self:flex-start;width:fit-content;max-width:100%;white-space:nowrap;margin-bottom:6px;padding:6px 11px;border-radius:999px;background:rgba(36,69,58,.09);font:600 12.5px/1.2 var(--sans);color:var(--moss)}
+.popt .pdep b{font:inherit;font-weight:700}

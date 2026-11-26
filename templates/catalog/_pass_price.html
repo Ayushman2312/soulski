@@ -1,0 +1,8 @@
+{% load soulski %}{% comment %}Price block of a pass card (home and Passes page). For a pass with a stay share (Comfort):
+  Festival pass ₹63,500 + Accommodation cost ₹42,000
+  Total ₹1,05,500 (large, struck through while the pre-sale runs)
+  Pre-sale price ₹97,000 · Book before 15th December{% endcomment %}
+{% if p.accommodation_price %}<p class="pbreak"><span>Festival pass <b>{{ p.festival_price|inr }}</b></span><span>+ Accommodation cost <b>{{ p.accommodation_price|inr }}</b></span></p>{% endif %}
+{% if p.on_offer %}<div class="price was">{% if p.accommodation_price %}<span class="tot">Total</span>{% endif %}<b><s>{{ p.price_per_person|inr }}</s></b><span>per person</span></div>
+<p class="presale"><span>{{ p.offer_label }}</span><b>{{ p.price_now|inr }}</b><em>Book before {{ festival.early_bird_ends|fdate }}</em></p>
+{% else %}<div class="price">{% if p.accommodation_price %}<span class="tot">Total</span>{% endif %}<b>{{ p.price_now|inr }}</b><span>per person</span></div>{% endif %}

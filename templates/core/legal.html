@@ -1,12 +1,11 @@
 {% extends "base.html" %}
 {% load soulski %}
-{% block title %}{{ page.title }} · {{ festival.name }}{% endblock %}
 {% block content %}
 <section class="ihero short">
   {% include "partials/mark.html" %}
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'core:home' %}">Home</a><span>/</span><span>{{ page.title }}</span></nav>
-    <div class="idx"><span>{% if page.accordion %}{{ festival.name }} {{ festival.start_date|date:"Y" }}{% else %}Legal{% endif %}</span><i></i><span>Updated {{ page.updated|date:"j M Y" }}</span></div>
+    <div class="idx"><span>{% if page.accordion %}{{ festival.name }} {{ festival.start_date|date:"Y" }}{% else %}Legal{% endif %}</span><i></i><span>Updated {{ page.updated|fdate:"y" }}</span></div>
     <h1>{{ page.title }}</h1>
   </div>
 </section>

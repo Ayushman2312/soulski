@@ -111,8 +111,22 @@ class SiteTests(TestCase):
         fest.early_bird_ends = timezone.localdate() + timedelta(days=5)
         fest.save()
         self.assertTrue(comfort.on_offer)
+        # Comfort has a fixed pre-sale price (₹97,000 against ₹1,05,500), which wins over the percentage
+        self.assertEqual((comfort.price_per_person, comfort.presale_price), (105500, 97000))
+        self.assertEqual(comfort.price_now, 97000)
+        self.assertEqual(comfort.offer_label, "Pre-sale price")
+        comfort.presale_price = None  # without one, the festival's early-bird percentage applies
         self.assertEqual(comfort.price_now, round(comfort.price_per_person * (100 - fest.early_bird_percent) / 100))
+        comfort.refresh_from_db()
         self.assertEqual(Package.objects.get(slug="freeride").price_now, Package.objects.get(slug="freeride").price_per_person)
+        r = self.client.get("/")
+        self.assertContains(r, "<s>₹1,05,500</s>", html=False)
+        self.assertContains(r, "Pre-sale price")
+        # Comfort always shows its breakdown: ₹63,500 + ₹42,000 accommodation = ₹1,05,500
+        self.assertEqual((comfort.festival_price, comfort.accommodation_price), (63500, 42000))
+        self.assertContains(r, "Accommodation cost <b>₹42,000</b>", html=False)
+        # they're passes, not packages; the old address redirects
+        self.assertRedirects(self.client.get("/packages/"), "/passes/", status_code=301)
         self.client.force_login(User.objects.create_user("eb@x.co"))
         self._book(week="1")
         self.assertEqual(Booking.objects.get().package_unit_price, comfort.price_now)

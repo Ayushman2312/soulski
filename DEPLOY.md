@@ -161,6 +161,8 @@ Fill in these values, then save with Ctrl+O and Enter, and exit with Ctrl+X:
 - `DB_PASSWORD` (from B4)
 - `CELERY_BROKER_URL=redis://127.0.0.1:6379/0`
 - the `EMAIL_*` lines
+- `SITE_URL` (e.g. `https://your-domain.com`, no trailing slash): canonical links, social cards, sitemap and structured data use it
+- optional: `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION` and `INDEXNOW_KEY` (see `.env.example`). After a content change, `python manage.py indexnow` tells Bing to re-crawl
 
 Then let only root and the website read it:
 

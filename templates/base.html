@@ -1,14 +1,10 @@
-{% load static soulski %}<!doctype html>
-<html lang="en">
+{% load static soulski seo %}<!doctype html>
+<html lang="en-IN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#12261F">
-<title>{% block title %}{{ festival.name|default:"SOULSKI" }} · {{ festival.tagline|default:"Himalayan Ski Festival" }}{% endblock %}</title>
-<meta name="description" content="{% block description %}{{ festival.name }} {{ festival.edition }}: a {{ festival.days }}-day ski and snow festival in {{ festival.location }} by {{ festival.organiser }}. Packages, activities, stays and booking.{% endblock %}">
-<meta property="og:title" content="{{ festival.name }} · {{ festival.tagline }}">
-<meta property="og:image" content="{% static 'img/photos/b01-hero.jpg' %}">
-<link rel="icon" href="{% static 'img/logo-black.png' %}">
+{% seo_head %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&family=Public+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
@@ -24,7 +20,7 @@
 
 {% block nav %}
 <nav class="nav" id="nav" aria-label="Main">
-  <a class="logo" href="{% url 'core:home' %}" aria-label="{{ festival.name }} home"><img src="{% static 'img/logo-white.png' %}" alt="{{ festival.name }} {{ festival.tagline }}" width="760" height="377"></a>
+  <a class="logo" href="{% url 'core:home' %}" aria-label="{{ festival.name }} by Social Ski Club, home"><picture><source media="(max-width:319px)" srcset="{% static 'img/brand/goggle-cream.png' %}" width="513" height="264"><img src="{% static 'img/brand/logo-cream.png' %}" alt="Social Ski Club" width="600" height="136" fetchpriority="high"></picture></a>
   <ul id="navlist">
     {% for label, name in nav %}{% url name as u %}<li><a href="{{ u }}"{% if request.path == u %} aria-current="page"{% endif %}>{{ label }}</a></li>{% endfor %}
   </ul>
@@ -42,14 +38,14 @@
 <div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true" inert>
   {% include "partials/mark.html" %}
   <div class="mn-in">
-    <div class="idx mn-top"><span>{{ festival.edition }}</span><i></i><span>{{ festival.start_date|date:"j" }}–{{ festival.end_date|date:"j M Y" }}</span></div>
+    <div class="idx mn-top"><span>{{ festival.edition }}</span><i></i><span>{{ festival.start_date|frange:festival.end_date }} {{ festival.end_date|date:"Y" }}</span></div>
     <ol class="mn-links">
       <li style="--i:0"><a href="{% url 'core:home' %}"{% if request.path == '/' %} aria-current="page"{% endif %}><span class="n">00</span><span class="t">Home</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
       {% for label, name in nav %}{% url name as u %}<li style="--i:{{ forloop.counter }}"><a href="{{ u }}"{% if request.path == u %} aria-current="page"{% endif %}><span class="n">{{ forloop.counter|stringformat:"02d" }}</span><span class="t">{{ label }}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>{% endfor %}
     </ol>
     <a class="mn-card" href="{% url 'catalog:packages' %}">
       <img src="{% static 'img/photos/b01-hero.jpg' %}" alt="" loading="lazy">
-      <span><small>Packages from</small><b>{{ from_price|inr }} <em>per person</em></b></span>
+      <span><small>Passes from</small><b>{{ from_price|inr }} <em>per person</em></b></span>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
     <div class="mn-foot">
@@ -80,10 +76,10 @@
   <div class="wrap">
     <div class="top">
       <div>
-        <img class="logo" src="{% static 'img/logo-white.png' %}" alt="{{ festival.name }}" width="760" height="377" loading="lazy">
-        <p style="margin:16px 0 0;max-width:36ch;line-height:1.65">{{ festival.tagline }} by {{ festival.organiser }}. {{ festival.start_date|date:"j" }}–{{ festival.end_date|date:"j F Y" }}, {{ festival.location }}.</p>
+        <img class="logo" src="{% static 'img/brand/logo-cream.png' %}" alt="Social Ski Club" width="600" height="136" loading="lazy" decoding="async">
+        <p style="margin:16px 0 0;max-width:36ch;line-height:1.65">{# client wording, 26 Nov 2026 #}SoulSki by SocialSki Club. {% with b=festival.batches %}{% if b %}{{ b|fweeks:"y" }}{% else %}{{ festival.start_date|frange:festival.end_date }} {{ festival.end_date|date:"Y" }}{% endif %}{% endwith %}, {{ festival.location }}.</p>
       </div>
-      <div><h5>Festival</h5><ul><li><a href="{% url 'catalog:week' %}">The Week</a></li><li><a href="{% url 'catalog:activities' %}">Activities</a></li><li><a href="{% url 'catalog:stay' %}">Stay</a></li><li><a href="{% url 'catalog:packages' %}">Packages</a></li><li><a href="{% url 'bookings:builder' %}">Book now</a></li></ul></div>
+      <div><h5>Festival</h5><ul><li><a href="{% url 'catalog:week' %}">The Week</a></li><li><a href="{% url 'catalog:activities' %}">Activities</a></li><li><a href="{% url 'catalog:stay' %}">Stay</a></li><li><a href="{% url 'catalog:packages' %}">Passes</a></li><li><a href="{% url 'bookings:builder' %}">Book now</a></li></ul></div>
       <div><h5>Help</h5><ul><li><a href="{% url 'core:faq' %}">FAQ</a></li><li><a href="{% url 'core:safety' %}">Safety &amp; promises</a></li><li><a href="{% url 'core:about' %}">About us</a></li><li><a href="{% url 'core:contact' %}">Contact</a></li><li><a href="{% url 'accounts:dashboard' %}">My account</a></li></ul></div>
       <div><h5>Reach us</h5><ul>
         {% if festival.whatsapp %}<li>WhatsApp {{ festival.whatsapp }}</li>{% endif %}

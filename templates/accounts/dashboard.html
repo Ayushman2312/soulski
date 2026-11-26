@@ -1,6 +1,5 @@
 {% extends "base.html" %}
 {% load static soulski %}
-{% block title %}My trip · {{ festival.name }}{% endblock %}
 {% block content %}
 <section class="ihero short">
   {% include "partials/mark.html" %}
@@ -28,7 +27,7 @@
         <div class="ph"><img src="{% static b.package.image|default:'img/photos/s-powder.jpg' %}" alt="" loading="lazy"></div>
         <div style="min-width:0"><span class="status s-{{ b.status }}">{{ b.get_status_display }}</span>
           <h3 style="margin-top:8px">{{ b.package.name|default:"Activities only" }}</h3>
-          <div class="meta"><span class="mono">{{ b.ref }}</span><span>{{ b.guests }} guest{{ b.guests|pluralize }}</span>{% if b.week %}<span>Week {{ b.week }}</span>{% endif %}<span>{{ b.lines.all|length }} activit{{ b.lines.all|length|pluralize:"y,ies" }}</span><span>{{ b.created_at|date:"j M Y" }}</span></div></div>
+          <div class="meta"><span class="mono">{{ b.ref }}</span><span>{{ b.guests }} guest{{ b.guests|pluralize }}</span>{% if b.week %}<span>Week {{ b.week }}</span>{% endif %}<span>{{ b.lines.all|length }} activit{{ b.lines.all|length|pluralize:"y,ies" }}</span><span>{{ b.created_at|fdate:"y" }}</span></div></div>
         <div class="tot"><b>{{ b.total|inr }}</b><span class="muted" style="font-size:13px">estimated</span></div>
       </a>
       {% empty %}

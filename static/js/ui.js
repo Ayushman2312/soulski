@@ -77,14 +77,6 @@
     }
   }
 
-  /* ================= who it's for: expanding panels ================= */
-  const panels = $("[data-panels]");
-  if (panels) {
-    const ps = $$(".wp", panels);
-    const on = (p) => ps.forEach((x) => x.classList.toggle("on", x === p));
-    ps.forEach((p) => { p.addEventListener("mouseenter", () => on(p)); p.addEventListener("focus", () => on(p)); });
-  }
-
   /* ================= activities: photo follows the cursor ================= */
   const peek = $(".peek");
   if (peek && matchMedia("(hover: hover)").matches) {
@@ -198,7 +190,7 @@
       tabs.forEach((t) => t.setAttribute("aria-selected", t.dataset.pk === slug));
       ex.forEach((e) => (e.hidden = e.dataset.ex !== slug));
       const t = tabs.find((x) => x.dataset.pk === slug);
-      if (t && price) price.innerHTML = `${t.dataset.name}<b>${t.dataset.price}</b>per person · covers ${count} of ${labels.length} arms`;
+      if (t && price) price.innerHTML = `${t.dataset.name}<b>${t.dataset.was ? `<s>${t.dataset.was}</s> ` : ""}${t.dataset.price}</b>per person · covers ${count} of ${labels.length} arms`;
       if (animate && window.gsap && !RM) gsap.fromTo(labels.filter((l) => !l.classList.contains("off")), { y: 8 }, { y: 0, duration: 0.5, stagger: 0.05, ease: "power2.out" });
     };
     tabs.forEach((t) => t.addEventListener("click", () => setPkg(t.dataset.pk)));

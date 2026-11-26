@@ -21,7 +21,7 @@
     "instagram": "https://instagram.com/",
     "youtube": "https://youtube.com/",
     "is_sample": true,
-    "balance_due_days": 20,
+    "balance_due_days": 30,
     "batch_size": 25,
     "early_bird_ends": "2026-12-15",
     "early_bird_percent": 30
@@ -30,7 +30,7 @@
     {
       "slug": "freeride",
       "order": 1,
-      "name": "Freeride Pass",
+      "name": "Alpine Pass",
       "tagline": "Festival Experience without Stay",
       "description": "The full festival on the mountain, for guests with their own place to stay: four days of skiing or snowboarding with a personal instructor and full gear, a Phase 1 gondola ride, yoga and sound meditation, the Wazwan dinner, the bonfire and the après ski party.",
       "best_for": "Guests with their own stay in Gulmarg or nearby",
@@ -38,7 +38,7 @@
       "deposit_per_person": 30000,
       "is_popular": false,
       "image": "img/photos/s-powder.jpg",
-      "aliases": "freeride, freeride pass, without stay, no stay, own stay, festival pass, cheaper pass",
+      "aliases": "alpine, alpine pass, freeride, freeride pass, without stay, no stay, own stay, festival pass, cheaper pass",
       "includes": "4 days of Skiing / Snowboarding\nPersonal instructor\n1-time complimentary Gondola pass for Phase 1\nEquipment: Helmet, Goggles, Snowboard/Ski, Ski poles, Gloves, Boots\nKashmiri Wazwan Dinner\nAprès Ski Party\nBonfire\nYoga and Sound Meditation Sessions",
       "excludes": "Accommodation and meals\nAirport transfers\nDaily transfers to the ski slopes / Gondola\nTransfers to SOULSKI's partner accommodation for Snow Yoga and Après Ski\nInstructor pass for Gondola / Chair Car / Phase 2\nInstructor fee for Pro Skiers / Snowboarders for Phase 2 / Backcountry\nLunch\nExtra activities: Snowmobile, ATV, Ice Skating, Sightseeing, Hiking etc.\nSpa & Massage\nAnything not mentioned in the inclusions",
       "note": "Experiences like Snow Yoga and Après Ski happen at SOULSKI's partner accommodation, so you'll need to manage your own transfers to them.",
@@ -52,22 +52,24 @@
       "tagline": "Complete Festival Experience with Luxury Accommodation",
       "description": "The complete week, handled. Six nights at Grand Mumtaz Resorts Gulmarg with breakfast and dinner, 4x4 airport transfers and daily rides to the slopes, four days of skiing or snowboarding with a personal instructor and full gear, plus the Wazwan dinner, après ski party, bonfire, yoga and sound meditation.",
       "best_for": "First-timers and anyone who wants zero planning",
-      "price_per_person": 105000,
+      "price_per_person": 105500,
       "deposit_per_person": 30000,
       "is_popular": true,
-      "image": "img/photos/s-chalet.jpg",
+      "image": "img/stay/grand-mumtaz-exterior-1.webp",
       "aliases": "comfort, comfort pass, with stay, stay package, full package, all inclusive, accommodation package, complete package, luxury, grand mumtaz, hotel package",
       "includes": "4x4 vehicle airport transfers\nDaily transfers from hotel to ski slopes / Gondola\n4 days of Skiing / Snowboarding\nPersonal instructor\n1-time complimentary Gondola pass for Phase 1\n6 nights stay in Grand Mumtaz Resorts Gulmarg\nMeals: Breakfast and Dinner\nKashmiri Wazwan Dinner\nEquipment: Helmet, Goggles, Snowboard/Ski, Ski poles, Gloves, Boots\nAprès Ski Party\nBonfire\nYoga and Sound Meditation Sessions",
       "excludes": "Instructor pass for Gondola / Chair Car / Phase 2\nInstructor fee for Pro Skiers / Snowboarders for Phase 2 / Backcountry\nLunch\nExtra activities: Snowmobile, ATV, Ice Skating, Sightseeing, Hiking etc.\nSpa & Massage\nAny other transfers other than hotel and daily slope transfers\nAnything not mentioned in the inclusions",
       "note": "",
       "early_bird": true,
+      "presale_price": 97000,
+      "accommodation_price": 42000,
       "needs_batch": true
     },
     {
       "slug": "apres",
       "order": 3,
       "name": "Après Pass",
-      "tagline": "Après Ski Party only · 6 February",
+      "tagline": "Included Après Ski Party only · 6 February",
       "description": "Just here for the big night? The Après Pass gets you into the grand Après Ski Party on 6 February, the most awaited night of the festival.",
       "best_for": "Friends, partners and anyone in Gulmarg who wants the big night",
       "price_per_person": 5000,
@@ -90,7 +92,7 @@
       "name": "Extra Ski / Snowboard Day",
       "summary": "One more day on the slopes, with equipment and an instructor.",
       "description": "Add a day of skiing or snowboarding to your week. The price covers your equipment (helmet, goggles, skis or snowboard, poles, gloves and boots) and the instructor's fee only. Gondola and lift passes are not included.",
-      "highlights": "Equipment included\nInstructor fee included\nGondola and lift passes not included\nFor any package, or on its own",
+      "highlights": "Equipment included\nInstructor fee included\nGondola and lift passes not included\nFor any pass, or on its own",
       "price_per_person": 4500,
       "price_unit": "per person, per day",
       "duration": "Full day",
@@ -281,7 +283,7 @@
       "description": "Arrive early or stay on after the festival with an extra night in a Premium Room at Grand Mumtaz Resorts Gulmarg. Priced per person, per night.",
       "highlights": "Premium Room\nGrand Mumtaz Resorts Gulmarg\nPer person, per night\nBefore or after your week",
       "price_per_person": 7250,
-      "image": "img/photos/s-interior.jpg",
+      "image": "img/stay/rooms/premium-2-wardrobe.webp",
       "aliases": "extra night, hotel night, stay longer, extend, premium room, hotel per night"
     },
     {
@@ -301,7 +303,7 @@
       "description": "Arrive early or stay on after the festival with an extra night in a Premium Executive Room at Grand Mumtaz Resorts Gulmarg. Priced per person, per night.",
       "highlights": "Premium Executive Room\nGrand Mumtaz Resorts Gulmarg\nPer person, per night\nBefore or after your week",
       "price_per_person": 8500,
-      "image": "img/photos/s-chalet.jpg",
+      "image": "img/stay/rooms/executive-1-bedroom.webp",
       "aliases": "executive room, premium executive, extra night executive, upgrade room"
     }
   ],
@@ -318,22 +320,8 @@
       "amenities": "Breakfast and dinner daily\nKashmiri Wazwan dinner night\n4x4 airport transfers\nDaily transfers to the slopes and gondola",
       "distance": "Daily transfers to the slopes and gondola",
       "nights": "Nights 1–6",
-      "image": "img/photos/s-interior.jpg",
-      "gallery": "img/stay/grand-mumtaz-1.jpg\nimg/stay/grand-mumtaz-2.jpg\nimg/stay/grand-mumtaz-3.jpg\nimg/stay/grand-mumtaz-4.jpg\nimg/stay/grand-mumtaz-5.jpg\nimg/stay/grand-mumtaz-6.jpg"
-    },
-    {
-      "slug": "dal-lake-houseboat",
-      "order": 2,
-      "name": "Dal Lake Houseboat",
-      "kind": "Houseboat · optional",
-      "location": "Srinagar",
-      "summary": "An optional extra night on a carved houseboat before or after the festival.",
-      "description": "Extend your trip with a night on a traditional carved houseboat on Dal Lake, with a shikara ride at sunrise. Ask the team to add it.",
-      "room_types": "Double room\nFamily room",
-      "amenities": "Carved walnut interiors\nShikara ride\nBreakfast\nHeated blankets",
-      "distance": "In Srinagar, 2 hours from Gulmarg",
-      "nights": "Optional extra night",
-      "image": "img/photos/s-houseboat.jpg"
+      "image": "img/stay/grand-mumtaz-exterior-1.webp",
+      "gallery": ""
     }
   ],
   "days": [
@@ -343,8 +331,8 @@
       "date": "2027-02-01",
       "title": "The Snow Arrival",
       "image": "img/photos/s-4x4.jpg",
-      "tags": "Transfers, Check-in, Gear fitting, Community",
-      "summary": "Ride up from Srinagar to Gulmarg in a 4x4 and check in. Collect your festival pass and wristband, get fitted for skis or a snowboard, and meet the rest of the community.",
+      "tags": "",
+      "summary": "",
       "schedule": "4x4 transfers from Srinagar to Gulmarg & hotel check-in\nFestival registration, pass & wristband collection\nSki/Snowboard equipment fitting\nIce-breaking session & Community introduction"
     },
     {
@@ -353,8 +341,8 @@
       "date": "2027-02-02",
       "title": "First Tracks",
       "image": "img/photos/s-powder.jpg",
-      "tags": "Lessons, Guided sessions, Bonfire, Après Ski",
-      "summary": "Your first full day on the snow. Lessons for beginners, guided sessions for intermediate and pro riders, then the bonfire and après ski.",
+      "tags": "",
+      "summary": "",
       "schedule": "Skiing & Snowboarding lessons\nGuided Intermediate & Pro sessions\nBonfire & Après Ski"
     },
     {
@@ -363,9 +351,9 @@
       "date": "2027-02-03",
       "title": "The Wellness Edit",
       "image": "img/photos/s-yoga.jpg",
-      "tags": "Snow Yoga, Lessons, Guided sessions",
-      "summary": "Start with snow yoga, then spend the day on the slopes with lessons for beginners and guided sessions for intermediate and pro riders.",
-      "schedule": "Snow Yoga\nSkiing & Snowboarding lessons\nGuided Intermediate & Pro sessions"
+      "tags": "",
+      "summary": "",
+      "schedule": "Snow Yoga\nSkiing & Snowboarding lessons\nGuided Intermediate & Pro sessions\nSpa & Recovery Session"
     },
     {
       "week": 1,
@@ -373,9 +361,9 @@
       "date": "2027-02-04",
       "title": "Kashmiri Après Ski",
       "image": "img/photos/a-wazwan.jpg",
-      "tags": "Sound Meditation, Lessons, Folk music, Wazwan",
-      "summary": "Sound meditation or yoga in the morning and a day on the slopes. In the evening, live Kashmiri folk music and dance, and a traditional Wazwan dinner.",
-      "schedule": "Sound Meditation / Yoga\nSkiing & Snowboarding lessons\nGuided Intermediate & Pro sessions\nKashmiri Folk Live Music / Dance\nTraditional Kashmiri Wazwan Dinner"
+      "tags": "",
+      "summary": "",
+      "schedule": "Sound Meditation / Yoga\nSkiing & Snowboarding lessons\nGuided Intermediate & Pro sessions\nKashmiri Folk Live Music/ Dance\nTraditional Kashmiri Wazwan Dinner"
     },
     {
       "week": 1,
@@ -383,8 +371,8 @@
       "date": "2027-02-05",
       "title": "The Mountain Tribe",
       "image": "img/photos/s-friends.jpg",
-      "tags": "Snow Yoga, Lessons, Après Ski Night",
-      "summary": "Snow yoga, lessons and guided sessions on the mountain, then an après ski night with your tribe.",
+      "tags": "",
+      "summary": "",
       "schedule": "Snow Yoga\nSkiing & Snowboarding lessons\nGuided Intermediate & Pro sessions\nAprès Ski Night"
     },
     {
@@ -393,8 +381,8 @@
       "date": "2027-02-06",
       "title": "The Grand Après Ski",
       "image": "img/photos/s-apres.jpg",
-      "tags": "Community Games, Après Ski Party",
-      "summary": "Community games through the day, then the most awaited après ski party of the week.",
+      "tags": "",
+      "summary": "",
       "schedule": "Community Games\nThe most awaited Après Ski Party"
     },
     {
@@ -403,8 +391,8 @@
       "date": "2027-02-07",
       "title": "Until We Meet Again",
       "image": "img/photos/s-aerial.jpg",
-      "tags": "Checkout, Transfers",
-      "summary": "Check out of the hotel and ride the 4x4 back down to Srinagar Airport.",
+      "tags": "",
+      "summary": "",
       "schedule": "Hotel checkout\n4x4 transfers to Srinagar Airport"
     },
     {
@@ -413,8 +401,8 @@
       "date": "2027-02-05",
       "title": "The Snow Arrival",
       "image": "img/photos/s-4x4.jpg",
-      "tags": "Transfers, Check-in, Gear fitting",
-      "summary": "Ride up from Srinagar to Gulmarg in a 4x4 and check in. Collect your festival pass and wristband and get fitted for skis or a snowboard.",
+      "tags": "",
+      "summary": "",
       "schedule": "4x4 transfers from Srinagar to Gulmarg & hotel check-in\nFestival registration, pass & wristband collection\nSki/Snowboard equipment fitting"
     },
     {
@@ -423,8 +411,8 @@
       "date": "2027-02-06",
       "title": "The Grand Après Ski",
       "image": "img/photos/s-apres.jpg",
-      "tags": "Snow Yoga, Community Games, Après Ski Party",
-      "summary": "Snow yoga in the morning, community games through the day, and an après ski party to begin your festival.",
+      "tags": "",
+      "summary": "",
       "schedule": "Snow Yoga\nCommunity Games\nBegin your festival with an Après Ski Party"
     },
     {
@@ -433,9 +421,9 @@
       "date": "2027-02-07",
       "title": "First Tracks",
       "image": "img/photos/s-powder.jpg",
-      "tags": "Snow Yoga, Lessons, Guided sessions",
-      "summary": "Snow yoga or sound meditation to start, then your first full day on the snow: lessons for beginners and guided sessions for intermediate and pro riders.",
-      "schedule": "Snow Yoga / Sound Meditation\nSkiing & Snowboarding lessons\nGuided Intermediate & Pro sessions"
+      "tags": "",
+      "summary": "",
+      "schedule": "Snow Yoga/ Sound Meditation\nSkiing & Snowboarding lessons\nGuided Intermediate & Pro sessions"
     },
     {
       "week": 2,
@@ -443,9 +431,9 @@
       "date": "2027-02-08",
       "title": "The Wellness Edit",
       "image": "img/photos/s-yoga.jpg",
-      "tags": "Snow Yoga, Lessons, Bonfire, Après Ski",
-      "summary": "Snow yoga, a day on the slopes, then the bonfire and après ski.",
-      "schedule": "Snow Yoga\nSkiing & Snowboarding lessons\nGuided Intermediate & Pro sessions\nBonfire and Après Ski"
+      "tags": "",
+      "summary": "",
+      "schedule": "Snow Yoga\nSkiing & Snowboarding lessons\nGuided Intermediate & Pro sessions\nSpa & Recovery Session\nBonfire and Après Ski"
     },
     {
       "week": 2,
@@ -453,8 +441,8 @@
       "date": "2027-02-09",
       "title": "The Mountain Tribe",
       "image": "img/photos/s-friends.jpg",
-      "tags": "Snow Yoga, Lessons, Après Ski Night",
-      "summary": "Snow yoga, lessons and guided sessions on the mountain, then an après ski night with your tribe.",
+      "tags": "",
+      "summary": "",
       "schedule": "Snow Yoga\nSkiing & Snowboarding lessons\nGuided Intermediate & Pro sessions\nAprès Ski Night"
     },
     {
@@ -463,9 +451,9 @@
       "date": "2027-02-10",
       "title": "Kashmiri Après Ski",
       "image": "img/photos/a-wazwan.jpg",
-      "tags": "Lessons, Folk music, Wazwan",
-      "summary": "A last full day on the slopes, then live Kashmiri folk music and dance, and a traditional Wazwan dinner.",
-      "schedule": "Skiing & Snowboarding lessons\nGuided Intermediate & Pro sessions\nKashmiri Folk Live Music / Dance\nTraditional Kashmiri Wazwan Dinner"
+      "tags": "",
+      "summary": "",
+      "schedule": "Skiing & Snowboarding lessons\nGuided Intermediate & Pro sessions\nKashmiri Folk Live Music/ Dance\nTraditional Kashmiri Wazwan Dinner"
     },
     {
       "week": 2,
@@ -473,18 +461,45 @@
       "date": "2027-02-11",
       "title": "Until We Meet Again",
       "image": "img/photos/s-aerial.jpg",
-      "tags": "Checkout, Transfers",
-      "summary": "Check out of the hotel and ride the 4x4 back down to Srinagar Airport.",
+      "tags": "",
+      "summary": "",
       "schedule": "Hotel checkout\n4x4 transfers to Srinagar Airport"
     }
   ],
   "faqs": [
     {
+      "category": "booking",
+      "order": 0,
+      "placement": "pages",
+      "home_order": 0,
+      "question": "What is SOULSKI?",
+      "keywords": "what is soulski, soulski festival, ski festival, about soulski, gulmarg ski festival",
+      "answer": "SOULSKI is a Himalayan ski festival in Gulmarg, Kashmir, created by Social Ski Club. Each festival week brings together 25 guests for seven days of skiing or snowboarding lessons with a personal instructor, snow yoga and sound meditation, bonfires, live music, a Kashmiri Wazwan dinner and the grand après ski party. Beginners are welcome."
+    },
+    {
+      "category": "booking",
+      "order": 0,
+      "placement": "pages",
+      "home_order": 0,
+      "question": "Who organises SOULSKI?",
+      "keywords": "organiser, organizer, social ski club, socialski club, who runs, company",
+      "answer": "SOULSKI is organised by Social Ski Club. The team plans your whole festival week: instructors and ski gear, the festival programme and, with the Comfort Pass, your stay at Grand Mumtaz Resorts Gulmarg and 4x4 transfers from Srinagar airport. Write to soulski@socialskiclub.com with any question."
+    },
+    {
+      "category": "booking",
+      "order": 0,
+      "placement": "pages",
+      "home_order": 0,
+      "question": "When is SOULSKI 2027?",
+      "keywords": "when, dates, date, february, 2027, which week, schedule",
+      "answer": "SOULSKI 2027 runs as two festival weeks in Gulmarg: Week 1 from 1st to 7th February 2027 and Week 2 from 5th to 11th February 2027. Each week has 25 places, and the Après Ski Party is on 6th February."
+    },
+    {
       "category": "skiing",
       "order": 1,
       "question": "I've never skied. Can I still come?",
       "keywords": "never skied, beginner, first time, learn, new to skiing, cant ski",
-      "answer": "Yes. Most of our guests are first-timers. Both passes include four days of skiing or snowboarding with a personal instructor and all the gear. You start on the gentle Kongdori slopes, and most people link their first turns by day three.",
+      "answer": "Yes. Most of our guests are first-timers. Both passes include four days of skiing or snowboarding with a personal instructor and all the gear.",
       "placement": "pages",
       "home_order": 0
     },
@@ -493,23 +508,23 @@
       "order": 2,
       "question": "Do I need my own ski gear?",
       "keywords": "gear, equipment, skis, boots, helmet, rent, rental, bring",
-      "answer": "No. Both passes include a helmet, goggles, skis or a snowboard, poles, gloves and boots. For warm clothes and everything else, see the Things to Carry list on The Week page.",
+      "answer": "No. Both passes include a helmet, goggles, skis or a snowboard, poles, gloves and boots. For hygiene purpose, we would still recommend you to get your own gloves and goggles from Decathlon.",
       "placement": "pages",
       "home_order": 0
     },
     {
       "category": "skiing",
       "order": 3,
-      "question": "What's the difference between the Freeride Pass and the Comfort Pass?",
-      "keywords": "difference, freeride vs comfort, compare passes, which pass, with stay, without stay",
-      "answer": "Both include the full festival on the mountain: four days of skiing or snowboarding with a personal instructor and gear, a Phase 1 gondola ride, yoga and sound meditation, the Wazwan dinner, the bonfire and the après ski party. The Comfort Pass (₹1,05,000) adds six nights at Grand Mumtaz Resorts Gulmarg with breakfast and dinner, 4x4 airport transfers and daily slope transfers. The Freeride Pass (₹63,500) is for guests with their own stay, who manage their own transfers.",
+      "question": "What's the difference between the Alpine Pass and the Comfort Pass?",
+      "keywords": "difference, alpine vs comfort, freeride vs comfort, compare passes, which pass, with stay, without stay",
+      "answer": "Alpine Pass is a festival experience pass which include everything other than accomodation, meals and transfers for experiences which happen at SoulSki’s Partner Accomodation like, Bonfire, Après Ski, Yoga amd Meditation sessions. Comfort Pass on the other hand is a complete festival experience pass with accomodation at SoulSki’s partner Hotel Grand Mumtaz Resorts Gulmarg and includes Breakfast and Dinner too.",
       "placement": "pages",
       "home_order": 0
     },
     {
       "category": "activities",
       "order": 1,
-      "question": "Are activities included in the packages?",
+      "question": "Are activities included in the passes?",
       "keywords": "activities included, add on, addon, extra, paid, cost extra",
       "answer": "Both passes include skiing or snowboarding with a personal instructor, yoga and sound meditation, the Wazwan dinner, the après ski party and the bonfire. Paid add-ons for either pass are Ice Skating, ATV, Snowmobile, an Extra Ski / Snowboard Day and extra hotel nights. You can add them while booking, or later from your account, as long as places are left.",
       "placement": "pages",
@@ -520,16 +535,7 @@
       "order": 2,
       "question": "Can non-skiers enjoy SOULSKI?",
       "keywords": "non skier, dont ski, not skiing, partner, without skiing",
-      "answer": "Yes. The Après Pass (₹5,000) gets you into the grand Après Ski Party on 6 February. For more of the festival, the Freeride and Comfort passes include the festival nights, yoga and sound meditation, the Wazwan dinner and the bonfire alongside the skiing, and you can add the Snowmobile, ATV or Ice Skating.",
-      "placement": "pages",
-      "home_order": 0
-    },
-    {
-      "category": "activities",
-      "order": 3,
-      "question": "Is there a minimum age for activities?",
-      "keywords": "age, kids, children, minimum age, family",
-      "answer": "Each activity has its own minimum age: Ice Skating 6+, skiing and snowboarding 8+, Snowmobile 12+, ATV 16+ and the Après Ski Party 18+. The Wazwan Dinner is for everyone.",
+      "answer": "Yes. The Après Pass (₹5,000) gets you into the grand Après Ski Party on 6 February.",
       "placement": "pages",
       "home_order": 0
     },
@@ -538,16 +544,7 @@
       "order": 1,
       "question": "How do I get to Gulmarg?",
       "keywords": "get there, reach, airport, flight, srinagar, transfer, travel, how to reach",
-      "answer": "Fly into Srinagar (SXR). With the Comfort Pass, a 4x4 picks you up and drives you to Gulmarg in about two hours. Freeride Pass guests arrange their own transfers.",
-      "placement": "pages",
-      "home_order": 0
-    },
-    {
-      "category": "travel",
-      "order": 3,
-      "question": "Is the altitude a problem?",
-      "keywords": "altitude, height, breathing, mountain sickness, high",
-      "answer": "Gulmarg village is at 2,650 m and the gondola tops out at 3,980 m. Take the first evening slowly, drink plenty of water and tell your host if you feel unwell. Our team keeps an eye on everyone.",
+      "answer": "Fly into Srinagar (SXR). With the Comfort Pass, a 4x4 picks you up and drives you to Gulmarg in about two hours. Alpine Pass guests arrange their own transfers.",
       "placement": "pages",
       "home_order": 0
     },
@@ -556,7 +553,7 @@
       "order": 1,
       "question": "Where will I stay?",
       "keywords": "stay, hotel, room, accommodation, chalet, sleep",
-      "answer": "With the Comfort Pass you stay six nights at Grand Mumtaz Resorts Gulmarg, twin sharing, with breakfast and dinner. The Freeride Pass doesn't include a stay, but you can add hotel nights as an extra. A Dal Lake houseboat night can be added too.",
+      "answer": "With the Comfort Pass you stay six nights at Grand Mumtaz Resorts Gulmarg, twin sharing, with breakfast and dinner. The Alpine Pass doesn't include a stay, but you can add hotel nights as an extra.",
       "placement": "pages",
       "home_order": 0
     },
@@ -565,7 +562,7 @@
       "order": 2,
       "question": "Can I get a private room?",
       "keywords": "private room, single room, couple, double room, alone room",
-      "answer": "Yes, private doubles are available for a supplement, subject to availability. Mention it in your booking notes and we'll confirm the price.",
+      "answer": "Yes, you can opt for a private room at an additional cost of ₹7000 per night for premium room and Rs. 8500 for Premium executive room.",
       "placement": "pages",
       "home_order": 0
     },
@@ -574,7 +571,7 @@
       "order": 1,
       "question": "How much does it cost?",
       "keywords": "price, cost, how much, rates, fees, budget, cheap, expensive",
-      "answer": "The Freeride Pass is ₹63,500 per person (festival experience without stay), the Comfort Pass is ₹1,05,000 per person (complete festival experience with luxury accommodation) and the Après Pass is ₹5,000 per person (the Après Ski Party on 6 February only). Add-ons are priced separately, from ₹1,500.",
+      "answer": "The Alpine Pass is ₹63,500 per person (festival experience without stay), the Comfort Pass is ₹63,500 + ₹42,000 accommodation cost = ₹1,05,500 per person (complete festival experience with luxury accommodation), at a pre-sale price of ₹97,000 for bookings made before 15th December, and the Après Pass is ₹5,000 per person (the Après Ski Party on 6 February only). Add-ons are priced separately, from ₹1,500.",
       "placement": "pages",
       "home_order": 0
     },
@@ -583,7 +580,7 @@
       "order": 2,
       "question": "How does payment work?",
       "keywords": "payment, pay, deposit, installment, balance, upi, card",
-      "answer": "Pay in full, or reserve with an advance of ₹30,000 per person (the Après Pass is paid in full). We confirm your booking within 24 hours and send payment details. The balance is due 20 days before the trip begins.",
+      "answer": "Pay in full, or reserve with an advance of ₹30,000 per person (the Après Pass is paid in full). We confirm your booking within 24 hours and send payment details. The balance is due 30 days before the trip begins.",
       "placement": "pages",
       "home_order": 0
     },
@@ -592,25 +589,7 @@
       "order": 3,
       "question": "What is the cancellation policy?",
       "keywords": "cancel, cancellation, refund, money back, change dates",
-      "answer": "Send your cancellation in writing to soulski@socialskiclub.com with your booking reference. 45 days or more before the festival begins: 100% refund. 30 to 44 days before: 50% refund. Fewer than 30 days before: no refund. If we cancel the whole festival, you can move to new dates or take credit toward a future Soul Ski event, and if we cancel for reasons within our control you get a full refund. See the Cancellation Policy for details.",
-      "placement": "pages",
-      "home_order": 0
-    },
-    {
-      "category": "safety",
-      "order": 1,
-      "question": "Is Gulmarg safe for tourists?",
-      "keywords": "safe, safety, security, kashmir safe, dangerous",
-      "answer": "Gulmarg is a well-established tourist ski destination. Our local team handles transfers and stays, keeps a WhatsApp group with every guest, and follows advisories closely.",
-      "placement": "pages",
-      "home_order": 0
-    },
-    {
-      "category": "safety",
-      "order": 2,
-      "question": "What happens if the weather closes the gondola?",
-      "keywords": "bad weather, gondola closed, storm, no snow, weather plan",
-      "answer": "If the gondola closes, ski sessions move to the lower slopes and we switch in indoor or village activities. Your host updates the plan each morning in the WhatsApp group.",
+      "answer": "Send your cancellation in writing to soulski@socialskiclub.com with your booking reference. 45 days or more before the festival begins: 100% refund. 30 to 44 days before: 50% refund. Fewer than 30 days before: no refund.",
       "placement": "pages",
       "home_order": 0
     },
@@ -628,7 +607,7 @@
       "order": 2,
       "question": "How do I book?",
       "keywords": "book, booking, reserve, how to book, sign up, register",
-      "answer": "Choose a package, add guests and any activities, and send the request. You'll sign in with a one-time code sent to your email, and we confirm within 24 hours.",
+      "answer": "Choose a pass, add guests and any activities, and send the request. You'll sign in with a one-time code sent to your email, and we confirm within 24 hours.",
       "placement": "pages",
       "home_order": 0
     },
@@ -646,14 +625,14 @@
       "order": 51,
       "question": "How many days will I learn skiing or snowboarding?",
       "keywords": "days, how long, lessons, learn, training, instructor, ski days",
-      "answer": "Both passes include 4 days of skiing or snowboarding with a personal instructor and all the equipment. Want more time on the snow? Add an Extra Ski / Snowboard Day for ₹4,500.",
+      "answer": "Both passes include 4 days of skiing or snowboarding with a personal instructor and all the equipment. Want more time on the snow? Add an Extra Ski / Snowboard Day for ₹4,500 and hotel night at 7000 per person.",
       "placement": "both",
       "home_order": 1
     },
     {
       "category": "skiing",
       "order": 52,
-      "question": "Is the package safe for first-timers?",
+      "question": "Is the pass safe for first-timers?",
       "keywords": "safe, first timer, first time, beginner, safety, never skied",
       "answer": "Absolutely. Gulmarg is one of India's safest and most scenic ski destinations. With a personal instructor and quality gear (helmet, goggles, skis or snowboard, poles, gloves and boots), you're in safe hands from your very first run.",
       "placement": "both",
@@ -673,7 +652,7 @@
       "order": 54,
       "question": "Is lunch available at the slopes?",
       "keywords": "lunch, food, eat, cafe, dhaba, snacks, slopes",
-      "answer": "Yes. Lunch isn't included in the package, but there are several cafés and dhabas on and around the slopes where you can buy lunch and snacks.",
+      "answer": "Yes, there are several cafés and dhabas on and around the slopes where you can buy lunch and snacks.",
       "placement": "both",
       "home_order": 4
     },
@@ -718,9 +697,18 @@
       "order": 59,
       "question": "Do prepaid SIM cards work in Kashmir?",
       "keywords": "sim, prepaid, postpaid, mobile, network, phone, data, 5g",
-      "answer": "No. Prepaid SIM cards from other states don't work in Kashmir, so you'll need a postpaid SIM to stay connected. You can either:\n• Carry a postpaid SIM from your home state, or\n• Buy a postpaid SIM at Srinagar Airport after you land.\nA new postpaid SIM at the airport costs about ₹600–700 for calls and 5G data, and comfortably covers the whole trip.",
+      "answer": "No, prepaid SIM cards from other states do not work in Kashmir. You will need a postpaid SIM to stay connected during your trip.\n\nYou can either:\n\n• Carry a postpaid SIM from your home state.\n• Purchase a postpaid SIM at Srinagar Airport after landing.\n\nA new postpaid SIM at the airport will cost approximately ₹600–700 for call and 5G data and will comfortably cover the entire duration of your trip",
       "placement": "both",
       "home_order": 9
+    },
+    {
+      "category": "travel",
+      "order": 2,
+      "question": "What are the things to carry / packing essentials for the festival?",
+      "keywords": "pack, packing, carry, bring, luggage, clothes, what to wear, essentials, checklist, jacket, gloves",
+      "answer": "Gulmarg in February is properly cold, often well below freezing. Pack these:\n\nClothing & Warm Layers\n• Thermal innerwear (top & bottom)\n• Fleece or warm mid-layer\n• Heavy winter jacket (insulated/waterproof)\n• Warm track pants or snow pants (for evenings)\n• Woollen sweaters or hoodies\n• 2–3 pairs of warm socks (preferably wool)\n• Neck warmer / balaclava\n• Warm beanie or cap\n• Waterproof gloves (for outside the slopes)\n• Casual gloves for evenings\n\nFootwear\n• Waterproof boots or grippy winter shoes\n• Warm slippers for the hotel\n\nDocuments & Money\n• Aadhaar card / ID proof\n• Cash (some places may not accept online payments)\n\nPersonal Care & Health\n• Sunscreen (very important for snow glare)\n• Lip balm with SPF\n• Moisturizer\n• Personal medications\n• Muscle pain relief spray/gel (optional but useful)\n\nAccessories\n• Sunglasses (polarized preferred)\n• Reusable water bottle\n• Small backpack/daypack\n• Power bank\n• Hand warmers (optional but helpful)\n\nExtras to Enhance Comfort\n• Hot water bag (optional)\n• Snacks (energy bars, chocolates)\n• Thermos for hot water/tea",
+      "placement": "pages",
+      "home_order": 0
     }
   ],
   "team": [
@@ -810,13 +798,6 @@
     },
     {
       "kind": "promise",
-      "order": 1,
-      "icon": "refund",
-      "title": "Clear refunds",
-      "body": "Our refund rules are written in plain language before you pay, with a clear date for every refund tier."
-    },
-    {
-      "kind": "promise",
       "order": 2,
       "icon": "lock",
       "title": "Price lock",
@@ -841,7 +822,7 @@
     {
       "slug": "terms",
       "title": "Terms & Conditions",
-      "body": "## About These Terms\n\nThese Terms & Conditions (\"Terms\") apply to every booking, ticket and package for the Soul Ski Himalayan Ski Festival (the \"Festival\"), held at Gulmarg, Jammu & Kashmir, India, from 1–7 February and 5–11 February 2027. The Festival is organised by SocialSkiClub (\"we\", \"us\"). By booking, paying for, or attending the Festival, you (\"Guest\") accept these Terms and our Privacy Policy. If you book for others, you confirm you have their authority to accept these Terms on their behalf and you will share them with each member of your group.\n\n## What Your Ticket Includes\n\nYour package is described on our website at the time of booking and may include accommodation, lift/gondola access, lessons, equipment, transfers, meals, wellness and yoga sessions, après-ski events and adventure activities. Anything not listed in the inclusions is not included, so please read the Inclusions and Exclusions carefully. Add-ons (ATV, snowmobile, extra private lessons, extra nights) are priced and booked separately and may have their own conditions.\n\n## Booking, Pricing & Payment\n\n• A booking is confirmed only when we receive full payment, or an advance of INR 30,000 with the remaining payment made no later than 20 days before the trip begins.\n• Missed payments may lead to cancellation of the booking and forfeiture of amounts paid.\n• You must check your booking details (names as per photo ID, dates, package) at the time of purchase.\n• Foreign cards and international payments may attract bank charges, which are your responsibility.\n\n## Changes, Transfers & Cancellations by You\n\nCancellations must be sent in writing to soulski@socialskiclub.com with your booking reference. Refunds are calculated on the date we receive your request:\n• 45 days or more before the festival begins: 100% refund\n• 30 to 44 days before the festival begins: 50% refund\n• Fewer than 30 days before the festival begins: no refund\n\n## Changes or Cancellation by Us\n\nWe may adjust the programme, timings, activities, artists, instructors or venues because of weather, snow conditions, safety, permits, or circumstances beyond our control. This alone does not entitle you to a refund. If we cancel the whole Festival, we will offer you a choice of (a) transfer to new dates, or (b) credit toward a future Soul Ski event. If we cancel before the Festival starts for reasons within our control, you receive a full refund.\n\n## Health, Fitness & Altitude\n\nSkiing, snowboarding and mountain activities carry real risk, including serious injury or death. Gulmarg sits at roughly 2,650 metres, and the upper gondola stage goes much higher, so altitude sickness, cold-related illness and dehydration are possible. By booking, you confirm that you:\n• are medically fit to take part, and have disclosed any relevant condition (heart, respiratory, pregnancy, recent surgery, epilepsy, etc.) to us before your booking is confirmed;\n• will provide accurate height, weight, shoe size and skill level for equipment fitting;\n• will follow instructions from instructors, guides, ski patrol and safety staff at all times, and accept that we or they may stop you from taking part in any activity if we believe it is unsafe for you or others;\n• will carry valid travel and medical insurance that covers snow sports, high-altitude activity, evacuation and medical treatment. We strongly recommend it.\n\n## Adventure Activities & Waivers\n\nActivities such as skiing, snowboarding, ATV rides, snowmobiling, gondola rides and trekking are run by us or by third-party operators. You may be asked to sign a separate waiver or indemnity form before taking part, and you must do so to participate. Minimum age, weight, ability and equipment rules apply to each activity. Helmets are mandatory for skiing and snowboarding. Off-piste skiing outside marked areas is not part of the Festival, is done entirely at your own risk, and may result in removal from the programme.\n\n## Eligibility & Children\n\nThe Festival is open to adults aged 18 and above. Children under 18 may attend with a guardian at an extra charge. Valid government photo ID confirming age and identity must be shown at check-in. Foreign nationals must carry a valid passport and visa, and are responsible for any permits or registration required for travel in Jammu & Kashmir.\n\n## Accommodation\n\nAccommodation is provided by partner hotels in Gulmarg and nearby, subject to availability. Maximum 2 adults per room; extra beds may be available at extra cost. We may substitute comparable or better accommodation where needed. Hotels may ask for ID and a security deposit and may charge you directly for damage, which is between you and the hotel. Any special requirements must be raised before booking.\n\n## Third-Party Services\n\nWe arrange lifts, lessons, transfers, food and activities through partner hotels, operators and suppliers. Where these are independently run, they are governed by their own terms and safety rules and we act as your agent in booking them. We will use reasonable care in choosing partners, but we are not responsible for a third party's acts or omissions except where the law says we are.\n\n## Conduct, Safety & Prohibited Items\n\nEntry is subject to reasonable security checks, and wristbands/tickets must be worn or shown with photo ID. The following are not allowed: illegal drugs, weapons, fireworks, glass containers, unauthorised drones and professional recording equipment (drone use in Jammu & Kashmir needs government permission). Alcohol, where served, is available only to adults and only at licensed or permitted venues and in line with local law.\n\nWe operate a zero-tolerance policy for harassment, discrimination, violence, drug use and dangerous behaviour. Guests may be removed from the Festival and accommodation without refund, and matters may be reported to local authorities. Please also respect local culture, dress sensibly in non-venue public areas and treat the environment with care: no littering, no damage to the mountains.\n\n## Equipment & Personal Belongings\n\nRented gear remains our (or the supplier's) property. You are responsible for loss or damage beyond normal wear and may be charged replacement cost. You are responsible for your own belongings and valuables at all times, including on slopes, in gondolas and at venues.\n\n## Photography, Video & Media\n\nBy attending, you agree that we and our media partners may photograph, film and record you as part of the audience and use that content for promotion and marketing in any media, worldwide, without payment. Your own photos and videos are for personal, non-commercial use only; commercial use, influencer or brand shoots need our prior written consent.\n\n## Liability\n\nTo the fullest extent permitted by law, SocialSkiClub is not liable for loss, injury, damage or expense connected with the Festival except where caused by our negligence or breach of duty. Our total liability to you will not exceed the amount you paid us for your booking, except where the law requires otherwise. Guests are responsible for their own actions and for the actions of anyone in their group.\n\n## Force Majeure\n\nWe are not liable for failure or delay caused by events outside our reasonable control, including extreme weather, heavy snowfall, avalanche risk, landslides, natural disaster, epidemic, Khelo India delays or amendment in the stay, government or administrative orders, shutdowns, security situations, road or airport closures, power or utility failure, and third-party operator closures.\n\n## Data Privacy\n\nWe collect and use your personal information, including emergency contacts and any medical or dietary information you give us for safety, in line with our Privacy Policy and the Digital Personal Data Protection Act, 2023. By booking, you consent to relevant details being shared with hotels, activity operators, insurers, medical responders and authorities where reasonably needed to run the Festival safely and meet legal requirements. You can ask to access, correct or delete your data by writing to soulski@socialskiclub.com.\n\n## Complaints & Disputes\n\nIf something goes wrong during the Festival, tell our team on site immediately so we can fix it there and then. Other complaints should be sent to soulski@socialskiclub.com within 7 days of the end of the Festival. We will respond within 4 working days. Disputes that cannot be resolved informally will be referred to arbitration under the Arbitration and Conciliation Act, 1996, seated in Bhopal, Madhya Pradesh. These Terms are governed by the laws of India, and courts/tribunals in Bhopal have jurisdiction, subject to any rights you have under the Consumer Protection Act, 2019.",
+      "body": "## About These Terms\n\nThese Terms & Conditions (\"Terms\") apply to every booking, ticket and pass for the Soul Ski Himalayan Ski Festival (the \"Festival\"), held at Gulmarg, Jammu & Kashmir, India, from 1–7 February and 5–11 February 2027. The Festival is organised by SocialSkiClub (\"we\", \"us\"). By booking, paying for, or attending the Festival, you (\"Guest\") accept these Terms and our Privacy Policy. If you book for others, you confirm you have their authority to accept these Terms on their behalf and you will share them with each member of your group.\n\n## What Your Ticket Includes\n\nYour pass is described on our website at the time of booking and may include accommodation, lift/gondola access, lessons, equipment, transfers, meals, wellness and yoga sessions, après-ski events and adventure activities. Anything not listed in the inclusions is not included, so please read the Inclusions and Exclusions carefully. Add-ons (ATV, snowmobile, extra private lessons, extra nights) are priced and booked separately and may have their own conditions.\n\n## Booking, Pricing & Payment\n\n• A booking is confirmed only when we receive full payment, or an advance of INR 30,000 with the remaining payment made no later than 30 days before the trip begins.\n• Missed payments may lead to cancellation of the booking and forfeiture of amounts paid.\n• You must check your booking details (names as per photo ID, dates, pass) at the time of purchase.\n• Foreign cards and international payments may attract bank charges, which are your responsibility.\n\n## Changes, Transfers & Cancellations by You\n\nCancellations must be sent in writing to soulski@socialskiclub.com with your booking reference. Refunds are calculated on the date we receive your request:\n• 45 days or more before the festival begins: 100% refund\n• 30 to 44 days before the festival begins: 50% refund\n• Fewer than 30 days before the festival begins: no refund\n\n## Changes or Cancellation by Us\n\nWe may adjust the programme, timings, activities, artists, instructors or venues because of weather, snow conditions, safety, permits, or circumstances beyond our control. This alone does not entitle you to a refund. If we cancel the whole Festival, we will offer you a choice of (a) transfer to new dates, or (b) credit toward a future Soul Ski event. If we cancel before the Festival starts for reasons within our control, you receive a full refund.\n\n## Health, Fitness & Altitude\n\nSkiing, snowboarding and mountain activities carry real risk, including serious injury or death. Gulmarg sits at roughly 2,650 metres, and the upper gondola stage goes much higher, so altitude sickness, cold-related illness and dehydration are possible. By booking, you confirm that you:\n• are medically fit to take part, and have disclosed any relevant condition (heart, respiratory, pregnancy, recent surgery, epilepsy, etc.) to us before your booking is confirmed;\n• will provide accurate height, weight, shoe size and skill level for equipment fitting;\n• will follow instructions from instructors, guides, ski patrol and safety staff at all times, and accept that we or they may stop you from taking part in any activity if we believe it is unsafe for you or others;\n• will carry valid travel and medical insurance that covers snow sports, high-altitude activity, evacuation and medical treatment. We strongly recommend it.\n\n## Adventure Activities & Waivers\n\nActivities such as skiing, snowboarding, ATV rides, snowmobiling, gondola rides and trekking are run by us or by third-party operators. You may be asked to sign a separate waiver or indemnity form before taking part, and you must do so to participate. Minimum age, weight, ability and equipment rules apply to each activity. Helmets are mandatory for skiing and snowboarding. Off-piste skiing outside marked areas is not part of the Festival, is done entirely at your own risk, and may result in removal from the programme.\n\n## Eligibility & Children\n\nThe Festival is open to adults aged 18 and above. Children under 18 may attend with a guardian at an extra charge. Valid government photo ID confirming age and identity must be shown at check-in. Foreign nationals must carry a valid passport and visa, and are responsible for any permits or registration required for travel in Jammu & Kashmir.\n\n## Accommodation\n\nAccommodation is provided by partner hotels in Gulmarg and nearby, subject to availability. Maximum 2 adults per room; extra beds may be available at extra cost. We may substitute comparable or better accommodation where needed. Hotels may ask for ID and a security deposit and may charge you directly for damage, which is between you and the hotel. Any special requirements must be raised before booking.\n\n## Third-Party Services\n\nWe arrange lifts, lessons, transfers, food and activities through partner hotels, operators and suppliers. Where these are independently run, they are governed by their own terms and safety rules and we act as your agent in booking them. We will use reasonable care in choosing partners, but we are not responsible for a third party's acts or omissions except where the law says we are.\n\n## Conduct, Safety & Prohibited Items\n\nEntry is subject to reasonable security checks, and wristbands/tickets must be worn or shown with photo ID. The following are not allowed: illegal drugs, weapons, fireworks, glass containers, unauthorised drones and professional recording equipment (drone use in Jammu & Kashmir needs government permission). Alcohol, where served, is available only to adults and only at licensed or permitted venues and in line with local law.\n\nWe operate a zero-tolerance policy for harassment, discrimination, violence, drug use and dangerous behaviour. Guests may be removed from the Festival and accommodation without refund, and matters may be reported to local authorities. Please also respect local culture, dress sensibly in non-venue public areas and treat the environment with care: no littering, no damage to the mountains.\n\n## Equipment & Personal Belongings\n\nRented gear remains our (or the supplier's) property. You are responsible for loss or damage beyond normal wear and may be charged replacement cost. You are responsible for your own belongings and valuables at all times, including on slopes, in gondolas and at venues.\n\n## Photography, Video & Media\n\nBy attending, you agree that we and our media partners may photograph, film and record you as part of the audience and use that content for promotion and marketing in any media, worldwide, without payment. Your own photos and videos are for personal, non-commercial use only; commercial use, influencer or brand shoots need our prior written consent.\n\n## Liability\n\nTo the fullest extent permitted by law, SocialSkiClub is not liable for loss, injury, damage or expense connected with the Festival except where caused by our negligence or breach of duty. Our total liability to you will not exceed the amount you paid us for your booking, except where the law requires otherwise. Guests are responsible for their own actions and for the actions of anyone in their group.\n\n## Force Majeure\n\nWe are not liable for failure or delay caused by events outside our reasonable control, including extreme weather, heavy snowfall, avalanche risk, landslides, natural disaster, epidemic, Khelo India delays or amendment in the stay, government or administrative orders, shutdowns, security situations, road or airport closures, power or utility failure, and third-party operator closures.\n\n## Data Privacy\n\nWe collect and use your personal information, including emergency contacts and any medical or dietary information you give us for safety, in line with our Privacy Policy and the Digital Personal Data Protection Act, 2023. By booking, you consent to relevant details being shared with hotels, activity operators, insurers, medical responders and authorities where reasonably needed to run the Festival safely and meet legal requirements. You can ask to access, correct or delete your data by writing to soulski@socialskiclub.com.\n\n## Complaints & Disputes\n\nIf something goes wrong during the Festival, tell our team on site immediately so we can fix it there and then. Other complaints should be sent to soulski@socialskiclub.com within 7 days of the end of the Festival. We will respond within 4 working days. Disputes that cannot be resolved informally will be referred to arbitration under the Arbitration and Conciliation Act, 1996, seated in Bhopal, Madhya Pradesh. These Terms are governed by the laws of India, and courts/tribunals in Bhopal have jurisdiction, subject to any rights you have under the Consumer Protection Act, 2019.",
       "accordion": true,
       "intro": "Please read these carefully before you book. Open any section to read it in full."
     },

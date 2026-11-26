@@ -1,24 +1,13 @@
 {% extends "base.html" %}
 {% load static soulski humanize %}
-{% block title %}Safety &amp; promises · {{ festival.name }}{% endblock %}
 {% block content %}
 <section class="ihero">
   <div class="bg"><img src="{% static 'img/photos/s-4x4.jpg' %}" alt="4x4 on a snowy mountain road" fetchpriority="high"></div>
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'core:home' %}">Home</a><span>/</span><span>Safety &amp; promises</span></nav>
-    <div class="grid2">
-      <div>
-        <div class="idx"><span>Safety</span><i></i><span>Logistics</span></div>
-        <h1>Planned like <em>an expedition</em></h1>
-        <p class="lede">Mountains reward preparation. Here's exactly how we look after you, from the airport road to the top of the gondola at {{ festival.top_altitude_m|intcomma }} m.</p>
-      </div>
-      <dl class="hmeta">
-        <div><dt>Village</dt><dd>{{ festival.village_altitude_m|intcomma }} m</dd></div>
-        <div><dt>Top of gondola</dt><dd>{{ festival.top_altitude_m|intcomma }} m</dd></div>
-        <div><dt>Transfer</dt><dd>{{ festival.transfer_time|capfirst }}</dd></div>
-        <div><dt>Group size</dt><dd>{{ festival.batch_size }} per batch</dd></div>
-      </dl>
-    </div>
+    <div class="idx"><span>Safety</span><i></i><span>Logistics</span></div>
+    <h1>Planned like <em>an expedition</em></h1>
+    <p class="lede">Mountains reward preparation. Here's exactly how we look after you, from the airport road to the top of the gondola at {{ festival.top_altitude_m|intcomma }} m.</p>
   </div>
 </section>
 

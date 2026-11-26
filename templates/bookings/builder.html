@@ -1,6 +1,5 @@
 {% extends "base.html" %}
 {% load static soulski %}
-{% block title %}Book · {{ festival.name }}{% endblock %}
 {% block content %}
 <section class="ihero short">
   {% include "partials/mark.html" %}
@@ -10,7 +9,7 @@
       <div>
         <div class="idx"><span>Booking</span><i></i><span>{{ festival.places_left }} of {{ festival.places_total }} places left</span></div>
         <h1>Build <em>your week</em></h1>
-        <p class="lede">Choose a package, your group size and any activities. Your total updates as you go. Nothing is charged now: we confirm within 24 hours.</p>
+        <p class="lede">Choose a pass, your group size and any activities. Your total updates as you go. Nothing is charged now: we confirm within 24 hours.</p>
       </div>
       <dl class="hmeta">
         <div><dt>Charged now</dt><dd>Nothing</dd></div>
@@ -28,17 +27,18 @@
       {% csrf_token %}
       <div>
         <fieldset class="bstep" style="margin:0">
-          <legend class="sr">Package</legend>
-          <div class="sh"><i>1</i><h2>Choose a package</h2></div>
+          <legend class="sr">Pass</legend>
+          <div class="sh"><i>1</i><h2>Choose a pass</h2></div>
           <div class="popts n{{ packages|length }}">
             {% for p in packages %}
             <label class="popt"><input type="radio" name="package" value="{{ p.slug }}"{% if draft.package == p.slug %} checked{% endif %}>
+              <span class="pdep">Deposit <b>{{ p.deposit_per_person|inr }}</b> per person</span>
               {% if p.is_popular %}<span class="pill gold" style="justify-self:start">Most chosen</span>{% endif %}
-              <b>{{ p.name }}</b><span>{{ p.tagline }}</span><strong>{{ p.price_now|inr }}</strong>{% if p.on_offer %}<span class="offer"><s>{{ p.price_per_person|inr }}</s> {{ festival.early_bird_percent }}% early-bird price</span>{% endif %}<span>per person · deposit {{ p.deposit_per_person|inr }}</span>{% if p.note %}<span class="pn">Note: {{ p.note }}</span>{% endif %}</label>
+              <b>{{ p.name }}</b><span>{{ p.tagline }}</span>{% if p.accommodation_price %}<span class="pbreak">{{ p.festival_price|inr }} + {{ p.accommodation_price|inr }} accommodation cost</span>{% endif %}{% if p.on_offer %}<strong class="was">{% if p.accommodation_price %}<small>Total </small>{% endif %}<s>{{ p.price_per_person|inr }}</s></strong><span class="offer">{{ p.offer_label }} <b>{{ p.price_now|inr }}</b></span>{% else %}<strong>{{ p.price_now|inr }}</strong>{% endif %}<span>per person</span>{% if p.note %}<span class="pn">Note: {{ p.note }}</span>{% endif %}</label>
             {% endfor %}
           </div>
-          <label class="popt none" style="margin-top:10px"><input type="radio" name="package" value=""{% if not draft.package %} checked{% endif %}><b>No package, activities only</b><span>For guests who already have a festival pass or just want add-ons.</span></label>
-          <p style="margin:16px 0 0;font-size:14px"><a class="lnk" href="{% url 'catalog:packages' %}" target="_blank" rel="noopener">Compare what each package includes</a></p>
+          <label class="popt none" style="margin-top:10px"><input type="radio" name="package" value=""{% if not draft.package %} checked{% endif %}><b>No pass, activities only</b><span>For guests who already have a festival pass or just want add-ons.</span></label>
+          <p style="margin:16px 0 0;font-size:14px"><a class="lnk" href="{% url 'catalog:packages' %}" target="_blank" rel="noopener">Compare what each pass includes</a></p>
         </fieldset>
 
         <fieldset class="bstep" id="weekstep">
@@ -48,7 +48,7 @@
           <div class="popts n{{ batches|length }}">
             {% for b in batches %}
             <label class="popt wopt{% if not b.left %} full{% endif %}"><input type="radio" name="week" value="{{ b.n }}"{% if draft.week == b.n %} checked{% endif %}{% if not b.left %} disabled{% endif %}>
-              <b>Week {{ b.n }}</b><span>{{ b.start|date:"D j" }} – {{ b.end|date:"D j M Y" }}</span><span class="wl">{% if b.left %}{{ b.left }} of {{ b.size }} places left{% else %}Full{% endif %}</span></label>
+              <b>Week {{ b.n }}</b><span>{{ b.start|frange:b.end }} {{ b.end|date:"Y" }}</span><span class="wl">{% if b.left %}{{ b.left }} of {{ b.size }} places left{% else %}Full{% endif %}</span></label>
             {% endfor %}
           </div>
         </fieldset>
@@ -56,21 +56,21 @@
         <div class="bstep">
           <div class="sh"><i>3</i><h2>How many guests?</h2></div>
           <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
-            <p style="margin:0;color:var(--mute);max-width:40ch">Package prices are per person. Add each activity for as many people as want it.</p>
+            <p style="margin:0;color:var(--mute);max-width:40ch">Pass prices are per person. Add each activity for as many people as want it.</p>
             <div class="stepper" data-min="1" data-max="12"><button type="button" aria-label="Fewer guests">−</button><input type="number" name="guests" id="guests" value="{{ draft.guests }}" min="1" max="12" readonly aria-label="Guests"><button type="button" aria-label="More guests">+</button></div>
           </div>
         </div>
 
         <div class="bstep">
           <div class="sh"><i>4</i><h2>Add activities</h2></div>
-          <p style="margin:-6px 0 18px;color:var(--mute)">Optional extras, priced on their own. Set how many people want each one (for extra ski days, one per person per day). For extra hotel nights, set the number of nights: they're charged for every guest. Anything your package already includes is marked “Included”.</p>
+          <p style="margin:-6px 0 18px;color:var(--mute)">Optional extras, priced on their own. Set how many people want each one (for extra ski days, one per person per day). For extra hotel nights, set the number of nights: they're charged for every guest. Anything your pass already includes is marked “Included”.</p>
           <div class="alist">
             {% for g in groups %}
               <p class="agh">{{ g.label }}</p>
               {% for a in g.items %}
               <div class="aopt" data-slug="{{ a.slug }}"{% if a.per_night %} data-night{% endif %}>
                 <div class="ph"><img src="{% static a.image %}" alt="" loading="lazy"></div>
-                <div style="min-width:0"><b>{{ a.name }}</b><span>{{ a.price_per_person|inr }} {{ a.price_unit }} · {{ a.duration }}</span><em class="incl">Included in your package</em></div>
+                <div style="min-width:0"><b>{{ a.name }}</b><span>{{ a.price_per_person|inr }} {{ a.price_unit }} · {{ a.duration }}</span><em class="incl">Included in your pass</em></div>
                 <div class="stepper sm" data-min="0" data-max="12"><button type="button" aria-label="Fewer {% if a.per_night %}nights{% else %}people{% endif %} for {{ a.name }}">−</button><output>0</output><input type="hidden" name="act_{{ a.slug }}" value="{% for k, v in draft.acts.items %}{% if k == a.slug %}{{ v }}{% endif %}{% endfor %}"><button type="button" aria-label="More {% if a.per_night %}nights{% else %}people{% endif %} for {{ a.name }}">+</button></div>
               </div>
               {% endfor %}

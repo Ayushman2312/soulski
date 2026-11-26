@@ -1,7 +1,5 @@
 {% extends "base.html" %}
 {% load static soulski %}
-{% block title %}{{ a.name }} · {{ festival.name }}{% endblock %}
-{% block description %}{{ a.summary }} {% if a.is_addon %}{{ a.price_per_person|inr }} {{ a.price_unit }}, {% endif %}{{ a.duration }}.{% endblock %}
 {% block content %}
 <section class="ihero">
   <div class="bg"><img src="{% static a.image %}" alt="{{ a.name }}" fetchpriority="high"></div>
@@ -37,7 +35,7 @@
       {% if a.is_addon %}
       <div class="idx"><span>Price</span><i></i><span>{{ a.price_unit }}</span></div>
       <p class="big">{{ a.price_per_person|inr }}</p>
-      <p class="unit">{% with inc=a.included_packages %}{% if inc %}Already included in {% for p in inc %}{{ p.name }}{% if not forloop.last %}, {% endif %}{% endfor %}. Add it to any other package, or on its own.{% else %}Works with any package, or on its own.{% endif %}{% endwith %}</p>
+      <p class="unit">{% with inc=a.included_packages %}{% if inc %}Already included in {% for p in inc %}{{ p.name }}{% if not forloop.last %}, {% endif %}{% endfor %}. Add it to any other pass, or on its own.{% else %}Works with any pass, or on its own.{% endif %}{% endwith %}</p>
       <dl>
         <div><dt>Duration</dt><dd>{{ a.duration }}</dd></div>
         <div><dt>When</dt><dd>{{ a.when }}</dd></div>
@@ -48,16 +46,16 @@
       <p class="fine">Nothing is charged now. We confirm within 24 hours.</p>
       {% else %}
       {% with inc=a.included_packages %}
-      <div class="idx"><span>Price</span><i></i><span>Package</span></div>
+      <div class="idx"><span>Price</span><i></i><span>Pass</span></div>
       <p class="big">Included</p>
-      <p class="unit">Part of {% for p in inc %}{{ p.name }}{% if not forloop.last %}, {% endif %}{% empty %}the festival package{% endfor %}. Not sold separately.</p>
+      <p class="unit">Part of {% for p in inc %}{{ p.name }}{% if not forloop.last %}, {% endif %}{% empty %}the festival pass{% endfor %}. Not sold separately.</p>
       <dl>
         <div><dt>Duration</dt><dd>{{ a.duration }}</dd></div>
         <div><dt>When</dt><dd>{{ a.when }}</dd></div>
         <div><dt>Level</dt><dd>{{ a.level }}</dd></div>
         <div><dt>Minimum age</dt><dd>{% if a.min_age %}{{ a.min_age }}+{% else %}All ages{% endif %}</dd></div>
       </dl>
-      <a class="btn dk block" href="{% url 'catalog:packages' %}{% if inc %}#{{ inc.0.slug }}{% endif %}">See {% if inc %}{{ inc.0.name }}{% else %}the packages{% endif %} <span class="arrow"></span></a>
+      <a class="btn dk block" href="{% url 'catalog:packages' %}{% if inc %}#{{ inc.0.slug }}{% endif %}">See {% if inc %}{{ inc.0.name }}{% else %}the passes{% endif %} <span class="arrow"></span></a>
       {% endwith %}
       {% endif %}
     </aside>
@@ -73,7 +71,7 @@
       <a class="ecard" href="{{ r.get_absolute_url }}" data-reveal>
         <div class="ph"><img src="{% static r.image %}" alt="{{ r.name }}" loading="lazy"><span class="tagc">{{ r.get_category_display }}</span></div>
         <div class="b">
-          <div class="top"><h3>{{ r.name }}</h3>{% if r.is_addon %}<span class="pr">{{ r.price_per_person|inr }}<small>{{ r.price_unit }}</small></span>{% else %}<span class="pr">Included<small>with the package</small></span>{% endif %}</div>
+          <div class="top"><h3>{{ r.name }}</h3>{% if r.is_addon %}<span class="pr">{{ r.price_per_person|inr }}<small>{{ r.price_unit }}</small></span>{% else %}<span class="pr">Included<small>with the pass</small></span>{% endif %}</div>
           <p>{{ r.summary }}</p>
           <div class="efacts"><span>{{ r.duration }}</span><span>{{ r.when }}</span></div>
         </div>

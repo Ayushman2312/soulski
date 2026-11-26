@@ -1,81 +1,55 @@
 {% extends "base.html" %}
 {% load static soulski %}
-{% block title %}The Week · {{ festival.name }}{% endblock %}
 {% block content %}
 <section class="ihero">
   <div class="bg"><img src="{% static 'img/photos/b06-hero.jpg' %}" alt="Ski tourers climbing a snowy ridge" fetchpriority="high"></div>
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'core:home' %}">Home</a><span>/</span><span>The Week</span></nav>
-    <div class="grid2">
-      <div>
-        <div class="idx"><span>The programme</span><i></i><span>{{ festival.days }} days</span></div>
-        <h1>The week, <em>day by day</em></h1>
-        <p class="lede">Exactly what happens each day, from the airport road to the last après. The festival runs in two weeks: pick yours below to see its plan.</p>
-      </div>
-      <dl class="hmeta">
-        <div><dt>Arrive</dt><dd>{{ week.start|default:festival.start_date|date:"D j M" }}</dd></div>
-        <div><dt>Depart</dt><dd>{{ week.end|default:festival.end_date|date:"D j M" }}</dd></div>
-        <div><dt>Airport</dt><dd>{{ festival.airport }}</dd></div>
-        <div><dt>Transfer</dt><dd>{{ festival.transfer_time|capfirst }}</dd></div>
-      </dl>
-    </div>
+    <div class="idx"><span>The Week</span><i></i><span>{{ festival.days }} days</span></div>
+    <h1>The week, <em>day by day</em></h1>
+    <p class="lede">Exactly what happens each day, from the airport road to the last après. The festival runs in two weeks: pick yours below to see its plan.</p>
+  </div>
+</section>
+
+{# Explore: the client's exact wording (26 Nov 2026). Do not add or rephrase. #}
+<section class="sec deep xp" aria-labelledby="xp-h">
+  <div class="wrap">
+    <div class="idx"><span>THE SOULSKI EXPERIENCE</span><i></i></div>
+    <h2 class="h-xl" id="xp-h">Four elements. Endless experiences.</h2>
+    <ol class="xp-grid">
+      <li class="xp-card">
+        <h3><span class="xp-n">01.</span> ADVENTURE</h3>
+        <p>SoulSki brings the thrill of the mountains with various adrenaline filled snow adventures.</p>
+        <ul><li>Skiing &amp; Snowboarding</li><li>Ice Skating</li><li>ATV Rides</li><li>Snowmobile Ride</li></ul>
+      </li>
+      <li class="xp-card">
+        <h3><span class="xp-n">02.</span> WELLNESS</h3>
+        <p>Rejuvenate your mind and body with experiences designed to recover, relax and recharge.</p>
+        <ul><li>Snow Yoga</li><li>Floating Bath/ Sound Meditation</li><li>Spa &amp; Massage</li></ul>
+      </li>
+      <li class="xp-card">
+        <h3><span class="xp-n">03.</span> CULTURE &amp; FOOD</h3>
+        <p>Immerse yourself in the rich heritage and traditions of Kashmir through its music and food.</p>
+        <ul><li>Kashmiri folk live music/ dance</li><li>Traditional Kashmiri Wazwan</li></ul>
+      </li>
+      <li class="xp-card">
+        <h3><span class="xp-n">04.</span> APRÈS SKI NIGHTS</h3>
+        <p>Après-ski is French for "after skiing." It refers to the social activities and relaxation that happen after a day on the slopes, typically in the late afternoon and evening. Soulski has multiple such evenings of Après.</p>
+        <ul><li>The Grand Après Party</li><li>Bonfire Nights</li><li>Kashmiri Après</li><li>Soul Gatherings (after dinner lounge).</li></ul>
+      </li>
+    </ol>
   </div>
 </section>
 
 <section class="sec light">
   <div class="wrap">
     {% include "catalog/_week_switch.html" with anchor="#weeks" %}
+    <div class="dock dock-day" data-dock>
     <nav class="daynav" aria-label="Jump to a day" data-daynav>
-      {% for d in days %}<a href="#day-{{ d.number }}"{% if forloop.first %} class="on"{% endif %}>DAY {{ d.number|stringformat:"02d" }}{% if d.date %} · {{ d.date|date:"j M" }}{% endif %}<b>{{ d.title }}</b></a>{% endfor %}
+      {% for d in days %}<a href="#day-{{ d.number }}"{% if forloop.first %} class="on"{% endif %}>Day {{ d.number }}{% if d.date %} · {{ d.date|fdate }}{% endif %}<b>{{ d.title }}</b></a>{% endfor %}
     </nav>
-    {% for d in days %}
-    {% if forloop.first %}
-    <article class="d1 wk-day1" id="day-{{ d.number }}">
-      <div class="ph"><img src="{% static d.image %}" alt="{{ d.title }}" loading="lazy"></div>
-      <div class="c">
-        <span class="tag">Day 01{% if d.date %} · {{ d.date|date:"D j M" }}{% endif %}</span>
-        <h3>{{ d.title }}</h3>
-        <p>{{ d.summary }}</p>
-        <div class="route" aria-label="Route from Srinagar via Tangmarg to Gulmarg"><i class="car" aria-hidden="true"></i>
-          <div><b>Srinagar</b><span>SXR · 0:00</span></div><div><b>Tangmarg</b><span>Chains on · 1:15</span></div><div><b>Gulmarg</b><span>Check-in · 2:00</span></div></div>
-        <ul class="sched{% if not d.schedule_list.0.time %} plain{% endif %}" style="margin-top:28px">{% for s in d.schedule_list %}<li>{% if s.time %}<b>{{ s.time }}</b>{% endif %}<span>{{ s.item }}</span></li>{% endfor %}</ul>
-      </div>
-    </article>
-    <div class="tl">
-      <div class="line" aria-hidden="true"><i></i></div>
-    {% else %}
-      <div class="day{% if forloop.counter|divisibleby:2 %}{% else %} r{% endif %}" id="day-{{ d.number }}">
-        <div class="pic ph"><img src="{% static d.image %}" alt="{{ d.title }}" loading="lazy"><span class="n">DAY {{ d.number|stringformat:"02d" }}</span></div>
-        <i class="node" aria-hidden="true"></i>
-        <div class="t"><small>Day {{ d.number|stringformat:"02d" }}{% if d.date %} · {{ d.date|date:"D j M" }}{% endif %}</small><h3>{{ d.title }}</h3><p>{{ d.summary }}</p>
-          <ul class="tags">{% for t in d.tag_list %}<li>{{ t }}</li>{% endfor %}</ul>
-          <ul class="sched{% if not d.schedule_list.0.time %} plain{% endif %}">{% for s in d.schedule_list %}<li>{% if s.time %}<b>{{ s.time }}</b>{% endif %}<span>{{ s.item }}</span></li>{% endfor %}</ul></div>
-      </div>
-    {% endif %}
-    {% if forloop.last %}</div>{% endif %}
-    {% endfor %}
-  </div>
-</section>
-
-{% include "catalog/_packing.html" %}
-
-<section class="sec">
-  <div class="wrap">
-    <div class="split"><div><div class="idx"><span>Add-ons in the week</span><i></i><span>Paid</span></div><h2 class="h-xl">Pick your extras.</h2></div>
-      <p>Choose them now while booking, or add them later from your account. <a class="lnk" href="{% url 'bookings:builder' %}">Build my week</a></p></div>
-    <div class="arows">
-      {% for c in categories %}
-      <a class="arow" href="{% url 'catalog:activities' %}?c={{ c.key }}" data-img="{% static c.image %}">
-        <span class="n">{{ forloop.counter|stringformat:"02d" }}</span>
-        <span class="thumb"><img src="{% static c.image %}" alt="" loading="lazy"></span>
-        <span><h3>{{ c.label }}</h3><span class="mfrom">{{ c.items|length }} option{{ c.items|length|pluralize }} · from {{ c.from|inr }}</span></span>
-        <span class="names">{% for a in c.items %}{{ a.name }}{% if not forloop.last %} · {% endif %}{% endfor %}</span>
-        <span class="from">from<b>{{ c.from|inr }}</b></span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-      {% endfor %}
     </div>
-    <div class="peek" aria-hidden="true"><img alt=""></div>
+    {% include "catalog/_days.html" with ids=1 %}
   </div>
 </section>
 {% endblock %}
