@@ -56,8 +56,8 @@
         {# Accommodation: only with a pass that allows it (the Festival Pass). site.js shows/hides it and prices it. #}
         <fieldset class="bstep" id="staystep">
           <legend class="sr">Accommodation</legend>
-          <div class="sh"><i>3</i><h2>Add accommodation?</h2></div>
-          <p style="margin:-6px 0 18px;color:var(--mute)">The Festival Pass doesn't include a stay. Add six nights at Grand Mumtaz Resorts Gulmarg, with breakfast and dinner, or arrange your own.</p>
+          <div class="sh"><i>3</i><h2>Book accommodation?</h2></div>
+          <p style="margin:-6px 0 18px;color:var(--mute)">Accommodation is not included in the Festival Pass. You can book it separately here, at an extra cost: six nights at Grand Mumtaz Resorts Gulmarg with breakfast and dinner. Or arrange your own stay.</p>
           <div class="popts n{{ rooms|length|add:1 }}">
             <label class="popt"><input type="radio" name="room" value=""{% if not draft.room %} checked{% endif %}><b>No accommodation</b><span>I'll arrange my own stay</span></label>
             {% for x in rooms %}
@@ -85,14 +85,14 @@
 
         <div class="bstep">
           <div class="sh"><i>5</i><h2>Add activities</h2></div>
-          <p style="margin:-6px 0 18px;color:var(--mute)">Optional extras, priced on their own. Set how many people want each one (for extra ski days, one per person per day). For extra hotel nights (with accommodation only), set the number of nights: each guest pays half the room rate when sharing, or the whole rate in a solo room. Anything your pass already includes is marked “Included”.</p>
+          <p style="margin:-6px 0 18px;color:var(--mute)">Optional extras, priced on their own. Set how many people want each one (for extra ski days, one per person per day). For extra hotel nights (only if you book accommodation), set the number of nights: each guest pays half the room rate when sharing, or the whole rate in a solo room. Anything your pass already includes is marked “Included”.</p>
           <div class="alist">
             {% for g in groups %}
               <p class="agh">{{ g.label }}</p>
               {% for a in g.items %}
               <div class="aopt" data-slug="{{ a.slug }}"{% if a.per_night %} data-night{% endif %}{% if a.room %} data-room="{{ a.room.slug }}"{% endif %}>
                 <div class="ph"><img src="{% static a.image %}" alt="" loading="lazy"></div>
-                <div style="min-width:0"><b>{{ a.name }}</b><span>{{ a.price_per_person|inr }} {{ a.price_unit }}{% if a.room %} · twin sharing {{ a.shared_night|inr }} per person{% else %} · {{ a.duration }}{% endif %}</span><em class="incl">Included in your pass</em>{% if a.room %}<em class="incl needroom">Add accommodation above first</em>{% endif %}</div>
+                <div style="min-width:0"><b>{{ a.name }}</b><span>{{ a.price_per_person|inr }} {{ a.price_unit }}{% if a.room %} · twin sharing {{ a.shared_night|inr }} per person{% else %} · {{ a.duration }}{% endif %}</span><em class="incl">Included in your pass</em>{% if a.room %}<em class="incl needroom">Book accommodation above first</em>{% endif %}</div>
                 <div class="stepper sm" data-min="0" data-max="12"><button type="button" aria-label="Fewer {% if a.per_night %}nights{% else %}people{% endif %} for {{ a.name }}">−</button><output>0</output><input type="hidden" name="act_{{ a.slug }}" value="{% for k, v in draft.acts.items %}{% if k == a.slug %}{{ v }}{% endif %}{% endfor %}"><button type="button" aria-label="More {% if a.per_night %}nights{% else %}people{% endif %} for {{ a.name }}">+</button></div>
               </div>
               {% endfor %}

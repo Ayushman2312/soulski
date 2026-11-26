@@ -112,7 +112,7 @@ def _pages(f, ctx):
         "catalog:packages": (
             f"Gulmarg Ski Festival Passes & Prices {f.year} · {f.name}",
             f"The {f.name} Festival Pass{' ' + price if price else ''}: 4 ski or snowboard days with instructor and gear. "
-            f"Add a room at Grand Mumtaz Resorts, twin sharing or solo, or join the Après Pass.",
+            f"Rooms are booked separately, at extra cost. Or join the Après Pass.",
             "Passes"),
         "catalog:week": (
             f"{f.days}-Day Gulmarg Ski Itinerary · {f.festival}",
@@ -131,8 +131,8 @@ def _pages(f, ctx):
             a.name if a else ""),
         "catalog:stay": (
             f"Where You Stay in Gulmarg · Grand Mumtaz Resorts · {f.name}",
-            f"Six nights at Grand Mumtaz Resorts Gulmarg with breakfast and dinner, added to the {f.name} Festival Pass. "
-            f"Premium or Premium Executive room, twin sharing or solo.",
+            f"Rooms at Grand Mumtaz Resorts Gulmarg, booked separately by {f.name} Festival Pass guests at extra cost: "
+            f"six nights, breakfast and dinner, sharing or solo.",
             "Stay"),
         "core:about": (
             f"About {BRAND} · The Team Behind {f.name}",
@@ -147,7 +147,7 @@ def _pages(f, ctx):
         "core:safety": (
             f"Safety & Our Promises · {f.name} Gulmarg Ski Festival",
             f"How {BRAND} keeps {f.name} guests safe in Gulmarg: certified instructors, first aid, a bad-weather plan, "
-            f"winter-ready 4x4 transfers and a team that replies.",
+            f"4x4 transfers and a team that replies.",
             "Safety & promises"),
         "core:contact": (
             f"Contact {BRAND} · {f.name} Gulmarg Ski Festival",

@@ -11,9 +11,9 @@
         <h1>Accommodation</h1>
       </div>
       <dl class="hmeta">
-        <div><dt>Nights</dt><dd>Six</dd></div>
-        <div><dt>Rooms</dt><dd>Twin sharing</dd></div>
-        <div><dt>Meals</dt><dd>Breakfast + dinner</dd></div>
+        <div><dt>Booking</dt><dd>Separately, at extra cost</dd></div>
+        <div><dt>For</dt><dd>Festival Pass guests</dd></div>
+        <div><dt>Rooms</dt><dd>Twin sharing or solo</dd></div>
         <div><dt>Hotel</dt><dd>{{ stays.0.name }}</dd></div>
       </dl>
     </div>
@@ -22,8 +22,8 @@
 
 <section class="sec light">
   <div class="wrap">
-    <div class="split"><div><div class="idx"><span>01</span><i></i><span>The stay</span></div><h2 class="h-xl">Your base in {{ festival.location|cut:", Kashmir" }}.</h2></div>
-      <p>Where you sleep for the week. Tell us your room preference in the booking notes and we'll match it.</p></div>
+    <div class="split"><div><div class="idx"><span>01</span><i></i><span>The stay</span></div><h2 class="h-xl">Where you can stay in {{ festival.location|cut:", Kashmir" }}.</h2></div>
+      <p>Accommodation is not included in any pass. Festival Pass guests can book a room here separately, at the prices below. Tell us your room preference in the booking notes and we'll match it.</p></div>
     <div class="srows">
       {% for s in stays %}
       <article id="{{ s.slug }}" data-reveal>
@@ -35,7 +35,7 @@
           <span class="dist2">{% icon 'pin' %}{{ s.distance }} · {{ s.nights }}</span>
           <div class="speclist">
             <div><h4>Rooms</h4><ul>{% for r in s.room_list %}<li>{{ r }}</li>{% endfor %}</ul></div>
-            <div><h4>Included</h4><ul>{% for a in s.amenity_list %}<li>{{ a }}</li>{% endfor %}</ul></div>
+            <div><h4>With your room</h4><ul>{% for a in s.amenity_list %}<li>{{ a }}</li>{% endfor %}</ul></div>
           </div>
         </div>
       </article>
@@ -54,9 +54,9 @@
 
 <section class="sec moss">
   <div class="wrap">
-    <div class="split" style="margin-bottom:0"><div><div class="idx lt"><span>02</span><i></i><span>With the Festival Pass</span></div><h2 class="h-xl">Add your room when you book.</h2></div>
-      <div><p style="color:var(--mint)">Accommodation is available only with the Festival Pass. When you book, choose a Premium Room or a Premium Executive Room, then twin sharing (each guest pays half the room rate) or a solo room, for six nights with breakfast and dinner.</p>
-        <p style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="{% url 'bookings:builder' %}?package=freeride&amp;room=premium">Book the Festival Pass</a><a class="btn gl" href="{% url 'catalog:packages' %}">Compare passes</a></p></div></div>
+    <div class="split" style="margin-bottom:0"><div><div class="idx lt"><span>02</span><i></i><span>Booked separately</span></div><h2 class="h-xl">Book your room separately.</h2></div>
+      <div><p style="color:var(--mint)">Accommodation isn't included in the Festival Pass and is charged separately. Only Festival Pass guests can book it: choose a Premium Room or a Premium Executive Room, then twin sharing (each guest pays half the room rate) or a solo room, for six nights with breakfast and dinner.</p>
+        <p style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="{% url 'bookings:builder' %}?package=freeride&amp;room=premium">Book the Festival Pass and a room</a><a class="btn gl" href="{% url 'catalog:packages' %}">Compare passes</a></p></div></div>
   </div>
 </section>
 

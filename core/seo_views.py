@@ -70,11 +70,11 @@ def llms_txt(request):
     rooms = list(RoomType.objects.all())
     if rooms:
         n = fest.nights if fest else 6
-        out += ["", f"## Accommodation (only with the Festival Pass; {n} nights at Grand Mumtaz Resorts Gulmarg, breakfast and dinner included)",
+        out += ["", f"## Accommodation (not included in any pass; booked separately at extra cost, only by Festival Pass guests; {n} nights at Grand Mumtaz Resorts Gulmarg with breakfast and dinner)",
                 "Priced per room, per night. Twin sharing: each guest pays half the room rate. Solo: the guest pays the whole rate."]
         out += [f"- **{r.name}**{' (' + r.note + ')' if r.note else ''}: {inr(r.price_per_night)} per room per night. "
                 f"Per person for {n} nights: {inr(r.per_guest(RoomType.SHARED, n))} twin sharing, {inr(r.per_guest(RoomType.SOLO, n))} solo." for r in rooms]
-        out.append("- The Après Pass cannot add accommodation.")
+        out.append("- Après Pass guests cannot book accommodation.")
     out += ["", "## Paid add-ons"]
     out += [f"- [{a.name}]({o}{a.get_absolute_url()}): {inr(a.price_per_person)} {a.price_unit}. {a.summary}"
             for a in Activity.objects.filter(is_active=True, is_addon=True)]

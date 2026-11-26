@@ -430,8 +430,8 @@ class Barfi:
             n = self.fest.nights if self.fest else 6
             rooms = "; ".join(f"**{r.name}** {inr(r.per_guest(RoomType.SHARED, n))} twin sharing or {inr(r.per_guest(RoomType.SOLO, n))} solo"
                               for r in RoomType.objects.all())
-            blocks = [{"type": "text", "text": f"Accommodation is available only with the **Festival Pass**: add it when you book. {n} nights at "
-                                               f"Grand Mumtaz Resorts Gulmarg with breakfast and dinner, per person: {rooms}."},
+            blocks = [{"type": "text", "text": f"Accommodation is **not included** in any pass. **Festival Pass** guests can book it separately, at an extra cost: "
+                                               f"{n} nights at Grand Mumtaz Resorts Gulmarg with breakfast and dinner, per person: {rooms}."},
                       {"type": "cards", "items": [{"title": s.name, "subtitle": s.summary, "badge": s.kind, "price": s.nights, "image": static(s.image),
                                                    "meta": [s.distance] + s.amenity_list()[:3], "url": reverse("catalog:stay"), "cta": "See the stay"} for s in self.stays]}]
         nights = [a for a in self.addons if a.per_night]
@@ -489,7 +489,7 @@ class Barfi:
         if profile == "nonskier":
             p, extra, why = pick("apres", "freeride"), ["snowmobile", "atv", "ice-skating"], "The Après Pass gets you into the grand Après Ski Party on 6 February. Want more of the festival? The Festival Pass adds yoga, the Wazwan dinner, the bonfire and more."
         elif profile == "beginner":
-            p, extra, why = pick("freeride"), ["ski-snowboard", "ice-skating", "snowmobile"], "Four days of skiing with a personal instructor and full gear take you from zero to linking turns. Add a room at Grand Mumtaz Resorts when you book."
+            p, extra, why = pick("freeride"), ["ski-snowboard", "ice-skating", "snowmobile"], "Four days of skiing with a personal instructor and full gear take you from zero to linking turns. Accommodation isn't included: you can book a room at Grand Mumtaz Resorts separately."
         elif profile == "advanced":
             p, extra, why = pick("freeride"), ["ski-snowboard", "snowmobile", "atv"], "Four days with a personal instructor and a Phase 1 gondola ride; add Extra Ski / Snowboard Days for more time up high."
         elif profile == "own_stay":

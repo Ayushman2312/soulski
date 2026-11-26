@@ -35,7 +35,7 @@
       {% if a.is_addon %}
       <div class="idx"><span>Price</span><i></i><span>{{ a.price_unit }}</span></div>
       <p class="big">{{ a.price_per_person|inr }}</p>
-      <p class="unit">{% if a.room %}Twin sharing: {{ a.shared_night|inr }} per person, per night (half the room rate). Solo room: {{ a.price_per_person|inr }} per night. Available with the Festival Pass when you add accommodation.{% else %}{% with inc=a.included_packages %}{% if inc %}Already included in {% for p in inc %}{{ p.name }}{% if not forloop.last %}, {% endif %}{% endfor %}. Add it to any other pass, or on its own.{% else %}Works with any pass, or on its own.{% endif %}{% endwith %}{% endif %}</p>
+      <p class="unit">{% if a.room %}Twin sharing: {{ a.shared_night|inr }} per person, per night (half the room rate). Solo room: {{ a.price_per_person|inr }} per night. Bookable only by Festival Pass guests who book accommodation (not included in any pass).{% else %}{% with inc=a.included_packages %}{% if inc %}Already included in {% for p in inc %}{{ p.name }}{% if not forloop.last %}, {% endif %}{% endfor %}. Add it to any other pass, or on its own.{% else %}Works with any pass, or on its own.{% endif %}{% endwith %}{% endif %}</p>
       <dl>
         <div><dt>Duration</dt><dd>{{ a.duration }}</dd></div>
         <div><dt>When</dt><dd>{{ a.when }}</dd></div>
