@@ -32,7 +32,7 @@ HIGHLIGHTS = [
      "line": "A taste of Kashmir: its music, its dance and its most famous feast.",
      "items": ["Kashmiri folk music & dance", "Traditional Wazwan dinner"]},
     {"key": "stay", "title": "Stay", "image": "img/stay/grand-mumtaz-exterior-1.webp", "url": "catalog:stay", "cta": "See the stay",
-     "line": "Six nights at Grand Mumtaz Resorts Gulmarg with breakfast and dinner, added to your Free Ride Pass.",
+     "line": "Six nights at Grand Mumtaz Resorts Gulmarg with breakfast and dinner, added to your Festival Pass.",
      "items": ["Premium Room", "Premium Executive Room", "Breakfast & dinner"]},
 ]
 

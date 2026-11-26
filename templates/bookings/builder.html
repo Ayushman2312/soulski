@@ -53,11 +53,11 @@
           </div>
         </fieldset>
 
-        {# Accommodation: only with a pass that allows it (the Free Ride Pass). site.js shows/hides it and prices it. #}
+        {# Accommodation: only with a pass that allows it (the Festival Pass). site.js shows/hides it and prices it. #}
         <fieldset class="bstep" id="staystep">
           <legend class="sr">Accommodation</legend>
           <div class="sh"><i>3</i><h2>Add accommodation?</h2></div>
-          <p style="margin:-6px 0 18px;color:var(--mute)">The Free Ride Pass doesn't include a stay. Add six nights at Grand Mumtaz Resorts Gulmarg, with breakfast and dinner, or arrange your own.</p>
+          <p style="margin:-6px 0 18px;color:var(--mute)">The Festival Pass doesn't include a stay. Add six nights at Grand Mumtaz Resorts Gulmarg, with breakfast and dinner, or arrange your own.</p>
           <div class="popts n{{ rooms|length|add:1 }}">
             <label class="popt"><input type="radio" name="room" value=""{% if not draft.room %} checked{% endif %}><b>No accommodation</b><span>I'll arrange my own stay</span></label>
             {% for x in rooms %}

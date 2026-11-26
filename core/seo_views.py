@@ -70,7 +70,7 @@ def llms_txt(request):
     rooms = list(RoomType.objects.all())
     if rooms:
         n = fest.nights if fest else 6
-        out += ["", f"## Accommodation (only with the Free Ride Pass; {n} nights at Grand Mumtaz Resorts Gulmarg, breakfast and dinner included)",
+        out += ["", f"## Accommodation (only with the Festival Pass; {n} nights at Grand Mumtaz Resorts Gulmarg, breakfast and dinner included)",
                 "Priced per room, per night. Twin sharing: each guest pays half the room rate. Solo: the guest pays the whole rate."]
         out += [f"- **{r.name}**{' (' + r.note + ')' if r.note else ''}: {inr(r.price_per_night)} per room per night. "
                 f"Per person for {n} nights: {inr(r.per_guest(RoomType.SHARED, n))} twin sharing, {inr(r.per_guest(RoomType.SOLO, n))} solo." for r in rooms]
@@ -88,7 +88,7 @@ def llms_txt(request):
     out += [
         "", "## Pages",
         f"- [Home]({o}/): the festival at a glance",
-        f"- [Passes and prices]({url('catalog:packages')}): the Free Ride Pass, accommodation and the Après Pass",
+        f"- [Passes and prices]({url('catalog:packages')}): the Festival Pass, accommodation and the Après Pass",
         f"- [The Week]({url('catalog:week')}): the day-by-day itinerary and packing list",
         f"- [Activities]({url('catalog:activities')}): paid add-ons with prices",
         f"- [Stay]({url('catalog:stay')}): Grand Mumtaz Resorts Gulmarg and room types",

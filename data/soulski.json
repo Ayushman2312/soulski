@@ -30,7 +30,7 @@
     {
       "slug": "freeride",
       "order": 1,
-      "name": "Free Ride Pass",
+      "name": "Festival Pass",
       "tagline": "Festival Experience · Accommodation optional",
       "description": "The full festival on the mountain, for guests with their own place to stay: four days of skiing or snowboarding with a personal instructor and full gear, a Phase 1 gondola ride, yoga and sound meditation, the Wazwan dinner, the bonfire and the après ski party.",
       "best_for": "Everyone: add a room at Grand Mumtaz Resorts Gulmarg when you book, or bring your own stay",
@@ -289,7 +289,7 @@
       "order": 1,
       "name": "Extra Night · Premium Room",
       "summary": "One more night at Grand Mumtaz Resorts Gulmarg, in a Premium Room.",
-      "description": "Arrive early or stay on after the festival with an extra night in a Premium Room at Grand Mumtaz Resorts Gulmarg. The room is ₹14,000 per night: twin sharing, each guest pays half (₹7,000 per person, per night); in a solo room you pay the full ₹14,000. Available with the Free Ride Pass when you add accommodation.",
+      "description": "Arrive early or stay on after the festival with an extra night in a Premium Room at Grand Mumtaz Resorts Gulmarg. The room is ₹14,000 per night: twin sharing, each guest pays half (₹7,000 per person, per night); in a solo room you pay the full ₹14,000. Available with the Festival Pass when you add accommodation.",
       "highlights": "Premium Room\nGrand Mumtaz Resorts Gulmarg\nTwin sharing ₹7,000 per person, per night\nSolo room ₹14,000 per night\nBefore or after your week",
       "price_per_person": 14000,
       "image": "img/stay/rooms/premium-2-wardrobe.webp",
@@ -310,7 +310,7 @@
       "order": 2,
       "name": "Extra Night · Premium Executive Room",
       "summary": "One more night at Grand Mumtaz Resorts Gulmarg, in a Premium Executive Room.",
-      "description": "Arrive early or stay on after the festival with an extra night in a Premium Executive Room at Grand Mumtaz Resorts Gulmarg. The room is ₹17,000 per night: twin sharing, each guest pays half (₹8,500 per person, per night); in a solo room you pay the full ₹17,000. Available with the Free Ride Pass when you add accommodation.",
+      "description": "Arrive early or stay on after the festival with an extra night in a Premium Executive Room at Grand Mumtaz Resorts Gulmarg. The room is ₹17,000 per night: twin sharing, each guest pays half (₹8,500 per person, per night); in a solo room you pay the full ₹17,000. Available with the Festival Pass when you add accommodation.",
       "highlights": "Premium Executive Room\nGrand Mumtaz Resorts Gulmarg\nTwin sharing ₹8,500 per person, per night\nSolo room ₹17,000 per night\nBefore or after your week",
       "price_per_person": 17000,
       "image": "img/stay/rooms/executive-1-bedroom.webp",
@@ -325,8 +325,8 @@
       "name": "Grand Mumtaz Resorts Gulmarg",
       "kind": "Resort",
       "location": "Gulmarg",
-      "summary": "Your base for all six nights, with breakfast and dinner every day. Available with the Free Ride Pass.",
-      "description": "Accommodation is available only with the Free Ride Pass: add it when you book. You stay six nights at Grand Mumtaz Resorts Gulmarg, with breakfast and dinner daily, in a Premium Room or a Premium Executive Room (bigger, with a bathtub), twin sharing or as a solo room.",
+      "summary": "Your base for all six nights, with breakfast and dinner every day. Available with the Festival Pass.",
+      "description": "Accommodation is available only with the Festival Pass: add it when you book. You stay six nights at Grand Mumtaz Resorts Gulmarg, with breakfast and dinner daily, in a Premium Room or a Premium Executive Room (bigger, with a bathtub), twin sharing or as a solo room.",
       "room_types": "Premium Room · twin sharing or solo\nPremium Executive Room (with bathtub) · twin sharing or solo",
       "amenities": "Breakfast and dinner daily\nKashmiri Wazwan dinner night",
       "distance": "Gulmarg · six nights, breakfast and dinner",
@@ -494,7 +494,7 @@
       "home_order": 0,
       "question": "Who organises SOULSKI?",
       "keywords": "organiser, organizer, social ski club, socialski club, who runs, company",
-      "answer": "SOULSKI is organised by Social Ski Club. The team plans your whole festival week: instructors and ski gear, the festival programme and, if you add accommodation to your Free Ride Pass, your stay at Grand Mumtaz Resorts Gulmarg. Write to soulski@socialskiclub.com with any question."
+      "answer": "SOULSKI is organised by Social Ski Club. The team plans your whole festival week: instructors and ski gear, the festival programme and, if you add accommodation to your Festival Pass, your stay at Grand Mumtaz Resorts Gulmarg. Write to soulski@socialskiclub.com with any question."
     },
     {
       "category": "booking",
@@ -526,9 +526,9 @@
     {
       "category": "skiing",
       "order": 3,
-      "question": "Does the Free Ride Pass include accommodation?",
-      "keywords": "free ride, accommodation, stay, hotel, room, with stay, without stay, which pass",
-      "answer": "Free Ride Pass is a festival experience pass which include everything other than accomodation, meals and transfers for experiences which happen at SoulSki’s Partner Accomodation like, Bonfire, Après Ski, Yoga amd Meditation sessions. You can add accommodation at Grand Mumtaz Resorts Gulmarg when you book: a Premium Room or a Premium Executive Room, twin sharing or solo, with breakfast and dinner.",
+      "question": "Does the Festival Pass include accommodation?",
+      "keywords": "festival pass, free ride, accommodation, stay, hotel, room, with stay, without stay, which pass",
+      "answer": "Festival Pass is a festival experience pass which include everything other than accomodation, meals and transfers for experiences which happen at SoulSki’s Partner Accomodation like, Bonfire, Après Ski, Yoga amd Meditation sessions. You can add accommodation at Grand Mumtaz Resorts Gulmarg when you book: a Premium Room or a Premium Executive Room, twin sharing or solo, with breakfast and dinner.",
       "placement": "pages",
       "home_order": 0
     },
@@ -537,7 +537,7 @@
       "order": 1,
       "question": "Are activities included in the passes?",
       "keywords": "activities included, add on, addon, extra, paid, cost extra",
-      "answer": "The Free Ride Pass includes skiing or snowboarding with a personal instructor, yoga and sound meditation, the Wazwan dinner, the après ski party and the bonfire. Paid add-ons are Ice Skating, ATV, Snowmobile, an Extra Ski / Snowboard Day and extra hotel nights (with accommodation). You can add them while booking, or later from your account, as long as places are left.",
+      "answer": "The Festival Pass includes skiing or snowboarding with a personal instructor, yoga and sound meditation, the Wazwan dinner, the après ski party and the bonfire. Paid add-ons are Ice Skating, ATV, Snowmobile, an Extra Ski / Snowboard Day and extra hotel nights (with accommodation). You can add them while booking, or later from your account, as long as places are left.",
       "placement": "pages",
       "home_order": 0
     },
@@ -564,7 +564,7 @@
       "order": 1,
       "question": "Where will I stay?",
       "keywords": "stay, hotel, room, accommodation, chalet, sleep",
-      "answer": "Accommodation is available only with the Free Ride Pass. Add it when you book and you stay six nights at Grand Mumtaz Resorts Gulmarg with breakfast and dinner, in a Premium Room or a Premium Executive Room (with bathtub), twin sharing or solo. The Free Ride Pass doesn't include a stay on its own.",
+      "answer": "Accommodation is available only with the Festival Pass. Add it when you book and you stay six nights at Grand Mumtaz Resorts Gulmarg with breakfast and dinner, in a Premium Room or a Premium Executive Room (with bathtub), twin sharing or solo. The Festival Pass doesn't include a stay on its own.",
       "placement": "pages",
       "home_order": 0
     },
@@ -582,7 +582,7 @@
       "order": 1,
       "question": "How much does it cost?",
       "keywords": "price, cost, how much, rates, fees, budget, cheap, expensive",
-      "answer": "The Free Ride Pass is ₹63,500 per person. Accommodation is optional and available only with the Free Ride Pass, for six nights with breakfast and dinner: Premium Room ₹42,000 per person twin sharing (₹7,000 a night) or ₹84,000 solo (₹14,000 a night); Premium Executive Room ₹51,000 per person twin sharing (₹8,500 a night) or ₹1,02,000 solo (₹17,000 a night). So the Free Ride Pass with a shared Premium Room is ₹63,500 + ₹42,000 = ₹1,05,500 per person. The Après Pass is ₹5,000 per person (the Après Ski Party on 6 February only). Add-ons are priced separately, from ₹1,500.",
+      "answer": "The Festival Pass is ₹63,500 per person. Accommodation is optional and available only with the Festival Pass, for six nights with breakfast and dinner: Premium Room ₹42,000 per person twin sharing (₹7,000 a night) or ₹84,000 solo (₹14,000 a night); Premium Executive Room ₹51,000 per person twin sharing (₹8,500 a night) or ₹1,02,000 solo (₹17,000 a night). So the Festival Pass with a shared Premium Room is ₹63,500 + ₹42,000 = ₹1,05,500 per person. The Après Pass is ₹5,000 per person (the Après Ski Party on 6 February only). Add-ons are priced separately, from ₹1,500.",
       "placement": "pages",
       "home_order": 0
     },
@@ -591,7 +591,7 @@
       "order": 2,
       "question": "How does payment work?",
       "keywords": "payment, pay, deposit, installment, balance, upi, card",
-      "answer": "Pay in full, or reserve with an advance of ₹21,000 per person for the Free Ride Pass, or ₹42,000 per person for the Free Ride Pass with accommodation (shared or solo). The Après Pass is paid in full. We confirm your booking within 24 hours and send payment details. The balance is due 30 days before the trip begins.",
+      "answer": "Pay in full, or reserve with an advance of ₹21,000 per person for the Festival Pass, or ₹42,000 per person for the Festival Pass with accommodation (shared or solo). The Après Pass is paid in full. We confirm your booking within 24 hours and send payment details. The balance is due 30 days before the trip begins.",
       "placement": "pages",
       "home_order": 0
     },
@@ -636,7 +636,7 @@
       "order": 51,
       "question": "How many days will I learn skiing or snowboarding?",
       "keywords": "days, how long, lessons, learn, training, instructor, ski days",
-      "answer": "The Free Ride Pass includes 4 days of skiing or snowboarding with a personal instructor and all the equipment. Want more time on the snow? Add an Extra Ski / Snowboard Day for ₹4,500 and hotel night at 7000 per person.",
+      "answer": "The Festival Pass includes 4 days of skiing or snowboarding with a personal instructor and all the equipment. Want more time on the snow? Add an Extra Ski / Snowboard Day for ₹4,500 and hotel night at 7000 per person.",
       "placement": "both",
       "home_order": 1
     },

@@ -1,4 +1,4 @@
-"""Booking builder: pick a package (optional), accommodation (Free Ride Pass only), guests and any paid activities, then send the request.
+"""Booking builder: pick a package (optional), accommodation (Festival Pass only), guests and any paid activities, then send the request.
 
 Guests who aren't signed in can build the booking first; on submit they sign in
 with an email code and the draft is restored from the session."""
@@ -34,7 +34,7 @@ def _parse(data):
     draft = {"package": pkg if Package.objects.filter(slug=pkg).exists() else "",
              "guests": _int(data.get("guests"), 2, 1), "notes": (data.get("notes") or "")[:1000], "acts": {},
              "week": _int(data.get("week"), 0, 0, 99) or None}
-    # accommodation: only on a pass that allows it (the Free Ride Pass); twin sharing unless solo is chosen
+    # accommodation: only on a pass that allows it (the Festival Pass); twin sharing unless solo is chosen
     pkg_obj = Package.objects.filter(slug=draft["package"]).first()
     room = data.get("room") or ""
     draft["room"] = room if (pkg_obj and pkg_obj.stay_optional and RoomType.objects.filter(slug=room).exists()) else ""

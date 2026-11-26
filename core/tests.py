@@ -86,8 +86,8 @@ class SiteTests(TestCase):
         snow = Activity.objects.get(slug="snowmobile")
         # Premium Room ₹14,000 a night, twin sharing: ₹7,000 x 6 nights = ₹42,000 per guest
         self.assertEqual((b.room.slug, b.occupancy, b.room_nights, b.room_unit_price), ("premium", "shared", 6, 42000))
-        self.assertEqual(pkg.price_now + b.room_unit_price, 105500)  # Free Ride Pass + shared Premium Room
-        # the Wazwan dinner is already included in the Free Ride Pass, so it is not charged again
+        self.assertEqual(pkg.price_now + b.room_unit_price, 105500)  # Festival Pass + shared Premium Room
+        # the Wazwan dinner is already included in the Festival Pass, so it is not charged again
         self.assertEqual(b.total, pkg.price_now * 2 + 42000 * 2 + snow.price_per_person * 2)
         self.assertEqual([ln.activity.slug for ln in b.lines.all()], ["snowmobile"])
         self.assertTrue(any(b.ref in m.subject for m in mail.outbox))
@@ -139,7 +139,7 @@ class SiteTests(TestCase):
         from django.utils import timezone
 
         fest, pkg = Festival.current(), Package.objects.get(slug="freeride")
-        self.assertEqual(pkg.name, "Free Ride Pass")
+        self.assertEqual(pkg.name, "Festival Pass")
         self.assertFalse(Package.objects.filter(slug="comfort").exists())
         self.assertEqual(pkg.price_now, 63500)  # no offer configured
         fest.early_bird_ends = timezone.localdate() + timedelta(days=5)

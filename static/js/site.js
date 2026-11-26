@@ -260,7 +260,7 @@
       const ws = $("#weekstep"), wk = (bf.querySelector("input[name=week]:checked") || {}).value || "";
       const needsWeek = !!(pkg && DATA.packages[pkg] && DATA.packages[pkg].batch);
       if (ws) ws.hidden = !needsWeek;
-      /* accommodation: only for a pass that allows it (Free Ride); twin sharing = half the room rate each, solo = the whole rate */
+      /* accommodation: only for a pass that allows it (the Festival Pass); twin sharing = half the room rate each, solo = the whole rate */
       const ss = $("#staystep"), os = $("#occstep"), canStay = !!(pkg && DATA.packages[pkg] && DATA.packages[pkg].stay);
       const roomSlug = canStay ? ((bf.querySelector("input[name=room]:checked") || {}).value || "") : "";
       const room = DATA.rooms[roomSlug], occ = (bf.querySelector("input[name=occupancy]:checked") || {}).value || "shared";
