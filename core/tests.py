@@ -106,8 +106,8 @@ class SiteTests(TestCase):
         self.assertEqual(got, [("freeride", "premium", 84000), ("freeride", "executive", 51000), ("freeride", "executive", 102000),
                                ("freeride", None, 0), ("apres", None, 0)])
         self.assertEqual(Booking.objects.order_by("created_at").first().total, 63500 + 84000)
-        # deposit per person: ₹42,000 with accommodation (shared or solo), ₹21,000 for the pass alone, ₹5,000 for the Après Pass
-        self.assertEqual(list(Booking.objects.order_by("created_at").values_list("deposit_unit", flat=True)), [42000, 42000, 42000, 21000, 5000])
+        # deposit per person: ₹30,000 for the Festival Pass, with or without a room; the Après Pass (₹5,000) is paid in full
+        self.assertEqual(list(Booking.objects.order_by("created_at").values_list("deposit_unit", flat=True)), [30000, 30000, 30000, 30000, 5000])
         self.assertContains(self.client.get(reverse("catalog:stay")), "Twin sharing ₹42,000 · Solo ₹84,000 per person")
 
     def test_extra_hotel_nights_follow_the_room_rate(self):

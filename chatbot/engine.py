@@ -444,7 +444,8 @@ class Barfi:
         steps = [{"title": "1 · Build your booking", "text": "Pick a pass, number of guests and any activities."},
                  {"title": "2 · Sign in with your email", "text": "We send a 6-digit code. No password needed."},
                  {"title": "3 · We confirm in 24 hours", "text": "You get an email with your booking and payment details."},
-                 {"title": "4 · Pay the deposit", "text": f"The balance is due {self.fest.balance_due_days if self.fest else 20} days before the trip begins."}]
+                 {"title": "4 · Pay the deposit", "text": (f"Reserve with {inr(self.packages[0].deposit_per_person)} per person. " if self.packages else "")
+                  + f"The balance is due {self.fest.balance_due_days if self.fest else 20} days before the trip begins."}]
         return self._reply("book", [{"type": "steps", "items": steps},
                                     {"type": "links", "items": [{"label": "Start my booking", "url": reverse("bookings:builder")}]}]
                            + ([{"type": "text", "text": f"Only **{f.places_left} of {f.places_total}** places are left for {f.edition}."}] if f else []),
