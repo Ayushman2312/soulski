@@ -3,7 +3,7 @@ import logging
 from django.contrib import messages
 from django.shortcuts import get_object_or_404, redirect, render
 
-from catalog.models import FAQ, LegalPage, PackingGroup, Package, Partner, Promise, Stay, TeamMember
+from catalog.models import FAQ, LegalPage, Package, Partner, Promise, Stay, TeamMember
 
 from catalog.views import ROOMS, activity_groups, week_plan
 
@@ -66,7 +66,6 @@ def home(request):
         "week": plan["week"],
         "stays": Stay.objects.all()[:3],
         "rooms": ROOMS,
-        "packing": PackingGroup.objects.all(),
     })
 
 
