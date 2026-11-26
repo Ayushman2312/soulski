@@ -637,6 +637,10 @@ table.cmp{width:100%;min-width:720px;border-collapse:collapse;color:var(--ink);f
 .aopt .incl{display:none;margin-top:6px;font:600 11.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;font-style:normal;color:var(--moss)}
 .aopt.inc{background:#F3F8F5;border-style:dashed}
 .aopt.inc .incl{display:block}
+.aopt .needroom,.aopt.inc .needroom{display:none}
+.aopt.noroom{background:#F3F8F5;border-style:dashed}
+.aopt.noroom .needroom{display:block}
+.aopt.noroom .stepper{opacity:.35;pointer-events:none}
 .aopt.inc .stepper{opacity:.35;pointer-events:none}
 /* two passes: two columns instead of three */
 .pk.n2,.popts.n2{grid-template-columns:repeat(2,minmax(0,1fr))}

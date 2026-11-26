@@ -41,6 +41,8 @@ def _parse(data):
     draft["occupancy"] = data.get("occupancy") if data.get("occupancy") in (RoomType.SHARED, RoomType.SOLO) else RoomType.SHARED
     for a in Activity.objects.filter(is_active=True, is_addon=True):
         n = _int(data.get(f"act_{a.slug}"), 0, 0)
+        if a.room_id and not draft["room"]:
+            continue  # extra hotel nights only come with accommodation
         if n and draft["package"] not in a.included_slugs():
             draft["acts"][a.slug] = n
     return draft
@@ -64,7 +66,7 @@ def _batch_problem(draft):
 
 def builder(request):
     packages = list(Package.objects.all())
-    activities = list(Activity.objects.filter(is_active=True, is_addon=True))
+    activities = list(Activity.objects.filter(is_active=True, is_addon=True).select_related("room"))
 
     if request.method == "POST":
         draft = _parse(request.POST)
@@ -91,6 +93,12 @@ def builder(request):
                      "occupancy": request.GET.get("occupancy") or RoomType.SHARED}
             if request.GET.get("add"):
                 draft["acts"][request.GET["add"]] = draft["guests"]
+                added = Activity.objects.filter(slug=request.GET["add"]).select_related("room").first()
+                if added and added.room_id:  # an extra night needs a stay: start from the pass that allows one, with that room
+                    stay_pass = next((p for p in packages if p.stay_optional), None)
+                    draft["package"] = draft["package"] or (stay_pass.slug if stay_pass else "")
+                    draft["room"] = draft["room"] or added.room.slug
+                    draft["acts"][added.slug] = 1
             if not draft["package"] and not request.GET.get("add"):
                 popular = next((p for p in packages if p.is_popular), None)
                 draft["package"] = popular.slug if popular else ""
@@ -113,7 +121,7 @@ def builder(request):
                               "batch": p.needs_batch,
                               "stay": p.stay_optional} for p in packages},
         "activities": {a.slug: {"name": a.name, "price": a.price_per_person, "unit": a.price_unit, "included": a.included_slugs(),
-                                 "night": a.per_night}
+                                 "night": a.per_night, "room": a.room.slug if a.room_id else ""}
                        for a in activities},
     }
     return render(request, "bookings/builder.html", {
@@ -143,8 +151,12 @@ def _create(user, draft):
     for slug, n in draft["acts"].items():
         act = Activity.objects.filter(slug=slug, is_active=True, is_addon=True).first()
         if act and not (pkg and pkg.slug in act.included_slugs()):
+            if act.room_id and not b.room_id:
+                continue  # extra hotel nights only come with accommodation
             if act.per_night:  # n is the number of nights, charged for every guest
-                BookingActivity.objects.create(booking=b, activity=act, people=b.guests, nights=n, unit_price=act.price_per_person)
+                # a room night: half the room rate per guest when sharing, the whole rate when solo (the booking's choice)
+                unit = act.room.night_rate(b.occupancy) if act.room_id else act.price_per_person
+                BookingActivity.objects.create(booking=b, activity=act, people=b.guests, nights=n, unit_price=unit)
             else:
                 BookingActivity.objects.create(booking=b, activity=act, people=n, unit_price=act.price_per_person)
     return b

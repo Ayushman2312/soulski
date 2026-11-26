@@ -277,6 +277,9 @@ class Activity(models.Model):
     aliases = models.CharField(max_length=200, blank=True, help_text="Comma-separated words the chatbot should match")
     is_addon = models.BooleanField(default=True, help_text="Sold as a paid add-on. Untick for experiences that only come with a package")
     per_night = models.BooleanField(default=False, help_text="Priced per person, per night: the booking counts nights and charges every guest")
+    room = models.ForeignKey("RoomType", on_delete=models.PROTECT, null=True, blank=True, related_name="extra_nights",
+                             help_text="Extra hotel nights in this room type: priced from its rate (twin sharing pays half per guest, "
+                                       "solo the whole rate) and only bookable with accommodation")
     included_in = models.CharField(max_length=200, blank=True,
                                    help_text="Comma-separated package slugs that already include this (not charged again)")
     order = models.PositiveSmallIntegerField(default=0)
@@ -294,6 +297,11 @@ class Activity(models.Model):
 
     def highlights_list(self):
         return lines(self.highlights)
+
+    @property
+    def shared_night(self):
+        """Per guest, per night when sharing (extra-night add-ons tied to a room)."""
+        return self.room.night_rate(RoomType.SHARED) if self.room_id else None
 
     def included_slugs(self):
         return [s.strip() for s in self.included_in.split(",") if s.strip()]

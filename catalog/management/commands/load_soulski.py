@@ -62,7 +62,8 @@ class Command(BaseCommand):
         counts = {
             "packages": upsert(Package, data.get("packages", []), "slug", prune=True),
             "room types": upsert(RoomType, data.get("rooms", []), "slug", prune=True),
-            "activities": upsert(Activity, data.get("activities", []), "slug"),
+            "activities": upsert(Activity, [{**r, "room": RoomType.objects.filter(slug=r["room"]).first() if r.get("room") else None}
+                                            for r in data.get("activities", [])], "slug"),
             "stays": upsert(Stay, data.get("stays", []), "slug", prune=True),
             "days": load_days(data.get("days", [])),
             "faqs": upsert(FAQ, data.get("faqs", []), "question", prune=True),

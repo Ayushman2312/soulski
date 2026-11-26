@@ -281,14 +281,19 @@
       $$(".aopt", bf).forEach((row) => {
         const inp = $("input", row), a = DATA.activities[row.dataset.slug];
         const inc = !!(a && pkg && (a.included || []).includes(pkg));
+        /* extra hotel nights need accommodation: half the room rate per guest when sharing, the whole rate when solo */
+        const noRoom = !!(a && a.room && !room);
+        row.classList.toggle("noroom", noRoom);
+        if (noRoom && +inp.value) { inp.value = 0; const o = $("output", row); if (o) o.textContent = "0"; }
         row.classList.toggle("inc", inc);
-        $$("button", row).forEach((b) => (b.disabled = inc));
+        $$("button", row).forEach((b) => (b.disabled = inc || noRoom));
         if (inc && +inp.value) { inp.value = 0; const o = $("output", row); if (o) o.textContent = "0"; }
         const n = +inp.value;
         row.classList.toggle("on", n > 0);
         if (n > 0 && a && a.night) {
-          const t = a.price * n * g; total += t;
-          rows.push(`<tr><td>${a.name}<small>${inr(a.price)} × ${g} guest${g > 1 ? "s" : ""} × ${n} night${n > 1 ? "s" : ""}</small></td><td>${inr(t)}</td></tr>`);
+          const nr = a.room && DATA.rooms[a.room], unit = nr ? (occ === "solo" ? nr.rate : nr.rate / 2) : a.price, t = unit * n * g; total += t;
+          const how = nr ? (occ === "solo" ? " · solo room" : " · twin sharing") : "";
+          rows.push(`<tr><td>${a.name}<small>${inr(unit)} × ${g} guest${g > 1 ? "s" : ""} × ${n} night${n > 1 ? "s" : ""}${how}</small></td><td>${inr(t)}</td></tr>`);
         } else if (n > 0 && a) { total += a.price * n; rows.push(`<tr><td>${a.name}<small>${inr(a.price)} ${a.unit} × ${n}</small></td><td>${inr(a.price * n)}</td></tr>`); }
       });
       sum.innerHTML = rows.length ? `<table>${rows.join("")}</table>` : `<p class="empty-s">Choose a pass or add activities to see your total.</p>`;

@@ -85,14 +85,14 @@
 
         <div class="bstep">
           <div class="sh"><i>5</i><h2>Add activities</h2></div>
-          <p style="margin:-6px 0 18px;color:var(--mute)">Optional extras, priced on their own. Set how many people want each one (for extra ski days, one per person per day). For extra hotel nights, set the number of nights: they're charged for every guest. Anything your pass already includes is marked “Included”.</p>
+          <p style="margin:-6px 0 18px;color:var(--mute)">Optional extras, priced on their own. Set how many people want each one (for extra ski days, one per person per day). For extra hotel nights (with accommodation only), set the number of nights: each guest pays half the room rate when sharing, or the whole rate in a solo room. Anything your pass already includes is marked “Included”.</p>
           <div class="alist">
             {% for g in groups %}
               <p class="agh">{{ g.label }}</p>
               {% for a in g.items %}
-              <div class="aopt" data-slug="{{ a.slug }}"{% if a.per_night %} data-night{% endif %}>
+              <div class="aopt" data-slug="{{ a.slug }}"{% if a.per_night %} data-night{% endif %}{% if a.room %} data-room="{{ a.room.slug }}"{% endif %}>
                 <div class="ph"><img src="{% static a.image %}" alt="" loading="lazy"></div>
-                <div style="min-width:0"><b>{{ a.name }}</b><span>{{ a.price_per_person|inr }} {{ a.price_unit }} · {{ a.duration }}</span><em class="incl">Included in your pass</em></div>
+                <div style="min-width:0"><b>{{ a.name }}</b><span>{{ a.price_per_person|inr }} {{ a.price_unit }}{% if a.room %} · twin sharing {{ a.shared_night|inr }} per person{% else %} · {{ a.duration }}{% endif %}</span><em class="incl">Included in your pass</em>{% if a.room %}<em class="incl needroom">Add accommodation above first</em>{% endif %}</div>
                 <div class="stepper sm" data-min="0" data-max="12"><button type="button" aria-label="Fewer {% if a.per_night %}nights{% else %}people{% endif %} for {{ a.name }}">−</button><output>0</output><input type="hidden" name="act_{{ a.slug }}" value="{% for k, v in draft.acts.items %}{% if k == a.slug %}{{ v }}{% endif %}{% endfor %}"><button type="button" aria-label="More {% if a.per_night %}nights{% else %}people{% endif %} for {{ a.name }}">+</button></div>
               </div>
               {% endfor %}

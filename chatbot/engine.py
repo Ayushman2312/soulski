@@ -245,6 +245,8 @@ class Barfi:
 
     def _price(self, a):
         if a.is_addon:
+            if a.room_id:
+                return f"{inr(a.price_per_person)} {a.price_unit} (twin sharing {inr(a.shared_night)} per person)"
             return f"{inr(a.price_per_person)} {a.price_unit}"
         names = [p.name for p in self.packages if p.slug in a.included_slugs()]
         return "Included in " + (", ".join(names) if names else "the pass")

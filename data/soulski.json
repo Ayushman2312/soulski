@@ -103,7 +103,8 @@
       "aliases": "extra day, extra ski day, ski day, ski, skiing, snowboard, snowboarding, lesson, lessons, instructor, coaching, ski school, gear rental",
       "included_in": "",
       "is_addon": true,
-      "per_night": false
+      "per_night": false,
+      "room": null
     },
     {
       "slug": "snowmobile",
@@ -123,7 +124,8 @@
       "aliases": "snowmobile, snow mobile, snow scooter, skidoo, ski doo, snow bike",
       "included_in": "",
       "is_addon": true,
-      "per_night": false
+      "per_night": false,
+      "room": null
     },
     {
       "slug": "atv",
@@ -143,7 +145,8 @@
       "aliases": "atv, quad, quad bike, four wheeler, 4 wheeler, all terrain",
       "included_in": "",
       "is_addon": true,
-      "per_night": false
+      "per_night": false,
+      "room": null
     },
     {
       "slug": "ice-skating",
@@ -163,7 +166,8 @@
       "aliases": "ice skating, skating, skate, skates, rink, ice rink",
       "included_in": "",
       "is_addon": true,
-      "per_night": false
+      "per_night": false,
+      "room": null
     },
     {
       "slug": "snow-yoga",
@@ -183,7 +187,8 @@
       "aliases": "yoga, snow yoga, stretch, stretching, meditation, sunrise",
       "included_in": "freeride",
       "is_addon": false,
-      "per_night": false
+      "per_night": false,
+      "room": null
     },
     {
       "slug": "sound-healing",
@@ -203,7 +208,8 @@
       "aliases": "sound meditation, meditation, sound healing, sound bath, singing bowls, gong, healing, relax, relaxation",
       "included_in": "freeride",
       "is_addon": false,
-      "per_night": false
+      "per_night": false,
+      "room": null
     },
     {
       "slug": "spa-massage",
@@ -224,7 +230,8 @@
       "included_in": "",
       "is_addon": true,
       "per_night": false,
-      "is_active": false
+      "is_active": false,
+      "room": null
     },
     {
       "slug": "wazwan-dinner",
@@ -244,7 +251,8 @@
       "aliases": "wazwan, dinner, food, kashmiri food, feast, rogan josh, culture, cuisine, meal",
       "included_in": "freeride",
       "is_addon": false,
-      "per_night": false
+      "per_night": false,
+      "room": null
     },
     {
       "slug": "apres-ski-party",
@@ -264,7 +272,8 @@
       "aliases": "apres party, apres ski party, party, dj, music, night, nightlife, concert, lineup, rave",
       "included_in": "freeride,apres",
       "is_addon": false,
-      "per_night": false
+      "per_night": false,
+      "room": null
     },
     {
       "category": "stay",
@@ -272,7 +281,7 @@
       "min_age": 0,
       "duration": "Per night",
       "when": "Before or after your week",
-      "price_unit": "per person, per night",
+      "price_unit": "per room, per night",
       "is_addon": true,
       "per_night": true,
       "included_in": "",
@@ -280,11 +289,12 @@
       "order": 1,
       "name": "Extra Night · Premium Room",
       "summary": "One more night at Grand Mumtaz Resorts Gulmarg, in a Premium Room.",
-      "description": "Arrive early or stay on after the festival with an extra night in a Premium Room at Grand Mumtaz Resorts Gulmarg. Priced per person, per night.",
-      "highlights": "Premium Room\nGrand Mumtaz Resorts Gulmarg\nPer person, per night\nBefore or after your week",
-      "price_per_person": 7000,
+      "description": "Arrive early or stay on after the festival with an extra night in a Premium Room at Grand Mumtaz Resorts Gulmarg. The room is ₹14,000 per night: twin sharing, each guest pays half (₹7,000 per person, per night); in a solo room you pay the full ₹14,000. Available with the Free Ride Pass when you add accommodation.",
+      "highlights": "Premium Room\nGrand Mumtaz Resorts Gulmarg\nTwin sharing ₹7,000 per person, per night\nSolo room ₹14,000 per night\nBefore or after your week",
+      "price_per_person": 14000,
       "image": "img/stay/rooms/premium-2-wardrobe.webp",
-      "aliases": "extra night, hotel night, stay longer, extend, premium room, hotel per night"
+      "aliases": "extra night, hotel night, stay longer, extend, premium room, hotel per night",
+      "room": "premium"
     },
     {
       "category": "stay",
@@ -292,7 +302,7 @@
       "min_age": 0,
       "duration": "Per night",
       "when": "Before or after your week",
-      "price_unit": "per person, per night",
+      "price_unit": "per room, per night",
       "is_addon": true,
       "per_night": true,
       "included_in": "",
@@ -300,11 +310,12 @@
       "order": 2,
       "name": "Extra Night · Premium Executive Room",
       "summary": "One more night at Grand Mumtaz Resorts Gulmarg, in a Premium Executive Room.",
-      "description": "Arrive early or stay on after the festival with an extra night in a Premium Executive Room at Grand Mumtaz Resorts Gulmarg. Priced per person, per night.",
-      "highlights": "Premium Executive Room\nGrand Mumtaz Resorts Gulmarg\nPer person, per night\nBefore or after your week",
-      "price_per_person": 8500,
+      "description": "Arrive early or stay on after the festival with an extra night in a Premium Executive Room at Grand Mumtaz Resorts Gulmarg. The room is ₹17,000 per night: twin sharing, each guest pays half (₹8,500 per person, per night); in a solo room you pay the full ₹17,000. Available with the Free Ride Pass when you add accommodation.",
+      "highlights": "Premium Executive Room\nGrand Mumtaz Resorts Gulmarg\nTwin sharing ₹8,500 per person, per night\nSolo room ₹17,000 per night\nBefore or after your week",
+      "price_per_person": 17000,
       "image": "img/stay/rooms/executive-1-bedroom.webp",
-      "aliases": "executive room, premium executive, extra night executive, upgrade room"
+      "aliases": "executive room, premium executive, extra night executive, upgrade room",
+      "room": "executive"
     }
   ],
   "stays": [
@@ -526,7 +537,7 @@
       "order": 1,
       "question": "Are activities included in the passes?",
       "keywords": "activities included, add on, addon, extra, paid, cost extra",
-      "answer": "Both passes include skiing or snowboarding with a personal instructor, yoga and sound meditation, the Wazwan dinner, the après ski party and the bonfire. Paid add-ons for either pass are Ice Skating, ATV, Snowmobile, an Extra Ski / Snowboard Day and extra hotel nights. You can add them while booking, or later from your account, as long as places are left.",
+      "answer": "The Free Ride Pass includes skiing or snowboarding with a personal instructor, yoga and sound meditation, the Wazwan dinner, the après ski party and the bonfire. Paid add-ons are Ice Skating, ATV, Snowmobile, an Extra Ski / Snowboard Day and extra hotel nights (with accommodation). You can add them while booking, or later from your account, as long as places are left.",
       "placement": "pages",
       "home_order": 0
     },
@@ -625,7 +636,7 @@
       "order": 51,
       "question": "How many days will I learn skiing or snowboarding?",
       "keywords": "days, how long, lessons, learn, training, instructor, ski days",
-      "answer": "Both passes include 4 days of skiing or snowboarding with a personal instructor and all the equipment. Want more time on the snow? Add an Extra Ski / Snowboard Day for ₹4,500 and hotel night at 7000 per person.",
+      "answer": "The Free Ride Pass includes 4 days of skiing or snowboarding with a personal instructor and all the equipment. Want more time on the snow? Add an Extra Ski / Snowboard Day for ₹4,500 and hotel night at 7000 per person.",
       "placement": "both",
       "home_order": 1
     },
@@ -670,7 +681,7 @@
       "order": 56,
       "question": "Can I extend my trip or add more ski days?",
       "keywords": "extend, extension, more days, extra day, stay longer, extra night",
-      "answer": "Yes. If you want to keep training, add Extra Ski / Snowboard Days (₹4,500 a day, covering equipment and the instructor's fee) or extra hotel nights (Premium Room ₹7,250 or Premium Executive Room ₹8,500, per person per night). Please let us know at least 2 days before your extension date. Any extra transfers are charged separately.",
+      "answer": "Yes. If you want to keep training, add Extra Ski / Snowboard Days (₹4,500 a day, covering equipment and the instructor's fee). With accommodation, you can also add extra hotel nights: Premium Room ₹14,000 or Premium Executive Room ₹17,000 per room, per night. Twin sharing, each guest pays half (₹7,000 or ₹8,500 per person, per night); in a solo room you pay the full rate. Please let us know at least 2 days before your extension date. Any extra transfers are charged separately.",
       "placement": "both",
       "home_order": 6
     },

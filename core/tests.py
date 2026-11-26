@@ -110,15 +110,25 @@ class SiteTests(TestCase):
         self.assertEqual(list(Booking.objects.order_by("created_at").values_list("deposit_unit", flat=True)), [42000, 42000, 42000, 21000, 5000])
         self.assertContains(self.client.get(reverse("catalog:stay")), "Twin sharing ₹42,000 · Solo ₹84,000 per person")
 
-    def test_extra_hotel_nights_are_charged_per_guest_per_night(self):
+    def test_extra_hotel_nights_follow_the_room_rate(self):
         self.client.force_login(User.objects.create_user("n@x.co"))
-        self.client.post(reverse("bookings:builder"), {"package": "freeride", "guests": "2", "week": "2", "act_extra-night-premium": "3",
-                                                       "act_snow-yoga": "2"})
+        # sharing a Premium Room (₹14,000 a night): each guest pays ₹7,000 per extra night
+        self.client.post(reverse("bookings:builder"), {"package": "freeride", "guests": "2", "week": "2", "room": "premium",
+                                                       "occupancy": "shared", "act_extra-night-premium": "3", "act_snow-yoga": "2"})
         b = Booking.objects.get()
         night = Activity.objects.get(slug="extra-night-premium")
+        self.assertEqual((night.price_per_person, night.price_unit), (14000, "per room, per night"))
         line = b.lines.get()  # snow yoga is not sold as an add-on, so only the hotel nights are booked
-        self.assertEqual((line.activity, line.people, line.nights), (night, 2, 3))
-        self.assertEqual(b.activities_total, night.price_per_person * 2 * 3)
+        self.assertEqual((line.activity, line.people, line.nights, line.unit_price), (night, 2, 3, 7000))
+        self.assertEqual(b.activities_total, 7000 * 2 * 3)
+        # solo in a Premium Executive Room: the full ₹17,000 per extra night
+        self.client.post(reverse("bookings:builder"), {"package": "freeride", "guests": "1", "week": "2", "room": "executive",
+                                                       "occupancy": "solo", "act_extra-night-executive": "2"})
+        self.assertEqual(Booking.objects.order_by("-created_at").first().lines.get().unit_price, 17000)
+        # without accommodation, extra nights can't be added
+        self.client.post(reverse("bookings:builder"), {"package": "freeride", "guests": "1", "week": "2", "act_extra-night-premium": "2",
+                                                       "act_snowmobile": "1"})
+        self.assertEqual([ln.activity.slug for ln in Booking.objects.order_by("-created_at").first().lines.all()], ["snowmobile"])
 
     def _book(self, **data):
         self.client.post(reverse("bookings:builder"), {"package": "freeride", "guests": "1", **data})
