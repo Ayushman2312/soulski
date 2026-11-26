@@ -8,7 +8,7 @@ from django.urls import reverse
 from django.views.decorators.cache import cache_control
 from django.views.decorators.http import require_GET
 
-from catalog.models import FAQ, Activity, Festival, ItineraryDay, LegalPage, Package, Stay
+from catalog.models import FAQ, Activity, Festival, ItineraryDay, LegalPage, Package, RoomType, Stay
 
 from .seo import BRAND, Facts, inr, origin, plain
 
@@ -67,6 +67,14 @@ def llms_txt(request):
         if p.accommodation_price:
             price += f" (festival pass {inr(p.festival_price)} + accommodation {inr(p.accommodation_price)})"
         out.append(f"- **{p.name}**: {price}. {p.tagline}. Includes: {'; '.join(p.all_includes())}.")
+    rooms = list(RoomType.objects.all())
+    if rooms:
+        n = fest.nights if fest else 6
+        out += ["", f"## Accommodation (only with the Free Ride Pass; {n} nights at Grand Mumtaz Resorts Gulmarg, breakfast and dinner included)",
+                "Priced per room, per night. Twin sharing: each guest pays half the room rate. Solo: the guest pays the whole rate."]
+        out += [f"- **{r.name}**{' (' + r.note + ')' if r.note else ''}: {inr(r.price_per_night)} per room per night. "
+                f"Per person for {n} nights: {inr(r.per_guest(RoomType.SHARED, n))} twin sharing, {inr(r.per_guest(RoomType.SOLO, n))} solo." for r in rooms]
+        out.append("- The Après Pass cannot add accommodation.")
     out += ["", "## Paid add-ons"]
     out += [f"- [{a.name}]({o}{a.get_absolute_url()}): {inr(a.price_per_person)} {a.price_unit}. {a.summary}"
             for a in Activity.objects.filter(is_active=True, is_addon=True)]
@@ -80,7 +88,7 @@ def llms_txt(request):
     out += [
         "", "## Pages",
         f"- [Home]({o}/): the festival at a glance",
-        f"- [Passes and prices]({url('catalog:packages')}): compare the Alpine, Comfort and Après passes",
+        f"- [Passes and prices]({url('catalog:packages')}): the Free Ride Pass, accommodation and the Après Pass",
         f"- [The Week]({url('catalog:week')}): the day-by-day itinerary and packing list",
         f"- [Activities]({url('catalog:activities')}): paid add-ons with prices",
         f"- [Stay]({url('catalog:stay')}): Grand Mumtaz Resorts Gulmarg and room types",

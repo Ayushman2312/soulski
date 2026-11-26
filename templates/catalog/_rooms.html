@@ -1,6 +1,7 @@
-{% load static %}{% comment %}Room categories (ROOMS in catalog/views.py): the client's photos under the client's own labels.
+{% load static soulski %}{% comment %}Room categories (ROOMS in catalog/views.py): the client's photos under the client's own labels,
+with each room's per-person price (RoomType in admin): twin sharing and solo, for the festival's nights.
 Never cropped: each frame takes its photo's own proportions (--w/--h), so a row shares one height and every photo shows in full.{% endcomment %}
 {% for r in rooms %}
-<div class="sgal-h"><h3>{{ r.name }}</h3>{% if r.note %}<span>{{ r.note }}</span>{% endif %}</div>
+<div class="sgal-h"><h3>{{ r.name }}</h3>{% if r.note or r.rate %}<span>{% if r.note %}{{ r.note }}{% endif %}{% if r.note and r.rate %} · {% endif %}{% if r.rate %}Twin sharing {{ r.shared|inr }} · Solo {{ r.solo|inr }} per person, {{ r.nights }} nights{% endif %}</span>{% endif %}</div>
 <div class="rgal" aria-label="Photos of the {{ r.name }}">{% for row in r.rows %}<div class="rgal-row">{% for src, w, h in row %}<figure style="--w:{{ w }};--h:{{ h }}"><img src="{% static src %}" alt="{{ r.name }}, photo" width="{{ w }}" height="{{ h }}" loading="lazy"></figure>{% endfor %}</div>{% endfor %}</div>
 {% endfor %}

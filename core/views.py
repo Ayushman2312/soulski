@@ -5,7 +5,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 
 from catalog.models import FAQ, LegalPage, Package, Partner, Promise, Stay, TeamMember
 
-from catalog.views import ROOMS, activity_groups, week_plan
+from catalog.views import activity_groups, rooms_with_prices, week_plan
 
 from .forms import ContactForm
 from .tasks import queue, send_contact_email
@@ -32,8 +32,8 @@ HIGHLIGHTS = [
      "line": "A taste of Kashmir: its music, its dance and its most famous feast.",
      "items": ["Kashmiri folk music & dance", "Traditional Wazwan dinner"]},
     {"key": "stay", "title": "Stay", "image": "img/stay/grand-mumtaz-exterior-1.webp", "url": "catalog:stay", "cta": "See the stay",
-     "line": "Six nights at Grand Mumtaz Resorts Gulmarg with breakfast and dinner, on the Comfort Pass.",
-     "items": ["Grand Mumtaz Resorts", "Breakfast & dinner", "4x4 transfers"]},
+     "line": "Six nights at Grand Mumtaz Resorts Gulmarg with breakfast and dinner, added to your Free Ride Pass.",
+     "items": ["Premium Room", "Premium Executive Room", "Breakfast & dinner"]},
 ]
 
 # The scrolling strip under the cover: the client's list, in their order (26 Nov 2026). Title and photo only.
@@ -65,7 +65,7 @@ def home(request):
         "weeks": plan["weeks"],
         "week": plan["week"],
         "stays": Stay.objects.all()[:3],
-        "rooms": ROOMS,
+        "rooms": rooms_with_prices(),
     })
 
 

@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import FAQ, Activity, Festival, ItineraryDay, LegalPage, Package, PackingGroup, Partner, Pillar, Promise, Stay, TeamMember
+from .models import FAQ, Activity, Festival, ItineraryDay, LegalPage, Package, PackingGroup, Partner, Pillar, Promise, RoomType, Stay, TeamMember
 
 
 @admin.register(Festival)
@@ -10,8 +10,15 @@ class FestivalAdmin(admin.ModelAdmin):
 
 @admin.register(Package)
 class PackageAdmin(admin.ModelAdmin):
-    list_display = ("name", "price_per_person", "accommodation_price", "presale_price", "deposit_per_person", "is_popular", "order")
-    list_editable = ("price_per_person", "accommodation_price", "presale_price", "deposit_per_person", "is_popular", "order")
+    list_display = ("name", "price_per_person", "accommodation_price", "presale_price", "deposit_per_person", "stay_deposit_per_person", "stay_optional", "is_popular", "order")
+    list_editable = ("price_per_person", "accommodation_price", "presale_price", "deposit_per_person", "stay_deposit_per_person", "is_popular", "order")
+    prepopulated_fields = {"slug": ("name",)}
+
+
+@admin.register(RoomType)
+class RoomTypeAdmin(admin.ModelAdmin):
+    list_display = ("name", "price_per_night", "note", "order")
+    list_editable = ("price_per_night", "order")
     prepopulated_fields = {"slug": ("name",)}
 
 

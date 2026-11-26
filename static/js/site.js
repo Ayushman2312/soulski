@@ -260,10 +260,23 @@
       const ws = $("#weekstep"), wk = (bf.querySelector("input[name=week]:checked") || {}).value || "";
       const needsWeek = !!(pkg && DATA.packages[pkg] && DATA.packages[pkg].batch);
       if (ws) ws.hidden = !needsWeek;
+      /* accommodation: only for a pass that allows it (Free Ride); twin sharing = half the room rate each, solo = the whole rate */
+      const ss = $("#staystep"), os = $("#occstep"), canStay = !!(pkg && DATA.packages[pkg] && DATA.packages[pkg].stay);
+      const roomSlug = canStay ? ((bf.querySelector("input[name=room]:checked") || {}).value || "") : "";
+      const room = DATA.rooms[roomSlug], occ = (bf.querySelector("input[name=occupancy]:checked") || {}).value || "shared";
+      if (ss) ss.hidden = !canStay;
+      if (os) os.hidden = !room;
+      if (room) $$("[data-occ]", bf).forEach((el) => {
+        el.textContent = inr((el.dataset.occ === "solo" ? room.rate : room.rate / 2) * DATA.nights);
+      });
       if (pkg && DATA.packages[pkg]) {
-        const p = DATA.packages[pkg]; total += p.price * g; deposit += p.deposit * g;
+        const p = DATA.packages[pkg]; total += p.price * g; deposit += (room ? p.stayDeposit : p.deposit) * g;
         const when = needsWeek ? (wk ? ` · Week ${wk}` : " · choose your week") : "";
         rows.push(`<tr><td>${p.name}<small>${inr(p.price)} × ${g} guest${g > 1 ? "s" : ""}${when}</small></td><td>${inr(p.price * g)}</td></tr>`);
+      }
+      if (room) {
+        const night = occ === "solo" ? room.rate : room.rate / 2, t = night * DATA.nights * g; total += t;
+        rows.push(`<tr><td>${room.name} · ${occ === "solo" ? "solo room" : "twin sharing"}<small>${inr(night)} × ${DATA.nights} nights × ${g} guest${g > 1 ? "s" : ""} · breakfast and dinner</small></td><td>${inr(t)}</td></tr>`);
       }
       $$(".aopt", bf).forEach((row) => {
         const inp = $("input", row), a = DATA.activities[row.dataset.slug];

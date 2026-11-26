@@ -10,7 +10,7 @@ class LineInline(admin.TabularInline):
 
 @admin.register(Booking)
 class BookingAdmin(admin.ModelAdmin):
-    list_display = ("ref", "user", "package", "week", "guests", "total_display", "status", "created_at")
+    list_display = ("ref", "user", "package", "week", "room", "occupancy", "guests", "total_display", "status", "created_at")
     list_filter = ("status", "package", "week")
     list_editable = ("status",)
     search_fields = ("ref", "user__email", "user__full_name")

@@ -45,7 +45,7 @@ class LegalSitemap(Sitemap):
     changefreq = "yearly"
 
     def items(self):
-        return LegalPage.objects.all()
+        return LegalPage.objects.order_by("slug")
 
     def lastmod(self, obj):
         return obj.updated

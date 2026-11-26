@@ -23,7 +23,7 @@ from datetime import date
 from django.templatetags.static import static
 from django.urls import reverse
 
-from catalog.models import FAQ, Activity, Festival, ItineraryDay, Package, PackingGroup, Stay
+from catalog.models import FAQ, Activity, Festival, ItineraryDay, Package, PackingGroup, RoomType, Stay
 from core.dates import nice, span
 
 STOP = set("""a an the i im i'm me my we our you your is are am was be been do does did can could would should will
@@ -240,7 +240,7 @@ class Barfi:
         badge = (p.offer_label if p.on_offer else "") or ("Most chosen" if p.is_popular else "")
         return {"title": p.name, "subtitle": p.tagline, "badge": badge,
                 "price": f"{self._pkg_price(p)} per person", "image": static(p.image),
-                "meta": (inc if long else inc[:4]) + ([f"Deposit {inr(p.deposit_per_person)} per person"] if long else []),
+                "meta": (inc if long else inc[:4]) + ([f"Deposit {inr(p.deposit_per_person)} per person" + (f" ({inr(p.stay_deposit_per_person)} with accommodation)" if p.has_stay_deposit else "")] if long else []),
                 "url": reverse("bookings:builder") + f"?package={p.slug}", "cta": "Book this package"}
 
     def _price(self, a):
@@ -261,7 +261,7 @@ class Barfi:
     def _pkg_table(self, pkgs=None):
         pkgs = pkgs or self.packages
         rows = [["Price per person"] + [inr(p.price_now) for p in pkgs],
-                ["Deposit to reserve"] + [inr(p.deposit_per_person) for p in pkgs],
+                ["Deposit to reserve"] + [inr(p.deposit_per_person) + (f" ({inr(p.stay_deposit_per_person)} with a room)" if p.has_stay_deposit else "") for p in pkgs],
                 ["Best for"] + [p.best_for for p in pkgs]]
         lines, seen = [], set()
         for p in pkgs:
@@ -305,7 +305,7 @@ class Barfi:
         if fmt == "short":
             p = pkgs[0] if pkgs else None
             if p:
-                return self._reply("package", [{"type": "text", "text": f"**{p.name}**: {self._pkg_price(p)} per person, {inr(p.deposit_per_person)} deposit. {p.tagline}."}],
+                return self._reply("package", [{"type": "text", "text": f"**{p.name}**: {self._pkg_price(p)} per person, {inr(p.deposit_per_person)} deposit{f" ({inr(p.stay_deposit_per_person)} with accommodation)" if p.has_stay_deposit else ""}. {p.tagline}."}],
                                    [f"What's in {p.name}?", "Compare the passes", "Book now"], p.slug, {"package": p.slug, "activity": None})
             return self._reply("packages", [{"type": "list", "items": [f"**{p.name}**: {self._pkg_price(p)} pp" for p in self.packages]}])
         if fmt == "list" and not pkgs:
@@ -425,13 +425,17 @@ class Barfi:
         elif fmt in ("list", "short"):
             blocks = [{"type": "list", "items": [f"**{s.name}** ({s.kind}) · {s.distance}" for s in self.stays]}]
         else:
-            blocks = [{"type": "text", "text": "Stays are included in the **Comfort Pass** (6 nights, twin sharing, breakfast and dinner). The Alpine Pass has no stay, but you can add hotel nights."},
+            n = self.fest.nights if self.fest else 6
+            rooms = "; ".join(f"**{r.name}** {inr(r.per_guest(RoomType.SHARED, n))} twin sharing or {inr(r.per_guest(RoomType.SOLO, n))} solo"
+                              for r in RoomType.objects.all())
+            blocks = [{"type": "text", "text": f"Accommodation is available only with the **Free Ride Pass**: add it when you book. {n} nights at "
+                                               f"Grand Mumtaz Resorts Gulmarg with breakfast and dinner, per person: {rooms}."},
                       {"type": "cards", "items": [{"title": s.name, "subtitle": s.summary, "badge": s.kind, "price": s.nights, "image": static(s.image),
                                                    "meta": [s.distance] + s.amenity_list()[:3], "url": reverse("catalog:stay"), "cta": "See the stay"} for s in self.stays]}]
         nights = [a for a in self.addons if a.per_night]
         if nights:
             blocks.append({"type": "text", "text": "Staying longer? Extra nights: " + "; ".join(f"**{a.name.split('·')[-1].strip()}** {self._price(a)}" for a in nights) + "."})
-        return self._reply("stay", blocks, ["Can I get a private room?", "What's in the Comfort Pass?", "How do I get to Gulmarg?"], "stay")
+        return self._reply("stay", blocks, ["Can I get a private room?", "What's in the Free Ride Pass?", "How do I get to Gulmarg?"], "stay")
 
     def answer_book(self):
         f = self.fest
@@ -459,7 +463,7 @@ class Barfi:
             f"**Nearest airport:** {f.airport}, then {f.transfer_time} by road",
             f"**Village altitude:** {f.village_altitude_m:,} m",
             f"**Top of the gondola:** {f.top_altitude_m:,} m",
-        ]}], ["How do I get to Gulmarg?", "Is the altitude a problem?", "What is the weather like?"], "location")
+        ]}], ["How do I get to Gulmarg?", "Do prepaid SIM cards work in Kashmir?", "What is the weather like?"], "location")
 
     def answer_human(self):
         f = self.fest
@@ -481,13 +485,13 @@ class Barfi:
             return [pk[s] for s in slugs if s in pk]
 
         if profile == "nonskier":
-            p, extra, why = pick("apres", "freeride"), ["snowmobile", "atv", "ice-skating"], "The Après Pass gets you into the grand Après Ski Party on 6 February. Want more of the festival? The Freeride and Comfort passes add yoga, the Wazwan dinner, the bonfire and more."
+            p, extra, why = pick("apres", "freeride"), ["snowmobile", "atv", "ice-skating"], "The Après Pass gets you into the grand Après Ski Party on 6 February. Want more of the festival? The Free Ride Pass adds yoga, the Wazwan dinner, the bonfire and more."
         elif profile == "beginner":
-            p, extra, why = pick("comfort"), ["ski-snowboard", "ice-skating", "snowmobile"], "Everything is arranged for you: four days of skiing with a personal instructor and full gear take you from zero to linking turns."
+            p, extra, why = pick("freeride"), ["ski-snowboard", "ice-skating", "snowmobile"], "Four days of skiing with a personal instructor and full gear take you from zero to linking turns. Add a room at Grand Mumtaz Resorts when you book."
         elif profile == "advanced":
-            p, extra, why = pick("comfort", "freeride"), ["ski-snowboard", "snowmobile", "atv"], "Four days with a personal instructor and a Phase 1 gondola ride; add Extra Ski / Snowboard Days for more time up high."
+            p, extra, why = pick("freeride"), ["ski-snowboard", "snowmobile", "atv"], "Four days with a personal instructor and a Phase 1 gondola ride; add Extra Ski / Snowboard Days for more time up high."
         elif profile == "own_stay":
-            p, extra, why = pick("freeride"), ["ski-snowboard", "snowmobile"], "You already have a bed, so the Alpine Pass gives you the whole festival without the stay."
+            p, extra, why = pick("freeride"), ["ski-snowboard", "snowmobile"], "You already have a bed, so book the Free Ride Pass without accommodation: the whole festival, no stay."
         else:
             return self._reply("recommend", [{"type": "text", "text": "Happy to help you choose. Which sounds most like you?"}],
                                ["I've never skied", "I already ski well", "I won't ski, just here for the vibe", "I have my own stay"], "ask-profile")
@@ -506,7 +510,7 @@ class Barfi:
             return self._reply("price", [{"type": "text", "text": "Packages: " + ", ".join(f"{p.name} {self._pkg_price(p)}" for p in self.packages) + f" per person. Add-ons {inr(lo)}–{inr(hi)}."}])
         return self._reply("price", [
             {"type": "text", "text": "Prices are per person. Pick a pass, then add the extras you want."},
-            {"type": "table", "columns": ["Package", "Price", "Deposit"], "rows": [[p.name, inr(p.price_now), inr(p.deposit_per_person)] for p in self.packages]},
+            {"type": "table", "columns": ["Package", "Price", "Deposit"], "rows": [[p.name, inr(p.price_now), inr(p.deposit_per_person) + (f" ({inr(p.stay_deposit_per_person)} with a room)" if p.has_stay_deposit else "")] for p in self.packages]},
             {"type": "text", "text": f"Add-ons range from **{inr(lo)}** to **{inr(hi)}**, and extra hotel nights are priced per person, per night. Ask \"compare activity prices\" for the full list."},
         ], ["Compare activity prices", "Which pass suits me?", "How does payment work?"], "price")
 

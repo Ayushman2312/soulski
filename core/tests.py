@@ -69,7 +69,8 @@ class SiteTests(TestCase):
         self.assertEqual(len(mail.outbox), 1)  # second send blocked by the 60s cooldown
 
     def test_booking_flow_with_login_in_the_middle(self):
-        data = {"package": "comfort", "guests": "2", "week": "1", "act_snowmobile": "2", "act_wazwan-dinner": "1", "notes": "Twin room"}
+        data = {"package": "freeride", "guests": "2", "week": "1", "room": "premium", "occupancy": "shared",
+                "act_snowmobile": "2", "act_wazwan-dinner": "1", "notes": "Sharing with my friend"}
         r = self.client.post(reverse("bookings:builder"), data)
         self.assertEqual(r.status_code, 302)
         self.assertIn(reverse("accounts:login"), r["Location"])
@@ -81,17 +82,37 @@ class SiteTests(TestCase):
         r = self.client.post(reverse("bookings:builder"), data)
         b = Booking.objects.get()
         self.assertRedirects(r, reverse("accounts:booking", args=[b.ref]))
-        pkg = Package.objects.get(slug="comfort")
+        pkg = Package.objects.get(slug="freeride")
         snow = Activity.objects.get(slug="snowmobile")
-        # the Wazwan dinner is already included in the Comfort Pass, so it is not charged again
-        self.assertEqual(b.total, pkg.price_now * 2 + snow.price_per_person * 2)  # early-bird price while it applies
+        # Premium Room ₹14,000 a night, twin sharing: ₹7,000 x 6 nights = ₹42,000 per guest
+        self.assertEqual((b.room.slug, b.occupancy, b.room_nights, b.room_unit_price), ("premium", "shared", 6, 42000))
+        self.assertEqual(pkg.price_now + b.room_unit_price, 105500)  # Free Ride Pass + shared Premium Room
+        # the Wazwan dinner is already included in the Free Ride Pass, so it is not charged again
+        self.assertEqual(b.total, pkg.price_now * 2 + 42000 * 2 + snow.price_per_person * 2)
         self.assertEqual([ln.activity.slug for ln in b.lines.all()], ["snowmobile"])
         self.assertTrue(any(b.ref in m.subject for m in mail.outbox))
-        self.assertContains(self.client.get(reverse("accounts:booking", args=[b.ref])), b.ref)
+        page = self.client.get(reverse("accounts:booking", args=[b.ref]))
+        self.assertContains(page, b.ref)
+        self.assertContains(page, "Premium Room · twin sharing")
+
+    def test_rooms_sharing_and_solo(self):
+        self.client.force_login(User.objects.create_user("room@x.co"))
+        self._book(week="1", room="premium", occupancy="solo")
+        self._book(week="1", room="executive", occupancy="shared")
+        self._book(week="1", room="executive", occupancy="solo")
+        self._book(week="1")  # no accommodation
+        self._book(package="apres", room="premium", occupancy="solo")  # the Après Pass can't add a room
+        got = list(Booking.objects.order_by("created_at").values_list("package__slug", "room__slug", "room_unit_price"))
+        self.assertEqual(got, [("freeride", "premium", 84000), ("freeride", "executive", 51000), ("freeride", "executive", 102000),
+                               ("freeride", None, 0), ("apres", None, 0)])
+        self.assertEqual(Booking.objects.order_by("created_at").first().total, 63500 + 84000)
+        # deposit per person: ₹42,000 with accommodation (shared or solo), ₹21,000 for the pass alone, ₹5,000 for the Après Pass
+        self.assertEqual(list(Booking.objects.order_by("created_at").values_list("deposit_unit", flat=True)), [42000, 42000, 42000, 21000, 5000])
+        self.assertContains(self.client.get(reverse("catalog:stay")), "Twin sharing ₹42,000 · Solo ₹84,000 per person")
 
     def test_extra_hotel_nights_are_charged_per_guest_per_night(self):
         self.client.force_login(User.objects.create_user("n@x.co"))
-        self.client.post(reverse("bookings:builder"), {"package": "comfort", "guests": "2", "week": "2", "act_extra-night-premium": "3",
+        self.client.post(reverse("bookings:builder"), {"package": "freeride", "guests": "2", "week": "2", "act_extra-night-premium": "3",
                                                        "act_snow-yoga": "2"})
         b = Booking.objects.get()
         night = Activity.objects.get(slug="extra-night-premium")
@@ -100,40 +121,38 @@ class SiteTests(TestCase):
         self.assertEqual(b.activities_total, night.price_per_person * 2 * 3)
 
     def _book(self, **data):
-        self.client.post(reverse("bookings:builder"), {"package": "comfort", "guests": "1", **data})
+        self.client.post(reverse("bookings:builder"), {"package": "freeride", "guests": "1", **data})
 
-    def test_early_bird_price_until_the_deadline(self):
+    def test_offer_price_until_the_deadline(self):
         from datetime import timedelta
 
         from django.utils import timezone
 
-        fest, comfort = Festival.current(), Package.objects.get(slug="comfort")
+        fest, pkg = Festival.current(), Package.objects.get(slug="freeride")
+        self.assertEqual(pkg.name, "Free Ride Pass")
+        self.assertFalse(Package.objects.filter(slug="comfort").exists())
+        self.assertEqual(pkg.price_now, 63500)  # no offer configured
         fest.early_bird_ends = timezone.localdate() + timedelta(days=5)
         fest.save()
-        self.assertTrue(comfort.on_offer)
-        # Comfort has a fixed pre-sale price (₹97,000 against ₹1,05,500), which wins over the percentage
-        self.assertEqual((comfort.price_per_person, comfort.presale_price), (105500, 97000))
-        self.assertEqual(comfort.price_now, 97000)
-        self.assertEqual(comfort.offer_label, "Pre-sale price")
-        comfort.presale_price = None  # without one, the festival's early-bird percentage applies
-        self.assertEqual(comfort.price_now, round(comfort.price_per_person * (100 - fest.early_bird_percent) / 100))
-        comfort.refresh_from_db()
-        self.assertEqual(Package.objects.get(slug="freeride").price_now, Package.objects.get(slug="freeride").price_per_person)
+        pkg.early_bird, pkg.presale_price = True, 60000
+        pkg.save()
+        self.assertTrue(pkg.on_offer)
+        self.assertEqual((pkg.price_now, pkg.offer_label), (60000, "Pre-sale price"))  # a fixed pre-sale price wins
         r = self.client.get("/")
-        self.assertContains(r, "<s>₹1,05,500</s>", html=False)
+        self.assertContains(r, "<s>₹63,500</s>", html=False)
         self.assertContains(r, "Pre-sale price")
-        # Comfort always shows its breakdown: ₹63,500 + ₹42,000 accommodation = ₹1,05,500
-        self.assertEqual((comfort.festival_price, comfort.accommodation_price), (63500, 42000))
-        self.assertContains(r, "Accommodation cost <b>₹42,000</b>", html=False)
+        pkg.presale_price = None  # without one, the festival's early-bird percentage applies
+        self.assertEqual(pkg.price_now, round(pkg.price_per_person * (100 - fest.early_bird_percent) / 100))
+        pkg.save()
         # they're passes, not packages; the old address redirects
         self.assertRedirects(self.client.get("/packages/"), "/passes/", status_code=301)
         self.client.force_login(User.objects.create_user("eb@x.co"))
         self._book(week="1")
-        self.assertEqual(Booking.objects.get().package_unit_price, comfort.price_now)
+        self.assertEqual(Booking.objects.get().package_unit_price, pkg.price_now)
         fest.early_bird_ends = timezone.localdate()  # the offer has ended today
         fest.save()
-        self.assertFalse(comfort.on_offer)
-        self.assertEqual(comfort.price_now, comfort.price_per_person)
+        self.assertFalse(pkg.on_offer)
+        self.assertEqual(pkg.price_now, pkg.price_per_person)
 
     def test_batches_are_capped(self):
         fest = Festival.current()
@@ -147,7 +166,7 @@ class SiteTests(TestCase):
         self._book(week="1", guests="1")  # week 1 is now full
         self._book(package="apres", guests="2")  # the Après Pass doesn't use a batch
         self.assertEqual(list(Booking.objects.order_by("created_at").values_list("package__slug", "week", "guests")),
-                         [("comfort", 1, 3), ("apres", None, 2)])
+                         [("freeride", 1, 3), ("apres", None, 2)])
         self.assertEqual([b["left"] for b in fest.batches()], [0, 3])
 
     def test_other_users_cannot_see_booking(self):

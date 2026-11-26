@@ -95,6 +95,9 @@ class Package(models.Model):
     best_for = models.CharField(max_length=160)
     price_per_person = models.PositiveIntegerField(help_text="INR")
     deposit_per_person = models.PositiveIntegerField(help_text="INR, paid to reserve")
+    stay_deposit_per_person = models.PositiveIntegerField(
+        null=True, blank=True, help_text="INR per person, paid to reserve when accommodation is added (passes that allow a stay). "
+        "Empty: the normal deposit applies.")
     includes = models.TextField(help_text="One item per line")
     excludes = models.TextField(blank=True, help_text="One item per line")
     note = models.TextField(blank=True, help_text="Optional 'Please note' shown on the package card")
@@ -106,6 +109,7 @@ class Package(models.Model):
         null=True, blank=True, help_text="INR. The stay's share of the price per person. When set, the pass shows its price as "
         "'Festival pass ₹X + Accommodation cost ₹Y = Total'.")
     needs_batch = models.BooleanField(default=True, help_text="Guests choose a week (batch) and count towards its places")
+    stay_optional = models.BooleanField(default=False, help_text="Guests on this pass can add accommodation (a room type, twin sharing or solo) when they book")
     is_popular = models.BooleanField(default=False)
     image = models.CharField(max_length=200, default="img/photos/s-powder.jpg", help_text="Path inside /static/")
     aliases = models.CharField(max_length=200, blank=True, help_text="Comma-separated words the chatbot should match")
@@ -124,7 +128,7 @@ class Package(models.Model):
 
     @property
     def festival_price(self):
-        """The festival part of the price, without the stay (₹1,05,500 − ₹42,000 = ₹63,500 for the Comfort Pass)."""
+        """The festival part of the price, without any stay share (accommodation_price)."""
         return self.price_per_person - (self.accommodation_price or 0)
 
     @property
@@ -148,6 +152,14 @@ class Package(models.Model):
             return int(round(self.price_per_person * (100 - Festival.current().early_bird_percent) / 100))
         return self.price_per_person
 
+    def deposit_for(self, with_stay):
+        """Deposit per person: the higher one when the guest adds accommodation."""
+        return self.stay_deposit_per_person if (with_stay and self.stay_optional and self.stay_deposit_per_person) else self.deposit_per_person
+
+    @property
+    def has_stay_deposit(self):
+        return bool(self.stay_optional and self.stay_deposit_per_person)
+
     def includes_list(self):
         return lines(self.includes)
 
@@ -168,6 +180,35 @@ class Package(models.Model):
             if ln not in out:
                 out.append(ln)
         return out
+
+
+class RoomType(models.Model):
+    """A room guests can add to a pass that allows it (Package.stay_optional), for the festival's nights.
+
+    Priced per room, per night. Twin sharing: each guest pays half the room rate. Solo: the guest pays the whole rate.
+    E.g. Premium Room ₹14,000 a night: twin sharing ₹7,000 x 6 nights = ₹42,000 per person, solo ₹84,000."""
+
+    SHARED, SOLO = "shared", "solo"
+    OCCUPANCY = [(SHARED, "Twin sharing (2 guests per room)"), (SOLO, "Solo room")]
+
+    slug = models.SlugField(unique=True)
+    name = models.CharField(max_length=80)
+    note = models.CharField(max_length=160, blank=True, help_text="Short line shown with the room, e.g. Bigger in size and Bathtub")
+    price_per_night = models.PositiveIntegerField(help_text="INR, for the whole room, per night")
+    order = models.PositiveSmallIntegerField(default=0)
+
+    class Meta:
+        ordering = ["order", "price_per_night"]
+
+    def __str__(self):
+        return self.name
+
+    def night_rate(self, occupancy):
+        """What one guest pays per night."""
+        return self.price_per_night // 2 if occupancy == self.SHARED else self.price_per_night
+
+    def per_guest(self, occupancy, nights):
+        return self.night_rate(occupancy) * nights
 
 
 class Pillar(models.Model):

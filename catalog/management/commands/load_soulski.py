@@ -14,7 +14,7 @@ from django.core.management.base import BaseCommand
 from django.db import transaction
 from django.db.models import ProtectedError
 
-from catalog.models import FAQ, Activity, Festival, ItineraryDay, LegalPage, Package, PackingGroup, Partner, Pillar, Promise, Stay, TeamMember
+from catalog.models import FAQ, Activity, Festival, ItineraryDay, LegalPage, Package, PackingGroup, Partner, Pillar, Promise, RoomType, Stay, TeamMember
 
 
 class Command(BaseCommand):
@@ -61,6 +61,7 @@ class Command(BaseCommand):
 
         counts = {
             "packages": upsert(Package, data.get("packages", []), "slug", prune=True),
+            "room types": upsert(RoomType, data.get("rooms", []), "slug", prune=True),
             "activities": upsert(Activity, data.get("activities", []), "slug"),
             "stays": upsert(Stay, data.get("stays", []), "slug", prune=True),
             "days": load_days(data.get("days", [])),

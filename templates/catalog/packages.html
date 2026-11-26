@@ -30,7 +30,7 @@
         <span class="no" style="font:600 12px/1 var(--mono);letter-spacing:.14em;color:{% if p.is_popular %}var(--mute){% else %}var(--gold){% endif %}">{{ forloop.counter|stringformat:"02d" }}</span>
         <h3 style="margin-top:12px">{{ p.name }}</h3><p class="tg">{{ p.tagline }}</p>
         {% include "catalog/_pass_price.html" %}
-        <p class="dep">Reserve with {{ p.deposit_per_person|inr }} per person</p>
+        <p class="dep">Reserve with {{ p.deposit_per_person|inr }} per person{% if p.has_stay_deposit %} · {{ p.stay_deposit_per_person|inr }} with accommodation{% endif %}</p>
         <p style="margin:0 0 18px;font-size:15px;line-height:1.6">{{ p.description }}</p>
         <ul>{% for i in p.all_includes %}<li>{% icon 'check' %}<span>{{ i }}</span></li>{% endfor %}</ul>
         {% if p.note %}<p class="pnote">{% icon 'pin' %}<span><b>Please note:</b> {{ p.note }}</span></p>{% endif %}
@@ -53,7 +53,7 @@
         <thead><tr><th scope="col"><span class="lab">What's included</span></th>{% for p in packages %}<th scope="col"{% if p.is_popular %} class="pop"{% endif %}>{{ p.name }}<small>{% if p.on_offer %}<s>{{ p.price_per_person|inr }}</s> {% endif %}{{ p.price_now|inr }} pp</small></th>{% endfor %}</tr></thead>
         <tbody>
           {% for row in table %}<tr><td>{{ row.item }}</td>{% for c in row.cells %}<td{% if forloop.counter0 == pop_index %} class="pop"{% endif %}>{% if c %}<span class="y" role="img" aria-label="Included"></span>{% else %}<span class="n" role="img" aria-label="Not included"></span>{% endif %}</td>{% endfor %}</tr>{% endfor %}
-          <tr><td>Deposit to reserve</td>{% for p in packages %}<td{% if p.is_popular %} class="pop"{% endif %}>{{ p.deposit_per_person|inr }}</td>{% endfor %}</tr>
+          <tr><td>Deposit to reserve</td>{% for p in packages %}<td{% if p.is_popular %} class="pop"{% endif %}>{{ p.deposit_per_person|inr }}{% if p.has_stay_deposit %}<br><small>{{ p.stay_deposit_per_person|inr }} with accommodation</small>{% endif %}</td>{% endfor %}</tr>
           <tr><td>Extra activities</td>{% for p in packages %}<td{% if p.is_popular %} class="pop"{% endif %}>Optional</td>{% endfor %}</tr>
         </tbody>
         <tfoot><tr><td></td>{% for p in packages %}<td><a class="btn sm {% if p.is_popular %}dk{% else %}gl{% endif %}" href="{% url 'bookings:builder' %}?package={{ p.slug }}">Choose</a></td>{% endfor %}</tr></tfoot>

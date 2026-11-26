@@ -1,11 +1,11 @@
-"""A booking is a request: package + guests + paid activity add-ons.
+"""A booking is a request: package + guests + optional accommodation (room, sharing or solo) + paid activity add-ons.
 The team confirms it (status) and handles payment offline until a gateway is added."""
 import secrets
 
 from django.conf import settings
 from django.db import models
 
-from catalog.models import Activity, ItineraryDay, Package
+from catalog.models import Activity, ItineraryDay, Package, RoomType
 from core.dates import span
 
 
@@ -25,6 +25,10 @@ class Booking(models.Model):
     week = models.PositiveSmallIntegerField(null=True, blank=True, help_text="Batch (festival week) the guests are coming for")
     package_unit_price = models.PositiveIntegerField(default=0)
     deposit_unit = models.PositiveIntegerField(default=0)
+    room = models.ForeignKey(RoomType, on_delete=models.PROTECT, null=True, blank=True, help_text="Accommodation added to the pass, if any")
+    occupancy = models.CharField(max_length=10, choices=RoomType.OCCUPANCY, blank=True)
+    room_nights = models.PositiveSmallIntegerField(default=0)
+    room_unit_price = models.PositiveIntegerField(default=0, help_text="INR per guest for the whole stay")
     notes = models.TextField(blank=True)
     status = models.CharField(max_length=20, choices=STATUSES, default=REQUESTED)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -41,12 +45,27 @@ class Booking(models.Model):
         return self.package_unit_price * self.guests
 
     @property
+    def room_total(self):
+        return self.room_unit_price * self.guests if self.room_id else 0
+
+    @property
+    def room_label(self):
+        """e.g. "Premium Room · twin sharing"."""
+        if not self.room_id:
+            return ""
+        return f"{self.room.name} · {'twin sharing' if self.occupancy == RoomType.SHARED else 'solo room'}"
+
+    @property
+    def room_night_rate(self):
+        return self.room_unit_price // self.room_nights if self.room_nights else 0
+
+    @property
     def activities_total(self):
         return sum(line.line_total for line in self.lines.all())
 
     @property
     def total(self):
-        return self.package_total + self.activities_total
+        return self.package_total + self.room_total + self.activities_total
 
     @property
     def deposit_total(self):

@@ -1,4 +1,4 @@
-"""Booking builder: pick a package (optional), guests and any paid activities, then send the request.
+"""Booking builder: pick a package (optional), accommodation (Free Ride Pass only), guests and any paid activities, then send the request.
 
 Guests who aren't signed in can build the booking first; on submit they sign in
 with an email code and the draft is restored from the session."""
@@ -11,7 +11,7 @@ from django.db import transaction
 from django.shortcuts import redirect, render
 from django.urls import reverse
 
-from catalog.models import Activity, Festival, Package
+from catalog.models import Activity, Festival, Package, RoomType
 from core.tasks import queue, send_booking_confirmation, send_team_booking_alert
 
 from .models import Booking, BookingActivity
@@ -34,6 +34,11 @@ def _parse(data):
     draft = {"package": pkg if Package.objects.filter(slug=pkg).exists() else "",
              "guests": _int(data.get("guests"), 2, 1), "notes": (data.get("notes") or "")[:1000], "acts": {},
              "week": _int(data.get("week"), 0, 0, 99) or None}
+    # accommodation: only on a pass that allows it (the Free Ride Pass); twin sharing unless solo is chosen
+    pkg_obj = Package.objects.filter(slug=draft["package"]).first()
+    room = data.get("room") or ""
+    draft["room"] = room if (pkg_obj and pkg_obj.stay_optional and RoomType.objects.filter(slug=room).exists()) else ""
+    draft["occupancy"] = data.get("occupancy") if data.get("occupancy") in (RoomType.SHARED, RoomType.SOLO) else RoomType.SHARED
     for a in Activity.objects.filter(is_active=True, is_addon=True):
         n = _int(data.get(f"act_{a.slug}"), 0, 0)
         if n and draft["package"] not in a.included_slugs():
@@ -82,7 +87,8 @@ def builder(request):
         draft = request.session.get(DRAFT) if request.GET.get("resume") else None
         if not draft:
             draft = {"package": request.GET.get("package", ""), "guests": _int(request.GET.get("guests"), 2, 1), "notes": "", "acts": {},
-                     "week": _int(request.GET.get("w"), 0, 0, 99) or None}
+                     "week": _int(request.GET.get("w"), 0, 0, 99) or None, "room": request.GET.get("room", ""),
+                     "occupancy": request.GET.get("occupancy") or RoomType.SHARED}
             if request.GET.get("add"):
                 draft["acts"][request.GET["add"]] = draft["guests"]
             if not draft["package"] and not request.GET.get("add"):
@@ -95,15 +101,25 @@ def builder(request):
         if rows:
             groups.append({"key": key, "label": label, "items": rows})
     fest = Festival.current()
+    rooms = list(RoomType.objects.all())
+    nights = fest.nights if fest else 6
+    draft.setdefault("room", "")
+    draft.setdefault("occupancy", RoomType.SHARED)
     data = {
+        "nights": nights,
+        "rooms": {r.slug: {"name": r.name, "rate": r.price_per_night} for r in rooms},
         "balanceDays": fest.balance_due_days if fest else 20,
-        "packages": {p.slug: {"name": p.name, "price": p.price_now, "deposit": p.deposit_per_person, "batch": p.needs_batch} for p in packages},
+        "packages": {p.slug: {"name": p.name, "price": p.price_now, "deposit": p.deposit_per_person, "stayDeposit": p.deposit_for(True),
+                              "batch": p.needs_batch,
+                              "stay": p.stay_optional} for p in packages},
         "activities": {a.slug: {"name": a.name, "price": a.price_per_person, "unit": a.price_unit, "included": a.included_slugs(),
                                  "night": a.per_night}
                        for a in activities},
     }
     return render(request, "bookings/builder.html", {
         "packages": packages, "groups": groups, "draft": draft, "data_json": json.dumps(data),
+        "rooms": [{"r": r, "shared": r.per_guest(RoomType.SHARED, nights), "solo": r.per_guest(RoomType.SOLO, nights),
+                   "shared_night": r.night_rate(RoomType.SHARED)} for r in rooms], "nights": nights,
         "batches": fest.batches() if fest else [],
         "resume": bool(request.GET.get("resume")) and request.user.is_authenticated,
     })
@@ -117,6 +133,13 @@ def _create(user, draft):
         week=draft.get("week") if pkg and pkg.needs_batch else None,
         package_unit_price=pkg.price_now if pkg else 0, deposit_unit=pkg.deposit_per_person if pkg else 0,
     )
+    room = RoomType.objects.filter(slug=draft.get("room") or "").first()
+    if room and pkg and pkg.stay_optional:
+        fest = Festival.current()
+        b.room, b.occupancy, b.room_nights = room, draft.get("occupancy") or RoomType.SHARED, fest.nights if fest else 6
+        b.room_unit_price = room.per_guest(b.occupancy, b.room_nights)
+        b.deposit_unit = pkg.deposit_for(True)  # a higher deposit when accommodation is added
+        b.save(update_fields=["room", "occupancy", "room_nights", "room_unit_price", "deposit_unit"])
     for slug, n in draft["acts"].items():
         act = Activity.objects.filter(slug=slug, is_active=True, is_addon=True).first()
         if act and not (pkg and pkg.slug in act.included_slugs()):

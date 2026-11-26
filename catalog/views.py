@@ -1,18 +1,32 @@
 from django.shortcuts import get_object_or_404, render
 
-from .models import FAQ, Activity, ItineraryDay, Package, PackingGroup, Stay
+from .models import FAQ, Activity, Festival, ItineraryDay, Package, PackingGroup, RoomType, Stay
 
 # Room categories at Grand Mumtaz Resorts Gulmarg, with the client's photos and wording only (WhatsApp, 26 Nov 2026).
 # Shown in the home Accommodation section and on the Stay page.
 ROOMS = [
     # rows of (photo, width, height): each row is shown at one height with every photo uncropped
-    {"name": "Premium Room", "note": "",
+    {"slug": "premium", "name": "Premium Room", "note": "",
      "rows": [[("img/stay/rooms/premium-1-bathroom.webp", 1080, 797), ("img/stay/rooms/premium-2-wardrobe.webp", 1280, 710)]]},
-    {"name": "Premium Executive Room", "note": "Bigger in size and Bathtub",
+    {"slug": "executive", "name": "Premium Executive Room", "note": "Bigger in size and Bathtub",
      "rows": [[("img/stay/rooms/executive-1-bedroom.webp", 1080, 594), ("img/stay/rooms/executive-2-bedroom.webp", 1080, 593),
                ("img/stay/rooms/executive-3-bedroom.webp", 1080, 599)],
               [("img/stay/rooms/executive-4-bathtub.webp", 1080, 799), ("img/stay/rooms/executive-5-bathroom.webp", 1080, 709)]]},
 ]
+
+
+def rooms_with_prices():
+    """ROOMS (photos) with each room type's prices for the festival's nights, per person: twin sharing and solo."""
+    fest = Festival.current()
+    nights = fest.nights if fest else 6
+    types = {r.slug: r for r in RoomType.objects.all()}
+    out = []
+    for room in ROOMS:
+        r = types.get(room["slug"])
+        out.append({**room, "nights": nights, "rate": r.price_per_night if r else None,
+                    "shared": r.per_guest(RoomType.SHARED, nights) if r else None,
+                    "solo": r.per_guest(RoomType.SOLO, nights) if r else None})
+    return out
 
 
 def activity_groups(items=None, addons_only=False):
@@ -94,7 +108,7 @@ def packages(request):
 
 
 def stay(request):
-    return render(request, "catalog/stay.html", {"stays": Stay.objects.all(), "rooms": ROOMS, "faqs": FAQ.objects.for_pages().filter(category="stay"),
+    return render(request, "catalog/stay.html", {"stays": Stay.objects.all(), "rooms": rooms_with_prices(), "faqs": FAQ.objects.for_pages().filter(category="stay"),
                                                  "extra_nights": Activity.objects.filter(is_active=True, is_addon=True, per_night=True)})
 
 
