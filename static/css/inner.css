@@ -2,6 +2,8 @@
    (mono index lines, ruled lists, big serif heads, square cards with an offset shadow). */
 
 /* ---------- inner hero ---------- */
+/* The Week opens with "Four elements" instead of a photo hero: clear the floating menu bar */
+.sec.xp-first{padding-top:calc(var(--nav-h) + clamp(60px,6vw,84px))}
 .ihero{position:relative;min-height:min(82vh,780px);display:flex;align-items:flex-end;overflow:hidden;background:var(--pine);padding:calc(var(--nav-h) + 90px) 0 clamp(44px,6vw,76px)}
 .ihero .bg{position:absolute;inset:0}
 .ihero .bg img{width:100%;height:100%;object-fit:cover}

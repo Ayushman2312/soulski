@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static soulski humanize %}
 {% block content %}
-<!-- Intro: the festival name under the Social Ski Club goggle. The first scroll, swipe, tap or key press flies through the letters into the hero. -->
+<!-- Intro: the festival name. The first scroll, swipe, tap or key press flies through the letters into the hero. -->
 <div class="intro" id="intro" role="button" tabindex="0" aria-label="{{ festival.name }} {{ festival.tagline }}. Scroll or tap to enter.">
   <svg aria-hidden="true">
     <defs>
@@ -11,8 +11,6 @@
       </mask>
     </defs>
     <rect class="im-fill" x="0" y="0" width="100%" height="100%" fill="#12261F" mask="url(#introMask)"/>
-    {# the Social Ski Club goggle (cream) above the festival name; ui.js positions and scales the group #}
-    <g class="im-flake"><image href="{% static 'img/brand/goggle-cream.png' %}" x="-60" y="-11" width="120" height="61.75"/></g>
     <text class="im-tag" text-anchor="middle" dominant-baseline="central">{{ festival.tagline|upper }}</text>
   </svg>
   <span class="corner l">{{ festival.edition }}<br>{% if weeks %}{{ weeks|fweeks:"y" }}{% else %}{{ festival.start_date|frange:festival.end_date }} {{ festival.end_date|date:"Y" }}{% endif %}</span>
@@ -25,8 +23,8 @@
   <div class="bg"><img src="{% static 'img/photos/b01-hero.jpg' %}" alt="Snowy Himalayan peak rising above a sea of clouds at dawn" fetchpriority="high"></div>
   <div class="content"><div class="wrap">
     <div>
-      <span class="idx" style="margin:0;color:var(--mint)"><span>Season 1</span><i></i><span>{{ festival.location }}</span></span>
-      <h1>{{ festival.batch_size }} really cool people,<br>{{ festival.days }} days and <em>the mighty Himalayas</em></h1>
+      <span class="idx" style="margin:0;color:var(--mint)"><span>{{ festival.name }}</span><i></i><span>Season One</span></span>
+      <h1><span class="ln">{{ festival.batch_size }} really cool people, {{ festival.days }} days</span> <span class="ln">and <em>the mighty Himalayas</em></span></h1>
       <p class="lede">It’s time to redefine the ski culture in India. A week of skiing, snowboarding, music, wellness and après ski in Gulmarg.</p>
       <div class="row"><a class="btn" href="#highlight">Explore Programme <span class="arrow"></span></a><a class="btn gl" href="{% url 'catalog:packages' %}">See passes</a></div>
     </div>

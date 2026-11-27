@@ -292,7 +292,7 @@ class Barfi:
         f = self.fest
         when = f"{f.start_date.day}–{f.end_date.day} {f.end_date:%B %Y}" if f else ""
         return self._reply("welcome", [
-            {"type": "text", "text": f"Salaam! I'm **Barfi**, your snow buddy from {f.location if f else 'Gulmarg'} ❄"},
+            {"type": "text", "text": f"Hi! I'm **Barfi**, your snow buddy from {f.location if f else 'Gulmarg'} ❄"},
             {"type": "text", "text": f"Ask me about passes, activities, the {f.days if f else 7}-day plan, stays or booking. "
                                      f"Say **compare**, **list** or **short** and I'll answer that way." + (f" The festival runs {when}." if when else "")},
         ], ["Which pass suits me?", "Compare the passes", "Show all activities", "How much does it cost?"])

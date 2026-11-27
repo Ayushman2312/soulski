@@ -25,7 +25,7 @@
   </defs>
 </svg>
 <div class="bot" id="bot">
-  <div class="say off" id="say" role="status"><button type="button" class="x" id="sayx" aria-label="Hide message">×</button><span id="sayt">Salaam! I'm Barfi ❄ Ask me anything about {{ festival.name }}.</span></div>
+  <div class="say off" id="say" role="status"><button type="button" class="x" id="sayx" aria-label="Hide message">×</button><span id="sayt">Hi! I'm Barfi ❄ Ask me anything about {{ festival.name }}.</span></div>
   <button class="buddy" id="buddy" type="button" aria-label="Open chat with Barfi, the {{ festival.name }} helper" aria-expanded="false" aria-controls="chat"><svg><use href="#barfi"/></svg><i class="ping" id="ping"></i></button>
 </div>
 <section class="chat off" id="chat" role="dialog" aria-label="Chat with Barfi" data-endpoint="{% url 'chatbot:chat' %}">

@@ -1,18 +1,8 @@
 {% extends "base.html" %}
 {% load static soulski %}
 {% block content %}
-<section class="ihero">
-  <div class="bg"><img src="{% static 'img/photos/b06-hero.jpg' %}" alt="Ski tourers climbing a snowy ridge" fetchpriority="high"></div>
-  <div class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'core:home' %}">Home</a><span>/</span><span>The Week</span></nav>
-    <div class="idx"><span>The Week</span><i></i><span>{{ festival.days }} days</span></div>
-    <h1>The week, <em>day by day</em></h1>
-    <p class="lede">Exactly what happens each day, from the airport road to the last après. The festival runs in two weeks: pick yours below to see its plan.</p>
-  </div>
-</section>
-
-{# Explore: the client's exact wording (26 Nov 2026). Do not add or rephrase. #}
-<section class="sec deep xp" aria-labelledby="xp-h">
+{# 1 · Explore: the client's exact wording (26 Nov 2026). Do not add or rephrase. #}
+<section class="sec deep xp xp-first" aria-labelledby="xp-h">
   <div class="wrap">
     <div class="idx"><span>THE SOULSKI EXPERIENCE</span><i></i></div>
     <h2 class="h-xl" id="xp-h">Four elements. Endless experiences.</h2>
@@ -38,6 +28,17 @@
         <ul><li>The Grand Après Party</li><li>Bonfire Nights</li><li>Kashmiri Après</li><li>Soul Gatherings (after dinner lounge).</li></ul>
       </li>
     </ol>
+  </div>
+</section>
+
+{# 2 · The week, day by day #}
+<section class="ihero">
+  <div class="bg"><img src="{% static 'img/photos/b06-hero.jpg' %}" alt="Ski tourers climbing a snowy ridge"></div>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'core:home' %}">Home</a><span>/</span><span>The Week</span></nav>
+    <div class="idx"><span>The Week</span><i></i><span>{{ festival.days }} days</span></div>
+    <h1>The week, <em>day by day</em></h1>
+    <p class="lede">Exactly what happens each day, from the airport road to the last après. The festival runs in two weeks: pick yours below to see its plan.</p>
   </div>
 </section>
 

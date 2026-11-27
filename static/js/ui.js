@@ -24,13 +24,12 @@
       try { history.scrollRestoration = "manual"; } catch (e) {}
       window.scrollTo(0, 0);
       root.classList.add("gate");
-      const svg = $("svg", intro), word = $(".im-word", intro), text = $(".im-text", intro), flake = $(".im-flake", intro), tag = $(".im-tag", intro);
+      const svg = $("svg", intro), word = $(".im-word", intro), text = $(".im-text", intro), tag = $(".im-tag", intro);
       let L = {};
       const layout = () => {
         const W = innerWidth, H = innerHeight, fs = Math.min(W * 0.2, H * 0.34);
         svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
         text.setAttribute("x", W / 2); text.setAttribute("y", H * 0.5); text.style.fontSize = fs + "px";
-        flake.setAttribute("transform", `translate(${W / 2} ${H * 0.5 - fs * 0.98}) scale(${(fs * 0.5) / 100})`);
         tag.setAttribute("x", W / 2); tag.setAttribute("y", H * 0.5 + fs * 0.74); tag.style.fontSize = Math.max(10, fs * 0.075) + "px";
         L = { W, H, fs };
       };
@@ -59,10 +58,18 @@
           if (li >= 0) { const ex = text.getExtentOfChar(li); x = ex.x + L.fs * 0.145; y = ex.y + ex.height * 0.45; }
           else if (ii >= 0) { const ex = text.getExtentOfChar(ii); x = ex.x + (ex.width - L.fs * 0.06) / 2; y = ex.y + ex.height * 0.5; }
         } catch (err) {}
+        // zoom straight into the centre of the screen: the target stroke is usually left of centre
+        // (very visible on wide desktop screens), so as the word grows it glides that stroke to the
+        // middle instead of the view drifting sideways. At scale s the stroke sits (offset / s) from centre.
+        const cx = L.W / 2, cy = L.H / 2, z = { p: 0 };
+        const zoom = () => {
+          const s = 1 + 94 * z.p, tx = cx + (x - cx) / s - s * x, ty = cy + (y - cy) / s - s * y;
+          word.setAttribute("transform", `matrix(${s} 0 0 ${s} ${tx} ${ty})`);
+        };
         gsap.timeline({ onComplete: finish })
-          .to([flake, tag], { opacity: 0, duration: 0.35, ease: "power1.out" }, 0)
+          .to(tag, { opacity: 0, duration: 0.35, ease: "power1.out" }, 0)
           .to([".intro .cue", ".intro .corner"], { opacity: 0, duration: 0.3 }, 0)
-          .to(word, { scale: 95, svgOrigin: `${x} ${y}`, duration: 1.8, ease: "expo.in" }, 0.12)
+          .to(z, { p: 1, duration: 1.8, ease: "expo.in", onUpdate: zoom }, 0.12)
           .fromTo(".h2o .bg img", { scale: 1.22 }, { scale: 1, duration: 2.3, ease: "power3.out" }, 0.25)
           .to(intro, { opacity: 0, duration: 0.5, ease: "power1.inOut" }, 1.55);
       };

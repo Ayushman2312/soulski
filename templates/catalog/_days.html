@@ -6,11 +6,12 @@
   <div class="line" aria-hidden="true"><i></i></div>
   {% for d in days %}
   <article class="day"{% if ids %} id="day-{{ d.number }}"{% endif %}>
-    <header>
-      <img class="th" src="{% static d.image %}" alt="" loading="lazy" width="56" height="56">
-      <div><small>Day {{ d.number }}{% if d.date %} · {{ d.date|fdate }}{% endif %}</small><h3>{{ d.title }}</h3></div>
-    </header>
-    <ul class="sched{% if not d.schedule_list.0.time %} plain{% endif %}">{% for s in d.schedule_list %}<li>{% if s.time %}<b>{{ s.time }}</b>{% endif %}<span>{{ s.item }}</span></li>{% endfor %}</ul>
+    <div class="day-txt">
+      <header><div><small>Day {{ d.number }}{% if d.date %} · {{ d.date|fdate }}{% endif %}</small><h3>{{ d.title }}</h3></div></header>
+      <ul class="sched{% if not d.schedule_list.0.time %} plain{% endif %}">{% for s in d.schedule_list %}<li>{% if s.time %}<b>{{ s.time }}</b>{% endif %}<span>{{ s.item }}</span></li>{% endfor %}</ul>
+    </div>
+    {# the day's photo, large on the card's right (across the top on narrow phones) #}
+    <div class="day-ph"><img src="{% static d.image %}" alt="Day {{ d.number }}: {{ d.title }}" loading="lazy" decoding="async" width="600" height="750"></div>
   </article>
   {% endfor %}
 </div>

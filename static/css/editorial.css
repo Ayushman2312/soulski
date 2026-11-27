@@ -25,7 +25,11 @@ html.gate .h2o .content>*{opacity:0}
 .h2o .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,38,31,.5) 0%,rgba(18,38,31,0) 20%,rgba(18,38,31,.12) 34%,rgba(18,38,31,.72) 62%,#12261F 100%)}
 .h2o .content{position:absolute;left:0;right:0;bottom:clamp(34px,7vh,80px);z-index:2}
 .h2o .content .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px 60px;align-items:end}
-.h2o h1{font-size:clamp(31px,5.3vw,90px);line-height:.95;letter-spacing:-.03em;max-width:none;color:var(--paper);margin:18px 0 0}
+/* headline: always exactly two lines ("25 really cool people, 7 days" / "and the mighty Himalayas"), on every screen.
+   Lines never wrap; the size follows the text column's width (line 1 is ~11.7em wide, 7.8cqi leaves room for fallback fonts). */
+.h2o .content .wrap>div:first-child{container-type:inline-size}
+.h2o h1{font-size:clamp(20px,4.6vw,90px);font-size:min(7.8cqi,90px);line-height:.95;letter-spacing:-.03em;max-width:none;color:var(--paper);margin:18px 0 0}
+.h2o h1 .ln{display:block;white-space:nowrap}
 .h2o h1 em{color:var(--sage)}
 .h2o .lede{margin:22px 0 28px;max-width:44ch;font-size:clamp(16px,1.3vw,18px);line-height:1.6;color:var(--mint)}
 .h2o .row{display:flex;gap:12px;flex-wrap:wrap}
