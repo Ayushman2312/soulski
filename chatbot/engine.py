@@ -258,7 +258,7 @@ class Barfi:
             meta += a.highlights_list()
         return {"title": a.name, "subtitle": a.description if long else a.summary, "badge": a.get_category_display(),
                 "price": self._price(a), "image": static(a.image), "meta": meta,
-                "url": a.get_absolute_url(), "cta": "View details"}
+                "url": a.get_absolute_url(), "cta": "Add to my booking" if a.is_addon else "See the week"}
 
     def _pkg_table(self, pkgs=None):
         pkgs = pkgs or self.packages
@@ -327,11 +327,11 @@ class Barfi:
             if fmt == "short" or (price_q and fmt == "auto"):
                 body = f"**{a.name}**: {self._price(a)} · {a.duration} · {a.when}."
                 link = ({"label": f"Add {a.name} to my booking", "url": reverse('bookings:builder') + f'?add={a.slug}'} if a.is_addon
-                        else {"label": "See what's in the pass", "url": reverse("catalog:packages")})
+                        else {"label": "See what's in the pass", "url": reverse("bookings:builder")})
                 return self._reply("activity", [{"type": "text", "text": body}, {"type": "links", "items": [link]}],
                                    [f"Tell me more about {a.name}", f"Show {a.get_category_display().lower()} activities", "Compare the passes"], a.slug, {"activity": a.slug, "package": None})
             link = ({"label": f"Add {a.name} to my booking", "url": reverse('bookings:builder') + f'?add={a.slug}'} if a.is_addon
-                    else {"label": "See what's in the pass", "url": reverse("catalog:packages")})
+                    else {"label": "See what's in the pass", "url": reverse("bookings:builder")})
             blocks = [{"type": "cards", "items": [self._act_card(a, long=True)]}, {"type": "links", "items": [link]}]
             return self._reply("activity", blocks, [f"How much is {a.name}?", f"Show {a.get_category_display().lower()} activities", "What happens on day 1?"], a.slug, {"activity": a.slug, "package": None})
         if not acts:
@@ -488,7 +488,7 @@ class Barfi:
             return [pk[s] for s in slugs if s in pk]
 
         if profile == "nonskier":
-            p, extra, why = pick("apres", "freeride"), ["snowmobile", "atv", "ice-skating"], "The Après Pass gets you into the grand Après Ski Party on 6 February. Want more of the festival? The Festival Pass adds yoga, the Wazwan dinner, the bonfire and more."
+            p, extra, why = pick("freeride"), ["snowmobile", "atv", "ice-skating"], "There's plenty beyond the slopes: the Festival Pass includes yoga and sound meditation, the Wazwan dinner, the bonfire and the grand Après Ski Party, and you can add a snowmobile or ATV ride."
         elif profile == "beginner":
             p, extra, why = pick("freeride"), ["ski-snowboard", "ice-skating", "snowmobile"], "Four days of skiing with a personal instructor and full gear take you from zero to linking turns. Accommodation isn't included: you can book a room at Grand Mumtaz Resorts separately."
         elif profile == "advanced":

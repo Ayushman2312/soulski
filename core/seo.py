@@ -109,26 +109,11 @@ def _pages(f, ctx):
             f"{f.festival} by {BRAND}: a {f.days}-day ski festival in {f.location}, {f.month}. Ski or snowboard lessons, "
             f"gear, après ski and stay, {f.size} guests a week.",
             None),
-        "catalog:packages": (
-            f"Gulmarg Ski Festival Passes & Prices {f.year} · {f.name}",
-            f"The {f.name} Festival Pass{' ' + price if price else ''}: 4 ski or snowboard days with instructor and gear. "
-            f"Rooms are booked separately, at extra cost. Or join the Après Pass.",
-            "Passes"),
         "catalog:week": (
             f"{f.days}-Day Gulmarg Ski Itinerary · {f.festival}",
             f"Day by day at {f.festival} in Gulmarg: 4 days of ski or snowboard lessons, snow yoga, bonfires, "
             f"a Wazwan dinner, the après ski party and a packing list.",
-            "The Week"),
-        "catalog:activities": (
-            f"Gulmarg Snow Activities & Add-ons · {f.name}",
-            f"Add more to your {f.name} week in {f.location}: snowmobile and ATV rides, ice skating, extra ski or "
-            f"snowboard days and extra hotel nights. Prices per person.",
-            "Activities"),
-        "catalog:activity": (
-            f"{a.name} in Gulmarg · {f.name} by {BRAND}" if a else "",
-            plain(f"{a.summary} " + (f"{inr(a.price_per_person)} {a.price_unit}. " if a.is_addon else f"Included with {f.name} passes. ")
-                  + f"{a.duration}. At {f.festival}, {f.location}.", 160) if a else "",
-            a.name if a else ""),
+            "Festival Highlight"),
         "catalog:stay": (
             f"Where You Stay in Gulmarg · Grand Mumtaz Resorts · {f.name}",
             f"Rooms at Grand Mumtaz Resorts Gulmarg, booked separately by {f.name} Festival Pass guests at extra cost: "
@@ -164,9 +149,11 @@ def _pages(f, ctx):
         "accounts:booking": (f"Your booking · {f.name}", "", None),
         "accounts:login": (f"Sign in · {f.name}", "", None),
         "accounts:verify": (f"Enter your code · {f.name}", "", None),
-        "bookings:builder": (f"Book your {f.name} pass · {BRAND}",
-                             f"Choose a {f.name} pass, your week and add-ons, and send your booking request. We confirm within 24 hours.",
-                             None),
+        # Book Now replaced the Passes page (27 Nov 2026): it shows the Festival Pass and the room cost table, so it is indexed
+        "bookings:builder": (f"Book the {f.name} Festival Pass · Gulmarg Ski Festival {f.year}",
+                             f"The {f.name} Festival Pass{' ' + price if price else ''}: 4 ski or snowboard days with instructor and gear. "
+                             f"Rooms at Grand Mumtaz Resorts are booked separately, at extra cost. We confirm within 24 hours.",
+                             "Book now"),
     }
 
 
@@ -219,7 +206,7 @@ def offers(request, f):
     out = []
     for p in f.packages:
         o = {"@type": "Offer", "name": p.name, "description": p.tagline, "price": p.price_now, "priceCurrency": "INR",
-             "url": absolute(request, reverse("catalog:packages")) + f"#{p.slug}",
+             "url": absolute(request, reverse("bookings:builder")) + f"?package={p.slug}",
              "availability": "https://schema.org/InStock" if (f.places_left > 0 or not p.needs_batch) else "https://schema.org/SoldOut",
              "category": "primary"}
         if p.on_offer and f.fest.early_bird_ends:
@@ -337,10 +324,9 @@ def page_meta(context):
         title, desc = f"Page not found · {f.name}", ""
     title = title or f"{f.festival} · {BRAND}"
     desc = desc or _pages(f, context)["core:home"][1]
-    noindex = not_found or view.startswith(NOINDEX_PREFIXES)
+    noindex = not_found or (view.startswith(NOINDEX_PREFIXES) and view != "bookings:builder")
 
-    page_type = {"core:about": "AboutPage", "core:contact": "ContactPage", "core:faq": "FAQPage",
-                 "catalog:activities": "CollectionPage", "catalog:packages": "CollectionPage"}.get(view, "WebPage")
+    page_type = {"core:about": "AboutPage", "core:contact": "ContactPage", "core:faq": "FAQPage"}.get(view, "WebPage")
     page_id = canonical + "#webpage"
     webpage = {"@type": page_type, "@id": page_id, "url": canonical, "name": title, "description": desc,
                "isPartOf": {"@id": ids["site"]}, "inLanguage": "en-IN",
@@ -350,37 +336,28 @@ def page_meta(context):
     if noindex:
         return _result(request, title, desc, canonical, True, graph + [webpage], view)
 
-    # breadcrumbs: Home > [Activities >] Page
+    # breadcrumbs: Home > Page
     if crumb:
         trail = [("Home", base + "/")]
-        if view == "catalog:activity":
-            trail.append(("Activities", absolute(request, reverse("catalog:activities"))))
         trail.append((crumb, canonical))
         webpage["breadcrumb"] = {"@type": "BreadcrumbList", "@id": canonical + "#breadcrumb", "itemListElement": [
             {"@type": "ListItem", "position": i, "name": n, "item": u} for i, (n, u) in enumerate(trail, 1)]}
 
-    event = festival_event(request, f, ids, detailed=view in ("core:home", "catalog:packages"))
+    event = festival_event(request, f, ids, detailed=view in ("core:home", "bookings:builder"))
     extra = [place(ids)]
     if view == "core:home":
         webpage["about"] = {"@id": ids["event"]}
         webpage["mainEntity"] = {"@id": ids["event"]}
         extra.append(event)
-    elif view == "catalog:packages":
+    elif view == "bookings:builder":
         webpage["about"] = {"@id": ids["event"]}
         extra += [event, item_list(request, f"{f.name} festival passes",
-                                   [(p.name, reverse("catalog:packages") + f"#{p.slug}") for p in f.packages])]
+                                   [(p.name, reverse("bookings:builder") + f"?package={p.slug}") for p in f.packages])]
     elif view == "catalog:week":
         days = context.get("days") or []
         extra += [event, trip(request, f, ids, days)] if days else [event]
         if days:
             webpage["mainEntity"] = {"@id": absolute(request, reverse("catalog:week")) + "#trip"}
-    elif view == "catalog:activities":
-        acts = [a for g in context.get("groups", []) for a in g["items"]]
-        extra += [event, item_list(request, f"{f.name} activities and add-ons", [(a.name, a.get_absolute_url()) for a in acts])]
-    elif view == "catalog:activity" and context.get("a"):
-        node = activity_node(request, f, ids, context["a"], canonical)
-        webpage["mainEntity"] = {"@id": node["@id"]}
-        extra += [event, node]
     elif view == "catalog:stay":
         stays = list(context.get("stays") or [])
         if stays:

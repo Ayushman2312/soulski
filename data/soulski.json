@@ -46,26 +46,6 @@
       "needs_batch": true,
       "stay_optional": true,
       "stay_deposit_per_person": null
-    },
-    {
-      "slug": "apres",
-      "order": 3,
-      "name": "Après Pass",
-      "tagline": "Included Après Ski Party only · 6 February",
-      "description": "Just here for the big night? The Après Pass gets you into the grand Après Ski Party on 6 February, the most awaited night of the festival.",
-      "best_for": "Friends, partners and anyone in Gulmarg who wants the big night",
-      "price_per_person": 5000,
-      "deposit_per_person": 5000,
-      "is_popular": false,
-      "image": "img/photos/s-apres.jpg",
-      "aliases": "apres pass, apres, party pass, party only, apres ticket, party ticket, non skier",
-      "includes": "Après Ski Party",
-      "excludes": "Accommodation and meals\nTransfers of any kind\nSkiing / Snowboarding, instructor and equipment\nGondola passes\nYoga and Sound Meditation, Wazwan Dinner and Bonfire\nExtra activities: Snowmobile, ATV, Ice Skating, Sightseeing, Hiking etc.\nAnything not mentioned in the inclusions",
-      "note": "The Après Ski Party is held at SOULSKI's partner accommodation, so you'll need to manage your own transfers.",
-      "early_bird": false,
-      "needs_batch": false,
-      "stay_optional": false,
-      "stay_deposit_per_person": null
     }
   ],
   "rooms": [
@@ -81,7 +61,7 @@
       "order": 2,
       "name": "Premium Executive Room",
       "note": "Bigger in size and Bathtub",
-      "price_per_night": 17000
+      "price_per_night": 16500
     }
   ],
   "activities": [
@@ -270,7 +250,7 @@
       "when": "Week 1: Days 2, 5, 6 · Week 2: Days 2, 4, 5",
       "image": "img/photos/s-apres.jpg",
       "aliases": "apres party, apres ski party, party, dj, music, night, nightlife, concert, lineup, rave",
-      "included_in": "freeride,apres",
+      "included_in": "freeride",
       "is_addon": false,
       "per_night": false,
       "room": null
@@ -310,9 +290,9 @@
       "order": 2,
       "name": "Extra Night · Premium Executive Room",
       "summary": "One more night at Grand Mumtaz Resorts Gulmarg, in a Premium Executive Room.",
-      "description": "Arrive early or stay on after the festival with an extra night in a Premium Executive Room at Grand Mumtaz Resorts Gulmarg. The room is ₹17,000 per night: twin sharing, each guest pays half (₹8,500 per person, per night); in a solo room you pay the full ₹17,000. Bookable only by Festival Pass guests who book accommodation (not included in any pass).",
-      "highlights": "Premium Executive Room\nGrand Mumtaz Resorts Gulmarg\nTwin sharing ₹8,500 per person, per night\nSolo room ₹17,000 per night\nBefore or after your week",
-      "price_per_person": 17000,
+      "description": "Arrive early or stay on after the festival with an extra night in a Premium Executive Room at Grand Mumtaz Resorts Gulmarg. The room is ₹16,500 per night: twin sharing, each guest pays half (₹8,250 per person, per night); in a solo room you pay the full ₹16,500. Bookable only by Festival Pass guests who book accommodation (not included in any pass).",
+      "highlights": "Premium Executive Room\nGrand Mumtaz Resorts Gulmarg\nTwin sharing ₹8,250 per person, per night\nSolo room ₹16,500 per night\nBefore or after your week",
+      "price_per_person": 16500,
       "image": "img/stay/rooms/executive-1-bedroom.webp",
       "aliases": "executive room, premium executive, extra night executive, upgrade room",
       "room": "executive"
@@ -326,11 +306,11 @@
       "kind": "Resort",
       "location": "Gulmarg",
       "summary": "Not included in any pass: Festival Pass guests can book a room separately, at extra cost, with breakfast and dinner.",
-      "description": "Accommodation is not included in any pass and is booked separately, at an extra cost. Only Festival Pass guests can book it: six nights at Grand Mumtaz Resorts Gulmarg with breakfast and dinner daily, in a Premium Room or a Premium Executive Room (bigger, with a bathtub), twin sharing or as a solo room.",
-      "room_types": "Premium Room · twin sharing or solo\nPremium Executive Room (with bathtub) · twin sharing or solo",
+      "description": "Hotel Grand Mumtaz Resorts Gulmarg is our partner accommodation for the SoulSki festival. It is located approximately 850 metres from the Gulmarg Gondola and 800 metres from the slopes where you’ll be training every day. Guests get 6 Nights of stay with Breakfast and Dinner meals every day. All Wellness activities and Après Ski nights will happen at our partner accommodation only.\n\nThe festival pass doesn’t include stay at our partner accommodation and can be booked at an extra cost mentioned below.",
+      "room_types": "Premium Room · Single or Twin sharing\nPremium Executive Room (with bathtub) · Single or Twin sharing",
       "amenities": "Breakfast and dinner daily\nKashmiri Wazwan dinner night",
       "distance": "Gulmarg · booked separately, at extra cost",
-      "nights": "Nights 1–6",
+      "nights": "6 Nights",
       "image": "img/stay/grand-mumtaz-exterior-1.webp",
       "gallery": ""
     }
@@ -341,7 +321,7 @@
       "number": 1,
       "date": "2027-02-01",
       "title": "The Snow Arrival",
-      "image": "img/photos/s-4x4.jpg",
+      "image": "img/photos/day-arrival.jpg",
       "tags": "",
       "summary": "",
       "schedule": "4x4 transfers from Srinagar to Gulmarg & hotel check-in\nFestival registration, pass & wristband collection\nSki/Snowboard equipment fitting\nIce-breaking session & Community introduction"
@@ -411,7 +391,7 @@
       "number": 1,
       "date": "2027-02-05",
       "title": "The Snow Arrival",
-      "image": "img/photos/s-4x4.jpg",
+      "image": "img/photos/day-arrival.jpg",
       "tags": "",
       "summary": "",
       "schedule": "4x4 transfers from Srinagar to Gulmarg & hotel check-in\nFestival registration, pass & wristband collection\nSki/Snowboard equipment fitting"
@@ -546,7 +526,7 @@
       "order": 2,
       "question": "Can non-skiers enjoy SOULSKI?",
       "keywords": "non skier, dont ski, not skiing, partner, without skiing",
-      "answer": "Yes. The Après Pass (₹5,000) gets you into the grand Après Ski Party on 6 February.",
+      "answer": "Yes. Beyond the slopes, the Festival Pass includes yoga and sound meditation, the Kashmiri Wazwan dinner, the bonfire and the Après Ski Party, and you can add a snowmobile ride, an ATV ride or ice skating.",
       "placement": "pages",
       "home_order": 0
     },
@@ -573,7 +553,7 @@
       "order": 2,
       "question": "Can I get a private room?",
       "keywords": "private room, single room, couple, double room, alone room",
-      "answer": "Yes, you can opt for a private room at an additional cost of ₹7000 per night for premium room and Rs. 8500 for Premium executive room.",
+      "answer": "Yes, you can opt for a private room at an additional cost of ₹7000 per night for premium room and Rs. 8250 for Premium executive room.",
       "placement": "pages",
       "home_order": 0
     },
@@ -582,7 +562,7 @@
       "order": 1,
       "question": "How much does it cost?",
       "keywords": "price, cost, how much, rates, fees, budget, cheap, expensive",
-      "answer": "The Festival Pass is ₹63,500 per person. Accommodation is not included: Festival Pass guests can book it separately, at extra cost, for six nights with breakfast and dinner: Premium Room ₹42,000 per person twin sharing (₹7,000 a night) or ₹84,000 solo (₹14,000 a night); Premium Executive Room ₹51,000 per person twin sharing (₹8,500 a night) or ₹1,02,000 solo (₹17,000 a night). So the Festival Pass with a shared Premium Room is ₹63,500 + ₹42,000 = ₹1,05,500 per person. The Après Pass is ₹5,000 per person (the Après Ski Party on 6 February only). Add-ons are priced separately, from ₹1,500.",
+      "answer": "The Festival Pass is ₹63,500 per person. Accommodation is not included: Festival Pass guests can book it separately, at extra cost, for six nights with breakfast and dinner: Premium Room ₹42,000 per person twin sharing (₹7,000 a night) or ₹84,000 solo (₹14,000 a night); Premium Executive Room ₹49,500 per person twin sharing (₹8,250 a night) or ₹99,000 solo (₹16,500 a night). So the Festival Pass with a shared Premium Room is ₹63,500 + ₹42,000 = ₹1,05,500 per person. Add-ons are priced separately, from ₹1,500.",
       "placement": "pages",
       "home_order": 0
     },
@@ -591,7 +571,7 @@
       "order": 2,
       "question": "How does payment work?",
       "keywords": "payment, pay, deposit, installment, balance, upi, card, how much is the deposit, deposit amount, advance, advance payment, 30000, 30,000",
-      "answer": "Pay in full, or reserve with an advance of ₹30,000 per person for the Festival Pass. The Après Pass is paid in full. We confirm your booking within 24 hours and send payment details. The balance is due 30 days before the trip begins.",
+      "answer": "Pay in full, or reserve with an advance of ₹30,000 per person for the Festival Pass. We confirm your booking within 24 hours and send payment details. The balance is due 30 days before the trip begins.",
       "placement": "pages",
       "home_order": 0
     },
@@ -681,7 +661,7 @@
       "order": 56,
       "question": "Can I extend my trip or add more ski days?",
       "keywords": "extend, extension, more days, extra day, stay longer, extra night",
-      "answer": "Yes. If you want to keep training, add Extra Ski / Snowboard Days (₹4,500 a day, covering equipment and the instructor's fee). If you've booked accommodation, you can also add extra hotel nights: Premium Room ₹14,000 or Premium Executive Room ₹17,000 per room, per night. Twin sharing, each guest pays half (₹7,000 or ₹8,500 per person, per night); in a solo room you pay the full rate. Please let us know at least 2 days before your extension date. Any extra transfers are charged separately.",
+      "answer": "Yes. If you want to keep training, add Extra Ski / Snowboard Days (₹4,500 a day, covering equipment and the instructor's fee). If you've booked accommodation, you can also add extra hotel nights: Premium Room ₹14,000 or Premium Executive Room ₹16,500 per room, per night. Twin sharing, each guest pays half (₹7,000 or ₹8,250 per person, per night); in a solo room you pay the full rate. Please let us know at least 2 days before your extension date. Any extra transfers are charged separately.",
       "placement": "both",
       "home_order": 6
     },

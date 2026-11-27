@@ -37,7 +37,8 @@
   if (navlist) {
     const ind = document.createElement("li");
     ind.className = "nav-ind"; ind.setAttribute("aria-hidden", "true"); navlist.prepend(ind);
-    const links = $$("a", navlist), cur = $("a[aria-current]", navlist);
+    // the highlighted Book Now button has its own look, so the gliding highlight skips it
+    const links = $$("a:not(.btn)", navlist), cur = $("a[aria-current]:not(.btn)", navlist);
     const to = (a) => {
       if (!a || !a.offsetWidth) { ind.style.opacity = 0; return; }
       ind.style.width = a.offsetWidth + "px";
@@ -45,6 +46,7 @@
       ind.style.opacity = 1;
     };
     links.forEach((a) => { a.addEventListener("mouseenter", () => to(a)); a.addEventListener("focus", () => to(a)); });
+    $$("a.btn", navlist).forEach((b) => b.addEventListener("mouseenter", () => to(cur)));
     navlist.addEventListener("mouseleave", () => to(cur));
     navlist.addEventListener("focusout", (e) => { if (!navlist.contains(e.relatedTarget)) to(cur); });
     const place = () => { ind.style.transition = "none"; to(cur); void ind.offsetWidth; ind.style.transition = ""; };

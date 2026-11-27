@@ -24,15 +24,33 @@ class SiteTests(TestCase):
 
     def test_public_pages_render(self):
         urls = [reverse(n) for n in ["core:home", "core:about", "core:safety", "core:faq", "core:contact",
-                                     "catalog:activities", "catalog:packages", "catalog:stay", "catalog:week",
+                                     "catalog:stay", "catalog:week",
                                      "bookings:builder", "accounts:login"]]
-        urls += [a.get_absolute_url() for a in Activity.objects.filter(is_active=True)]
         urls += [p.get_absolute_url() for p in LegalPage.objects.all()]
         for u in urls:
             with self.subTest(url=u):
                 r = self.client.get(u)
                 self.assertEqual(r.status_code, 200, u)
                 self.assertContains(r, 'id="barfi"', html=False)
+
+    def test_activities_pages_removed(self):
+        # the Activities pages were removed (27 Nov 2026); old links redirect to the festival highlight page
+        week = reverse("catalog:week")
+        self.assertRedirects(self.client.get("/activities/"), week, status_code=301)
+        slug = Activity.objects.filter(is_active=True).first().slug
+        self.assertRedirects(self.client.get(f"/activities/{slug}/"), week, status_code=301)
+
+    def test_passes_page_removed(self):
+        # the Passes page and the Après Pass were removed (27 Nov 2026): the Festival Pass lives under Book Now
+        book = reverse("bookings:builder")
+        self.assertRedirects(self.client.get("/passes/"), book, status_code=301, fetch_redirect_response=False)
+        self.assertRedirects(self.client.get("/packages/"), book, status_code=301, fetch_redirect_response=False)
+        self.assertEqual(list(Package.objects.values_list("slug", flat=True)), ["freeride"])
+        page = self.client.get(book)
+        self.assertContains(page, "Festival Pass")
+        self.assertContains(page, "₹63,500")
+        self.assertContains(page, "₹16,500")  # the room cost table
+        self.assertNotContains(page, "Après Pass")
 
     def test_404(self):
         self.assertEqual(self.client.get("/no-such-page/").status_code, 404)
@@ -101,14 +119,17 @@ class SiteTests(TestCase):
         self._book(week="1", room="executive", occupancy="shared")
         self._book(week="1", room="executive", occupancy="solo")
         self._book(week="1")  # no accommodation
-        self._book(package="apres", room="premium", occupancy="solo")  # the Après Pass can't add a room
         got = list(Booking.objects.order_by("created_at").values_list("package__slug", "room__slug", "room_unit_price"))
-        self.assertEqual(got, [("freeride", "premium", 84000), ("freeride", "executive", 51000), ("freeride", "executive", 102000),
-                               ("freeride", None, 0), ("apres", None, 0)])
+        self.assertEqual(got, [("freeride", "premium", 84000), ("freeride", "executive", 49500), ("freeride", "executive", 99000),
+                               ("freeride", None, 0)])
         self.assertEqual(Booking.objects.order_by("created_at").first().total, 63500 + 84000)
-        # deposit per person: ₹30,000 for the Festival Pass, with or without a room; the Après Pass (₹5,000) is paid in full
-        self.assertEqual(list(Booking.objects.order_by("created_at").values_list("deposit_unit", flat=True)), [30000, 30000, 30000, 30000, 5000])
-        self.assertContains(self.client.get(reverse("catalog:stay")), "Twin sharing ₹42,000 · Solo ₹84,000 per person")
+        # deposit per person: ₹30,000 for the Festival Pass, with or without a room
+        self.assertEqual(list(Booking.objects.order_by("created_at").values_list("deposit_unit", flat=True)), [30000, 30000, 30000, 30000])
+        # the Stay page's cost table (client, 27 Nov 2026): per person, per night, single or twin sharing
+        stay = self.client.get(reverse("catalog:stay"))
+        for price in ("₹14,000", "₹7,000", "₹16,500", "₹8,250"):
+            self.assertContains(stay, price)
+        self.assertNotContains(stay, "Add extra nights")
 
     def test_extra_hotel_nights_follow_the_room_rate(self):
         self.client.force_login(User.objects.create_user("n@x.co"))
@@ -121,10 +142,10 @@ class SiteTests(TestCase):
         line = b.lines.get()  # snow yoga is not sold as an add-on, so only the hotel nights are booked
         self.assertEqual((line.activity, line.people, line.nights, line.unit_price), (night, 2, 3, 7000))
         self.assertEqual(b.activities_total, 7000 * 2 * 3)
-        # solo in a Premium Executive Room: the full ₹17,000 per extra night
+        # solo in a Premium Executive Room: the full ₹16,500 per extra night
         self.client.post(reverse("bookings:builder"), {"package": "freeride", "guests": "1", "week": "2", "room": "executive",
                                                        "occupancy": "solo", "act_extra-night-executive": "2"})
-        self.assertEqual(Booking.objects.order_by("-created_at").first().lines.get().unit_price, 17000)
+        self.assertEqual(Booking.objects.order_by("-created_at").first().lines.get().unit_price, 16500)
         # without accommodation, extra nights can't be added
         self.client.post(reverse("bookings:builder"), {"package": "freeride", "guests": "1", "week": "2", "act_extra-night-premium": "2",
                                                        "act_snowmobile": "1"})
@@ -154,8 +175,6 @@ class SiteTests(TestCase):
         pkg.presale_price = None  # without one, the festival's early-bird percentage applies
         self.assertEqual(pkg.price_now, round(pkg.price_per_person * (100 - fest.early_bird_percent) / 100))
         pkg.save()
-        # they're passes, not packages; the old address redirects
-        self.assertRedirects(self.client.get("/packages/"), "/passes/", status_code=301)
         self.client.force_login(User.objects.create_user("eb@x.co"))
         self._book(week="1")
         self.assertEqual(Booking.objects.get().package_unit_price, pkg.price_now)
@@ -174,9 +193,8 @@ class SiteTests(TestCase):
         self.assertEqual(Booking.objects.count(), 0)
         self._book(week="1", guests="3")
         self._book(week="1", guests="1")  # week 1 is now full
-        self._book(package="apres", guests="2")  # the Après Pass doesn't use a batch
         self.assertEqual(list(Booking.objects.order_by("created_at").values_list("package__slug", "week", "guests")),
-                         [("freeride", 1, 3), ("apres", None, 2)])
+                         [("freeride", 1, 3)])
         self.assertEqual([b["left"] for b in fest.batches()], [0, 3])
 
     def test_other_users_cannot_see_booking(self):

@@ -22,7 +22,7 @@
 <nav class="nav" id="nav" aria-label="Main">
   <a class="logo" href="{% url 'core:home' %}" aria-label="{{ festival.name }} by Social Ski Club, home"><picture><source media="(max-width:319px)" srcset="{% static 'img/brand/goggle-cream.png' %}" width="513" height="264"><img src="{% static 'img/brand/logo-cream.png' %}" alt="Social Ski Club" width="600" height="136" fetchpriority="high"></picture></a>
   <ul id="navlist">
-    {% for label, name in nav %}{% url name as u %}<li><a href="{{ u }}"{% if request.path == u %} aria-current="page"{% endif %}>{{ label }}</a></li>{% endfor %}
+    {% for n in nav %}{% url n.name as u %}{% if n.cta %}<li class="nav-book"><a class="btn sm" href="{{ u }}"{% if request.path == u %} aria-current="page"{% endif %}><span>{{ n.label }}</span><span class="arrow" aria-hidden="true"></span></a></li>{% else %}<li><a href="{{ u }}"{% if request.path == u %} aria-current="page"{% endif %}>{{ n.label }}</a></li>{% endif %}{% endfor %}
   </ul>
   {% if user.is_authenticated %}
     <a class="acct" href="{% url 'accounts:dashboard' %}" aria-label="My account"><span class="av">{{ user|initials }}</span><span>My trip</span></a>
@@ -41,11 +41,11 @@
     <div class="idx mn-top"><span>{{ festival.edition }}</span><i></i><span>{{ festival.start_date|frange:festival.end_date }} {{ festival.end_date|date:"Y" }}</span></div>
     <ol class="mn-links">
       <li style="--i:0"><a href="{% url 'core:home' %}"{% if request.path == '/' %} aria-current="page"{% endif %}><span class="n">00</span><span class="t">Home</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-      {% for label, name in nav %}{% url name as u %}<li style="--i:{{ forloop.counter }}"><a href="{{ u }}"{% if request.path == u %} aria-current="page"{% endif %}><span class="n">{{ forloop.counter|stringformat:"02d" }}</span><span class="t">{{ label }}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>{% endfor %}
+      {% for n in nav %}{% if not n.cta %}{% url n.name as u %}<li style="--i:{{ forloop.counter }}"><a href="{{ u }}"{% if request.path == u %} aria-current="page"{% endif %}><span class="n">{% cycle '01' '02' '03' '04' '05' '06' %}</span><span class="t">{{ n.label }}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>{% endif %}{% endfor %}
     </ol>
-    <a class="mn-card" href="{% url 'catalog:packages' %}">
+    <a class="mn-card" href="{% url 'bookings:builder' %}">
       <img src="{% static 'img/photos/b01-hero.jpg' %}" alt="" loading="lazy">
-      <span><small>Passes from</small><b>{{ from_price|inr }} <em>per person</em></b></span>
+      <span><small>Festival Pass from</small><b>{{ from_price|inr }} <em>per person</em></b></span>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
     <div class="mn-foot">
@@ -79,7 +79,7 @@
         <img class="logo" src="{% static 'img/brand/logo-cream.png' %}" alt="Social Ski Club" width="600" height="136" loading="lazy" decoding="async">
         <p style="margin:16px 0 0;max-width:36ch;line-height:1.65">{# client wording, 26 Nov 2026 #}SoulSki by SocialSki Club. {% with b=festival.batches %}{% if b %}{{ b|fweeks:"y" }}{% else %}{{ festival.start_date|frange:festival.end_date }} {{ festival.end_date|date:"Y" }}{% endif %}{% endwith %}, {{ festival.location }}.</p>
       </div>
-      <div><h5>Festival</h5><ul><li><a href="{% url 'catalog:week' %}">The Week</a></li><li><a href="{% url 'catalog:activities' %}">Activities</a></li><li><a href="{% url 'catalog:stay' %}">Stay</a></li><li><a href="{% url 'catalog:packages' %}">Passes</a></li><li><a href="{% url 'bookings:builder' %}">Book now</a></li></ul></div>
+      <div><h5>Festival</h5><ul><li><a href="{% url 'catalog:week' %}">Festival Highlight</a></li><li><a href="{% url 'catalog:stay' %}">Stay</a></li><li><a href="{% url 'bookings:builder' %}">Book now</a></li></ul></div>
       <div><h5>Help</h5><ul><li><a href="{% url 'core:faq' %}">FAQ</a></li><li><a href="{% url 'core:safety' %}">Safety &amp; promises</a></li><li><a href="{% url 'core:about' %}">About us</a></li><li><a href="{% url 'core:contact' %}">Contact</a></li><li><a href="{% url 'accounts:dashboard' %}">My account</a></li></ul></div>
       <div><h5>Reach us</h5><ul>
         {% if festival.whatsapp %}<li>WhatsApp {{ festival.whatsapp }}</li>{% endif %}

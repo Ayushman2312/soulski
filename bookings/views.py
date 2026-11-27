@@ -12,6 +12,7 @@ from django.shortcuts import redirect, render
 from django.urls import reverse
 
 from catalog.models import Activity, Festival, Package, RoomType
+from catalog.views import rooms_with_prices
 from core.tasks import queue, send_booking_confirmation, send_team_booking_alert
 
 from .models import Booking, BookingActivity
@@ -129,6 +130,7 @@ def builder(request):
         "rooms": [{"r": r, "shared": r.per_guest(RoomType.SHARED, nights), "solo": r.per_guest(RoomType.SOLO, nights),
                    "shared_night": r.night_rate(RoomType.SHARED)} for r in rooms], "nights": nights,
         "batches": fest.batches() if fest else [],
+        "room_costs": rooms_with_prices(),  # the client's room cost table, shown in the accommodation step
         "resume": bool(request.GET.get("resume")) and request.user.is_authenticated,
     })
 

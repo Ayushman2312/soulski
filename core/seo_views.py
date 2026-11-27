@@ -74,7 +74,6 @@ def llms_txt(request):
                 "Priced per room, per night. Twin sharing: each guest pays half the room rate. Solo: the guest pays the whole rate."]
         out += [f"- **{r.name}**{' (' + r.note + ')' if r.note else ''}: {inr(r.price_per_night)} per room per night. "
                 f"Per person for {n} nights: {inr(r.per_guest(RoomType.SHARED, n))} twin sharing, {inr(r.per_guest(RoomType.SOLO, n))} solo." for r in rooms]
-        out.append("- Après Pass guests cannot book accommodation.")
     out += ["", "## Paid add-ons"]
     out += [f"- [{a.name}]({o}{a.get_absolute_url()}): {inr(a.price_per_person)} {a.price_unit}. {a.summary}"
             for a in Activity.objects.filter(is_active=True, is_addon=True)]
@@ -88,15 +87,13 @@ def llms_txt(request):
     out += [
         "", "## Pages",
         f"- [Home]({o}/): the festival at a glance",
-        f"- [Passes and prices]({url('catalog:packages')}): the Festival Pass, accommodation and the Après Pass",
-        f"- [The Week]({url('catalog:week')}): the day-by-day itinerary and packing list",
-        f"- [Activities]({url('catalog:activities')}): paid add-ons with prices",
+        f"- [Book now]({url('bookings:builder')}): the Festival Pass, accommodation costs and add-ons",
+        f"- [Festival Highlight]({url('catalog:week')}): the four elements of the festival, the day-by-day itinerary and packing list",
         f"- [Stay]({url('catalog:stay')}): Grand Mumtaz Resorts Gulmarg and room types",
         f"- [FAQ]({url('core:faq')}): cost, lessons, gear, weather, travel, payment and cancellation",
         f"- [Safety and promises]({url('core:safety')}): instructors, first aid, bad-weather plan, our promises",
         f"- [About {BRAND}]({url('core:about')})",
         f"- [Contact]({url('core:contact')})",
-        f"- [Book a pass]({url('bookings:builder')})",
         "", "## Frequently asked questions",
     ]
     for q in FAQ.objects.all():

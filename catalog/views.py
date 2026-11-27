@@ -1,6 +1,6 @@
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import render
 
-from .models import FAQ, Activity, Festival, ItineraryDay, Package, PackingGroup, RoomType, Stay
+from .models import FAQ, Activity, Festival, ItineraryDay, PackingGroup, RoomType, Stay
 
 # Room categories at Grand Mumtaz Resorts Gulmarg, with the client's photos and wording only (WhatsApp, 26 Nov 2026).
 # Shown in the home Accommodation section and on the Stay page.
@@ -24,6 +24,7 @@ def rooms_with_prices():
     for room in ROOMS:
         r = types.get(room["slug"])
         out.append({**room, "nights": nights, "rate": r.price_per_night if r else None,
+                    "twin_night": r.night_rate(RoomType.SHARED) if r else None,  # per person, per night, twin sharing
                     "shared": r.per_guest(RoomType.SHARED, nights) if r else None,
                     "solo": r.per_guest(RoomType.SOLO, nights) if r else None})
     return out
@@ -63,53 +64,8 @@ def week_plan(request):
     return {"weeks": weeks, "week": next((w for w in weeks if w["on"]), None), "days": [d for d in days if d.week == cur]}
 
 
-def activities(request):
-    cat = request.GET.get("c", "")
-    valid = dict(Activity.CATEGORIES)
-    # add-ons only (client: "Just write the add-ons I shared"); what's included lives in the home page highlight
-    items = list(Activity.objects.filter(is_active=True, is_addon=True))
-    groups = activity_groups(items)
-    return render(request, "catalog/activities.html", {
-        "groups": groups, "active": cat if cat in valid else "", "count": len(items),
-        "from": min((a.price_per_person for a in items if a.is_addon), default=0),
-    })
-
-
-def activity_detail(request, slug):
-    act = get_object_or_404(Activity, slug=slug, is_active=True)
-    addons = Activity.objects.filter(is_active=True, is_addon=True).exclude(pk=act.pk)
-    related = list(addons.filter(category=act.category)[:3])
-    if len(related) < 3:
-        related += list(addons.exclude(category=act.category)[: 3 - len(related)])
-    return render(request, "catalog/activity_detail.html", {"a": act, "related": related})
-
-
-def packages(request):
-    pk = list(Package.objects.all())
-    # every include line across packages, for the comparison table
-    rows, seen = [], set()
-    for p in pk:
-        for item in p.includes_list():
-            if item.startswith("Everything in"):
-                continue
-            if item not in seen:
-                seen.add(item)
-                rows.append(item)
-
-    def has(p, item):
-        # a package's own lines, plus another package's lines when it says "Everything in <that package>"
-        return item in p.all_includes()
-
-    table = [{"item": r, "cells": [has(p, r) for p in pk]} for r in rows]
-    return render(request, "catalog/packages.html", {
-        "packages": pk, "table": table, "pop_index": next((i for i, p in enumerate(pk) if p.is_popular), -1), "faqs": FAQ.objects.for_pages().filter(category="money"),
-        "categories": activity_groups(addons_only=True),
-    })
-
-
 def stay(request):
-    return render(request, "catalog/stay.html", {"stays": Stay.objects.all(), "rooms": rooms_with_prices(), "faqs": FAQ.objects.for_pages().filter(category="stay"),
-                                                 "extra_nights": Activity.objects.filter(is_active=True, is_addon=True, per_night=True)})
+    return render(request, "catalog/stay.html", {"stays": Stay.objects.all(), "rooms": rooms_with_prices(), "faqs": FAQ.objects.for_pages().filter(category="stay")})
 
 
 def week(request):

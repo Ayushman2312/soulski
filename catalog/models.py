@@ -293,7 +293,11 @@ class Activity(models.Model):
         return self.name
 
     def get_absolute_url(self):
-        return reverse("catalog:activity", args=[self.slug])
+        # no activity pages any more (client, 27 Nov 2026): an add-on opens the booking builder with it added,
+        # anything else points to the festival highlight (The Week) page
+        if self.is_addon:
+            return reverse("bookings:builder") + f"?add={self.slug}"
+        return reverse("catalog:week")
 
     def highlights_list(self):
         return lines(self.highlights)

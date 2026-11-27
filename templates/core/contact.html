@@ -1,47 +1,113 @@
 {% extends "base.html" %}
 {% load static soulski %}
 {% block content %}
-<section class="ihero short">
+<section class="ihero short ct-hero">
   {% include "partials/mark.html" %}
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'core:home' %}">Home</a><span>/</span><span>Contact</span></nav>
     <div class="idx"><span>Contact</span><i></i><span>Reply within a day</span></div>
     <h1>Talk to <em>a real person</em></h1>
-    <p class="lede">Questions about passes, groups, or anything else. We reply within a day, usually much sooner.</p>
+    <p class="lede">Questions about passes, rooms, groups or anything else. Message us the way you like: we reply within a day, usually much sooner.</p>
   </div>
 </section>
 
-<section class="sec light">
-  <div class="wrap contact2">
-    <div>
-      <div class="idx"><span>01</span><i></i><span>Reach us directly</span></div>
-      <dl class="reach">
-        {% if festival.whatsapp %}<div><dt>WhatsApp</dt><dd>{{ festival.whatsapp }}</dd></div>{% endif %}
-        {% if festival.phone %}<div><dt>Phone</dt><dd>{{ festival.phone }}</dd></div>{% endif %}
-        {% if festival.email %}<div><dt>Email</dt><dd>{{ festival.email }}</dd></div>{% endif %}
-        <div><dt>Festival</dt><dd>{{ festival.start_date|frange:festival.end_date }} {{ festival.end_date|date:"Y" }}, {{ festival.location }}</dd></div>
-        {% if festival.address %}<div><dt>Office</dt><dd style="font:400 16px/1.6 var(--sans)">{{ festival.address }}</dd></div>{% endif %}
-      </dl>
-      <div class="askb"><svg><use href="#barfi"/></svg><div><b>Need it now?</b><span>Barfi answers pass, activity and day-by-day questions instantly.</span></div><button class="btn dk sm" type="button" data-open-chat style="margin-left:auto">Ask</button></div>
-    </div>
-    <div class="formcard">
-      <div class="idx"><span>02</span><i></i><span>Send a message</span></div>
-      <h2>Write to the team</h2>
-      <form class="form" method="post" novalidate>
-        {% csrf_token %}
-        {% if form.non_field_errors %}<div class="errorlist">{{ form.non_field_errors }}</div>{% endif %}
-        <div class="row2">
-          <div class="field"><label for="{{ form.name.id_for_label }}">Name</label>{{ form.name }}{{ form.name.errors }}</div>
-          <div class="field"><label for="{{ form.email.id_for_label }}">Email</label>{{ form.email }}{{ form.email.errors }}</div>
+<section class="sec light ct">
+  <div class="wrap">
+    {# 1 · one tap to reach the team #}
+    <ul class="ct-quick" aria-label="Ways to reach us">
+      {% if festival.whatsapp %}
+      <li><a class="ct-card wa" href="https://wa.me/{{ festival.whatsapp|cut:' '|cut:'+'|cut:'-' }}" target="_blank" rel="noopener">
+        <span class="ct-ic">{% icon 'chat' %}</span>
+        <span class="ct-k">WhatsApp</span><b>{{ festival.whatsapp }}</b><span class="ct-s">Fastest reply</span>
+        <span class="ct-go" aria-hidden="true">{% icon 'arrow' %}</span></a></li>
+      {% endif %}
+      {% if festival.phone %}
+      <li><a class="ct-card" href="tel:{{ festival.phone|cut:' '|cut:'-' }}">
+        <span class="ct-ic">{% icon 'phone' %}</span>
+        <span class="ct-k">Call us</span><b>{{ festival.phone }}</b><span class="ct-s">Talk it through</span>
+        <span class="ct-go" aria-hidden="true">{% icon 'arrow' %}</span></a></li>
+      {% endif %}
+      {% if festival.email %}
+      <li><a class="ct-card" href="mailto:{{ festival.email }}">
+        <span class="ct-ic">{% icon 'mail' %}</span>
+        <span class="ct-k">Email</span><b>{{ festival.email }}</b><span class="ct-s">For details and documents</span>
+        <span class="ct-go" aria-hidden="true">{% icon 'arrow' %}</span></a></li>
+      {% endif %}
+      {% if festival.instagram %}
+      <li><a class="ct-card" href="{{ festival.instagram }}" target="_blank" rel="noopener">
+        <span class="ct-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg></span>
+        <span class="ct-k">Instagram</span><b>Follow the build-up</b><span class="ct-s">DMs open</span>
+        <span class="ct-go" aria-hidden="true">{% icon 'arrow' %}</span></a></li>
+      {% endif %}
+    </ul>
+
+    {# 2 · the message form, and the festival at a glance #}
+    <div class="ct-main">
+      <div class="formcard ct-form" id="message">
+        {% if sent %}
+        <div class="ct-sent" role="status">
+          <span class="ct-tick">{% icon 'check' %}</span>
+          <div class="idx"><span>Message sent</span><i></i></div>
+          <h2>Thank you, it's with the team.</h2>
+          <p>We'll reply within a day, usually much sooner, by email or on the number you gave us. If it's urgent, WhatsApp us.</p>
+          <div class="ct-row"><a class="btn dk" href="{% url 'core:contact' %}#message">Send another message</a><a class="btn gl" href="{% url 'core:home' %}">Back to home</a></div>
         </div>
-        <div class="row2">
-          <div class="field"><label for="{{ form.phone.id_for_label }}">Phone <span class="help">(optional)</span></label>{{ form.phone }}{{ form.phone.errors }}</div>
-          <div class="field"><label for="{{ form.topic.id_for_label }}">Topic</label>{{ form.topic }}{{ form.topic.errors }}</div>
+        {% else %}
+        <div class="idx"><span>Send a message</span><i></i></div>
+        <h2>Write to the team</h2>
+        <p class="ct-note">Fields marked <span aria-hidden="true">*</span><span class="sr">with an asterisk</span> are required.</p>
+        <form class="form" method="post" action="{% url 'core:contact' %}#message" data-contact>
+          {% csrf_token %}
+          {% if form.non_field_errors %}<div class="errorlist">{{ form.non_field_errors }}</div>{% endif %}
+          <fieldset class="ct-topics">
+            <legend>What's it about?</legend>
+            <div class="chips">{% for r in form.topic %}<label class="chip">{{ r.tag }}<span>{{ r.choice_label }}</span></label>{% endfor %}</div>
+            {{ form.topic.errors }}
+          </fieldset>
+          <div class="row2">
+            <div class="field"><label for="{{ form.name.id_for_label }}">Name *</label>{{ form.name }}{{ form.name.errors }}</div>
+            <div class="field"><label for="{{ form.email.id_for_label }}">Email *</label>{{ form.email }}{{ form.email.errors }}</div>
+          </div>
+          <div class="field"><label for="{{ form.phone.id_for_label }}">Phone or WhatsApp <span class="help">(optional)</span></label>{{ form.phone }}{{ form.phone.errors }}</div>
+          <div class="field"><label for="{{ form.message.id_for_label }}">Message *</label>{{ form.message }}{{ form.message.errors }}</div>
+          <div class="ct-submit">
+            <button class="btn dk" type="submit"><span>Send message</span>{% icon 'send' %}</button>
+            <span class="ct-small">We only use your details to reply. No spam, ever.</span>
+          </div>
+        </form>
+        {% endif %}
+      </div>
+
+      <aside class="ct-side" aria-label="Festival details">
+        <div class="ct-fest">
+          <div class="idx lt"><span>The festival</span><i></i></div>
+          <h3>{{ festival.name }} {{ festival.edition }}</h3>
+          <dl>
+            <div><dt>{% icon 'cal' %}Dates</dt><dd>{% if weeks %}{{ weeks|fweeks:"y" }}{% else %}{% with b=festival.batches %}{% if b %}{{ b|fweeks:"y" }}{% else %}{{ festival.start_date|frange:festival.end_date }} {{ festival.end_date|date:"Y" }}{% endif %}{% endwith %}{% endif %}</dd></div>
+            <div><dt>{% icon 'pin' %}Location</dt><dd>{{ festival.location }}</dd></div>
+            {% if festival.address %}<div><dt>{% icon 'home' %}Office</dt><dd class="sm">{{ festival.address }}</dd></div>{% endif %}
+            <div><dt>{% icon 'clock' %}Replies</dt><dd>Within a day</dd></div>
+          </dl>
         </div>
-        <div class="field"><label for="{{ form.message.id_for_label }}">Message</label>{{ form.message }}{{ form.message.errors }}</div>
-        <div><button class="btn dk" type="submit">Send message <span class="arrow"></span></button></div>
-      </form>
+        <div class="askb"><svg><use href="#barfi"/></svg><div><b>Need it now?</b><span>Barfi answers pass, room and day-by-day questions instantly.</span></div><button class="btn dk sm" type="button" data-open-chat>Ask</button></div>
+        <a class="ct-faq" href="{% url 'core:faq' %}"><span><small>Before you write</small><b>Most answers are in the FAQ</b></span>{% icon 'arrow' %}</a>
+      </aside>
     </div>
   </div>
 </section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+/* Contact form: one send per click (the button locks while the message is on its way) */
+(function () {
+  var f = document.querySelector("form[data-contact]");
+  if (!f) return;
+  f.addEventListener("submit", function () {
+    if (!f.checkValidity()) return;
+    var b = f.querySelector("button[type=submit]");
+    b.disabled = true; b.querySelector("span").textContent = "Sending…";
+  });
+})();
+</script>
 {% endblock %}

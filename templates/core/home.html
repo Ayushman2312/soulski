@@ -26,13 +26,11 @@
       <span class="idx" style="margin:0;color:var(--mint)"><span>{{ festival.name }}</span><i></i><span>Season One</span></span>
       <h1><span class="ln">{{ festival.batch_size }} really cool people, {{ festival.days }} days</span> <span class="ln">and <em>the mighty Himalayas</em></span></h1>
       <p class="lede">It’s time to redefine the ski culture in India. A week of skiing, snowboarding, music, wellness and après ski in Gulmarg.</p>
-      <div class="row"><a class="btn" href="#highlight">Explore Programme <span class="arrow"></span></a><a class="btn gl" href="{% url 'catalog:packages' %}">See passes</a></div>
+      <div class="row"><a class="btn" href="#highlight">Explore Programme <span class="arrow"></span></a><a class="btn gl" href="{% url 'bookings:builder' %}">Book now</a></div>
     </div>
     <dl class="meta">
       <div><dt>Dates</dt><dd>{% if weeks %}{{ weeks|fweeks:"y" }}{% else %}{{ festival.start_date|frange:festival.end_date }} {{ festival.end_date|date:"Y" }}{% endif %}</dd></div>
-      <div><dt>Village</dt><dd>{{ festival.village_altitude_m|intcomma }} m</dd></div>
-      <div><dt>Top of gondola</dt><dd>{{ festival.top_altitude_m|intcomma }} m</dd></div>
-      <div><dt>From</dt><dd>{{ from_price|inr }} pp</dd></div>
+      <div class="loc"><dt><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 22s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Location</dt><dd>Gulmarg, Kashmir</dd></div>
     </dl>
   </div></div>
 </section>
@@ -117,7 +115,7 @@
 <section class="sec deep home-pk" id="packages">
   <div class="wrap">
     <div class="split"><div>{# section label, hidden: <div class="idx"><span>06</span><i></i><span>Packages · per person</span></div> #}<h2 class="h-xl">Choose your pass.</h2></div>
-      <p>Reserve with a deposit and pay the balance {{ festival.balance_due_days }} days before the trip. Extra activities are optional add-ons. <a class="lnk" href="{% url 'catalog:packages' %}">Compare every detail</a></p></div>
+      <p>Reserve with a deposit and pay the balance {{ festival.balance_due_days }} days before the trip. Extra activities are optional add-ons. <a class="lnk" href="{% url 'bookings:builder' %}">Book now</a></p></div>
     <div class="pk n{{ packages|length }}">
       {% for p in packages %}
       <article class="pkc{% if p.is_popular %} pop{% endif %}">
@@ -142,7 +140,7 @@
       <p>Every add-on is optional and priced on its own, so your week is exactly as wild or as calm as you want it.</p></div>
     <div class="arows">
       {% for c in categories %}
-      <a class="arow" href="{% url 'catalog:activities' %}?c={{ c.key }}" data-img="{% static c.image %}">
+      <a class="arow" href="{% url 'bookings:builder' %}" data-img="{% static c.image %}">
         <span class="n">{{ forloop.counter|stringformat:"02d" }}</span>
         <span class="thumb"><img src="{% static c.image %}" alt="" loading="lazy"></span>
         <span><h3>{{ c.label }}</h3><span class="mfrom">{{ c.items|length }} option{{ c.items|length|pluralize }} · from {{ c.from|inr }}</span></span>

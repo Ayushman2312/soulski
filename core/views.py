@@ -1,7 +1,7 @@
 import logging
 
-from django.contrib import messages
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 
 from catalog.models import FAQ, LegalPage, Package, Partner, Promise, Stay, TeamMember
 
@@ -19,13 +19,13 @@ HIGHLIGHTS = [
     {"key": "ski", "title": "Ski & Snowboard", "image": "img/photos/s-powder.jpg", "url": "catalog:week", "cta": "See the week",
      "line": "Four days on the snow with a personal instructor and all the gear, from first lessons to guided runs up Apharwat.",
      "items": ["Skiing", "Snowboarding", "Personal instructor", "Gear included"]},
-    {"key": "adventure", "title": "Adventure", "image": "img/photos/a-snowmobile.jpg", "url": "catalog:activities", "cta": "See add-ons",
+    {"key": "adventure", "title": "Adventure", "image": "img/photos/a-snowmobile.jpg", "url": "bookings:builder", "cta": "Add to my booking",
      "line": "Go further on ice, quad or snowmobile, between your ski days.",
      "items": ["Snowmobile", "ATV ride", "Ice skating"]},
     {"key": "wellness", "title": "Wellness", "image": "img/photos/s-yoga.jpg", "url": "catalog:week", "cta": "See the week",
      "line": "Slow mornings before the slopes, so your body is ready and your head is clear.",
      "items": ["Snow yoga", "Sound meditation"]},
-    {"key": "apres", "title": "Après Ski", "image": "img/photos/s-apres.jpg", "url": "catalog:packages", "cta": "See passes",
+    {"key": "apres", "title": "Après Ski", "image": "img/photos/s-apres.jpg", "url": "catalog:week", "cta": "See the week",
      "line": "When the lifts close, the evening starts: fire, music and the people you rode with.",
      "items": ["Bonfire nights", "Live music", "Community games", "The grand après ski party"]},
     {"key": "culture", "title": "Culture", "image": "img/photos/b10-hands.jpg", "url": "catalog:week", "cta": "See the week",
@@ -99,9 +99,9 @@ def contact(request):
     if request.method == "POST" and form.is_valid():
         msg = form.save()  # saved in the admin either way; the team email goes out in the background
         queue(send_contact_email, msg.pk)
-        messages.success(request, "Thank you. Your message is with the team and we'll reply within a day.")
-        return redirect("core:contact")
-    return render(request, "core/contact.html", {"form": form})
+        # the page shows its own "message sent" panel in place of the form
+        return redirect(reverse("core:contact") + "?sent=1")
+    return render(request, "core/contact.html", {"form": form, "sent": request.method == "GET" and request.GET.get("sent") == "1"})
 
 
 def legal(request, slug):

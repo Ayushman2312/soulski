@@ -10,6 +10,7 @@ class ContactForm(forms.ModelForm):
         widgets = {
             "name": forms.TextInput(attrs={"autocomplete": "name", "placeholder": "Your name"}),
             "email": forms.EmailInput(attrs={"autocomplete": "email", "placeholder": "you@example.com"}),
-            "phone": forms.TextInput(attrs={"autocomplete": "tel", "placeholder": "+91"}),
+            "phone": forms.TextInput(attrs={"autocomplete": "tel", "inputmode": "tel", "placeholder": "+91"}),
+            "topic": forms.RadioSelect,  # shown as pill buttons on the Contact page
             "message": forms.Textarea(attrs={"rows": 5, "placeholder": "How can we help?"}),
         }

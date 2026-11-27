@@ -7,12 +7,13 @@ def site(request):
     return {
         "festival": fest,
         "from_price": cheapest.price_per_person if cheapest else None,
+        # main menu, in the client's order (27 Nov 2026); Sign in follows the list.
+        # cta=True is shown as a highlighted button in the desktop bar (the phone menu has its own Book now button)
         "nav": [
-            ("The Week", "catalog:week"),
-            ("Activities", "catalog:activities"),
-            ("Stay", "catalog:stay"),
-            ("Passes", "catalog:packages"),
-            ("About", "core:about"),
-            ("FAQ", "core:faq"),
+            {"label": "Festival Highlight", "name": "catalog:week"},
+            {"label": "Stay", "name": "catalog:stay"},
+            {"label": "Book Now", "name": "bookings:builder", "cta": True},
+            {"label": "FAQ", "name": "core:faq"},
+            {"label": "Contact", "name": "core:contact"},
         ],
     }

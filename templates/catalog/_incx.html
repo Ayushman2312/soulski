@@ -2,7 +2,7 @@
 <section class="sec deep" id="inclusions">
   <div class="wrap">
     <div class="split"><div><h2 class="h-xl">Inclusions &amp; exclusions.</h2></div>
-      <p>Exactly what each pass covers, and what it doesn't. Please read these carefully before you book. <a class="lnk" href="{% url 'catalog:packages' %}#compare">Compare them side by side</a></p></div>
+      <p>Exactly what each pass covers, and what it doesn't. Please read these carefully before you book.</p></div>
     <div class="incx" data-incx>
       <div class="tabs" role="tablist" aria-label="Choose a pass">
         {% for p in packages %}<button type="button" role="tab" data-p="{{ p.slug }}" aria-selected="{% if p.is_popular %}true{% else %}false{% endif %}">{{ p.name }}</button>{% endfor %}

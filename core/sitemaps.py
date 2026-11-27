@@ -1,7 +1,7 @@
 from django.contrib.sitemaps import Sitemap
 from django.urls import reverse
 
-from catalog.models import Activity, LegalPage
+from catalog.models import LegalPage
 
 
 class PageSitemap(Sitemap):
@@ -9,9 +9,8 @@ class PageSitemap(Sitemap):
 
     PAGES = [  # (url name, priority, change frequency)
         ("core:home", 1.0, "weekly"),
-        ("catalog:packages", 0.9, "weekly"),
+        ("bookings:builder", 0.9, "weekly"),
         ("catalog:week", 0.8, "weekly"),
-        ("catalog:activities", 0.8, "weekly"),
         ("catalog:stay", 0.7, "monthly"),
         ("core:faq", 0.8, "weekly"),
         ("core:about", 0.6, "monthly"),
@@ -32,14 +31,6 @@ class PageSitemap(Sitemap):
         return item[2]
 
 
-class ActivitySitemap(Sitemap):
-    priority = 0.6
-    changefreq = "monthly"
-
-    def items(self):
-        return Activity.objects.filter(is_active=True)
-
-
 class LegalSitemap(Sitemap):
     priority = 0.2
     changefreq = "yearly"
@@ -51,4 +42,4 @@ class LegalSitemap(Sitemap):
         return obj.updated
 
 
-SITEMAPS = {"pages": PageSitemap, "activities": ActivitySitemap, "legal": LegalSitemap}
+SITEMAPS = {"pages": PageSitemap, "legal": LegalSitemap}

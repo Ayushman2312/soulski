@@ -5,18 +5,10 @@
   {% include "partials/mark.html" %}
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'core:home' %}">Home</a><span>/</span><span>Book</span></nav>
-    <div class="grid2">
-      <div>
-        <div class="idx"><span>Booking</span><i></i><span>{{ festival.places_left }} of {{ festival.places_total }} places left</span></div>
-        <h1>Build <em>your week</em></h1>
-        <p class="lede">Choose a pass, your group size and any activities. Your total updates as you go. Nothing is charged now: we confirm within 24 hours.</p>
-      </div>
-      <dl class="hmeta">
-        <div><dt>Charged now</dt><dd>Nothing</dd></div>
-        <div><dt>We confirm</dt><dd>Within 24 hours</dd></div>
-        <div><dt>Balance due</dt><dd>{{ festival.balance_due_days }} days before</dd></div>
-      </dl>
-    </div>
+    {# client wording (27 Nov 2026); the places-left count and the right-hand panel were removed #}
+    <div class="idx"><span>Booking</span><i></i></div>
+    <h1>Costings and <em>Booking Process</em></h1>
+    <p class="lede">Choose your festival pass with or without accommodation, select your group size, and add any extra activities to customise your SoulSki experience.</p>
   </div>
 </section>
 
@@ -28,17 +20,25 @@
       <div>
         <fieldset class="bstep" style="margin:0">
           <legend class="sr">Pass</legend>
-          <div class="sh"><i>1</i><h2>Choose a pass</h2></div>
-          <div class="popts n{{ packages|length }}">
+          <div class="sh"><i>1</i><h2>Your festival pass</h2></div>
+          {# The Passes page was removed (client, 27 Nov 2026): the full pass card lives here, under Book Now #}
+          <div class="pfulls">
             {% for p in packages %}
-            <label class="popt"><input type="radio" name="package" value="{{ p.slug }}"{% if draft.package == p.slug %} checked{% endif %}>
-              <span class="pdep">Deposit <b>{{ p.deposit_per_person|inr }}</b> per person{% if p.has_stay_deposit %} · <b>{{ p.stay_deposit_per_person|inr }}</b> with accommodation{% endif %}</span>
-              {% if p.is_popular %}<span class="pill gold" style="justify-self:start">Most chosen</span>{% endif %}
-              <b>{{ p.name }}</b><span>{{ p.tagline }}</span>{% if p.accommodation_price %}<span class="pbreak">{{ p.festival_price|inr }} + {{ p.accommodation_price|inr }} accommodation cost</span>{% endif %}{% if p.on_offer %}<strong class="was">{% if p.accommodation_price %}<small>Total </small>{% endif %}<s>{{ p.price_per_person|inr }}</s></strong><span class="offer">{{ p.offer_label }} <b>{{ p.price_now|inr }}</b></span>{% else %}<strong>{{ p.price_now|inr }}</strong>{% endif %}<span>per person</span>{% if p.note %}<span class="pn">Note: {{ p.note }}</span>{% endif %}</label>
+            <label class="pfull pkc pop"><input type="radio" name="package" value="{{ p.slug }}"{% if draft.package == p.slug %} checked{% endif %}>
+              {% if p.is_popular %}<span class="pill gold badge">Most chosen</span>{% endif %}
+              <span class="pf-n">{{ forloop.counter|stringformat:"02d" }}</span>
+              <h3>{{ p.name }}</h3>
+              <p class="tg">{{ p.tagline }}</p>
+              {% include "catalog/_pass_price.html" %}
+              <p class="dep">Reserve with {{ p.deposit_per_person|inr }} per person{% if p.has_stay_deposit %} · {{ p.stay_deposit_per_person|inr }} with accommodation{% endif %}</p>
+              <p class="pf-desc">{{ p.description }}</p>
+              <ul>{% for i in p.all_includes %}<li>{% icon 'check' %}<span>{{ i }}</span></li>{% endfor %}</ul>
+              {% if p.note %}<p class="pnote">{% icon 'pin' %}<span><b>Please note:</b> {{ p.note }}</span></p>{% endif %}
+              <span class="pf-sel"><span class="pf-on">{% icon 'check' %}Selected</span><span class="pf-off">Select this pass</span></span>
+            </label>
             {% endfor %}
           </div>
           <label class="popt none" style="margin-top:10px"><input type="radio" name="package" value=""{% if not draft.package %} checked{% endif %}><b>No pass, activities only</b><span>For guests who already have a festival pass or just want add-ons.</span></label>
-          <p style="margin:16px 0 0;font-size:14px"><a class="lnk" href="{% url 'catalog:packages' %}" target="_blank" rel="noopener">Compare what each pass includes</a></p>
         </fieldset>
 
         <fieldset class="bstep" id="weekstep">
@@ -58,12 +58,12 @@
           <legend class="sr">Accommodation</legend>
           <div class="sh"><i>3</i><h2>Book accommodation?</h2></div>
           <p style="margin:-6px 0 18px;color:var(--mute)">Accommodation is not included in the Festival Pass. You can book it separately here, at an extra cost: six nights at Grand Mumtaz Resorts Gulmarg with breakfast and dinner. Or arrange your own stay.</p>
+          {% include "catalog/_room_costs.html" with rooms=room_costs %}
           <div class="popts n{{ rooms|length|add:1 }}">
             <label class="popt"><input type="radio" name="room" value=""{% if not draft.room %} checked{% endif %}><b>No accommodation</b><span>I'll arrange my own stay</span></label>
             {% for x in rooms %}
             <label class="popt"><input type="radio" name="room" value="{{ x.r.slug }}"{% if draft.room == x.r.slug %} checked{% endif %}>
-              <b>{{ x.r.name }}</b>{% if x.r.note %}<span>{{ x.r.note }}</span>{% endif %}<strong>{{ x.r.price_per_night|inr }}</strong><span>per room, per night · {{ nights }} nights</span>
-              <span class="pn">Twin sharing {{ x.shared|inr }} · Solo {{ x.solo|inr }} per person</span></label>
+              <b>{{ x.r.name }}</b>{% if x.r.note %}<span>{{ x.r.note }}</span>{% endif %}<span>{{ nights }} nights · breakfast and dinner</span></label>
             {% endfor %}
           </div>
           <div id="occstep" style="margin-top:16px">

@@ -37,6 +37,8 @@ html.gate .h2o .content>*{opacity:0}
 .h2o .meta div{display:flex;justify-content:space-between;gap:28px;padding:13px 0;border-bottom:1px solid var(--glass-line);font-size:14px}
 .h2o .meta dt{color:var(--dmute)}
 .h2o .meta dd{margin:0;font:400 18px/1.2 var(--serif)}
+.h2o .meta .loc dt{display:inline-flex;align-items:center;gap:7px}
+.h2o .meta .loc svg{flex-shrink:0;color:var(--sage)}
 @media (max-width:860px){
   .h2o .content .wrap{grid-template-columns:minmax(0,1fr)}
   .h2o .meta{display:none}

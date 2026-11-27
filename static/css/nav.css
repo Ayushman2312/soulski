@@ -219,4 +219,17 @@ html.menu-open .bot>*{pointer-events:none}
 }
 @media (max-width:420px){.nav .acct{display:none}}
 @media (max-width:359px){.nav .logo img,.nav.stuck .logo img{height:24px}}
+
+/* Menu order (client, 27 Nov 2026): Festival Highlight · Stay · Book Now · FAQ · Contact · Sign in.
+   On desktop "Book Now" sits inside the link row as a highlighted gold button and Sign in comes last;
+   the separate bar button is only for phones and tablets, where the link row lives in the burger menu. */
+.nav ul{align-items:center}
+.nav ul .nav-book{display:flex;align-items:center;margin:0 8px}
+.nav ul .nav-book a.btn,.nav ul .nav-book a.btn:hover,.nav ul .nav-book a.btn[aria-current="page"]{display:inline-flex;padding:0 18px;background:var(--gold);color:var(--pine);font-weight:600;gap:8px;overflow:hidden;box-shadow:0 0 0 0 rgba(212,176,106,0)}
+.nav ul .nav-book a.btn:hover{box-shadow:0 12px 26px -12px rgba(212,176,106,.75)}
+.nav ul .nav-book a.btn::after{content:none}
+.nav ul .nav-book .arrow{display:inline-block;width:0;opacity:0;transition:width .35s cubic-bezier(.2,.7,.2,1),opacity .25s}
+.nav ul .nav-book a.btn:hover .arrow{width:14px;opacity:1}
+@media (min-width:1081px){.nav .nav-cta{display:none}.nav .acct{order:5}}
+@media (min-width:1081px) and (max-width:1200px){.nav ul a{padding:11px 10px}.nav ul .nav-book{margin:0 4px}}
 @media (max-width:319px){.nav .logo img,.nav.stuck .logo img{height:28px}}
