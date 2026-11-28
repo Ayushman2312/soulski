@@ -59,7 +59,7 @@ class Migration(migrations.Migration):
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
                 ('name', models.CharField(default='SOULSKI', max_length=80)),
                 ('tagline', models.CharField(default='Himalayan Ski Festival', max_length=160)),
-                ('edition', models.CharField(default='Edition 01', max_length=40)),
+                ('edition', models.CharField(default='Season 01', max_length=40)),
                 ('organiser', models.CharField(default='Social Ski Club', max_length=120)),
                 ('location', models.CharField(default='Gulmarg, Kashmir', max_length=120)),
                 ('start_date', models.DateField()),

@@ -3,7 +3,7 @@
   "festival": {
     "name": "SOULSKI",
     "tagline": "Himalayan Ski Festival",
-    "edition": "Edition 01",
+    "edition": "Season 01",
     "organiser": "Social Ski Club",
     "location": "Gulmarg, Kashmir",
     "start_date": "2027-02-01",
@@ -799,7 +799,7 @@
       "order": 3,
       "icon": "group",
       "title": "Small on purpose",
-      "body": "Edition 01 is capped so every guest gets a guide who knows their name."
+      "body": "Season 01 is capped so every guest gets a guide who knows their name."
     },
     {
       "kind": "promise",

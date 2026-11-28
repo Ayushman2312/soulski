@@ -17,7 +17,7 @@ class Festival(models.Model):
 
     name = models.CharField(max_length=80, default="SOULSKI")
     tagline = models.CharField(max_length=160, default="Himalayan Ski Festival")
-    edition = models.CharField(max_length=40, default="Edition 01")
+    edition = models.CharField(max_length=40, default="Season 01")
     organiser = models.CharField(max_length=120, default="Social Ski Club")
     location = models.CharField(max_length=120, default="Gulmarg, Kashmir")
     start_date = models.DateField()
