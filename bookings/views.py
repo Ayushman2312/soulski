@@ -40,7 +40,7 @@ def _default_pass(packages):
 def _draft(request):
     d = dict(request.session.get(DRAFT) or {})
     d.setdefault("package", "")
-    d.setdefault("guests", 2)
+    d.setdefault("guests", 1)  # one pass to start with (28 Nov 2026)
     d.setdefault("week", None)
     d.setdefault("room", "")
     d.setdefault("occupancy", RoomType.SHARED)
