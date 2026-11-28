@@ -12,6 +12,8 @@ urlpatterns = [
     # the Passes page was removed (client, 27 Nov 2026): the pass now lives under Book Now, so old links go there
     path("passes/", RedirectView.as_view(url=reverse_lazy("bookings:builder"), permanent=True, query_string=True), name="packages"),
     path("packages/", RedirectView.as_view(url=reverse_lazy("bookings:builder"), permanent=True, query_string=True)),
-    path("stay/", views.stay, name="stay"),
+    path("accommodation/", views.stay, name="stay"),
+    # the page was renamed from Stay to Accommodation (client, 28 Nov 2026): old links still work
+    path("stay/", RedirectView.as_view(url=reverse_lazy("catalog:stay"), permanent=True)),
     path("the-week/", views.week, name="week"),
 ]

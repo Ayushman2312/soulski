@@ -328,6 +328,46 @@
     const cartEl = $("#cart");
     if (cartEl) { const fit = () => document.body.style.setProperty("--cart-h", cartEl.offsetHeight + "px"); fit(); addEventListener("resize", fit); }
     bf.addEventListener("change", calc); bf.addEventListener("input", calc); calc();
+    /* Steps 1 and 2 keep their choices through a refresh (28 Nov 2026), e.g. 1 pass stays 1 pass:
+       - every change is saved to the server in the background (the session draft every page is built from), and
+       - a copy goes into this tab's sessionStorage at once, so even a refresh in the same instant as the click
+         (before the save has landed) comes back with the latest choices, which are then saved again. */
+    if (bf.dataset.save && (bf.dataset.step === "1" || bf.dataset.step === "2")) {
+      const KEY = "soulskiBook" + bf.dataset.step;
+      const snap = () => { const fd = new FormData(bf); fd.delete("csrfmiddlewaretoken"); return [...fd.entries()]; };
+      const store = () => { try { sessionStorage.setItem(KEY, JSON.stringify(snap())); } catch (e) {} };
+      let t = 0, dirty = false;
+      const save = () => {
+        clearTimeout(t); if (!dirty) return; dirty = false;
+        const fd = new FormData(bf); fd.set("step", bf.dataset.step);
+        fetch(bf.dataset.save, { method: "POST", body: fd, credentials: "same-origin", keepalive: true }).catch(() => { dirty = true; });
+      };
+      const changed = () => { store(); dirty = true; clearTimeout(t); t = setTimeout(save, 150); };
+      // on a refresh, put back what this tab last had, then save it
+      const nav = (performance.getEntriesByType && performance.getEntriesByType("navigation")[0]) || {};
+      if (nav.type === "reload") {
+        let saved = null; try { saved = JSON.parse(sessionStorage.getItem(KEY) || "null"); } catch (e) {}
+        if (Array.isArray(saved)) {
+          const vals = new Map(saved);
+          $$("input, textarea", bf).forEach((el) => {
+            if (!el.name || el.name === "csrfmiddlewaretoken" || !vals.has(el.name) && el.type !== "radio" && !el.name.startsWith("act_")) return;
+            if (el.type === "radio") { if (vals.has(el.name)) el.checked = vals.get(el.name) === el.value && !el.disabled; }
+            else if (el.type !== "hidden" || el.name.startsWith("act_")) el.value = vals.has(el.name) ? vals.get(el.name) : (el.name.startsWith("act_") ? "0" : el.value);
+          });
+          // keep each stepper's display and its - / + limits in step with the restored number
+          $$(".stepper", bf).forEach((st) => {
+            const inp = $("input", st), out = $("output", st), [dec, inc] = $$("button", st);
+            const v = +inp.value || 0, min = +(st.dataset.min || 0), max = +(st.dataset.max || 12);
+            if (out) out.textContent = v; if (dec) dec.disabled = v <= min; if (inc) inc.disabled = v >= max;
+          });
+          calc(); dirty = true; save();
+        }
+      }
+      store();
+      bf.addEventListener("change", changed); bf.addEventListener("input", changed);
+      addEventListener("pagehide", save);
+      bf.addEventListener("submit", () => { dirty = false; clearTimeout(t); });
+    }
   }
 
   /* ---------- Book Now: check each step before it is sent (no page reload) ----------

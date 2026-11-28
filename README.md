@@ -11,7 +11,7 @@ Design: *Glacier Glass* layout (glass panels, bento, 3D snowflake, timeline) in 
 | Home | `/` | Hero, who it's for, inclusions, activities, 7-day roadmap, stay, packages, safety, team, promises, how booking works, FAQ, reserve |
 | The Week | `/the-week/` | Hour-by-hour schedule for every day |
 | Activities | `/activities/`, `/activities/<slug>/` | Adventure, Wellness, Culture, Music. All paid add-ons |
-| Stay | `/stay/` | Rooms, comforts, distance to gondola |
+| Accommodation | `/accommodation/` | Rooms, comforts, distance to gondola |
 | Packages | `/packages/` | Cards + side-by-side comparison table |
 | About, Safety, FAQ, Contact | `/about/`, `/safety/`, `/faq/`, `/contact/` | Contact form is saved and emailed to the team |
 | Policies | `/legal/terms/`, `/legal/privacy/`, `/legal/cancellation/` | Drafts: have them reviewed |

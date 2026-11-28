@@ -111,7 +111,7 @@ def _pages(f, ctx):
         "core:home": (
             f"{f.festival} · Gulmarg Ski Festival by {BRAND}",
             f"{f.festival} by {BRAND}: a {f.days}-day ski festival in {f.location}, {f.month}. Ski or snowboard lessons, "
-            f"gear, après ski and stay, {f.size} guests a week.",
+            f"gear, après ski and accommodation, {f.size} guests a week.",
             None),
         "catalog:week": (
             f"{f.days}-Day Gulmarg Ski Itinerary · {f.festival}",
@@ -119,7 +119,7 @@ def _pages(f, ctx):
             f"a Wazwan dinner, the après ski party and a packing list.",
             "Festival Highlight"),
         "catalog:stay": (
-            f"Where You Stay in Gulmarg · Grand Mumtaz Resorts · {f.name}",
+            f"Accommodation in Gulmarg · Grand Mumtaz Resorts · {f.name}",
             f"Rooms at Grand Mumtaz Resorts Gulmarg, booked separately by {f.name} Festival Pass guests at extra cost: "
             f"six nights, breakfast and dinner, sharing or solo.",
             "Accommodation"),
@@ -131,7 +131,7 @@ def _pages(f, ctx):
         "core:faq": (
             f"Gulmarg Ski Festival FAQs: Cost, Lessons, Gear, Travel · {f.name}",
             f"Answers about {f.festival} in Gulmarg: cost, learning to ski as a beginner, gear, weather, altitude, "
-            f"travel, stay, payment and cancellation.",
+            f"travel, accommodation, payment and cancellation.",
             "FAQ"),
         "core:contact": (
             f"Contact {BRAND} · {f.name} Gulmarg Ski Festival",
@@ -159,7 +159,7 @@ def _pages(f, ctx):
 # ---------------------------------------------------------------- schema.org nodes
 def _ids(base):
     return {"org": f"{base}/#organization", "site": f"{base}/#website", "event": f"{base}/#festival",
-            "place": f"{base}/#gulmarg", "hotel": f"{base}/stay/#grand-mumtaz", "logo": f"{base}/#logo"}
+            "place": f"{base}/#gulmarg", "hotel": f"{base}/accommodation/#grand-mumtaz", "logo": f"{base}/#logo"}
 
 
 def organization(request, f, ids):

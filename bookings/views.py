@@ -11,7 +11,9 @@ from urllib.parse import urlencode
 
 from django.contrib import messages
 from django.db import transaction
+from django.http import HttpResponse
 from django.shortcuts import redirect, render
+from django.views.decorators.http import require_POST
 from django.urls import reverse
 
 from catalog.models import Activity, Festival, Package, RoomType
@@ -113,9 +115,49 @@ def _context(request, step, draft, **extra):
                    "shared_night": r.night_rate(RoomType.SHARED)} for r in rooms],
         "room_costs": rooms_with_prices(), "nights": nights,
         "batches": fest.batches() if fest else [],
-        "steps": [(1, "Passes"), (2, "Stay & add-ons"), (3, "Your details")],
+        "steps": [(1, "Passes"), (2, "Accommodation & add-ons"), (3, "Your details")],
         **extra,
     }
+
+
+def _apply_step1(d, data, packages):
+    """The pass, how many passes and the week, from step 1's form."""
+    slug = data.get("package") or ""
+    d["package"] = slug if any(p.slug == slug for p in packages) else (_default_pass(packages).slug if packages else "")
+    d["guests"] = _int(data.get("guests"), d["guests"], 1)
+    d["week"] = _int(data.get("week"), 0, 0, 99) or None
+    return _clean_acts(d)
+
+
+def _apply_step2(d, data):
+    """Accommodation, sharing, add-ons and notes, from step 2's form."""
+    pkg = Package.objects.filter(slug=d["package"]).first()
+    room = data.get("room") or ""
+    d["room"] = room if (pkg and pkg.stay_optional and RoomType.objects.filter(slug=room).exists()) else ""
+    occ = data.get("occupancy")
+    d["occupancy"] = occ if occ in (RoomType.SHARED, RoomType.SOLO) else RoomType.SHARED
+    d["acts"] = {a.slug: _int(data.get(f"act_{a.slug}"), 0, 0)
+                 for a in Activity.objects.filter(is_active=True, is_addon=True) if _int(data.get(f"act_{a.slug}"), 0, 0)}
+    d["notes"] = (data.get("notes") or "")[:1000]
+    return _clean_acts(d)
+
+
+@require_POST
+def autosave(request):
+    """Every change on step 1 or 2 is saved as it happens (28 Nov 2026), so a refresh shows the latest choice
+    (e.g. 1 pass), not whatever was last sent with Continue."""
+    d = _draft(request)
+    step = request.POST.get("step")
+    if step == "1":
+        _save(request, _apply_step1(d, request.POST, list(Package.objects.all())))
+    elif step == "2" and not _batch_problem(d):
+        _save(request, _apply_step2(d, request.POST))
+    return HttpResponse(status=204)
+
+
+def _to_step(name):
+    """Redirect to a Book Now step, landing on the form (the step tracker), not the page hero."""
+    return redirect(reverse(name) + "#steps")
 
 
 # ---------------------------------------------------------------- 1 · passes
@@ -123,16 +165,12 @@ def builder(request):
     packages = list(Package.objects.all())
     d = _draft(request)
     if request.method == "POST":
-        slug = request.POST.get("package") or ""
-        d["package"] = slug if any(p.slug == slug for p in packages) else (_default_pass(packages).slug if packages else "")
-        d["guests"] = _int(request.POST.get("guests"), d["guests"], 1)
-        d["week"] = _int(request.POST.get("week"), 0, 0, 99) or None
-        _save(request, _clean_acts(d))
+        _save(request, _apply_step1(d, request.POST, packages))
         problem = _batch_problem(d)
         if problem:
             messages.error(request, problem)
-            return redirect("bookings:builder")
-        return redirect("bookings:extras")
+            return _to_step("bookings:builder")
+        return _to_step("bookings:extras")
 
     # links from around the site can preselect things: ?package= ?guests= ?w= ?room= ?occupancy= ?add=
     q = request.GET
@@ -150,7 +188,7 @@ def builder(request):
         added = Activity.objects.filter(slug=q["add"], is_active=True, is_addon=True).select_related("room").first()
         if added:
             d["acts"][added.slug] = 1 if added.per_night else d["guests"]
-            if added.room_id:  # an extra night needs a stay: start with that room
+            if added.room_id:  # an extra night needs accommodation: start with that room
                 d["room"] = d["room"] or added.room.slug
     if not d["package"] and packages:
         d["package"] = _default_pass(packages).slug
@@ -162,18 +200,10 @@ def builder(request):
 def extras(request):
     d = _draft(request)
     if _batch_problem(d):
-        return redirect("bookings:builder")
-    pkg = Package.objects.filter(slug=d["package"]).first()
+        return _to_step("bookings:builder")
     if request.method == "POST":
-        room = request.POST.get("room") or ""
-        d["room"] = room if (pkg and pkg.stay_optional and RoomType.objects.filter(slug=room).exists()) else ""
-        occ = request.POST.get("occupancy")
-        d["occupancy"] = occ if occ in (RoomType.SHARED, RoomType.SOLO) else RoomType.SHARED
-        d["acts"] = {a.slug: _int(request.POST.get(f"act_{a.slug}"), 0, 0)
-                     for a in Activity.objects.filter(is_active=True, is_addon=True) if _int(request.POST.get(f"act_{a.slug}"), 0, 0)}
-        d["notes"] = (request.POST.get("notes") or "")[:1000]
-        _save(request, _clean_acts(d))
-        return redirect("bookings:guests")
+        _save(request, _apply_step2(d, request.POST))
+        return _to_step("bookings:guests")
     return render(request, "bookings/builder.html", _context(request, 2, d))
 
 
@@ -181,11 +211,11 @@ def extras(request):
 def guests(request):
     d = _draft(request)
     if _batch_problem(d):
-        return redirect("bookings:builder")
+        return _to_step("bookings:builder")
     n = d["guests"]
     if not request.user.is_authenticated:
         # step 3 starts with the email sign-in (a 6-digit code); the code page brings the guest back here
-        return render(request, "bookings/builder.html", _context(request, 3, d, signin=True, next_url=reverse("bookings:guests")))
+        return render(request, "bookings/builder.html", _context(request, 3, d, signin=True, next_url=reverse("bookings:guests") + "#steps"))
 
     if request.method == "POST":
         formset = guest_formset(n, request.POST)

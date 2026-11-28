@@ -65,7 +65,7 @@ PROFILE_WORDS = {
     "nonskier": ["non skier", "dont ski", "don't ski", "not skiing", "no skiing", "cant ski and dont want", "partner", "just party", "only party"],
     "beginner": ["beginner", "never skied", "first time", "new to", "learn", "learning", "cant ski", "can't ski", "newbie"],
     "advanced": ["advanced", "expert", "pro", "experienced", "backcountry", "off piste", "offpiste", "steep"],
-    "own_stay": ["own stay", "own hotel", "already booked", "have a hotel", "have accommodation", "my own place"],
+    "own_stay": ["own stay", "own accommodation", "own hotel", "already booked", "have a hotel", "have accommodation", "my own place"],
 }
 
 
@@ -292,7 +292,7 @@ class Barfi:
         when = f"{f.start_date.day}–{f.end_date.day} {f.end_date:%B %Y}" if f else ""
         return self._reply("welcome", [
             {"type": "text", "text": f"Hi! I'm **Barfi**, your snow buddy from {f.location if f else 'Gulmarg'} ❄"},
-            {"type": "text", "text": f"Ask me about the Festival Pass, activities, the {f.days if f else 7}-day plan, stays or booking. "
+            {"type": "text", "text": f"Ask me about the Festival Pass, activities, the {f.days if f else 7}-day plan, accommodation or booking. "
                                      f"Say **compare**, **list** or **short** and I'll answer that way." + (f" The festival runs {when}." if when else "")},
         ], ["Which pass suits me?", "What's in the Festival Pass?", "Show all activities", "How much does it cost?"])
 
@@ -422,7 +422,7 @@ class Barfi:
 
     def answer_stay(self, fmt):
         if fmt in ("table",):
-            blocks = [{"type": "table", "columns": ["Stay", "Type", "Distance", "Rooms"], "rows": [[s.name, s.kind, s.distance, ", ".join(s.room_list())] for s in self.stays]}]
+            blocks = [{"type": "table", "columns": ["Accommodation", "Type", "Distance", "Rooms"], "rows": [[s.name, s.kind, s.distance, ", ".join(s.room_list())] for s in self.stays]}]
         elif fmt in ("list", "short"):
             blocks = [{"type": "list", "items": [f"**{s.name}** ({s.kind}) · {s.distance}" for s in self.stays]}]
         else:
@@ -432,7 +432,7 @@ class Barfi:
             blocks = [{"type": "text", "text": f"Accommodation is **not included** in the Festival Pass. **Festival Pass** guests can book it separately, at an extra cost: "
                                                f"{n} nights at Grand Mumtaz Resorts Gulmarg with breakfast and dinner, per person: {rooms}."},
                       {"type": "cards", "items": [{"title": s.name, "subtitle": s.summary, "badge": s.kind, "price": s.nights, "image": static(s.image),
-                                                   "meta": [s.distance] + s.amenity_list()[:3], "url": reverse("catalog:stay"), "cta": "See the stay"} for s in self.stays]}]
+                                                   "meta": [s.distance] + s.amenity_list()[:3], "url": reverse("catalog:stay"), "cta": "See the accommodation"} for s in self.stays]}]
         nights = [a for a in self.addons if a.per_night]
         if nights:
             blocks.append({"type": "text", "text": "Staying longer? Extra nights: " + "; ".join(f"**{a.name.split('·')[-1].strip()}** {self._price(a)}" for a in nights) + "."})
@@ -493,10 +493,10 @@ class Barfi:
         elif profile == "advanced":
             p, extra, why = pick("freeride"), ["ski-snowboard", "snowmobile", "atv"], "Four days with a personal instructor and a Phase 1 gondola ride; add Extra Ski / Snowboard Days for more time up high."
         elif profile == "own_stay":
-            p, extra, why = pick("freeride"), ["ski-snowboard", "snowmobile"], "You already have a bed, so book the Festival Pass without accommodation: the whole festival, no stay."
+            p, extra, why = pick("freeride"), ["ski-snowboard", "snowmobile"], "You already have a bed, so book the Festival Pass without accommodation: the whole festival, no accommodation needed."
         else:
             return self._reply("recommend", [{"type": "text", "text": "Happy to help you choose. Which sounds most like you?"}],
-                               ["I've never skied", "I already ski well", "I won't ski, just here for the vibe", "I have my own stay"], "ask-profile")
+                               ["I've never skied", "I already ski well", "I won't ski, just here for the vibe", "I have my own accommodation"], "ask-profile")
         blocks = [{"type": "text", "text": f"My pick for you: **{p[0].name}**. {why}"}, {"type": "cards", "items": [self._pkg_card(x) for x in p[:1]]}]
         add = [acts[s] for s in extra if s in acts and acts[s].is_addon]
         if add:
@@ -525,7 +525,7 @@ class Barfi:
         best, _ = self._faq(text)
         sugg = [best.question] if best else []
         return self._reply("fallback", [
-            {"type": "text", "text": "I'm not sure I understood that. I can answer questions about the Festival Pass, activities, the 7-day plan, stays, travel, prices and booking."},
+            {"type": "text", "text": "I'm not sure I understood that. I can answer questions about the Festival Pass, activities, the 7-day plan, accommodation, travel, prices and booking."},
             {"type": "text", "text": "Or message the team and a real person will reply."},
             {"type": "links", "items": [{"label": "Contact the team", "url": reverse("core:contact")}]},
         ], sugg + ["What's in the Festival Pass?", "Show all activities", "How do I book?"])

@@ -258,7 +258,7 @@ class Activity(models.Model):
         WELLNESS: "Slow down between the big days.",
         CULTURE: "Kashmir at the table.",
         MUSIC: "Where the day ends loud.",
-        STAY: "Arrive early or stay on after the festival.",
+        STAY: "Arrive early or extend your festival.",
     }
 
     slug = models.SlugField(unique=True)
@@ -387,7 +387,7 @@ class FAQQuerySet(models.QuerySet):
 class FAQ(models.Model):
     PLACEMENTS = [("pages", "FAQ page and topic pages"), ("home", "Home page only"), ("both", "Home page, FAQ page and topic pages")]
     CATEGORIES = [
-        ("skiing", "Skiing"), ("activities", "Activities"), ("travel", "Travel"), ("stay", "Stay"),
+        ("skiing", "Skiing"), ("activities", "Activities"), ("travel", "Travel"), ("stay", "Accommodation"),
         ("money", "Money"), ("safety", "Safety"), ("booking", "Booking"),
     ]
     category = models.CharField(max_length=20, choices=CATEGORIES)

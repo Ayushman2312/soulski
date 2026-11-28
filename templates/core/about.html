@@ -56,7 +56,7 @@
 <section class="sec stone">
   <div class="wrap">
     <div class="split"><div><div class="idx"><span>03</span><i></i><span>Partners</span></div><h2 class="h-xl">Who we work with.</h2></div>
-      <p>We only name partners once they've confirmed in writing. Everyone else stays “to be announced”.</p></div>
+      <p>We only name partners once they've confirmed in writing. Everyone else remains “to be announced”.</p></div>
     <div class="plist">
       {% for p in partners %}
       <div class="{% if not p.confirmed %}tba{% endif %}" data-reveal><span class="n">{{ forloop.counter|stringformat:"02d" }}</span><b>{% if p.confirmed %}{{ p.name }}{% else %}To be announced{% endif %}</b><span>{{ p.kind }}</span></div>

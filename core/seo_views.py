@@ -79,7 +79,7 @@ def llms_txt(request):
             for a in Activity.objects.filter(is_active=True, is_addon=True)]
     stay = Stay.objects.first()
     if stay:
-        out += ["", "## Stay", f"- {stay.name} ({stay.location}): {plain(stay.summary)} Rooms: {', '.join(stay.room_list())}."]
+        out += ["", "## Accommodation", f"- {stay.name} ({stay.location}): {plain(stay.summary)} Rooms: {', '.join(stay.room_list())}."]
     days = [d for d in ItineraryDay.objects.all() if d.week == (f.batches[0]["n"] if f.batches else 1)]
     if days:
         out += ["", "## A festival week, day by day"]
@@ -89,7 +89,7 @@ def llms_txt(request):
         f"- [Home]({o}/): the festival at a glance",
         f"- [Book now]({url('bookings:builder')}): the Festival Pass, accommodation costs and add-ons",
         f"- [Festival Highlight]({url('catalog:week')}): the four elements of the festival, the day-by-day itinerary and packing list",
-        f"- [Stay]({url('catalog:stay')}): Grand Mumtaz Resorts Gulmarg and room types",
+        f"- [Accommodation]({url('catalog:stay')}): Grand Mumtaz Resorts Gulmarg and room types",
         f"- [FAQ]({url('core:faq')}): cost, lessons, gear, weather, travel, payment and cancellation",
         f"- [About {BRAND}]({url('core:about')})",
         f"- [Contact]({url('core:contact')})",
