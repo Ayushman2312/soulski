@@ -170,7 +170,11 @@
       {% for s in terms.sections %}
       <details class="tsec">
         <summary><span class="ti">{% icon 'doc' %}</span><span class="tt"><span class="tn">{{ forloop.counter }}.</span> {{ s.title }}</span></summary>
-        <div class="tb">{% for b in s.blocks %}{% if b.ul %}<ul>{% for i in b.ul %}<li>{{ i }}</li>{% endfor %}</ul>{% else %}<p>{{ b.p|linebreaksbr }}</p>{% endif %}{% endfor %}</div>
+        {% if "ticket includes" in s.title|lower %}{# on the home page this points up to the inclusions section instead (28 Nov 2026) #}
+        <div class="tb" lang="en"><p>Please read the above <a class="lnk" href="#inclusions">inclusions/exclusions</a>.</p></div>
+        {% else %}
+        <div class="tb" lang="en">{% for b in s.blocks %}{% if b.ul %}<ul>{% for i in b.ul %}<li>{{ i }}</li>{% endfor %}</ul>{% else %}<p>{{ b.p|linebreaksbr }}</p>{% endif %}{% endfor %}</div>
+        {% endif %}
       </details>
       {% endfor %}
     </div>

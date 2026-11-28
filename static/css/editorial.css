@@ -502,3 +502,6 @@ svg.fb .arm.off{stroke:var(--leaf);opacity:.5}
 .hl-only .hl-dh{display:block;margin-bottom:clamp(30px,4vw,52px)}
 .hl-only h1{margin:14px 0 0;font:400 clamp(48px,7vw,112px)/.95 var(--serif);letter-spacing:.02em;text-transform:uppercase;color:var(--ink)}
 .hl-only .lede{margin:22px 0 0;max-width:62ch;font-size:clamp(17px,1.35vw,19px);line-height:1.7;color:#33463D}
+
+/* the terms link scrolls up to the inclusions; land it below the floating menu bar */
+#inclusions{scroll-margin-top:calc(var(--nav-h,72px) + 24px)}

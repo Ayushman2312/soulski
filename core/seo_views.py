@@ -70,7 +70,7 @@ def llms_txt(request):
     rooms = list(RoomType.objects.all())
     if rooms:
         n = fest.nights if fest else 6
-        out += ["", f"## Accommodation (not included in any pass; booked separately at extra cost, only by Festival Pass guests; {n} nights at Grand Mumtaz Resorts Gulmarg with breakfast and dinner)",
+        out += ["", f"## Accommodation (not included in the Festival Pass; booked separately at extra cost, only by Festival Pass guests; {n} nights at Grand Mumtaz Resorts Gulmarg with breakfast and dinner)",
                 "Priced per room, per night. Twin sharing: each guest pays half the room rate. Solo: the guest pays the whole rate."]
         out += [f"- **{r.name}**{' (' + r.note + ')' if r.note else ''}: {inr(r.price_per_night)} per room per night. "
                 f"Per person for {n} nights: {inr(r.per_guest(RoomType.SHARED, n))} twin sharing, {inr(r.per_guest(RoomType.SOLO, n))} solo." for r in rooms]

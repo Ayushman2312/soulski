@@ -284,7 +284,7 @@ class Barfi:
                 "suggestions": (suggestions or self._default_suggestions())[:4], "ctx": ctx}
 
     def _default_suggestions(self):
-        return ["Compare the passes", "Show adventure activities", "What happens on day 1?", "How do I book?"]
+        return ["What's in the Festival Pass?", "Show adventure activities", "What happens on day 1?", "How do I book?"]
 
     # ---------------- answers ----------------
     def welcome(self):
@@ -292,22 +292,22 @@ class Barfi:
         when = f"{f.start_date.day}–{f.end_date.day} {f.end_date:%B %Y}" if f else ""
         return self._reply("welcome", [
             {"type": "text", "text": f"Hi! I'm **Barfi**, your snow buddy from {f.location if f else 'Gulmarg'} ❄"},
-            {"type": "text", "text": f"Ask me about passes, activities, the {f.days if f else 7}-day plan, stays or booking. "
+            {"type": "text", "text": f"Ask me about the Festival Pass, activities, the {f.days if f else 7}-day plan, stays or booking. "
                                      f"Say **compare**, **list** or **short** and I'll answer that way." + (f" The festival runs {when}." if when else "")},
-        ], ["Which pass suits me?", "Compare the passes", "Show all activities", "How much does it cost?"])
+        ], ["Which pass suits me?", "What's in the Festival Pass?", "Show all activities", "How much does it cost?"])
 
     def answer_packages(self, pkgs, fmt, text):
         if fmt == "table" or (len(pkgs) != 1 and fmt in ("auto", "long")):
             pk = pkgs if len(pkgs) > 1 else self.packages
             return self._reply("packages", [
-                {"type": "text", "text": "Here's how the passes compare. Prices are per person; extra activities are paid add-ons."},
+                {"type": "text", "text": "Here's the Festival Pass. Prices are per person; extra activities are paid add-ons."},
                 self._pkg_table(pk),
             ], ["Which pass suits me?", "Show all activities", "How does payment work?", "Book now"], ", ".join(p.slug for p in pk))
         if fmt == "short":
             p = pkgs[0] if pkgs else None
             if p:
                 return self._reply("package", [{"type": "text", "text": f"**{p.name}**: {self._pkg_price(p)} per person, {inr(p.deposit_per_person)} deposit{f" ({inr(p.stay_deposit_per_person)} with accommodation)" if p.has_stay_deposit else ""}. {p.tagline}."}],
-                                   [f"What's in {p.name}?", "Compare the passes", "Book now"], p.slug, {"package": p.slug, "activity": None})
+                                   [f"What's in {p.name}?", "What's in the Festival Pass?", "Book now"], p.slug, {"package": p.slug, "activity": None})
             return self._reply("packages", [{"type": "list", "items": [f"**{p.name}**: {self._pkg_price(p)} pp" for p in self.packages]}])
         if fmt == "list" and not pkgs:
             return self._reply("packages", [{"type": "list", "items": [f"**{p.name}** · {self._pkg_price(p)} per person · {p.tagline}" for p in self.packages]}])
@@ -317,7 +317,7 @@ class Barfi:
             blocks.append({"type": "text", "text": "**Not included:** " + "; ".join(p.excludes_list())})
         if p.note:
             blocks.append({"type": "text", "text": "**Please note:** " + p.note})
-        return self._reply("package", blocks, ["Compare the passes", "Show activities to add", "How does payment work?", "Book now"], p.slug, {"package": p.slug, "activity": None})
+        return self._reply("package", blocks, ["What's in the Festival Pass?", "Show activities to add", "How does payment work?", "Book now"], p.slug, {"package": p.slug, "activity": None})
 
     def answer_activities(self, acts, fmt, text, cat=None):
         price_q = self._any(text, PRICE)
@@ -328,7 +328,7 @@ class Barfi:
                 link = ({"label": f"Add {a.name} to my booking", "url": reverse('bookings:builder') + f'?add={a.slug}'} if a.is_addon
                         else {"label": "See what's in the pass", "url": reverse("bookings:builder")})
                 return self._reply("activity", [{"type": "text", "text": body}, {"type": "links", "items": [link]}],
-                                   [f"Tell me more about {a.name}", f"Show {a.get_category_display().lower()} activities", "Compare the passes"], a.slug, {"activity": a.slug, "package": None})
+                                   [f"Tell me more about {a.name}", f"Show {a.get_category_display().lower()} activities", "What's in the Festival Pass?"], a.slug, {"activity": a.slug, "package": None})
             link = ({"label": f"Add {a.name} to my booking", "url": reverse('bookings:builder') + f'?add={a.slug}'} if a.is_addon
                     else {"label": "See what's in the pass", "url": reverse("bookings:builder")})
             blocks = [{"type": "cards", "items": [self._act_card(a, long=True)]}, {"type": "links", "items": [link]}]
@@ -336,7 +336,7 @@ class Barfi:
         if not acts:
             acts = [a for a in self.activities if a.category == cat] if cat else self.activities
         label = dict(Activity.CATEGORIES).get(cat, "All") if cat else "All"
-        intro = f"{label} activities" if cat else "Here's everything on offer: paid add-ons you can book with any pass, plus experiences included in every pass"
+        intro = f"{label} activities" if cat else "Here's everything on offer: paid add-ons you can book with the Festival Pass, plus experiences included in the Festival Pass"
         if fmt == "table" or price_q:
             return self._reply("activities", [{"type": "text", "text": intro + ":"}, self._act_table(acts)],
                                ["Show wellness activities", "Show adventure activities", "How do I book?"], cat or "all", None)
@@ -406,7 +406,7 @@ class Barfi:
         url = reverse("catalog:week") + (f"?w={wk}" if others else "")
         blocks.append({"type": "links", "items": [{"label": f"See {label} in full" if others else "See the full week", "url": url}]})
         tag = f"week {wk} " if others else ""
-        sugg = [f"What happens on {tag}day 1?"] + [f"Show week {w}" for w in others] + [f"What happens on {tag}day 4?", "Compare the passes"]
+        sugg = [f"What happens on {tag}day 1?"] + [f"Show week {w}" for w in others] + [f"What happens on {tag}day 4?", "What's in the Festival Pass?"]
         return self._reply("itinerary", blocks, sugg, f"week {wk}" if others else "week")
 
     def answer_packing(self, fmt):
@@ -418,7 +418,7 @@ class Barfi:
             blocks = [{"type": "text", "text": "Gulmarg in February is properly cold. Here's what to carry:"},
                       {"type": "steps", "items": [{"title": g.title, "text": "; ".join(g.item_list())} for g in self.packing]}]
         blocks.append({"type": "links", "items": [{"label": "Open the packing checklist", "url": reverse("catalog:week") + "#pack"}]})
-        return self._reply("packing", blocks, ["What happens on day 1?", "What's the weather like?", "Compare the passes"], "packing")
+        return self._reply("packing", blocks, ["What happens on day 1?", "What's the weather like?", "What's in the Festival Pass?"], "packing")
 
     def answer_stay(self, fmt):
         if fmt in ("table",):
@@ -429,7 +429,7 @@ class Barfi:
             n = self.fest.nights if self.fest else 6
             rooms = "; ".join(f"**{r.name}** {inr(r.per_guest(RoomType.SHARED, n))} twin sharing or {inr(r.per_guest(RoomType.SOLO, n))} solo"
                               for r in RoomType.objects.all())
-            blocks = [{"type": "text", "text": f"Accommodation is **not included** in any pass. **Festival Pass** guests can book it separately, at an extra cost: "
+            blocks = [{"type": "text", "text": f"Accommodation is **not included** in the Festival Pass. **Festival Pass** guests can book it separately, at an extra cost: "
                                                f"{n} nights at Grand Mumtaz Resorts Gulmarg with breakfast and dinner, per person: {rooms}."},
                       {"type": "cards", "items": [{"title": s.name, "subtitle": s.summary, "badge": s.kind, "price": s.nights, "image": static(s.image),
                                                    "meta": [s.distance] + s.amenity_list()[:3], "url": reverse("catalog:stay"), "cta": "See the stay"} for s in self.stays]}]
@@ -448,7 +448,7 @@ class Barfi:
         return self._reply("book", [{"type": "steps", "items": steps},
                                     {"type": "links", "items": [{"label": "Start my booking", "url": reverse("bookings:builder")}]}]
                            + ([{"type": "text", "text": f"Only **{f.places_left} of {f.places_total}** places are left for {f.edition}."}] if f else []),
-                           ["How does payment work?", "What is the cancellation policy?", "Compare the passes"], "book")
+                           ["How does payment work?", "What is the cancellation policy?", "What's in the Festival Pass?"], "book")
 
     def answer_dates(self):
         f = self.fest
@@ -456,7 +456,7 @@ class Barfi:
         txt = f"**{f.name} {f.edition}** runs from **{f.start_date.day} {f.start_date:%B} to {f.end_date.day} {f.end_date:%B %Y}** in {f.location}: {f.days} days, {f.nights} nights."
         if left > 0:
             txt += f" That's **{left} days** from today."
-        return self._reply("dates", [{"type": "text", "text": txt}], ["What happens on day 1?", "Compare the passes", "How do I book?"], "dates")
+        return self._reply("dates", [{"type": "text", "text": txt}], ["What happens on day 1?", "What's in the Festival Pass?", "How do I book?"], "dates")
 
     def answer_location(self):
         f = self.fest
@@ -502,7 +502,7 @@ class Barfi:
         if add:
             blocks.append({"type": "text", "text": "Add-ons people like you usually pick:"})
             blocks.append({"type": "list", "items": [f"**{a.name}** · {self._price(a)}" for a in add]})
-        return self._reply("recommend", blocks, ["Compare the passes", "How do I book?", "What happens on day 1?"], profile, {"package": p[0].slug, "activity": None})
+        return self._reply("recommend", blocks, ["What's in the Festival Pass?", "How do I book?", "What happens on day 1?"], profile, {"package": p[0].slug, "activity": None})
 
     def answer_price(self, fmt):
         day_addons = [a for a in self.addons if not a.per_night]
@@ -525,10 +525,10 @@ class Barfi:
         best, _ = self._faq(text)
         sugg = [best.question] if best else []
         return self._reply("fallback", [
-            {"type": "text", "text": "I'm not sure I understood that. I can answer questions about passes, activities, the 7-day plan, stays, travel, prices and booking."},
+            {"type": "text", "text": "I'm not sure I understood that. I can answer questions about the Festival Pass, activities, the 7-day plan, stays, travel, prices and booking."},
             {"type": "text", "text": "Or message the team and a real person will reply."},
             {"type": "links", "items": [{"label": "Contact the team", "url": reverse("core:contact")}]},
-        ], sugg + ["Compare the passes", "Show all activities", "How do I book?"])
+        ], sugg + ["What's in the Festival Pass?", "Show all activities", "How do I book?"])
 
     # ---------------- router ----------------
     def respond(self, message):

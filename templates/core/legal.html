@@ -25,7 +25,7 @@
         {% for s in secs %}
         <details class="tsec" id="section-{{ forloop.counter }}">
           <summary><span class="ti">{% icon 'doc' %}</span><span class="tt"><span class="tn">{{ forloop.counter }}.</span> {{ s.title }}</span></summary>
-          <div class="tb">
+          <div class="tb" lang="en">
             {% for b in s.blocks %}{% if b.ul %}<ul>{% for i in b.ul %}<li>{{ i }}</li>{% endfor %}</ul>{% else %}<p>{{ b.p|linebreaksbr }}</p>{% endif %}{% endfor %}
           </div>
         </details>
