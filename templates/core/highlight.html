@@ -1,26 +1,15 @@
 {% extends "base.html" %}
 {% load static soulski %}
-{% comment %}One SOULSKI highlight (client, 28 Nov 2026): two sections only, a hero and a detail section.
+{% comment %}One SOULSKI highlight (client, 28 Nov 2026): a single content section, no hero.
 Content is HIGHLIGHTS in core/views.py, the client's wording word for word.{% endcomment %}
 {% block content %}
-<!-- 1 · Hero -->
-<section class="hl-hero">
-  <div class="bg"><img src="{% static h.image %}" alt="{{ h.title }} at {{ festival.name }}, {{ festival.location }}" fetchpriority="high"></div>
+<section class="sec light hl-detail hl-only">
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'core:home' %}">Home</a><span>/</span><a href="{% url 'core:home' %}#highlight">Highlights</a><span>/</span><span>{{ h.title }}</span></nav>
-    <div class="idx lt"><span>{{ festival.name }} highlight</span><i></i><span>{{ index|stringformat:"02d" }} of {{ count|stringformat:"02d" }}</span></div>
-    <h1>{{ h.title }}</h1>
-    <p class="lede">{{ h.line }}</p>
-    <ul class="hl-tags" aria-label="What's in it">{% for it in h.items %}<li>{{ it.label }}</li>{% endfor %}</ul>
-  </div>
-</section>
-
-<!-- 2 · Detail -->
-<section class="sec light hl-detail">
-  <div class="wrap">
     <div class="hl-dh">
-      <div><div class="idx"><span>{{ h.title }}</span><i></i><span>{{ h.items|length }} experiences</span></div>
-        <h2 class="h-xl">What's in it</h2></div>
+      <div class="idx"><span>{{ festival.name }} highlight</span><i></i><span>{{ index|stringformat:"02d" }} of {{ count|stringformat:"02d" }}</span></div>
+      <h1>{{ h.title }}</h1>
+      <p class="lede">{{ h.line }}</p>
     </div>
     <ol class="hl-items n{{ h.items|length }}">
       {% for it in h.items %}

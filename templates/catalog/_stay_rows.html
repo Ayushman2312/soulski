@@ -1,0 +1,20 @@
+{% load static soulski %}{# The stay: hotel, description, room categories, photos. Same on the Accommodation page and the home page (28 Nov 2026). #}
+    <div class="srows">
+      {% for s in stays %}
+      <article id="{{ s.slug }}" data-reveal>
+        <div class="ph"><img src="{% static s.image %}" alt="{{ s.name }}" loading="lazy"></div>
+        <div>
+          <span class="n">{{ forloop.counter|stringformat:"02d" }} · {{ s.kind }} · {{ s.location }}</span>
+          <h2>{{ s.name }}</h2>
+          <div class="lead">{{ s.description|linebreaks }}</div>
+          <span class="dist2">{% icon 'pin' %}{{ s.distance }} · {{ s.nights }}</span>
+          <div class="speclist">
+            <div><h4>Room Category</h4><ul>{% for r in s.room_list %}<li>{{ r }}</li>{% endfor %}</ul></div>
+            <div><h4>With your room</h4><ul>{% for a in s.amenity_list %}<li>{{ a }}</li>{% endfor %}</ul></div>
+          </div>
+        </div>
+      </article>
+      {% include "catalog/_stay_gallery.html" with s=s %}
+      {% if s.slug == "grand-mumtaz" %}<div class="srooms">{% include "catalog/_rooms.html" with hide_costs=1 %}</div>{% endif %}
+      {% endfor %}
+    </div>

@@ -237,7 +237,7 @@ class Barfi:
 
     def _pkg_card(self, p, long=False):
         inc = p.includes_list()
-        badge = (p.offer_label if p.on_offer else "") or ("Most chosen" if p.is_popular else "")
+        badge = p.offer_label if p.on_offer else ""  # no "Most chosen" tag anywhere (28 Nov 2026)
         return {"title": p.name, "subtitle": p.tagline, "badge": badge,
                 "price": f"{self._pkg_price(p)} per person", "image": static(p.image),
                 "meta": (inc if long else inc[:4]) + ([f"Deposit {inr(p.deposit_per_person)} per person" + (f" ({inr(p.stay_deposit_per_person)} with accommodation)" if p.has_stay_deposit else "")] if long else []),

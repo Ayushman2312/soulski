@@ -61,7 +61,7 @@ the server reads them from the session draft, never from these hidden fields.{% 
           <div class="pfulls">
             {% for p in packages %}
             <label class="pfull pkc pop"><input type="radio" name="package" value="{{ p.slug }}"{% if draft.package == p.slug %} checked{% endif %}>
-              {% if p.is_popular %}<span class="pill gold badge">Most chosen</span>{% endif %}
+
               <h3>{{ p.name }}</h3>
               <p class="tg">{{ p.tagline }}</p>
               {% include "catalog/_pass_price.html" %}

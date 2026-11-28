@@ -90,28 +90,11 @@
   </div>
 </section>
 
-<!-- 5 · Where you'll stay (with 4–6 accommodation photos) -->
-<section class="sec stone" id="stay">
+<!-- 5 · Accommodation: the same content as the Accommodation page (28 Nov 2026) -->
+<section class="sec light" id="stay">
   <div class="wrap">
-    <div class="split"><div>{# section label, hidden: <div class="idx"><span>05</span><i></i><span>Where you stay</span></div> #}<h2 class="h-xl">Accommodation</h2>
-      <p class="stay-sub">Nestled amidst Gulmarg's stunning snow-covered landscapes, Grand Mumtaz Resorts will be your home for SoulSki.</p></div></div>
-    <div class="stayf" data-stay>
-      <div class="big">{% for s in stays %}<img src="{% static s.image %}" alt="{{ s.name }}" loading="lazy" class="{% if forloop.first %}on{% endif %}" data-i="{{ forloop.counter0 }}">{% endfor %}
-        <span class="cap" id="staycap">{{ stays.0.distance }}</span></div>
-      <div class="slist">
-        {% for s in stays %}
-        <button type="button" class="srow{% if forloop.first %} on{% endif %}" data-i="{{ forloop.counter0 }}" data-cap="{{ s.distance }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">
-          <span class="n">{{ forloop.counter|stringformat:"02d" }}</span>
-          <span><b>{{ s.name }}</b><span class="k">{{ s.kind }} · {{ s.location }} · {{ s.nights }}</span><p>{{ s.summary }}</p></span>
-        </button>
-        {% endfor %}
-      </div>
-    </div>
-    {% include "catalog/_rooms.html" with hide_costs=1 %}
-    {% with s=stays.0 %}{% if s.gallery_list %}
-    <div class="sgal-h"><h3>Inside {{ s.name }}</h3><span>{{ s.gallery_list|length }} photos</span></div>
-    {% include "catalog/_stay_gallery.html" with s=s %}
-    {% endif %}{% endwith %}
+    <div class="split"><div><h2 class="h-xl">Accommodation</h2></div></div>
+    {% include "catalog/_stay_rows.html" %}
   </div>
 </section>
 
@@ -123,7 +106,7 @@
     <div class="pk n{{ packages|length }}">
       {% for p in packages %}
       <article class="pkc{% if p.is_popular %} pop{% endif %}">
-        {% if p.is_popular %}<span class="pill gold badge">Most chosen</span>{% endif %}
+
         <h3>{{ p.name }}</h3><p class="tg">{{ p.tagline }}</p>
         {% include "catalog/_pass_price.html" %}
         <p class="dep">Reserve with {{ p.deposit_per_person|inr }} per person{% if p.has_stay_deposit %} · {{ p.stay_deposit_per_person|inr }} with accommodation{% endif %}</p>

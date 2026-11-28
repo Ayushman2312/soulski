@@ -494,3 +494,11 @@ svg.fb .arm.off{stroke:var(--leaf);opacity:.5}
 
 /* Home "Festival Pass" (28 Nov 2026): the single pass card spans the full width */
 .home-pk .pk.n1{grid-template-columns:minmax(0,1fr);max-width:none;margin:0}
+
+/* highlight pages without a hero (28 Nov 2026): one light section that starts under the menu bar */
+.hl-only.sec{padding-top:calc(var(--nav-h) + clamp(48px,6vw,90px))}
+.hl-only .crumbs{margin-bottom:clamp(22px,2.6vw,34px)}
+.hl-only .crumbs,.hl-only .crumbs a{color:var(--mute)}
+.hl-only .hl-dh{display:block;margin-bottom:clamp(30px,4vw,52px)}
+.hl-only h1{margin:14px 0 0;font:400 clamp(48px,7vw,112px)/.95 var(--serif);letter-spacing:.02em;text-transform:uppercase;color:var(--ink)}
+.hl-only .lede{margin:22px 0 0;max-width:62ch;font-size:clamp(17px,1.35vw,19px);line-height:1.7;color:#33463D}
