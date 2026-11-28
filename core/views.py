@@ -1,9 +1,10 @@
 import logging
 
+from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 
-from catalog.models import FAQ, LegalPage, Package, Partner, Promise, Stay, TeamMember
+from catalog.models import FAQ, Activity, LegalPage, Package, Partner, Promise, Stay, TeamMember
 
 from catalog.views import activity_groups, rooms_with_prices, week_plan
 
@@ -12,28 +13,30 @@ from .tasks import queue, send_contact_email
 
 log = logging.getLogger(__name__)
 
-# The SOULSKI highlight, as an explore grid: six tiles (3 x 2), each showing what's inside and where to read more.
-# The client's four parts (Adventure, Wellness, Après Ski, Culture) with skiing given its own tile and the stay added.
-# Images are placeholders until the client's AI images arrive.
+# SOULSKI highlights: the client's four parts, wording and order (28 Nov 2026), word for word.
+# The home page shows one card per highlight; each card opens its own page (/highlights/<slug>/) with a hero
+# and a detail section. Each item is {label, icon, image} (+ optional selectable levels); icons come from the {% icon %} set
+# in core/templatetags/soulski.py.
 HIGHLIGHTS = [
-    {"key": "ski", "title": "Ski & Snowboard", "image": "img/photos/s-powder.jpg", "url": "catalog:week", "cta": "See the week",
-     "line": "Four days on the snow with a personal instructor and all the gear, from first lessons to guided runs up Apharwat.",
-     "items": ["Skiing", "Snowboarding", "Personal instructor", "Gear included"]},
-    {"key": "adventure", "title": "Adventure", "image": "img/photos/a-snowmobile.jpg", "url": "bookings:builder", "cta": "Add to my booking",
-     "line": "Go further on ice, quad or snowmobile, between your ski days.",
-     "items": ["Snowmobile", "ATV ride", "Ice skating"]},
-    {"key": "wellness", "title": "Wellness", "image": "img/photos/s-yoga.jpg", "url": "catalog:week", "cta": "See the week",
-     "line": "Slow mornings before the slopes, so your body is ready and your head is clear.",
-     "items": ["Snow yoga", "Sound meditation"]},
-    {"key": "apres", "title": "Après Ski", "image": "img/photos/s-apres.jpg", "url": "catalog:week", "cta": "See the week",
-     "line": "When the lifts close, the evening starts: fire, music and the people you rode with.",
-     "items": ["Bonfire nights", "Live music", "Community games", "The grand après ski party"]},
-    {"key": "culture", "title": "Culture", "image": "img/photos/b10-hands.jpg", "url": "catalog:week", "cta": "See the week",
-     "line": "A taste of Kashmir: its music, its dance and its most famous feast.",
-     "items": ["Kashmiri folk music & dance", "Traditional Wazwan dinner"]},
-    {"key": "stay", "title": "Stay", "image": "img/stay/grand-mumtaz-exterior-1.webp", "url": "catalog:stay", "cta": "See the stay",
-     "line": "Not included in any pass. Festival Pass guests can book a room at Grand Mumtaz Resorts Gulmarg separately, at an extra cost, with breakfast and dinner.",
-     "items": ["Premium Room", "Premium Executive Room", "Breakfast & dinner"]},
+    {"slug": "adventure", "title": "Adventure", "image": "img/photos/s-powder.jpg", "cta": "Add to my booking", "book": True,
+     "line": "Beginner and intermediate skiers and snowboarders learn one-on-one with our professional instructors. "
+             "Pros head out for guided Phase 2 or backcountry runs. Take the adrenaline further with our additional snow experiences.",
+     "items": [{"label": "Skiing & Snowboarding", "icon": "mountain", "image": "img/photos/b02-hero.jpg",
+                "levels": ["Beginner", "Intermediate", "Expert"]}, {"label": "Ice Skating", "icon": "skate", "image": "img/photos/a-skating.jpg"},
+               {"label": "Snowmobile Rides", "icon": "snow", "image": "img/photos/a-snowmobile.jpg"}, {"label": "ATV Rides", "icon": "car", "image": "img/photos/a-atv.jpg"}]},
+    {"slug": "wellness", "title": "Wellness", "image": "img/photos/s-yoga.jpg",
+     "line": "Slow down, recharge and reconnect with yourself through mindful experiences surrounded by the Himalayan snow.",
+     "items": [{"label": "Snow Yoga", "icon": "spa", "image": "img/photos/s-yoga.jpg"}, {"label": "Sound Meditation", "icon": "music", "image": "img/photos/a-sound.jpg"},
+               {"label": "Spa & Massage", "icon": "sparkle", "image": "img/photos/a-spa.jpg"}]},
+    {"slug": "culture", "title": "Culture", "image": "img/photos/a-wazwan.jpg",
+     "line": "Experience the soul of Kashmir through its music, traditions and unforgettable flavours.",
+     "items": [{"label": "Kashmiri Folk Music & Dance", "icon": "music", "image": "img/photos/b10-hands.jpg"},
+               {"label": "Traditional Kashmiri Wazwan Dinner", "icon": "food", "image": "img/photos/a-wazwan.jpg"}]},
+    {"slug": "apres-ski", "title": "Après Ski", "image": "img/photos/s-apres.jpg",
+     "line": "The mountain fun doesn’t end when the lifts stop. Come together for evenings filled with music, laughter, games "
+             "and unforgettable moments with your SoulSki community.",
+     "items": [{"label": "Bonfire Nights", "icon": "sparkle", "image": "img/photos/s-bonfire.jpg"}, {"label": "Community Games", "icon": "group", "image": "img/photos/s-friends.jpg"},
+               {"label": "Post Dinner Après", "icon": "users", "image": "img/photos/b09-lodge.jpg"}, {"label": "The Grand Après Ski Party", "icon": "music", "image": "img/photos/b03-hero.jpg"}]},
 ]
 
 # The scrolling strip under the cover: the client's list, in their order (26 Nov 2026). Title and photo only.
@@ -49,6 +52,15 @@ MARQUEE = [
 ]
 
 
+def home_addons():
+    """Every paid add-on for the home "Add what moves you." list (client, 28 Nov 2026): the snow experiences first,
+    then the extra ski / snowboard day and the extra hotel nights together, each as its own row."""
+    acts = list(Activity.objects.filter(is_active=True, is_addon=True).select_related("room"))
+    extend = [a for a in acts if a.slug == "ski-snowboard" or a.room_id]
+    snow = [a for a in acts if a not in extend]
+    return [g for g in ({"label": "Snow experiences", "items": snow}, {"label": "Extend your week", "items": extend}) if g["items"]]
+
+
 def home(request):
     cats = activity_groups(addons_only=True)
     plan = week_plan(request)
@@ -59,6 +71,7 @@ def home(request):
         "terms": LegalPage.objects.filter(slug="terms").first(),
         "full": Package.objects.filter(is_popular=True).first() or Package.objects.order_by("-price_per_person").first(),
         "categories": cats,
+        "addons": home_addons(),
         "highlights": HIGHLIGHTS,
         "marquee": MARQUEE,
         "days": plan["days"],
@@ -68,6 +81,17 @@ def home(request):
         "rooms": rooms_with_prices(),
     })
 
+
+
+def highlight(request, slug):
+    """One SOULSKI highlight: a hero and a detail section (client, 28 Nov 2026)."""
+    i = next((n for n, h in enumerate(HIGHLIGHTS) if h["slug"] == slug), None)
+    if i is None:
+        raise Http404("No such highlight")
+    return render(request, "core/highlight.html", {
+        "h": HIGHLIGHTS[i], "index": i + 1, "count": len(HIGHLIGHTS),
+        "others": [h for h in HIGHLIGHTS if h["slug"] != slug],
+    })
 
 def about(request):
     return render(request, "core/about.html", {

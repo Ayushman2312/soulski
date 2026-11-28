@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load static soulski %}
+{% comment %}One SOULSKI highlight (client, 28 Nov 2026): two sections only, a hero and a detail section.
+Content is HIGHLIGHTS in core/views.py, the client's wording word for word.{% endcomment %}
+{% block content %}
+<!-- 1 · Hero -->
+<section class="hl-hero">
+  <div class="bg"><img src="{% static h.image %}" alt="{{ h.title }} at {{ festival.name }}, {{ festival.location }}" fetchpriority="high"></div>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'core:home' %}">Home</a><span>/</span><a href="{% url 'core:home' %}#highlight">Highlights</a><span>/</span><span>{{ h.title }}</span></nav>
+    <div class="idx lt"><span>{{ festival.name }} highlight</span><i></i><span>{{ index|stringformat:"02d" }} of {{ count|stringformat:"02d" }}</span></div>
+    <h1>{{ h.title }}</h1>
+    <p class="lede">{{ h.line }}</p>
+    <ul class="hl-tags" aria-label="What's in it">{% for it in h.items %}<li>{{ it.label }}</li>{% endfor %}</ul>
+  </div>
+</section>
+
+<!-- 2 · Detail -->
+<section class="sec light hl-detail">
+  <div class="wrap">
+    <div class="hl-dh">
+      <div><div class="idx"><span>{{ h.title }}</span><i></i><span>{{ h.items|length }} experiences</span></div>
+        <h2 class="h-xl">What's in it</h2></div>
+    </div>
+    <ol class="hl-items n{{ h.items|length }}">
+      {% for it in h.items %}
+      <li class="hl-item">
+        <figure><img src="{% static it.image %}" alt="{{ it.label }}" loading="lazy" decoding="async" width="1536" height="864"><span class="hl-in">{{ forloop.counter|stringformat:"02d" }}</span></figure>
+        <div><span class="ic">{% icon it.icon %}</span><h3>{{ it.label }}</h3></div>
+        {% if it.levels %}{# selectable level tags, no text under them (client, 28 Nov 2026) #}
+        <fieldset class="hl-lv">
+          <legend>Choose your level</legend>
+          <div class="hl-lv-tags">{% for name in it.levels %}<label><input type="radio" name="lv-{{ forloop.parentloop.counter }}" value="{{ name|slugify }}"{% if forloop.first %} checked{% endif %}><span>{{ name }}</span></label>{% endfor %}</div>
+        </fieldset>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+
+    <div class="hl-cta">
+      <p>Ready for your {{ festival.name }} week?</p>
+      <div class="row"><a class="btn gold" href="{% url 'bookings:builder' %}">{% if h.book %}{{ h.cta }}{% else %}Book now{% endif %} <span class="arrow"></span></a><a class="btn gl" href="{% url 'catalog:week' %}">See the week</a></div>
+    </div>
+
+    <nav class="hl-more" aria-label="Other highlights">
+      <span>More highlights</span>
+      <ul>{% for o in others %}<li><a href="{% url 'core:highlight' o.slug %}"><img src="{% static o.image %}" alt="" loading="lazy"><b>{{ o.title }}</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>{% endfor %}</ul>
+    </nav>
+  </div>
+</section>
+{% endblock %}

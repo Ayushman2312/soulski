@@ -1,0 +1,3 @@
+{# choices made on the other steps, for the live summary only (site.js); the server uses the session draft #}
+{% if step != 1 %}<input type="hidden" name="package" value="{{ draft.package }}"><input type="hidden" name="guests" value="{{ draft.guests }}"><input type="hidden" name="week" value="{{ draft.week|default:'' }}">{% endif %}
+{% if step != 2 %}<input type="hidden" name="room" value="{{ draft.room }}"><input type="hidden" name="occupancy" value="{{ draft.occupancy }}">{% for k, v in draft.acts.items %}<input type="hidden" name="act_{{ k }}" value="{{ v }}">{% endfor %}{% endif %}

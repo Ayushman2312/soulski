@@ -53,24 +53,28 @@
   </div>
 </section>
 
-<!-- 2 · SOULSKI highlight: an explore grid of six tiles (3 x 2 on desktop). Each says what's inside and links to more. -->
-<section class="sec deep" id="highlight">
+<!-- 2 · SOULSKI highlights: one card per highlight (HIGHLIGHTS in core/views.py); each opens its own page -->
+<section class="sec deep shl" id="highlight">
   <div class="wrap">
-    <div class="split"><div><h2 class="h-xl">The {{ festival.name }} <em>highlight</em></h2></div>
-      <p>A {{ festival.days }}-day ski and social festival in {{ festival.location }}. Here is everything your week holds.</p></div>
-    <ul class="xgrid">
-      {% for h in highlights %}{% url h.url as u %}
-      <li class="xcard">
-        <div class="x-img"><img src="{% static h.image %}" alt="" loading="lazy" decoding="async" width="600" height="400"><span class="x-n">{{ forloop.counter|stringformat:"02d" }}</span></div>
-        <div class="x-body">
-          <h3><a href="{{ u }}">{{ h.title }}</a></h3>
-          <p>{{ h.line }}</p>
-          <ul class="x-tags" aria-label="What's included">{% for item in h.items %}<li>{{ item }}</li>{% endfor %}</ul>
-          <span class="x-cta" aria-hidden="true">{{ h.cta }} <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </div>
+    <div class="shl-head">
+      <div class="idx lt"><span>What your week holds</span><i></i></div>
+      <h2 class="h-xl">{{ festival.name }} <em>highlights</em></h2>
+    </div>
+    <ol class="shl-grid">
+      {% for h in highlights %}
+      <li>
+        <a class="shl-card" href="{% url 'core:highlight' h.slug %}">
+          <img src="{% static h.image %}" alt="" loading="lazy" decoding="async" width="1536" height="864">
+          <span class="shl-n">{{ forloop.counter|stringformat:"02d" }}</span>
+          <span class="shl-cap">
+            <h3>{{ h.title }}</h3>
+            <span class="shl-sub">{{ h.items|length }} experiences</span>
+            <span class="shl-go">Explore <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </span>
+        </a>
       </li>
       {% endfor %}
-    </ul>
+    </ol>
   </div>
 </section>
 
@@ -103,7 +107,7 @@
         {% endfor %}
       </div>
     </div>
-    {% include "catalog/_rooms.html" %}
+    {% include "catalog/_rooms.html" with hide_costs=1 %}
     {% with s=stays.0 %}{% if s.gallery_list %}
     <div class="sgal-h"><h3>Inside {{ s.name }}</h3><span>{{ s.gallery_list|length }} photos</span></div>
     {% include "catalog/_stay_gallery.html" with s=s %}
@@ -114,8 +118,8 @@
 <!-- 6 · Pricing -->
 <section class="sec deep home-pk" id="packages">
   <div class="wrap">
-    <div class="split"><div>{# section label, hidden: <div class="idx"><span>06</span><i></i><span>Packages · per person</span></div> #}<h2 class="h-xl">Choose your pass.</h2></div>
-      <p>Reserve with a deposit and pay the balance {{ festival.balance_due_days }} days before the trip. Extra activities are optional add-ons. <a class="lnk" href="{% url 'bookings:builder' %}">Book now</a></p></div>
+    <div class="split"><div>{# section label, hidden: <div class="idx"><span>06</span><i></i><span>Festival Pass · per person</span></div> #}<h2 class="h-xl">Festival Pass</h2></div>
+      <p>Reserve with a deposit and pay the balance {{ festival.balance_due_days }} days before the festival. Extra activities are optional add-ons. <a class="lnk" href="{% url 'bookings:builder' %}">Book now</a></p></div>
     <div class="pk n{{ packages|length }}">
       {% for p in packages %}
       <article class="pkc{% if p.is_popular %} pop{% endif %}">
@@ -138,18 +142,22 @@
   <div class="wrap">
     <div class="split"><div>{# section label, hidden: <div class="idx"><span>03</span><i></i><span>Activities · paid add-ons</span></div> #}<h2 class="h-xl">Add what moves you.</h2></div>
       <p>Every add-on is optional and priced on its own, so your week is exactly as wild or as calm as you want it.</p></div>
-    <div class="arows">
-      {% for c in categories %}
-      <a class="arow" href="{% url 'bookings:builder' %}" data-img="{% static c.image %}">
+    {# every add-on as its own row (client, 28 Nov 2026); extra ski day and extra nights grouped together #}
+    {% for g in addons %}
+    <p class="agrp"><span>{{ g.label }}</span><i></i></p>
+    <div class="arows one">
+      {% for a in g.items %}
+      <a class="arow" href="{% url 'bookings:builder' %}?add={{ a.slug }}" data-img="{% static a.image %}">
         <span class="n">{{ forloop.counter|stringformat:"02d" }}</span>
-        <span class="thumb"><img src="{% static c.image %}" alt="" loading="lazy"></span>
-        <span><h3>{{ c.label }}</h3><span class="mfrom">{{ c.items|length }} option{{ c.items|length|pluralize }} · from {{ c.from|inr }}</span></span>
-        <span class="names">{% for a in c.items %}{{ a.name }}{% if not forloop.last %} · {% endif %}{% endfor %}</span>
-        <span class="from">from<b>{{ c.from|inr }}</b></span>
+        <span class="thumb"><img src="{% static a.image %}" alt="" loading="lazy"></span>
+        <span><h3>{{ a.name }}</h3><span class="mfrom">{{ a.price_per_person|inr }} {{ a.price_unit }}</span></span>
+        <span class="names">{{ a.summary }}{% if a.room %} Only with accommodation booked.{% endif %}</span>
+        <span class="from">{{ a.price_unit }}<b>{{ a.price_per_person|inr }}</b></span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
       {% endfor %}
     </div>
+    {% endfor %}
     <div class="peek" aria-hidden="true"><img alt=""></div>
   </div>
 </section>
@@ -157,13 +165,12 @@
 <!-- 8 · Booking process -->
 <section class="sec stone" id="how">
   <div class="wrap">
-    <div class="split"><div>{# section label, hidden: <div class="idx"><span>10</span><i></i><span>How booking works</span></div> #}<h2 class="h-xl">Four steps, no stress.</h2></div>
+    <div class="split"><div>{# section label, hidden: <div class="idx"><span>10</span><i></i><span>How booking works</span></div> #}<h2 class="h-xl">Three steps, no stress.</h2></div>
       <p>Nothing is charged when you send a booking. We confirm availability first. <a class="lnk" href="{% url 'bookings:builder' %}">Start my booking</a></p></div>
     <ol class="hsteps">
-      <li><span class="dot">1</span><div><b>Build your week</b><p>Pick a pass, guests and any activities. Your total updates as you go.</p></div></li>
-      <li><span class="dot">2</span><div><b>Sign in with email</b><p>We send a 6-digit code. No password to remember.</p></div></li>
-      <li><span class="dot">3</span><div><b>We confirm in 24 hours</b><p>You get your booking, payment details and the trip WhatsApp group.</p></div></li>
-      <li><span class="dot">4</span><div><b>Pay and pack</b><p>Deposit now, balance {{ festival.balance_due_days }} days before the trip. Then check <a class="lnk" href="{% url 'core:faq' %}#travel">what to carry</a>.</p></div></li>
+      <li><span class="dot">1</span><div><b>Build your week</b><p>Pick your pass, select the number of guests, and any activities you want.</p></div></li>
+      <li><span class="dot">2</span><div><b>Sign in with your email</b><p>We send a 6-digit code. No password to remember.</p></div></li>
+      <li><span class="dot">3</span><div><b>Pay and pack</b><p>Pay booking amount now.</p><p>Remaining balance due {{ festival.balance_due_days }} days before the festival.</p></div></li>
     </ol>
   </div>
 </section>
@@ -200,15 +207,13 @@
     <div class="rcard">
       <span class="eyebrow">{{ offer_pkg.offer_kind }} price ends in</span>
       <div class="cd" data-cd-to="{{ festival.early_bird_ends|date:'Y-m-d' }}T00:00:00+05:30" aria-label="Countdown to the end of the {{ offer_pkg.offer_kind|lower }} price"><div><b data-cd="d">--</b><span>Days</span></div><div><b data-cd="h">--</b><span>Hours</span></div><div><b data-cd="m">--</b><span>Minutes</span></div><div><b data-cd="s">--</b><span>Seconds</span></div></div>
-      {% for b in festival.batches %}<div class="places"><div class="bar"><i style="width:{{ b.left|pct:b.size }}%"></i></div><p><b>Week {{ b.n }} · {{ b.start|frange:b.end }}:</b> {% if b.left %}{{ b.left }} of {{ b.size }} places left{% else %}full{% endif %}</p></div>{% endfor %}
       <a class="btn dk block" href="{% url 'bookings:builder' %}?package={{ offer_pkg.slug }}">Claim the {{ offer_pkg.offer_kind|lower }} price</a>
     </div>
     {% else %}
-    <div><span class="eyebrow">Last call · Reserve</span><h2>Places for <em>{{ festival.name }} {{ festival.start_date|date:"Y" }}</em> are limited</h2><p class="l">Each batch is capped at {{ festival.batch_size }} guests, so every guest gets a guide who knows their name.</p></div>
+    <div><span class="eyebrow">Last call · Reserve</span><h2>Places for <em>{{ festival.name }}, {{ festival.start_date|date:"Y" }}</em> are limited</h2><p class="l">Each batch is capped at {{ festival.batch_size }} guests.</p></div>
     <div class="rcard">
       <span class="eyebrow">Opening day in</span>
       <div class="cd" aria-label="Countdown to the festival"><div><b data-cd="d">--</b><span>Days</span></div><div><b data-cd="h">--</b><span>Hours</span></div><div><b data-cd="m">--</b><span>Minutes</span></div><div><b data-cd="s">--</b><span>Seconds</span></div></div>
-      {% for b in festival.batches %}<div class="places"><div class="bar"><i style="width:{{ b.left|pct:b.size }}%"></i></div><p><b>Week {{ b.n }} · {{ b.start|frange:b.end }}:</b> {% if b.left %}{{ b.left }} of {{ b.size }} places left{% else %}full{% endif %}</p></div>{% endfor %}
       <a class="btn dk block" href="{% url 'bookings:builder' %}">Reserve your place</a>
     </div>
     {% endif %}

@@ -11,7 +11,7 @@ def site(request):
         # cta=True is shown as a highlighted button in the desktop bar (the phone menu has its own Book now button)
         "nav": [
             {"label": "Festival Highlight", "name": "catalog:week"},
-            {"label": "Stay", "name": "catalog:stay"},
+            {"label": "Accommodation", "name": "catalog:stay"},
             {"label": "Book Now", "name": "bookings:builder", "cta": True},
             {"label": "FAQ", "name": "core:faq"},
             {"label": "Contact", "name": "core:contact"},

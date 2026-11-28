@@ -28,7 +28,7 @@
         </div>
       </article>
       {% include "catalog/_stay_gallery.html" with s=s %}
-      {% if s.slug == "grand-mumtaz" %}<div class="srooms">{% include "catalog/_rooms.html" %}</div>{% endif %}
+      {% if s.slug == "grand-mumtaz" %}<div class="srooms">{% include "catalog/_rooms.html" with hide_costs=1 %}</div>{% endif %}
       {% endfor %}
     </div>
   </div>

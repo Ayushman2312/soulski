@@ -24,6 +24,23 @@ def queue(task, *args):
         return task.apply(args=args)
 
 
+def _with_logo(msg):
+    """Embed the Social Ski Club logo in the email (cid:ssc-logo), so it shows without loading anything from the web."""
+    from email.mime.image import MIMEImage
+
+    path = settings.BASE_DIR / "static" / "img" / "brand" / "logo-cream.png"
+    try:
+        img = MIMEImage(path.read_bytes(), _subtype="png")
+    except OSError:
+        log.warning("Email logo not found at %s", path)
+        return msg
+    img.add_header("Content-ID", "<ssc-logo>")
+    img.add_header("Content-Disposition", "inline", filename="social-ski-club.png")
+    msg.mixed_subtype = "related"
+    msg.attach(img)
+    return msg
+
+
 def _festival():
     from catalog.models import Festival
 
@@ -36,7 +53,7 @@ def send_otp_email(email, code):
     msg = EmailMultiAlternatives(f"{code} is your SOULSKI sign-in code", render_to_string("emails/otp.txt", ctx),
                                  settings.DEFAULT_FROM_EMAIL, [email])
     msg.attach_alternative(render_to_string("emails/otp.html", ctx), "text/html")
-    msg.send()
+    _with_logo(msg).send()
 
 
 @shared_task(**RETRY)

@@ -109,3 +109,38 @@ class BookingActivity(models.Model):
 
     def __str__(self):
         return f"{self.activity} {self.qty_label}"
+
+
+class BookingGuest(models.Model):
+    """One person on the booking: one per Festival Pass (client, 28 Nov 2026)."""
+    GENDERS = [("female", "Female"), ("male", "Male"), ("other", "Other")]
+    SPORTS = [("skier", "Skier"), ("snowboarder", "Snowboarder")]
+    LEVELS = [("beginner", "Beginner"), ("intermediate", "Intermediate"), ("expert", "Expert")]
+    DIETS = [("veg", "Vegetarian"), ("nonveg", "Non-vegetarian")]
+
+    booking = models.ForeignKey(Booking, on_delete=models.CASCADE, related_name="people")
+    order = models.PositiveSmallIntegerField(default=1)
+    name = models.CharField(max_length=120)
+    phone = models.CharField("Mobile number", max_length=20)
+    email = models.EmailField()
+    gender = models.CharField(max_length=10, choices=GENDERS)
+    sport = models.CharField(max_length=12, choices=SPORTS)
+    level = models.CharField("Skill level", max_length=12, choices=LEVELS)
+    age = models.PositiveSmallIntegerField()
+    weight_kg = models.PositiveSmallIntegerField("Weight (kg)")
+    height_cm = models.PositiveSmallIntegerField("Height (cm)")
+    dietary = models.CharField("Dietary requirements", max_length=10, choices=DIETS)
+    allergies = models.CharField("Food allergies and intolerances", max_length=300, blank=True)
+
+    class Meta:
+        ordering = ["order"]
+        verbose_name = "guest"
+
+    def __str__(self):
+        return self.name
+
+    @property
+    def summary(self):
+        """e.g. "Snowboarder · Beginner · 28 yrs · 62 kg · 168 cm · Vegetarian"."""
+        return (f"{self.get_sport_display()} · {self.get_level_display()} · {self.age} yrs · {self.weight_kg} kg · "
+                f"{self.height_cm} cm · {self.get_dietary_display()}")

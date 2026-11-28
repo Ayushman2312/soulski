@@ -12,7 +12,7 @@
           {% for l in b.lines.all %}<tr><td style="padding:10px 0;border-bottom:1px solid #E4E9E1"><b>{{ l.activity.name }}</b><br><span style="color:#5F7369">{{ l.unit_price|inr }} {{ l.qty_label }}</span></td><td align="right" style="padding:10px 0;border-bottom:1px solid #E4E9E1">{{ l.line_total|inr }}</td></tr>{% endfor %}
           <tr><td style="padding:14px 0;font-family:Georgia,serif;font-size:20px">Estimated total</td><td align="right" style="padding:14px 0;font-family:Georgia,serif;font-size:20px">{{ b.total|inr }}</td></tr>
         </table>
-        {% if b.deposit_total %}<p style="margin:6px 0 20px;font-size:14px;color:#5F7369">Deposit to reserve: <b style="color:#14221C">{{ b.deposit_total|inr }}</b>. Balance due {{ festival.balance_due_days }} days before the trip begins.</p>{% endif %}
+        {% if b.deposit_total %}<p style="margin:6px 0 20px;font-size:14px;color:#5F7369">Deposit to reserve: <b style="color:#14221C">{{ b.deposit_total|inr }}</b>. Balance due {{ festival.balance_due_days }} days before the festival begins.</p>{% endif %}
         <a href="{{ url }}" style="display:inline-block;background:#24453A;color:#F2F3EE;text-decoration:none;padding:14px 22px;border-radius:12px;font-weight:bold">View my booking</a>
       </td></tr>
       <tr><td style="padding:18px 30px;background:#E4E9E1;font-size:12px;color:#5F7369">{{ festival.name|default:"SOULSKI" }} · {{ festival.location|default:"Gulmarg, Kashmir" }}{% if festival.whatsapp %} · WhatsApp {{ festival.whatsapp }}{% endif %}</td></tr>

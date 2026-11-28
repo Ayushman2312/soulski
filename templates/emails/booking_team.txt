@@ -7,6 +7,11 @@ Ski level: {{ user.get_ski_level_display|default:"-" }} · Dietary: {{ user.diet
 {% endif %}{% if b.room %}Room: {{ b.room_label }} × {{ b.guests }} = {{ b.room_total|inr }}
 {% endif %}{% for l in b.lines.all %}{{ l.activity.name }} {{ l.qty_label }} = {{ l.line_total|inr }}
 {% endfor %}
+{% if b.people.all %}
+Guests:
+{% for g in b.people.all %}{{ forloop.counter }}. {{ g.name }} · {{ g.get_gender_display }} · {{ g.phone }} · {{ g.email }}
+   {{ g.summary }}{% if g.allergies %} · Allergies: {{ g.allergies }}{% endif %}
+{% endfor %}{% endif %}
 Total: {{ b.total|inr }} · Deposit: {{ b.deposit_total|inr }}
 Notes: {{ b.notes|default:"-" }}
 

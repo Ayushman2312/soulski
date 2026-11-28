@@ -25,7 +25,7 @@
     {% for n in nav %}{% url n.name as u %}{% if n.cta %}<li class="nav-book"><a class="btn sm" href="{{ u }}"{% if request.path == u %} aria-current="page"{% endif %}><span>{{ n.label }}</span><span class="arrow" aria-hidden="true"></span></a></li>{% else %}<li><a href="{{ u }}"{% if request.path == u %} aria-current="page"{% endif %}>{{ n.label }}</a></li>{% endif %}{% endfor %}
   </ul>
   {% if user.is_authenticated %}
-    <a class="acct" href="{% url 'accounts:dashboard' %}" aria-label="My account"><span class="av">{{ user|initials }}</span><span>My trip</span></a>
+    <a class="acct" href="{% url 'accounts:dashboard' %}" aria-label="My account"><span class="av">{{ user|initials }}</span><span>My festival</span></a>
   {% else %}
     <a class="acct" href="{% url 'accounts:login' %}">{% icon 'user' %}<span>Sign in</span></a>
   {% endif %}
@@ -51,11 +51,10 @@
     <div class="mn-foot">
       <div class="mn-row">
         <a class="btn gold" href="{% url 'bookings:builder' %}">Book now <span class="arrow"></span></a>
-        {% if user.is_authenticated %}<a class="btn gl" href="{% url 'accounts:dashboard' %}">My trip</a>{% else %}<a class="btn gl" href="{% url 'accounts:login' %}">Sign in</a>{% endif %}
+        {% if user.is_authenticated %}<a class="btn gl" href="{% url 'accounts:dashboard' %}">My festival</a>{% else %}<a class="btn gl" href="{% url 'accounts:login' %}">Sign in</a>{% endif %}
       </div>
       <dl class="mn-meta">
         <div><dt>Opens in</dt><dd><span data-cd="d">--</span> days</dd></div>
-        <div><dt>Places left</dt><dd>{{ festival.places_left }} of {{ festival.places_total }}</dd></div>
         {% if festival.whatsapp %}<div><dt>WhatsApp</dt><dd>{{ festival.whatsapp }}</dd></div>{% endif %}
       </dl>
     </div>
@@ -79,7 +78,7 @@
         <img class="logo" src="{% static 'img/brand/logo-cream.png' %}" alt="Social Ski Club" width="600" height="136" loading="lazy" decoding="async">
         <p style="margin:16px 0 0;max-width:36ch;line-height:1.65">{# client wording, 26 Nov 2026 #}SoulSki by SocialSki Club. {% with b=festival.batches %}{% if b %}{{ b|fweeks:"y" }}{% else %}{{ festival.start_date|frange:festival.end_date }} {{ festival.end_date|date:"Y" }}{% endif %}{% endwith %}, {{ festival.location }}.</p>
       </div>
-      <div><h5>Festival</h5><ul><li><a href="{% url 'catalog:week' %}">Festival Highlight</a></li><li><a href="{% url 'catalog:stay' %}">Stay</a></li><li><a href="{% url 'bookings:builder' %}">Book now</a></li></ul></div>
+      <div><h5>Festival</h5><ul><li><a href="{% url 'catalog:week' %}">Festival Highlight</a></li><li><a href="{% url 'catalog:stay' %}">Accommodation</a></li><li><a href="{% url 'bookings:builder' %}">Book now</a></li></ul></div>
       <div><h5>Help</h5><ul><li><a href="{% url 'core:faq' %}">FAQ</a></li><li><a href="{% url 'core:safety' %}">Safety &amp; promises</a></li><li><a href="{% url 'core:about' %}">About us</a></li><li><a href="{% url 'core:contact' %}">Contact</a></li><li><a href="{% url 'accounts:dashboard' %}">My account</a></li></ul></div>
       <div><h5>Reach us</h5><ul>
         {% if festival.whatsapp %}<li>WhatsApp {{ festival.whatsapp }}</li>{% endif %}

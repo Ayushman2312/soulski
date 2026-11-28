@@ -1,11 +1,16 @@
 {% extends "base.html" %}
 {% load static soulski %}
+{% comment %}Book Now in three pages (client, 28 Nov 2026), one template:
+  step 1 · passes and week   step 2 · accommodation and add-ons   step 3 · sign in, guest details, book.
+Choices from other steps ride along as hidden inputs, only so the live summary (site.js) can price them;
+the server reads them from the session draft, never from these hidden fields.{% endcomment %}
+{% block bodyclass %}has-cart{% endblock %}
 {% block content %}
 <section class="ihero short">
   {% include "partials/mark.html" %}
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'core:home' %}">Home</a><span>/</span><span>Book</span></nav>
-    {# client wording (27 Nov 2026); the places-left count and the right-hand panel were removed #}
+    {# client wording (27 Nov 2026) #}
     <div class="idx"><span>Booking</span><i></i></div>
     <h1>Costings and <em>Booking Process</em></h1>
     <p class="lede">Choose your festival pass with or without accommodation, select your group size, and add any extra activities to customise your SoulSki experience.</p>
@@ -14,19 +19,49 @@
 
 <section class="sec light">
   <div class="wrap">
-    {% if resume %}<p class="rule-note" style="margin:0 0 30px;padding:0 0 22px;border-top:0;border-bottom:1px solid var(--line-l)">{% icon 'check' %}<span>Welcome back! Your booking is just as you left it. Check it and press <b>Send booking request</b>.</span></p>{% endif %}
-    <form class="builder" id="builder" method="post" novalidate>
-      {% csrf_token %}
+    <ol class="bprog" aria-label="Booking steps">
+      {% for n, label in steps %}
+      <li class="{% if n < step %}done{% elif n == step %}on{% endif %}"{% if n == step %} aria-current="step"{% endif %}>
+        {% if n < step %}<a href="{% if n == 1 %}{% url 'bookings:builder' %}{% else %}{% url 'bookings:extras' %}{% endif %}">{% endif %}
+        <span class="bp-n">{% if n < step %}{% icon 'check' %}{% else %}{{ n }}{% endif %}</span><span class="bp-t"><small>Step {{ n }}</small>{{ label }}</span>
+        {% if n < step %}</a>{% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+
+    {% if signin %}
+    {# step 3, signed out: sign in with an email code first #}
+    <div class="builder">
       <div>
+        <div class="bstep bsign" style="margin:0">
+          <div class="sh"><i>3</i><h2>Sign in with your email</h2></div>
+          <p class="bsign-l">We'll email you a 6-digit code to confirm it's you. Then add the details for {% if draft.guests == 1 %}your pass{% else %}each of your {{ draft.guests }} passes{% endif %} and book.</p>
+          <form class="form" method="post" action="{% url 'accounts:login' %}">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ next_url }}">
+            <div class="field"><label for="bs-email">Email address</label><input id="bs-email" type="email" name="email" required autocomplete="email" placeholder="you@example.com"></div>
+            <div class="bnav"><a class="btn gl" href="{% url 'bookings:extras' %}"><span aria-hidden="true">←</span> Back</a><button class="btn dk" type="submit">Email me a code <span class="arrow"></span></button></div>
+          </form>
+        </div>
+      </div>
+      <form id="builder" onsubmit="return false">
+        {% include "bookings/_hidden.html" %}
+        {% include "bookings/_summary.html" with button="" %}
+      </form>
+    </div>
+    {% else %}
+    <form class="builder" id="builder" method="post" action="{% if step == 1 %}{% url 'bookings:builder' %}{% elif step == 2 %}{% url 'bookings:extras' %}{% else %}{% url 'bookings:guests' %}{% endif %}" novalidate>
+      {% csrf_token %}
+      {% include "bookings/_hidden.html" %}
+      <div>
+        {% if step == 1 %}
         <fieldset class="bstep" style="margin:0">
-          <legend class="sr">Pass</legend>
+          <legend class="sr">Festival Pass</legend>
           <div class="sh"><i>1</i><h2>Your festival pass</h2></div>
-          {# The Passes page was removed (client, 27 Nov 2026): the full pass card lives here, under Book Now #}
           <div class="pfulls">
             {% for p in packages %}
             <label class="pfull pkc pop"><input type="radio" name="package" value="{{ p.slug }}"{% if draft.package == p.slug %} checked{% endif %}>
               {% if p.is_popular %}<span class="pill gold badge">Most chosen</span>{% endif %}
-              <span class="pf-n">{{ forloop.counter|stringformat:"02d" }}</span>
               <h3>{{ p.name }}</h3>
               <p class="tg">{{ p.tagline }}</p>
               {% include "catalog/_pass_price.html" %}
@@ -34,11 +69,14 @@
               <p class="pf-desc">{{ p.description }}</p>
               <ul>{% for i in p.all_includes %}<li>{% icon 'check' %}<span>{{ i }}</span></li>{% endfor %}</ul>
               {% if p.note %}<p class="pnote">{% icon 'pin' %}<span><b>Please note:</b> {{ p.note }}</span></p>{% endif %}
-              <span class="pf-sel"><span class="pf-on">{% icon 'check' %}Selected</span><span class="pf-off">Select this pass</span></span>
             </label>
             {% endfor %}
           </div>
-          <label class="popt none" style="margin-top:10px"><input type="radio" name="package" value=""{% if not draft.package %} checked{% endif %}><b>No pass, activities only</b><span>For guests who already have a festival pass or just want add-ons.</span></label>
+          {# one pass per guest, so this is the group size #}
+          <div class="pqty" id="pqty">
+            <div class="pqty-t"><b>How many passes?</b><span>One pass per person: choose one for every guest in your group.</span></div>
+            <div class="stepper" data-min="1" data-max="12"><button type="button" aria-label="One pass fewer">−</button><input type="number" name="guests" id="guests" value="{{ draft.guests }}" min="1" max="12" readonly aria-label="Number of passes"><button type="button" aria-label="One pass more">+</button></div>
+          </div>
         </fieldset>
 
         <fieldset class="bstep" id="weekstep">
@@ -48,15 +86,17 @@
           <div class="popts n{{ batches|length }}">
             {% for b in batches %}
             <label class="popt wopt{% if not b.left %} full{% endif %}"><input type="radio" name="week" value="{{ b.n }}"{% if draft.week == b.n %} checked{% endif %}{% if not b.left %} disabled{% endif %}>
-              <b>Week {{ b.n }}</b><span>{{ b.start|frange:b.end }} {{ b.end|date:"Y" }}</span><span class="wl">{% if b.left %}{{ b.left }} of {{ b.size }} places left{% else %}Full{% endif %}</span></label>
+              <b>Week {{ b.n }}</b><span>{{ b.start|frange:b.end }} {{ b.end|date:"Y" }}</span>{% if not b.left %}<span class="wl">Full</span>{% endif %}</label>
             {% endfor %}
           </div>
         </fieldset>
+        <div class="bnav end"><button class="btn dk" type="submit">Continue to stay &amp; add-ons <span class="arrow"></span></button></div>
 
+        {% elif step == 2 %}
         {# Accommodation: only with a pass that allows it (the Festival Pass). site.js shows/hides it and prices it. #}
-        <fieldset class="bstep" id="staystep">
+        <fieldset class="bstep" id="staystep" style="margin:0">
           <legend class="sr">Accommodation</legend>
-          <div class="sh"><i>3</i><h2>Book accommodation?</h2></div>
+          <div class="sh"><i>1</i><h2>Book accommodation?</h2></div>
           <p style="margin:-6px 0 18px;color:var(--mute)">Accommodation is not included in the Festival Pass. You can book it separately here, at an extra cost: six nights at Grand Mumtaz Resorts Gulmarg with breakfast and dinner. Or arrange your own stay.</p>
           {% include "catalog/_room_costs.html" with rooms=room_costs %}
           <div class="popts n{{ rooms|length|add:1 }}">
@@ -76,16 +116,8 @@
         </fieldset>
 
         <div class="bstep">
-          <div class="sh"><i>4</i><h2>How many guests?</h2></div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
-            <p style="margin:0;color:var(--mute);max-width:40ch">Pass prices are per person. Add each activity for as many people as want it.</p>
-            <div class="stepper" data-min="1" data-max="12"><button type="button" aria-label="Fewer guests">−</button><input type="number" name="guests" id="guests" value="{{ draft.guests }}" min="1" max="12" readonly aria-label="Guests"><button type="button" aria-label="More guests">+</button></div>
-          </div>
-        </div>
-
-        <div class="bstep">
-          <div class="sh"><i>5</i><h2>Add activities</h2></div>
-          <p style="margin:-6px 0 18px;color:var(--mute)">Optional extras, priced on their own. Set how many people want each one (for extra ski days, one per person per day). For extra hotel nights (only if you book accommodation), set the number of nights: each guest pays half the room rate when sharing, or the whole rate in a solo room. Anything your pass already includes is marked “Included”.</p>
+          <div class="sh"><i>2</i><h2>Add activities</h2></div>
+          <p style="margin:-6px 0 18px;color:var(--mute)">Optional extras, priced on their own. Set how many people want each one (for extra ski days, one per person per day). For extra hotel nights (only if you book accommodation), set the number of nights. Anything your pass already includes is marked “Included”.</p>
           <div class="alist">
             {% for g in groups %}
               <p class="agh">{{ g.label }}</p>
@@ -101,22 +133,53 @@
         </div>
 
         <div class="bstep">
-          <div class="sh"><i>6</i><h2>Anything we should know?</h2></div>
-          <div class="field"><label for="notes">Notes <span class="help">(optional)</span></label><textarea id="notes" name="notes" rows="4" placeholder="Room preference, dietary needs, arrival flight, ski level…">{{ draft.notes }}</textarea></div>
+          <div class="sh"><i>3</i><h2>Anything we should know?</h2></div>
+          <div class="field"><label for="notes">Notes <span class="help">(optional)</span></label><textarea id="notes" name="notes" rows="4" placeholder="Room preference, arrival flight, anything else…">{{ draft.notes }}</textarea></div>
         </div>
+        <div class="bnav"><a class="btn gl" href="{% url 'bookings:builder' %}"><span aria-hidden="true">←</span> Back</a><button class="btn dk" type="submit">Continue to your details <span class="arrow"></span></button></div>
+
+        {% else %}
+        {# step 3, signed in: one details form per Festival Pass #}
+        <div class="bstep" style="margin:0">
+          <div class="sh"><i>3</i><h2>Guest details</h2></div>
+          <p style="margin:-6px 0 6px;color:var(--mute)">Signed in as <b>{{ user.email }}</b>. Add the details for {% if draft.guests == 1 %}your pass{% else %}each of your {{ draft.guests }} passes{% endif %}: they help us match instructors, gear sizes and meals.</p>
+          {{ formset.management_form }}
+          {% if formset.non_form_errors %}<div class="errorlist">{{ formset.non_form_errors }}</div>{% endif %}
+          {% for f in formset %}
+          <fieldset class="gcard">
+            <legend><span class="gc-n">{{ forloop.counter|stringformat:"02d" }}</span>Guest {{ forloop.counter }}{% if forloop.first %} <small>(lead guest)</small>{% endif %}</legend>
+            <div class="ggrid">
+              <div class="field gf-full"><label for="{{ f.name.id_for_label }}">Name *</label>{{ f.name }}{{ f.name.errors }}</div>
+              <div class="field"><label for="{{ f.phone.id_for_label }}">Mobile number *</label>{{ f.phone }}{{ f.phone.errors }}</div>
+              <div class="field"><label for="{{ f.email.id_for_label }}">Email address *</label>{{ f.email }}{{ f.email.errors }}</div>
+              <div class="field gf-full"><span class="lbl">Gender *</span><div class="chips">{% for r in f.gender %}<label class="chip">{{ r.tag }}<span>{{ r.choice_label }}</span></label>{% endfor %}</div>{{ f.gender.errors }}</div>
+              <div class="field"><span class="lbl">Sport *</span><div class="chips">{% for r in f.sport %}<label class="chip">{{ r.tag }}<span>{{ r.choice_label }}</span></label>{% endfor %}</div>{{ f.sport.errors }}</div>
+              <div class="field"><span class="lbl">Skill level *</span><div class="chips">{% for r in f.level %}<label class="chip">{{ r.tag }}<span>{{ r.choice_label }}</span></label>{% endfor %}</div>{{ f.level.errors }}</div>
+              <div class="field gf-third"><label for="{{ f.age.id_for_label }}">Age *</label><div class="unit">{{ f.age }}<span>yrs</span></div>{{ f.age.errors }}</div>
+              <div class="field gf-third"><label for="{{ f.weight_kg.id_for_label }}">Weight *</label><div class="unit">{{ f.weight_kg }}<span>kg</span></div>{{ f.weight_kg.errors }}</div>
+              <div class="field gf-third"><label for="{{ f.height_cm.id_for_label }}">Height *</label><div class="unit">{{ f.height_cm }}<span>cm</span></div>{{ f.height_cm.errors }}</div>
+              <div class="field gf-full"><span class="lbl">Dietary requirements *</span><div class="chips">{% for r in f.dietary %}<label class="chip">{{ r.tag }}<span>{{ r.choice_label }}</span></label>{% endfor %}</div>{{ f.dietary.errors }}</div>
+              <div class="field gf-full"><label for="{{ f.allergies.id_for_label }}">Food allergies and intolerances <span class="help">(optional)</span></label>{{ f.allergies }}{{ f.allergies.errors }}</div>
+            </div>
+          </fieldset>
+          {% endfor %}
+        </div>
+        <div class="bnav"><a class="btn gl" href="{% url 'bookings:extras' %}"><span aria-hidden="true">←</span> Back</a><button class="btn dk" type="submit">Book now <span class="arrow"></span></button></div>
+        {% endif %}
       </div>
 
-      <aside class="summary" aria-live="polite">
-        <div class="idx" style="color:var(--dmute);margin-bottom:14px"><span>Your booking</span><i></i><span>Estimate</span></div>
-        <h2>Summary</h2>
-        <div id="sumrows"></div>
-        <div class="total"><span>Estimated total</span><b id="sumtotal">₹0</b></div>
-        <p class="dep" id="sumdep"></p>
-        <button class="btn block" id="sendbtn" type="submit">{% if user.is_authenticated %}Send booking request{% else %}Continue · sign in with email{% endif %}</button>
-        <p class="muted" style="font-size:13px;margin:14px 0 0;line-height:1.55">No payment now. We confirm availability within 24 hours and email your payment details. <a class="lnk" href="{% url 'core:legal' 'cancellation' %}">Cancellation policy</a></p>
-      </aside>
+      {% if step == 3 %}{% include "bookings/_summary.html" with button="Book now" %}{% else %}{% include "bookings/_summary.html" with button="" %}{% endif %}
     </form>
+    {% endif %}
   </div>
 </section>
+{# pass counter: how many Festival Passes are chosen; - / + only on step 1, where passes are chosen #}
+<div class="cart" id="cart" aria-live="polite">
+  <div class="cart-in{% if step != 1 %} ro{% endif %}">
+    {% if step == 1 %}<button type="button" class="cart-b" data-cart="-1" aria-label="One Festival Pass fewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>{% endif %}
+    <span class="cart-ic" aria-hidden="true">{% icon 'ticket' %}</span><span class="cart-t"><b id="cartn">{{ draft.guests }}</b> <span id="cartw">Festival Pass{{ draft.guests|pluralize:"es" }}</span></span>
+    {% if step == 1 %}<button type="button" class="cart-b" data-cart="1" aria-label="One Festival Pass more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>{% endif %}
+  </div>
+</div>
 <script type="application/json" id="bdata">{{ data_json|safe }}</script>
 {% endblock %}

@@ -5,13 +5,15 @@ from .models import FAQ, Activity, Festival, ItineraryDay, PackingGroup, RoomTyp
 # Room categories at Grand Mumtaz Resorts Gulmarg, with the client's photos and wording only (WhatsApp, 26 Nov 2026).
 # Shown in the home Accommodation section and on the Stay page.
 ROOMS = [
-    # rows of (photo, width, height): each row is shown at one height with every photo uncropped
+    # rows of (photo, width, height): each row is shown at one height with every photo uncropped.
+    # Client, 27 Nov 2026: Premium Room in the order bedroom, wardrobe, bathroom; Premium Executive Room uses
+    # only its two bedroom photos and the bathtub (the bedroom that was shown there is the Premium Room's).
     {"slug": "premium", "name": "Premium Room", "note": "",
-     "rows": [[("img/stay/rooms/premium-1-bathroom.webp", 1080, 797), ("img/stay/rooms/premium-2-wardrobe.webp", 1280, 710)]]},
+     "rows": [[("img/stay/rooms/premium-0-bedroom.webp", 1080, 599), ("img/stay/rooms/premium-2-wardrobe.webp", 1280, 710),
+               ("img/stay/rooms/premium-1-bathroom.webp", 1080, 797)]]},
     {"slug": "executive", "name": "Premium Executive Room", "note": "Bigger in size and Bathtub",
      "rows": [[("img/stay/rooms/executive-1-bedroom.webp", 1080, 594), ("img/stay/rooms/executive-2-bedroom.webp", 1080, 593),
-               ("img/stay/rooms/executive-3-bedroom.webp", 1080, 599)],
-              [("img/stay/rooms/executive-4-bathtub.webp", 1080, 799), ("img/stay/rooms/executive-5-bathroom.webp", 1080, 709)]]},
+               ("img/stay/rooms/executive-4-bathtub.webp", 1080, 799)]]},
 ]
 
 
@@ -65,7 +67,9 @@ def week_plan(request):
 
 
 def stay(request):
-    return render(request, "catalog/stay.html", {"stays": Stay.objects.all(), "rooms": rooms_with_prices(), "faqs": FAQ.objects.for_pages().filter(category="stay")})
+    # no prices on the Accommodation page (client, 28 Nov 2026): leave out stay questions whose answer quotes one
+    faqs = [f for f in FAQ.objects.for_pages().filter(category="stay") if "₹" not in f.answer and "Rs." not in f.answer]
+    return render(request, "catalog/stay.html", {"stays": Stay.objects.all(), "rooms": rooms_with_prices(), "faqs": faqs})
 
 
 def week(request):

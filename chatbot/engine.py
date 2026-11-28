@@ -241,7 +241,7 @@ class Barfi:
         return {"title": p.name, "subtitle": p.tagline, "badge": badge,
                 "price": f"{self._pkg_price(p)} per person", "image": static(p.image),
                 "meta": (inc if long else inc[:4]) + ([f"Deposit {inr(p.deposit_per_person)} per person" + (f" ({inr(p.stay_deposit_per_person)} with accommodation)" if p.has_stay_deposit else "")] if long else []),
-                "url": reverse("bookings:builder") + f"?package={p.slug}", "cta": "Book this package"}
+                "url": reverse("bookings:builder") + f"?package={p.slug}", "cta": "Book this festival pass"}
 
     def _price(self, a):
         if a.is_addon:
@@ -445,7 +445,7 @@ class Barfi:
                  {"title": "2 · Sign in with your email", "text": "We send a 6-digit code. No password needed."},
                  {"title": "3 · We confirm in 24 hours", "text": "You get an email with your booking and payment details."},
                  {"title": "4 · Pay the deposit", "text": (f"Reserve with {inr(self.packages[0].deposit_per_person)} per person. " if self.packages else "")
-                  + f"The balance is due {self.fest.balance_due_days if self.fest else 20} days before the trip begins."}]
+                  + f"The balance is due {self.fest.balance_due_days if self.fest else 20} days before the festival begins."}]
         return self._reply("book", [{"type": "steps", "items": steps},
                                     {"type": "links", "items": [{"label": "Start my booking", "url": reverse("bookings:builder")}]}]
                            + ([{"type": "text", "text": f"Only **{f.places_left} of {f.places_total}** places are left for {f.edition}."}] if f else []),
@@ -510,10 +510,10 @@ class Barfi:
         lo = min((a.price_per_person for a in day_addons), default=0)
         hi = max((a.price_per_person for a in day_addons), default=0)
         if fmt == "short":
-            return self._reply("price", [{"type": "text", "text": "Packages: " + ", ".join(f"{p.name} {self._pkg_price(p)}" for p in self.packages) + f" per person. Add-ons {inr(lo)}–{inr(hi)}."}])
+            return self._reply("price", [{"type": "text", "text": "Festival pass: " + ", ".join(f"{p.name} {self._pkg_price(p)}" for p in self.packages) + f" per person. Add-ons {inr(lo)}–{inr(hi)}."}])
         return self._reply("price", [
             {"type": "text", "text": "Prices are per person. Pick a pass, then add the extras you want."},
-            {"type": "table", "columns": ["Package", "Price", "Deposit"], "rows": [[p.name, inr(p.price_now), inr(p.deposit_per_person) + (f" ({inr(p.stay_deposit_per_person)} with a room)" if p.has_stay_deposit else "")] for p in self.packages]},
+            {"type": "table", "columns": ["Festival pass", "Price", "Deposit"], "rows": [[p.name, inr(p.price_now), inr(p.deposit_per_person) + (f" ({inr(p.stay_deposit_per_person)} with a room)" if p.has_stay_deposit else "")] for p in self.packages]},
             {"type": "text", "text": f"Add-ons range from **{inr(lo)}** to **{inr(hi)}**, and extra hotel nights are priced per person, per night. Ask \"compare activity prices\" for the full list."},
         ], ["Compare activity prices", "Which pass suits me?", "How does payment work?"], "price")
 

@@ -2,7 +2,7 @@
 <aside class="side" aria-label="Account">
   <div class="who"><span class="av">{{ user|initials }}</span><div style="min-width:0"><b>{{ user.full_name|default:"Welcome" }}</b><span>{{ user.email }}</span></div></div>
   <nav>
-    <a href="{% url 'accounts:dashboard' %}"{% if active == 'dash' %} aria-current="page"{% endif %}>{% icon 'home' %}My trip</a>
+    <a href="{% url 'accounts:dashboard' %}"{% if active == 'dash' %} aria-current="page"{% endif %}>{% icon 'home' %}My festival</a>
     <a href="{% url 'accounts:profile' %}"{% if active == 'profile' %} aria-current="page"{% endif %}>{% icon 'user' %}Profile</a>
     <a href="{% url 'bookings:builder' %}">{% icon 'ticket' %}New booking</a>
     <a href="{% url 'core:contact' %}">{% icon 'chat' %}Help</a>

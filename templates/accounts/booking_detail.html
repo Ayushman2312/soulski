@@ -4,7 +4,7 @@
 <section class="ihero short">
   {% include "partials/mark.html" %}
   <div class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'accounts:dashboard' %}">My trip</a><span>/</span><span>{{ b.ref }}</span></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'accounts:dashboard' %}">My festival</a><span>/</span><span>{{ b.ref }}</span></nav>
     <div class="idx"><span>Booking</span><i></i><span class="status s-{{ b.status }}" style="letter-spacing:0;text-transform:none">{{ b.get_status_display }}</span></div>
     <h1>Booking <em class="mono" style="font-style:normal;font-size:.62em;letter-spacing:0">{{ b.ref }}</em></h1>
     <p class="lede">Sent {{ b.created_at|fdate:"y" }}, {{ b.created_at|date:"H:i" }}. We confirm every booking within 24 hours by email.</p>
@@ -32,9 +32,19 @@
           </tbody>
           <tfoot><tr><td>Estimated total</td><td>{{ b.total|inr }}</td></tr></tfoot>
         </table>
-        {% if b.deposit_total %}<p class="rule-note" style="margin-top:22px">{% icon 'ticket' %}<span>Deposit to reserve: <b>{{ b.deposit_total|inr }}</b>. We'll email payment details once confirmed. Balance due {{ festival.balance_due_days }} days before the trip begins.</span></p>{% endif %}
+        {% if b.deposit_total %}<p class="rule-note" style="margin-top:22px">{% icon 'ticket' %}<span>Deposit to reserve: <b>{{ b.deposit_total|inr }}</b>. We'll email payment details once confirmed. Balance due {{ festival.balance_due_days }} days before the festival begins.</span></p>{% endif %}
         {% if b.notes %}<p style="margin:18px 0 0"><b>Your notes:</b> {{ b.notes }}</p>{% endif %}
       </div>
+      {% if b.people.all %}
+      <div class="panel">
+        <div class="idx"><span>03</span><i></i><span>Guests</span></div>
+        <ol class="glist">
+          {% for g in b.people.all %}
+          <li><span class="gc-n">{{ forloop.counter|stringformat:"02d" }}</span><div><b>{{ g.name }}</b><span>{{ g.get_gender_display }} · {{ g.phone }} · {{ g.email }}</span><span>{{ g.summary }}{% if g.allergies %} · Allergies: {{ g.allergies }}{% endif %}</span></div></li>
+          {% endfor %}
+        </ol>
+      </div>
+      {% endif %}
       <div style="display:flex;gap:12px;flex-wrap:wrap">
         <a class="btn dk" href="{% url 'bookings:builder' %}?package={{ b.package.slug|default:'' }}&guests={{ b.guests }}">Add more activities</a>
         <a class="btn gl" href="{% url 'core:contact' %}">Ask about this booking</a>

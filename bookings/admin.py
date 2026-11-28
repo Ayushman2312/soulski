@@ -1,6 +1,11 @@
 from django.contrib import admin
 
-from .models import Booking, BookingActivity
+from .models import Booking, BookingActivity, BookingGuest
+
+
+class GuestInline(admin.StackedInline):
+    model = BookingGuest
+    extra = 0
 
 
 class LineInline(admin.TabularInline):
@@ -15,7 +20,7 @@ class BookingAdmin(admin.ModelAdmin):
     list_editable = ("status",)
     search_fields = ("ref", "user__email", "user__full_name")
     readonly_fields = ("ref", "created_at", "updated_at")
-    inlines = [LineInline]
+    inlines = [GuestInline, LineInline]
 
     @admin.display(description="Total (₹)")
     def total_display(self, obj):

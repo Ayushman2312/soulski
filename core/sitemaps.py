@@ -31,6 +31,19 @@ class PageSitemap(Sitemap):
         return item[2]
 
 
+class HighlightSitemap(Sitemap):
+    """The four SOULSKI highlight pages (Adventure, Wellness, Culture, Après Ski)."""
+    priority = 0.7
+    changefreq = "monthly"
+
+    def items(self):
+        from core.views import HIGHLIGHTS
+        return [h["slug"] for h in HIGHLIGHTS]
+
+    def location(self, slug):
+        return reverse("core:highlight", args=[slug])
+
+
 class LegalSitemap(Sitemap):
     priority = 0.2
     changefreq = "yearly"
@@ -42,4 +55,4 @@ class LegalSitemap(Sitemap):
         return obj.updated
 
 
-SITEMAPS = {"pages": PageSitemap, "legal": LegalSitemap}
+SITEMAPS = {"pages": PageSitemap, "highlights": HighlightSitemap, "legal": LegalSitemap}

@@ -102,8 +102,12 @@ class Facts:
 def _pages(f, ctx):
     """view name -> (title, description, breadcrumb label). Titles stay under ~60 characters, descriptions ~155."""
     price = inr(f.from_price) if f.from_price else ""
-    a, page = ctx.get("a"), ctx.get("page")
+    a, page, h = ctx.get("a"), ctx.get("page"), ctx.get("h")
     return {
+        "core:highlight": (
+            f"{h['title']} at {f.name} · Gulmarg Ski Festival" if h else "",
+            plain(f"{h['line']} " + ", ".join(i["label"] for i in h["items"]) + ".", 160) if h else "",
+            h["title"] if h else ""),
         "core:home": (
             f"{f.festival} · Gulmarg Ski Festival by {BRAND}",
             f"{f.festival} by {BRAND}: a {f.days}-day ski festival in {f.location}, {f.month}. Ski or snowboard lessons, "
@@ -118,14 +122,14 @@ def _pages(f, ctx):
             f"Where You Stay in Gulmarg · Grand Mumtaz Resorts · {f.name}",
             f"Rooms at Grand Mumtaz Resorts Gulmarg, booked separately by {f.name} Festival Pass guests at extra cost: "
             f"six nights, breakfast and dinner, sharing or solo.",
-            "Stay"),
+            "Accommodation"),
         "core:about": (
             f"About {BRAND} · The Team Behind {f.name}",
             f"Meet {BRAND}, the team behind {f.name}: a small-group ski festival in {f.location} with {f.size} guests "
             f"a week and certified instructors.",
             "About"),
         "core:faq": (
-            f"Gulmarg Ski Trip FAQs: Cost, Lessons, Gear, Travel · {f.name}",
+            f"Gulmarg Ski Festival FAQs: Cost, Lessons, Gear, Travel · {f.name}",
             f"Answers about {f.festival} in Gulmarg: cost, learning to ski as a beginner, gear, weather, altitude, "
             f"travel, stay, payment and cancellation.",
             "FAQ"),
@@ -144,7 +148,7 @@ def _pages(f, ctx):
             f"The {page.title.lower()} for booking {f.festival}, the Gulmarg ski festival by {BRAND}. "
             f"Please read before you book." if page else "",
             page.title if page else ""),
-        "accounts:dashboard": (f"My trip · {f.name}", "", None),
+        "accounts:dashboard": (f"My festival · {f.name}", "", None),
         "accounts:profile": (f"Profile · {f.name}", "", None),
         "accounts:booking": (f"Your booking · {f.name}", "", None),
         "accounts:login": (f"Sign in · {f.name}", "", None),
@@ -236,7 +240,7 @@ def festival_event(request, f, ids, detailed=True):
         "remainingAttendeeCapacity": f.places_left,
         "isAccessibleForFree": False,
         "inLanguage": "en-IN",
-        "keywords": "ski festival India, Gulmarg skiing, ski trip Kashmir, learn to ski, snowboarding, après ski",
+        "keywords": "ski festival India, Gulmarg skiing, ski festival Kashmir, learn to ski, snowboarding, après ski",
     }
     if detailed:
         ev["offers"] = offers(request, f)
@@ -294,7 +298,7 @@ def activity_node(request, f, ids, a, url):
     if a.is_addon:
         return {
             "@type": "Product", "@id": url + "#product", "name": f"{a.name} · {f.name} Gulmarg", "description": plain(a.description or a.summary),
-            "image": image, "brand": {"@id": ids["org"]}, "category": "Ski trip add-on",
+            "image": image, "brand": {"@id": ids["org"]}, "category": "Ski festival add-on",
             "offers": {"@type": "Offer", "price": a.price_per_person, "priceCurrency": "INR", "url": url,
                        "availability": "https://schema.org/InStock", "seller": {"@id": ids["org"]},
                        "description": a.price_unit},

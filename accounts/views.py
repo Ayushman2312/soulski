@@ -83,8 +83,9 @@ def verify(request):
             login(request, user, backend="django.contrib.auth.backends.ModelBackend")
             nxt = request.session.pop(SESSION_NEXT, None)
             request.session.pop(SESSION_EMAIL, None)
-            if created or not user.profile_complete:
-                messages.success(request, "You're in. Add your name and phone so we can plan your trip.")
+            # mid-booking, the guest details on step 3 stand in for the profile form
+            if (created or not user.profile_complete) and not (nxt or "").startswith("/book/"):
+                messages.success(request, "You're in. Add your name and phone so we can plan your festival.")
                 return redirect(f"{_url('accounts:profile')}?{urlencode({'next': nxt})}" if nxt else "accounts:profile")
             messages.success(request, f"Welcome back, {user.first_name}.")
             return redirect(nxt or "accounts:dashboard")

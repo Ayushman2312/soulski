@@ -439,3 +439,128 @@
 .bstep .rcost{margin:0 0 18px;padding:0;border:0;border-radius:0;background:transparent}
 .bstep .rcost-h h3{font-size:22px}
 @media (max-width:640px){.pfull ul{grid-template-columns:minmax(0,1fr)}}
+
+/* Book Now · how many passes (step 1) and the cart bar (client, 28 Nov 2026) */
+.pqty{display:flex;align-items:center;justify-content:space-between;gap:14px 20px;flex-wrap:wrap;margin-top:14px;padding:18px 22px;border-radius:20px;
+  background:linear-gradient(135deg,#F7F8F4,#EEF3EF);border:1px solid var(--line-l)}
+.pqty-t b{display:block;font:400 clamp(22px,2vw,26px)/1.15 var(--serif);color:var(--ink)}
+.pqty-t span{display:block;margin-top:4px;font-size:14px;color:var(--mute)}
+.pqty .stepper{background:#fff}
+
+.has-cart main{padding-bottom:calc(var(--cart-h,56px) + 30px)}
+.has-cart .bot{bottom:calc(max(14px,env(safe-area-inset-bottom,0px)) + var(--cart-h,56px) + 12px)}
+.has-cart .chat{bottom:calc(max(14px,env(safe-area-inset-bottom,0px)) + var(--cart-h,56px) + 128px)}
+/* pass counter: a small pill at the bottom centre, only the number of Festival Passes */
+.cart{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:65;transform:translateX(-50%);pointer-events:none;animation:cartin .7s cubic-bezier(.2,.7,.2,1) .3s both}
+.cart[hidden]{display:none}
+@keyframes cartin{from{opacity:0;transform:translate(-50%,24px)}}
+.cart-in{display:inline-flex;align-items:center;gap:12px;padding:7px;border-radius:99px;white-space:nowrap;color:var(--paper);
+  background:rgba(18,38,31,.92);border:1px solid rgba(214,190,138,.35);box-shadow:0 18px 40px -18px rgba(0,0,0,.6);
+  backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%)}
+.cart-ic{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--gold);color:var(--pine)}
+.cart-ic .ico{width:19px;height:19px}
+.cart-t{font:400 17px/1 var(--serif);letter-spacing:.01em}
+.cart-t b{font:600 18px/1 var(--sans);color:var(--gold);margin-right:2px}
+@media (prefers-reduced-motion:reduce){.cart{animation:none}}
+
+/* account page: two counters now (places-left removed, 28 Nov 2026) */
+.kpis.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:900px){.kpis.n2{grid-template-columns:minmax(0,1fr)}}
+
+/* pass counter - / + (28 Nov 2026): round glass buttons in the theme; gold on hover, faded at the limits */
+.cart-in{pointer-events:auto}
+.cart-b{display:grid;place-items:center;flex-shrink:0;width:38px;height:38px;padding:0;border-radius:50%;cursor:pointer;color:var(--paper);
+  background:rgba(242,243,238,.08);border:1px solid var(--glass-line);transition:background .25s,color .25s,border-color .25s,transform .2s}
+.cart-b svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.cart-b:hover:not(:disabled){background:var(--gold);border-color:var(--gold);color:var(--pine)}
+.cart-b:active:not(:disabled){transform:scale(.92)}
+.cart-b:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.cart-b:disabled{opacity:.3;cursor:not-allowed}
+.cart-t{min-width:9.6em;text-align:left}
+@media (max-width:380px){.cart-in{gap:8px}.cart-t{min-width:0;font-size:15px}.cart-ic{width:34px;height:34px}.cart-b{width:34px;height:34px}}
+
+/* room cost table in the client's layout (28 Nov 2026): Category | Room sharing (Single, Twin), per person per night */
+.rcost thead tr+tr th{padding-top:0}
+.rcost thead .rc-grp{text-align:center;border-bottom:1px solid rgba(185,211,198,.25);padding-bottom:10px}
+.rcost thead tr:nth-child(2) th{text-align:right;padding-top:10px}
+.rcost thead th[rowspan]{vertical-align:bottom}
+.rcost td b{font-size:clamp(20px,1.8vw,24px)}
+.rcost-sub{margin:12px 0 0;font-size:13.5px;line-height:1.55;color:var(--mute)}
+
+/* ---------- Book Now in three pages (28 Nov 2026) ---------- */
+.bprog{list-style:none;margin:0 0 clamp(28px,3.4vw,44px);padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;counter-reset:none}
+.bprog li{position:relative;min-width:0}
+.bprog li>a,.bprog li>.bp-n{text-decoration:none}
+.bprog li>a,.bprog li:not(:has(a)){display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;border:1px solid var(--line-l);background:#fff;color:var(--mute)}
+.bprog li.on{}
+.bprog li.on:not(:has(a)){border-color:var(--moss);background:#F3F8F5;color:var(--ink);box-shadow:inset 0 0 0 1px var(--moss)}
+.bprog li.done>a{color:var(--ink);transition:border-color .25s}
+.bprog li.done>a:hover{border-color:var(--moss)}
+.bp-n{display:grid;place-items:center;flex-shrink:0;width:34px;height:34px;border-radius:50%;border:1px solid var(--line-l);font:600 14px/1 var(--sans);color:var(--mute);background:var(--paper)}
+.bprog li.on .bp-n{background:var(--moss);border-color:var(--moss);color:var(--paper)}
+.bprog li.done .bp-n{background:var(--gold);border-color:var(--gold);color:var(--pine)}
+.bp-n .ico{width:16px;height:16px;stroke-width:2.4}
+.bp-t{display:grid;gap:3px;min-width:0;font:400 clamp(15px,1.3vw,18px)/1.15 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bp-t small{font:600 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+@media (max-width:600px){.bprog{gap:6px}.bprog li>a,.bprog li:not(:has(a)){flex-direction:column;align-items:flex-start;gap:8px;padding:10px}.bp-t{font-size:14px;white-space:normal}}
+
+.bnav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:clamp(22px,2.6vw,30px);border-top:1px solid var(--line-l)}
+.bnav.end{justify-content:flex-end}
+.bnav .btn.gl{color:var(--ink)}
+.bsign-l{margin:-6px 0 20px;color:var(--mute);max-width:56ch;line-height:1.6}
+.bsign .field input{max-width:460px}
+.cart-in.ro{padding-right:20px}
+
+.gcard{margin:22px 0 0;padding:clamp(18px,2.2vw,26px);border-radius:22px;border:1px solid var(--line-l);background:#fff;min-width:0}
+.gcard legend{display:flex;align-items:center;gap:10px;padding:0 8px;margin-left:-8px;font:400 clamp(20px,1.8vw,24px)/1.2 var(--serif);color:var(--ink)}
+.gcard legend small{font:500 13px/1 var(--sans);color:var(--mute)}
+.gc-n{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--moss);color:var(--gold);font:600 12px/1 var(--mono);letter-spacing:.06em}
+.ggrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px 16px;margin-top:8px}
+.ggrid>.field{grid-column:span 3;min-width:0}
+.ggrid>.field.gf-full{grid-column:span 6}
+.ggrid>.field.gf-third{grid-column:span 2}
+.ggrid .lbl{font:600 13px/1.2 var(--sans);color:var(--mute)}
+.ggrid .chips{gap:8px}
+.ggrid .chip span{padding:11px 16px}
+.unit{position:relative}
+.unit input{padding-right:52px}
+.unit span{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--mute);pointer-events:none}
+.ggrid .errorlist{margin-top:2px}
+@media (max-width:700px){.ggrid>.field,.ggrid>.field.gf-full{grid-column:span 6}.ggrid>.field.gf-third{grid-column:span 2}}
+
+/* booking page: the guest list */
+.glist{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:12px}
+.glist li{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line-l)}
+.glist li:first-child{border-top:0}
+.glist .gc-n{flex-shrink:0}
+.glist div{display:grid;gap:4px;min-width:0}
+.glist b{font:400 19px/1.2 var(--serif)}
+.glist span:not(.gc-n){font-size:14px;color:var(--mute);overflow-wrap:anywhere}
+/* guest form polish: chips sit right under their label, every box the same height, roomier number boxes on phones */
+.ggrid .chips{margin-top:0}
+.ggrid input:not([type=radio]){height:52px;min-height:52px}
+@media (max-width:520px){.unit input{padding:12px 34px 12px 12px}.unit span{right:10px;font-size:13px}.ggrid{gap:14px 10px}}
+
+/* room cost table as a real table (28 Nov 2026): lines between the columns, figures centred under their heading */
+.rcost thead .rc-grp,.rcost thead tr:nth-child(2) th{border-left:1px solid rgba(185,211,198,.28)}
+.rcost thead tr:nth-child(2) th{text-align:center}
+.rcost thead .rc-grp{text-align:center}
+.rcost tbody td{border-left:1px solid var(--line-l);text-align:center}
+.rcost tbody th,.rcost tbody td{vertical-align:middle}
+
+/* Book Now: what's missing, listed under the Continue / Book now button (no page reload) */
+.berr{margin-top:18px;padding:18px 20px;border-radius:18px;background:#FBF3F1;border:1px solid rgba(178,58,44,.28);color:var(--ink)}
+.berr[hidden]{display:none}
+.berr-h{display:flex;align-items:center;gap:10px;margin:0 0 12px;font:600 15px/1.3 var(--sans);color:var(--bad)}
+.berr-h .ico{width:20px;height:20px}
+.berr-g{margin:0;padding:12px 0 0;border-top:1px solid rgba(178,58,44,.15)}
+.berr-g:first-of-type{padding-top:0;border-top:0}
+.berr-g+.berr-g{margin-top:12px}
+.berr-g b{display:block;margin-bottom:8px;font:400 17px/1.2 var(--serif);color:var(--ink)}
+.berr ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.berr li a{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:99px;background:#fff;border:1px solid rgba(178,58,44,.3);
+  color:var(--bad);font:500 13.5px/1.2 var(--sans);text-decoration:none;transition:background .2s,color .2s}
+.berr li a:hover{background:var(--bad);color:#fff}
+.field.invalid input:not([type=radio]),.field.invalid .chip span{border-color:var(--bad)}
+.field.invalid .lbl,.field.invalid>label{color:var(--bad)}
+.pop-err .popt{border-color:var(--bad)}

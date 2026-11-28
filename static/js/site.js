@@ -255,17 +255,22 @@
   if (bf) {
     const DATA = JSON.parse($("#bdata").textContent);
     const sum = $("#sumrows"), tot = $("#sumtotal"), dep = $("#sumdep"), send = $("#sendbtn");
+    /* a choice is a checked radio on this step, or a hidden field carried over from another step */
+    const val = (n) => {
+      const c = bf.querySelector(`input[name="${n}"]:checked`); if (c) return c.value;
+      const h = bf.querySelector(`input[type=hidden][name="${n}"], input[type=number][name="${n}"]`); return h ? h.value : "";
+    };
     const calc = () => {
-      const g = +bf.guests.value || 1;
-      const pkg = (bf.querySelector("input[name=package]:checked") || {}).value || "";
+      const g = +val("guests") || 1;
+      const pkg = val("package");
       let rows = [], total = 0, deposit = 0;
-      const ws = $("#weekstep"), wk = (bf.querySelector("input[name=week]:checked") || {}).value || "";
+      const ws = $("#weekstep"), wk = val("week");
       const needsWeek = !!(pkg && DATA.packages[pkg] && DATA.packages[pkg].batch);
       if (ws) ws.hidden = !needsWeek;
       /* accommodation: only for a pass that allows it (the Festival Pass); twin sharing = half the room rate each, solo = the whole rate */
       const ss = $("#staystep"), os = $("#occstep"), canStay = !!(pkg && DATA.packages[pkg] && DATA.packages[pkg].stay);
-      const roomSlug = canStay ? ((bf.querySelector("input[name=room]:checked") || {}).value || "") : "";
-      const room = DATA.rooms[roomSlug], occ = (bf.querySelector("input[name=occupancy]:checked") || {}).value || "shared";
+      const roomSlug = canStay ? val("room") : "";
+      const room = DATA.rooms[roomSlug], occ = val("occupancy") || "shared";
       if (ss) ss.hidden = !canStay;
       if (os) os.hidden = !room;
       if (room) $$("[data-occ]", bf).forEach((el) => {
@@ -274,24 +279,27 @@
       if (pkg && DATA.packages[pkg]) {
         const p = DATA.packages[pkg]; total += p.price * g; deposit += (room ? p.stayDeposit : p.deposit) * g;
         const when = needsWeek ? (wk ? ` · Week ${wk}` : " · choose your week") : "";
-        rows.push(`<tr><td>${p.name}<small>${inr(p.price)} × ${g} guest${g > 1 ? "s" : ""}${when}</small></td><td>${inr(p.price * g)}</td></tr>`);
+        rows.push(`<tr><td>${p.name}<small>${inr(p.price)} × ${g} pass${g > 1 ? "es" : ""}${when}</small></td><td>${inr(p.price * g)}</td></tr>`);
       }
       if (room) {
         const night = occ === "solo" ? room.rate : room.rate / 2, t = night * DATA.nights * g; total += t;
         rows.push(`<tr><td>${room.name} · ${occ === "solo" ? "solo room" : "twin sharing"}<small>${inr(night)} × ${DATA.nights} nights × ${g} guest${g > 1 ? "s" : ""} · breakfast and dinner</small></td><td>${inr(t)}</td></tr>`);
       }
-      $$(".aopt", bf).forEach((row) => {
-        const inp = $("input", row), a = DATA.activities[row.dataset.slug];
+      Object.keys(DATA.activities).forEach((slug) => {
+        const inp = bf.querySelector(`input[name="act_${slug}"]`), a = DATA.activities[slug];
+        if (!inp) return;
+        const row = inp.closest(".aopt");
         const inc = !!(a && pkg && (a.included || []).includes(pkg));
         /* extra hotel nights need accommodation: half the room rate per guest when sharing, the whole rate when solo */
         const noRoom = !!(a && a.room && !room);
-        row.classList.toggle("noroom", noRoom);
-        if (noRoom && +inp.value) { inp.value = 0; const o = $("output", row); if (o) o.textContent = "0"; }
-        row.classList.toggle("inc", inc);
-        $$("button", row).forEach((b) => (b.disabled = inc || noRoom));
-        if (inc && +inp.value) { inp.value = 0; const o = $("output", row); if (o) o.textContent = "0"; }
+        const zero = () => { inp.value = 0; const o = row && $("output", row); if (o) o.textContent = "0"; };
+        if ((noRoom || inc) && +inp.value) zero();
+        if (row) {
+          row.classList.toggle("noroom", noRoom); row.classList.toggle("inc", inc);
+          $$("button", row).forEach((b) => (b.disabled = inc || noRoom));
+        }
         const n = +inp.value;
-        row.classList.toggle("on", n > 0);
+        if (row) row.classList.toggle("on", n > 0);
         if (n > 0 && a && a.night) {
           const nr = a.room && DATA.rooms[a.room], unit = nr ? (occ === "solo" ? nr.rate : nr.rate / 2) : a.price, t = unit * n * g; total += t;
           const how = nr ? (occ === "solo" ? " · solo room" : " · twin sharing") : "";
@@ -301,10 +309,106 @@
       sum.innerHTML = rows.length ? `<table>${rows.join("")}</table>` : `<p class="empty-s">Choose a pass or add activities to see your total.</p>`;
       tot.textContent = inr(total);
       dep.textContent = deposit ? `Pay ${inr(deposit)} deposit to reserve · balance due ${DATA.balanceDays} days before` : "Activities are paid after we confirm your booking";
-      send.disabled = !rows.length;
+      if (send) send.disabled = !rows.length;
+      /* pass counter: only how many Festival Passes are chosen */
+      const pq = $("#pqty"); if (pq) pq.hidden = !pkg;
+      const cart = $("#cart");
+      if (cart) {
+        const p = pkg && DATA.packages[pkg];
+        cart.hidden = !p;
+        if (p) { $("#cartn").textContent = g; $("#cartw").textContent = g > 1 ? `${p.name}es` : p.name; }
+        $$("[data-cart]", cart).forEach((b) => (b.disabled = (+b.dataset.cart < 0 && g <= 1) || (+b.dataset.cart > 0 && g >= 12)));
+      }
     };
+    /* the counter's - / + press the step 1 pass stepper's own buttons, so both always show the same number */
+    $$("[data-cart]").forEach((b) => b.addEventListener("click", () => {
+      const st = $("#pqty .stepper"); if (st) $$("button", st)[+b.dataset.cart < 0 ? 0 : 1].click();
+    }));
+    /* keep Barfi above the cart bar */
+    const cartEl = $("#cart");
+    if (cartEl) { const fit = () => document.body.style.setProperty("--cart-h", cartEl.offsetHeight + "px"); fit(); addEventListener("resize", fit); }
     bf.addEventListener("change", calc); bf.addEventListener("input", calc); calc();
   }
+
+  /* ---------- Book Now: check each step before it is sent (no page reload) ----------
+     Anything missing is listed under the Continue / Book now button, grouped by guest; each item jumps to its field.
+     The server checks everything again. */
+  const ERR_ICON = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg>';
+  const checkStep = (form) => {
+    const groups = [];   // [{title, items:[{label, el}]}]
+    const add = (title, label, el, wrap) => {
+      let g = groups.find((x) => x.title === title); if (!g) { g = { title, items: [] }; groups.push(g); }
+      g.items.push({ label, el }); if (wrap) wrap.classList.add(wrap.classList.contains("popts") ? "pop-err" : "invalid");
+    };
+    const radio = (scope, name) => scope.querySelector(`input[name="${name}"]:checked`);
+    // step 1: the week (when the pass needs one)
+    const ws = $("#weekstep", form);
+    if (ws && !ws.hidden && !radio(form, "week")) add("Your festival pass", "Choose your week", $("input[name=week]:not(:disabled)", ws) || ws, $(".popts", ws));
+    // sign-in (step 3, signed out): a valid email
+    const em = form.querySelector("#bs-email");
+    if (em && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())) add("Sign in", "Enter a valid email address", em, em.closest(".field"));
+    // step 3: every guest card
+    $$(".gcard", form).forEach((card, i) => {
+      const title = `Guest ${i + 1}`;
+      const q = (suffix) => card.querySelector(`[name$="-${suffix}"]`);
+      const need = (suffix, label, ok) => {
+        const el = q(suffix); if (!el) return;
+        const isRadio = el.type === "radio";
+        const v = isRadio ? (card.querySelector(`[name$="-${suffix}"]:checked`) || {}).value || "" : el.value.trim();
+        if (!v || (ok && !ok(v))) add(title, label, el, el.closest(".field"));
+      };
+      const range = (lo, hi) => (v) => /^\d+$/.test(v) && +v >= lo && +v <= hi;
+      need("name", "Name");
+      need("phone", "Mobile number", (v) => /^[\d+\-\s()]+$/.test(v) && v.replace(/\D/g, "").length >= 7 && v.replace(/\D/g, "").length <= 15);
+      need("email", "Email address", (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+      need("gender", "Gender");
+      need("sport", "Sport");
+      need("level", "Skill level");
+      need("age", "Age (5–90)", range(5, 90));
+      need("weight_kg", "Weight (15–200 kg)", range(15, 200));
+      need("height_cm", "Height (90–230 cm)", range(90, 230));
+      need("dietary", "Dietary requirements");
+    });
+    return groups;
+  };
+  const showErrors = (form, groups) => {
+    const nav = $(".bnav", form) || form;
+    let box = $(".berr", form);
+    if (!box) { box = document.createElement("div"); box.className = "berr"; box.setAttribute("role", "alert"); nav.after(box); }
+    if (!groups.length) { box.hidden = true; box.innerHTML = ""; return; }
+    const n = groups.reduce((t, g) => t + g.items.length, 0);
+    box.innerHTML = `<p class="berr-h">${ERR_ICON}Please complete ${n === 1 ? "this field" : `these ${n} fields`} to continue</p>` +
+      groups.map((g, gi) => `<div class="berr-g">${groups.length > 1 || g.title.startsWith("Guest") ? `<b>${g.title}</b>` : ""}<ul>${
+        g.items.map((it, ii) => `<li><a href="#" data-g="${gi}" data-i="${ii}">${it.label}</a></li>`).join("")}</ul></div>`).join("");
+    box.hidden = false;
+    $$("a[data-g]", box).forEach((a) => a.addEventListener("click", (e) => {
+      e.preventDefault();
+      const el = groups[+a.dataset.g].items[+a.dataset.i].el;
+      el.scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "center" });
+      setTimeout(() => el.focus({ preventScroll: true }), RM ? 0 : 350);
+    }));
+    box.scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "nearest" });
+  };
+  $$("form#builder[method=post], .bsign form").forEach((form) => {
+    form.addEventListener("submit", (e) => {
+      $$(".invalid", form).forEach((x) => x.classList.remove("invalid")); $$(".pop-err", form).forEach((x) => x.classList.remove("pop-err"));
+      const groups = checkStep(form);
+      showErrors(form, groups);
+      if (groups.length) { e.preventDefault(); return; }
+      $$("button[type=submit]", form).forEach((b) => { b.disabled = true; });  // one send per click
+    });
+    // fixing a field clears its mark; the list refreshes once something has been flagged
+    const recheck = (e) => {
+      const f = e.target.closest(".field"); if (f) f.classList.remove("invalid");
+      const p = e.target.closest(".pop-err"); if (p) p.classList.remove("pop-err");
+      const box = $(".berr", form); if (box && !box.hidden) {
+        $$(".invalid", form).forEach((x) => x.classList.remove("invalid")); $$(".pop-err", form).forEach((x) => x.classList.remove("pop-err"));
+        showErrors(form, checkStep(form));
+      }
+    };
+    form.addEventListener("change", recheck); form.addEventListener("input", recheck);
+  });
+  addEventListener("pageshow", () => $$("form#builder button[type=submit], .bsign form button[type=submit]").forEach((b) => { b.disabled = false; }));
 
   /* ---------- GSAP motion ---------- */
   const boot = () => {

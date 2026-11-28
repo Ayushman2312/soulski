@@ -3,23 +3,27 @@ with the 6-night total underneath. rooms = rooms_with_prices(). Shown on the Sta
 {% if rooms.0.rate %}
 <div class="rcost">
   <div class="rcost-h">
-    <h3>Room cost</h3>
-    <span>Per person, per night · {{ rooms.0.nights }} nights stay</span>
+    <h3>Room cost per night</h3>
+    <span>Per person, per night</span>
   </div>
   <div class="rcost-tw">
     <table>
-      <thead><tr><th scope="col">Room category</th><th scope="col">Single</th><th scope="col">Twin sharing</th></tr></thead>
+      <thead>
+        <tr><th scope="col" rowspan="2">Category</th><th scope="colgroup" colspan="2" class="rc-grp">Room sharing</th></tr>
+        <tr><th scope="col">Single</th><th scope="col">Twin</th></tr>
+      </thead>
       <tbody>
         {% for r in rooms %}{% if r.rate %}
         <tr>
           <th scope="row">{{ r.name }}{% if r.note %}<small>{{ r.note }}</small>{% endif %}</th>
-          <td><b>{{ r.rate|inr }}</b><small>{{ r.solo|inr }} for {{ r.nights }} nights</small></td>
-          <td><b>{{ r.twin_night|inr }}</b><small>{{ r.shared|inr }} for {{ r.nights }} nights</small></td>
+          <td><b>{{ r.rate|inr }}</b></td>
+          <td><b>{{ r.twin_night|inr }}</b></td>
         </tr>
         {% endif %}{% endfor %}
       </tbody>
     </table>
   </div>
+  <p class="rcost-sub">Single: one guest in the room. Twin: two guests share the room, each pays half. Prices are per person, per night, for {{ rooms.0.nights }} nights.</p>
   <p class="rcost-note">You can add your preferred room category and room sharing while booking.</p>
   {% if festival.phone %}<a class="rcost-call" href="tel:{{ festival.phone|cut:' '|cut:'-' }}">{% icon 'phone' %}<span>Click here to contact us for any queries</span></a>
   {% else %}<a class="rcost-call" href="{% url 'core:contact' %}">{% icon 'phone' %}<span>Click here to contact us for any queries</span></a>{% endif %}
