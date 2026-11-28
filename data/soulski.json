@@ -269,7 +269,7 @@
       "order": 1,
       "name": "Extra Night · Premium Room",
       "summary": "One more night at Grand Mumtaz Resorts Gulmarg, in a Premium Room.",
-      "description": "Arrive early or extend your festival with an extra night in a Premium Room at Grand Mumtaz Resorts Gulmarg. The room is ₹14,000 per night: twin sharing, each guest pays half (₹7,000 per person, per night); in a solo room you pay the full ₹14,000. Bookable only by Festival Pass guests who book accommodation (not included in the Festival Pass).",
+      "description": "Arrive early or extend your festival with an extra night in a Premium Room at Grand Mumtaz Resorts Gulmarg. The room is ₹14,000 per night: twin sharing, each guest pays half (₹7,000 per person, per night); in a single room you pay the full ₹14,000. Bookable only by Festival Pass guests who book accommodation (not included in the Festival Pass).",
       "highlights": "Premium Room\nGrand Mumtaz Resorts Gulmarg\nTwin sharing ₹7,000 per person, per night\nSolo room ₹14,000 per night\nBefore or after your week",
       "price_per_person": 14000,
       "image": "img/stay/rooms/premium-2-wardrobe.webp",
@@ -290,7 +290,7 @@
       "order": 2,
       "name": "Extra Night · Premium Executive Room",
       "summary": "One more night at Grand Mumtaz Resorts Gulmarg, in a Premium Executive Room.",
-      "description": "Arrive early or extend your festival with an extra night in a Premium Executive Room at Grand Mumtaz Resorts Gulmarg. The room is ₹16,500 per night: twin sharing, each guest pays half (₹8,250 per person, per night); in a solo room you pay the full ₹16,500. Bookable only by Festival Pass guests who book accommodation (not included in the Festival Pass).",
+      "description": "Arrive early or extend your festival with an extra night in a Premium Executive Room at Grand Mumtaz Resorts Gulmarg. The room is ₹16,500 per night: twin sharing, each guest pays half (₹8,250 per person, per night); in a single room you pay the full ₹16,500. Bookable only by Festival Pass guests who book accommodation (not included in the Festival Pass).",
       "highlights": "Premium Executive Room\nGrand Mumtaz Resorts Gulmarg\nTwin sharing ₹8,250 per person, per night\nSolo room ₹16,500 per night\nBefore or after your week",
       "price_per_person": 16500,
       "image": "img/stay/rooms/executive-1-bedroom.webp",
@@ -508,7 +508,7 @@
       "order": 3,
       "question": "Does the Festival Pass include accommodation?",
       "keywords": "festival pass, free ride, accommodation, stay, hotel, room, with stay, without stay, which pass",
-      "answer": "Festival Pass is a festival experience pass which include everything other than accomodation, meals and transfers for experiences which happen at SoulSki’s Partner Accomodation like, Bonfire, Après Ski, Yoga amd Meditation sessions. Accommodation is not included: you can book it separately, at an extra cost, at Grand Mumtaz Resorts Gulmarg: a Premium Room or a Premium Executive Room, twin sharing or solo, with breakfast and dinner.",
+      "answer": "Festival Pass is a festival experience pass which include everything other than accomodation, meals and transfers for experiences which happen at SoulSki’s Partner Accomodation like, Bonfire, Après Ski, Yoga amd Meditation sessions. Accommodation is not included: you can book it separately, at an extra cost, at Grand Mumtaz Resorts Gulmarg: a Premium Room or a Premium Executive Room, twin sharing or single, with breakfast and dinner.",
       "placement": "pages",
       "home_order": 0
     },
@@ -544,7 +544,7 @@
       "order": 1,
       "question": "Where will my accommodation be?",
       "keywords": "stay, hotel, room, accommodation, chalet, sleep",
-      "answer": "Accommodation isn't included in the Festival Pass. It is booked separately, at an extra cost, and only Festival Pass guests can book it: six nights at Grand Mumtaz Resorts Gulmarg with breakfast and dinner, in a Premium Room or a Premium Executive Room (with bathtub), twin sharing or solo. Or arrange your own accommodation.",
+      "answer": "Accommodation isn't included in the Festival Pass. It is booked separately, at an extra cost, and only Festival Pass guests can book it: six nights at Grand Mumtaz Resorts Gulmarg with breakfast and dinner, in a Premium Room or a Premium Executive Room (with bathtub), twin sharing or single. Or arrange your own accommodation.",
       "placement": "pages",
       "home_order": 0
     },
@@ -562,7 +562,7 @@
       "order": 1,
       "question": "How much does it cost?",
       "keywords": "price, cost, how much, rates, fees, budget, cheap, expensive",
-      "answer": "The Festival Pass is ₹63,500 per person. Accommodation is not included: Festival Pass guests can book it separately, at extra cost, for six nights with breakfast and dinner: Premium Room ₹42,000 per person twin sharing (₹7,000 a night) or ₹84,000 solo (₹14,000 a night); Premium Executive Room ₹49,500 per person twin sharing (₹8,250 a night) or ₹99,000 solo (₹16,500 a night). So the Festival Pass with a shared Premium Room is ₹63,500 + ₹42,000 = ₹1,05,500 per person. Add-ons are priced separately, from ₹1,500.",
+      "answer": "The Festival Pass is ₹63,500 per person. Accommodation is not included: Festival Pass guests can book it separately, at extra cost, for six nights with breakfast and dinner: Premium Room ₹42,000 per person twin sharing (₹7,000 a night) or ₹84,000 single (₹14,000 a night); Premium Executive Room ₹49,500 per person twin sharing (₹8,250 a night) or ₹99,000 single (₹16,500 a night). So the Festival Pass with a shared Premium Room is ₹63,500 + ₹42,000 = ₹1,05,500 per person. Add-ons are priced separately, from ₹1,500.",
       "placement": "pages",
       "home_order": 0
     },
@@ -661,7 +661,7 @@
       "order": 56,
       "question": "Can I extend my festival week or add more ski days?",
       "keywords": "extend, extension, more days, extra day, stay longer, extra night",
-      "answer": "Yes. If you want to keep training, add Extra Ski / Snowboard Days (₹4,500 a day, covering equipment and the instructor's fee). If you've booked accommodation, you can also add extra hotel nights: Premium Room ₹14,000 or Premium Executive Room ₹16,500 per room, per night. Twin sharing, each guest pays half (₹7,000 or ₹8,250 per person, per night); in a solo room you pay the full rate. Please let us know at least 2 days before your extension date. Any extra transfers are charged separately.",
+      "answer": "Yes. If you want to keep training, add Extra Ski / Snowboard Days (₹4,500 a day, covering equipment and the instructor's fee). If you've booked accommodation, you can also add extra hotel nights: Premium Room ₹14,000 or Premium Executive Room ₹16,500 per room, per night. Twin sharing, each guest pays half (₹7,000 or ₹8,250 per person, per night); in a single room you pay the full rate. Please let us know at least 2 days before your extension date. Any extra transfers are charged separately.",
       "placement": "both",
       "home_order": 6
     },

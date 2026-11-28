@@ -2,6 +2,10 @@
 whole 6 nights (client, 28 Nov 2026), so guests see exactly what they pay. rooms = rooms_with_prices(). Shown on the Accommodation page, the home page and Book Now.{% endcomment %}
 {% if rooms.0.rate %}
 <div class="rcost">
+  {# per-night cost, stated simply above the 6-night table (client, 28 Nov 2026) #}
+  <ul class="rcost-night">
+    {% for r in rooms %}{% if r.rate %}<li><b>{{ r.name }}:</b> {{ r.rate|inr }} per night for a single room, or {{ r.twin_night|inr }} per person per night on twin sharing</li>{% endif %}{% endfor %}
+  </ul>
   <div class="rcost-h">
     <h3>Room cost for {{ rooms.0.nights }} nights</h3>
     <span>Per person, {{ rooms.0.nights }} nights</span>
@@ -10,7 +14,7 @@ whole 6 nights (client, 28 Nov 2026), so guests see exactly what they pay. rooms
     <table>
       <thead>
         <tr><th scope="col" rowspan="2">Category</th><th scope="colgroup" colspan="2" class="rc-grp">Room sharing</th></tr>
-        <tr><th scope="col">Solo</th><th scope="col">Twin sharing</th></tr>
+        <tr><th scope="col">Single</th><th scope="col">Twin sharing</th></tr>
       </thead>
       <tbody>
         {% for r in rooms %}{% if r.rate %}
@@ -23,7 +27,7 @@ whole 6 nights (client, 28 Nov 2026), so guests see exactly what they pay. rooms
       </tbody>
     </table>
   </div>
-  <p class="rcost-sub">Solo: one guest in the room. Twin sharing: two guests share the room, each pays half. Prices are per person for the full {{ rooms.0.nights }} nights, with breakfast and dinner.</p>
+  <p class="rcost-sub">Single: one guest in the room. Twin sharing: two guests share the room, each pays half. Prices are per person for the full {{ rooms.0.nights }} nights, with breakfast and dinner.</p>
   <p class="rcost-note">You can add your preferred room category and room sharing while booking.</p>
   {% if festival.phone %}<a class="rcost-call" href="tel:{{ festival.phone|cut:' '|cut:'-' }}">{% icon 'phone' %}<span>Click here to contact us for any queries</span></a>
   {% else %}<a class="rcost-call" href="{% url 'core:contact' %}">{% icon 'phone' %}<span>Click here to contact us for any queries</span></a>{% endif %}

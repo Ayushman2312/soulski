@@ -121,7 +121,7 @@ def _pages(f, ctx):
         "catalog:stay": (
             f"Accommodation in Gulmarg · Grand Mumtaz Resorts · {f.name}",
             f"Rooms at Grand Mumtaz Resorts Gulmarg, booked separately by {f.name} Festival Pass guests at extra cost: "
-            f"six nights, breakfast and dinner, sharing or solo.",
+            f"six nights, breakfast and dinner, sharing or single.",
             "Accommodation"),
         "core:about": (
             f"About {BRAND} · The Team Behind {f.name}",

@@ -106,10 +106,10 @@ the server reads them from the session draft, never from these hidden fields.{% 
             {% endfor %}
           </div>
           <div id="occstep" style="margin-top:16px">
-            <p class="agh">Sharing or solo?</p>
+            <p class="agh">Sharing or single?</p>
             <div class="popts n2">
               <label class="popt"><input type="radio" name="occupancy" value="shared"{% if draft.occupancy != "solo" %} checked{% endif %}><b>Twin sharing</b><span>2 guests share the room and each pays half the room rate</span><strong data-occ="shared">–</strong><span>per person · {{ nights }} nights</span></label>
-              <label class="popt"><input type="radio" name="occupancy" value="solo"{% if draft.occupancy == "solo" %} checked{% endif %}><b>Solo room</b><span>The room is yours alone, at the full room rate</span><strong data-occ="solo">–</strong><span>per person · {{ nights }} nights</span></label>
+              <label class="popt"><input type="radio" name="occupancy" value="solo"{% if draft.occupancy == "solo" %} checked{% endif %}><b>Single room</b><span>The room is yours alone, at the full room rate</span><strong data-occ="solo">–</strong><span>per person · {{ nights }} nights</span></label>
             </div>
           </div>
         </fieldset>

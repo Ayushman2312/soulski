@@ -189,7 +189,7 @@ class RoomType(models.Model):
     E.g. Premium Room ₹14,000 a night: twin sharing ₹7,000 x 6 nights = ₹42,000 per person, solo ₹84,000."""
 
     SHARED, SOLO = "shared", "solo"
-    OCCUPANCY = [(SHARED, "Twin sharing (2 guests per room)"), (SOLO, "Solo room")]
+    OCCUPANCY = [(SHARED, "Twin sharing (2 guests per room)"), (SOLO, "Single room")]
 
     slug = models.SlugField(unique=True)
     name = models.CharField(max_length=80)

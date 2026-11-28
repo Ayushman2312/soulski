@@ -53,7 +53,7 @@ class Booking(models.Model):
         """e.g. "Premium Room · twin sharing"."""
         if not self.room_id:
             return ""
-        return f"{self.room.name} · {'twin sharing' if self.occupancy == RoomType.SHARED else 'solo room'}"
+        return f"{self.room.name} · {'twin sharing' if self.occupancy == RoomType.SHARED else 'single room'}"
 
     @property
     def room_night_rate(self):

@@ -283,7 +283,7 @@
       }
       if (room) {
         const night = occ === "solo" ? room.rate : room.rate / 2, t = night * DATA.nights * g; total += t;
-        rows.push(`<tr><td>${room.name} · ${occ === "solo" ? "solo room" : "twin sharing"}<small>${inr(night)} × ${DATA.nights} nights × ${g} guest${g > 1 ? "s" : ""} · breakfast and dinner</small></td><td>${inr(t)}</td></tr>`);
+        rows.push(`<tr><td>${room.name} · ${occ === "solo" ? "single room" : "twin sharing"}<small>${inr(night)} × ${DATA.nights} nights × ${g} guest${g > 1 ? "s" : ""} · breakfast and dinner</small></td><td>${inr(t)}</td></tr>`);
       }
       Object.keys(DATA.activities).forEach((slug) => {
         const inp = bf.querySelector(`input[name="act_${slug}"]`), a = DATA.activities[slug];
@@ -302,7 +302,7 @@
         if (row) row.classList.toggle("on", n > 0);
         if (n > 0 && a && a.night) {
           const nr = a.room && DATA.rooms[a.room], unit = nr ? (occ === "solo" ? nr.rate : nr.rate / 2) : a.price, t = unit * n * g; total += t;
-          const how = nr ? (occ === "solo" ? " · solo room" : " · twin sharing") : "";
+          const how = nr ? (occ === "solo" ? " · single room" : " · twin sharing") : "";
           rows.push(`<tr><td>${a.name}<small>${inr(unit)} × ${g} guest${g > 1 ? "s" : ""} × ${n} night${n > 1 ? "s" : ""}${how}</small></td><td>${inr(t)}</td></tr>`);
         } else if (n > 0 && a) { total += a.price * n; rows.push(`<tr><td>${a.name}<small>${inr(a.price)} ${a.unit} × ${n}</small></td><td>${inr(a.price * n)}</td></tr>`); }
       });

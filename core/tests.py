@@ -121,13 +121,19 @@ class SiteTests(TestCase):
         self.assertContains(page, "₹63,500")
         self.assertNotContains(page, "Après Pass")
         self.client.post(book, {"package": "freeride", "guests": "1", "week": "1"})
-        # step 2: the room cost table shows the whole 6 nights per person, solo and twin sharing (no per-night prices)
+        # step 2: the room cost table shows the whole 6 nights per person, solo and twin sharing
         extras = self.client.get(reverse("bookings:extras"))
-        table = extras.content.decode().split('class="rcost"')[1].split("</table>")[0]
+        table = extras.content.decode().split('class="rcost"')[1].split("<table>")[1].split("</table>")[0]
         for price in ("₹84,000", "₹42,000", "₹99,000", "₹49,500"):  # Premium solo / twin, Executive solo / twin
             self.assertIn(price, table)
         for price in ("₹14,000", "₹7,000", "₹16,500", "₹8,250"):
             self.assertNotIn(price, table)
+        # the per-night cost is a plain statement above the table; rooms are "single", never "solo"
+        above = extras.content.decode().split('class="rcost"')[1].split("<table")[0]
+        for line in ("Premium Room:</b> ₹14,000 per night for a single room, or ₹7,000 per person per night",
+                     "Premium Executive Room:</b> ₹16,500 per night for a single room, or ₹8,250 per person per night"):
+            self.assertIn(line, above)
+        self.assertNotIn("Solo", table)
         # add-ons show their price but not their duration
         for a in Activity.objects.filter(is_active=True, is_addon=True).exclude(duration=""):
             self.assertNotContains(extras, f"· {a.duration}<")
