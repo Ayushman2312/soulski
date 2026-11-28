@@ -61,7 +61,7 @@
       "order": 2,
       "name": "Premium Executive Room",
       "note": "Bigger in size and Bathtub",
-      "price_per_night": 17000
+      "price_per_night": 16500
     }
   ],
   "activities": [
@@ -290,9 +290,9 @@
       "order": 2,
       "name": "Extra Night · Premium Executive Room",
       "summary": "One more night at Grand Mumtaz Resorts Gulmarg, in a Premium Executive Room.",
-      "description": "Arrive early or stay on after the festival with an extra night in a Premium Executive Room at Grand Mumtaz Resorts Gulmarg. The room is ₹17,000 per night: twin sharing, each guest pays half (₹8,500 per person, per night); in a solo room you pay the full ₹17,000. Bookable only by Festival Pass guests who book accommodation (not included in any pass).",
-      "highlights": "Premium Executive Room\nGrand Mumtaz Resorts Gulmarg\nTwin sharing ₹8,500 per person, per night\nSolo room ₹17,000 per night\nBefore or after your week",
-      "price_per_person": 17000,
+      "description": "Arrive early or stay on after the festival with an extra night in a Premium Executive Room at Grand Mumtaz Resorts Gulmarg. The room is ₹16,500 per night: twin sharing, each guest pays half (₹8,250 per person, per night); in a solo room you pay the full ₹16,500. Bookable only by Festival Pass guests who book accommodation (not included in any pass).",
+      "highlights": "Premium Executive Room\nGrand Mumtaz Resorts Gulmarg\nTwin sharing ₹8,250 per person, per night\nSolo room ₹16,500 per night\nBefore or after your week",
+      "price_per_person": 16500,
       "image": "img/stay/rooms/executive-1-bedroom.webp",
       "aliases": "executive room, premium executive, extra night executive, upgrade room",
       "room": "executive"
@@ -553,7 +553,7 @@
       "order": 2,
       "question": "Can I get a private room?",
       "keywords": "private room, single room, couple, double room, alone room",
-      "answer": "Yes, you can opt for a private room at an additional cost of ₹7000 per night for premium room and Rs. 8500 for Premium executive room.",
+      "answer": "Yes, you can opt for a private room at an additional cost of ₹7000 per night for premium room and Rs. 8250 for Premium executive room.",
       "placement": "pages",
       "home_order": 0
     },
@@ -562,7 +562,7 @@
       "order": 1,
       "question": "How much does it cost?",
       "keywords": "price, cost, how much, rates, fees, budget, cheap, expensive",
-      "answer": "The Festival Pass is ₹63,500 per person. Accommodation is not included: Festival Pass guests can book it separately, at extra cost, for six nights with breakfast and dinner: Premium Room ₹42,000 per person twin sharing (₹7,000 a night) or ₹84,000 solo (₹14,000 a night); Premium Executive Room ₹51,000 per person twin sharing (₹8,500 a night) or ₹1,02,000 solo (₹17,000 a night). So the Festival Pass with a shared Premium Room is ₹63,500 + ₹42,000 = ₹1,05,500 per person. Add-ons are priced separately, from ₹1,500.",
+      "answer": "The Festival Pass is ₹63,500 per person. Accommodation is not included: Festival Pass guests can book it separately, at extra cost, for six nights with breakfast and dinner: Premium Room ₹42,000 per person twin sharing (₹7,000 a night) or ₹84,000 solo (₹14,000 a night); Premium Executive Room ₹49,500 per person twin sharing (₹8,250 a night) or ₹99,000 solo (₹16,500 a night). So the Festival Pass with a shared Premium Room is ₹63,500 + ₹42,000 = ₹1,05,500 per person. Add-ons are priced separately, from ₹1,500.",
       "placement": "pages",
       "home_order": 0
     },
@@ -661,7 +661,7 @@
       "order": 56,
       "question": "Can I extend my festival week or add more ski days?",
       "keywords": "extend, extension, more days, extra day, stay longer, extra night",
-      "answer": "Yes. If you want to keep training, add Extra Ski / Snowboard Days (₹4,500 a day, covering equipment and the instructor's fee). If you've booked accommodation, you can also add extra hotel nights: Premium Room ₹14,000 or Premium Executive Room ₹17,000 per room, per night. Twin sharing, each guest pays half (₹7,000 or ₹8,500 per person, per night); in a solo room you pay the full rate. Please let us know at least 2 days before your extension date. Any extra transfers are charged separately.",
+      "answer": "Yes. If you want to keep training, add Extra Ski / Snowboard Days (₹4,500 a day, covering equipment and the instructor's fee). If you've booked accommodation, you can also add extra hotel nights: Premium Room ₹14,000 or Premium Executive Room ₹16,500 per room, per night. Twin sharing, each guest pays half (₹7,000 or ₹8,250 per person, per night); in a solo room you pay the full rate. Please let us know at least 2 days before your extension date. Any extra transfers are charged separately.",
       "placement": "both",
       "home_order": 6
     },

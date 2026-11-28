@@ -66,7 +66,7 @@ class SiteTests(TestCase):
     def test_accommodation_page_has_no_prices_and_home_lists_every_addon(self):
         stay = self.client.get(reverse("catalog:stay"))
         # no room prices, cost table or priced FAQ (the site-wide menu card still shows the Festival Pass price)
-        for price in ("₹14,000", "₹7,000", "₹17,000", "₹8,500", "Rs.", "rcost"):
+        for price in ("₹14,000", "₹7,000", "₹16,500", "₹8,250", "Rs.", "rcost"):
             self.assertNotContains(stay, price)
         home = self.client.get("/")
         for a in Activity.objects.filter(is_active=True, is_addon=True):
@@ -109,7 +109,7 @@ class SiteTests(TestCase):
         self.assertContains(page, "₹63,500")
         self.assertNotContains(page, "Après Pass")
         self.client.post(book, {"package": "freeride", "guests": "1", "week": "1"})
-        self.assertContains(self.client.get(reverse("bookings:extras")), "₹17,000")  # the room cost table, step 2
+        self.assertContains(self.client.get(reverse("bookings:extras")), "₹16,500")  # the room cost table, step 2
 
     def test_404(self):
         self.assertEqual(self.client.get("/no-such-page/").status_code, 404)
@@ -213,7 +213,7 @@ class SiteTests(TestCase):
         self._book(week="1", room="executive", occupancy="solo")
         self._book(week="1")  # no accommodation
         got = list(Booking.objects.order_by("created_at").values_list("package__slug", "room__slug", "room_unit_price"))
-        self.assertEqual(got, [("freeride", "premium", 84000), ("freeride", "executive", 51000), ("freeride", "executive", 102000),
+        self.assertEqual(got, [("freeride", "premium", 84000), ("freeride", "executive", 49500), ("freeride", "executive", 99000),
                                ("freeride", None, 0)])
         self.assertEqual(Booking.objects.order_by("created_at").first().total, 63500 + 84000)
         # deposit per person: ₹30,000 for the Festival Pass, with or without a room
@@ -221,7 +221,7 @@ class SiteTests(TestCase):
         # the room cost table shows on Book Now only (28 Nov 2026): not on the home or Accommodation page
         self.client.post(reverse("bookings:builder"), {"package": "freeride", "guests": "1", "week": "1"})
         book = self.client.get(reverse("bookings:extras"))
-        for price in ("₹14,000", "₹7,000", "₹17,000", "₹8,500"):
+        for price in ("₹14,000", "₹7,000", "₹16,500", "₹8,250"):
             self.assertContains(book, price)
         for url in ("/", reverse("catalog:stay")):
             self.assertNotContains(self.client.get(url), 'class="rcost"')
@@ -237,9 +237,9 @@ class SiteTests(TestCase):
         line = b.lines.get()  # snow yoga is not sold as an add-on, so only the hotel nights are booked
         self.assertEqual((line.activity, line.people, line.nights, line.unit_price), (night, 2, 3, 7000))
         self.assertEqual(b.activities_total, 7000 * 2 * 3)
-        # solo in a Premium Executive Room: the full ₹17,000 per extra night
+        # solo in a Premium Executive Room: the full ₹16,500 per extra night
         self._book(week="2", room="executive", occupancy="solo", **{"act_extra-night-executive": "2"})
-        self.assertEqual(Booking.objects.order_by("-created_at").first().lines.get().unit_price, 17000)
+        self.assertEqual(Booking.objects.order_by("-created_at").first().lines.get().unit_price, 16500)
         # without accommodation, extra nights can't be added
         self._book(week="2", **{"act_extra-night-premium": "2", "act_snowmobile": "1"})
         self.assertEqual([ln.activity.slug for ln in Booking.objects.order_by("-created_at").first().lines.all()], ["snowmobile"])
