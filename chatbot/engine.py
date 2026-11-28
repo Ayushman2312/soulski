@@ -263,8 +263,7 @@ class Barfi:
     def _pkg_table(self, pkgs=None):
         pkgs = pkgs or self.packages
         rows = [["Price per person"] + [inr(p.price_now) for p in pkgs],
-                ["Deposit to reserve"] + [inr(p.deposit_per_person) + (f" ({inr(p.stay_deposit_per_person)} with a room)" if p.has_stay_deposit else "") for p in pkgs],
-                ["Best for"] + [p.best_for for p in pkgs]]
+                ["Deposit to reserve"] + [inr(p.deposit_per_person) + (f" ({inr(p.stay_deposit_per_person)} with a room)" if p.has_stay_deposit else "") for p in pkgs]]
         lines, seen = [], set()
         for p in pkgs:
             for ln in p.includes_list():
@@ -311,7 +310,7 @@ class Barfi:
                                    [f"What's in {p.name}?", "Compare the passes", "Book now"], p.slug, {"package": p.slug, "activity": None})
             return self._reply("packages", [{"type": "list", "items": [f"**{p.name}**: {self._pkg_price(p)} pp" for p in self.packages]}])
         if fmt == "list" and not pkgs:
-            return self._reply("packages", [{"type": "list", "items": [f"**{p.name}** · {self._pkg_price(p)} per person · {p.best_for}" for p in self.packages]}])
+            return self._reply("packages", [{"type": "list", "items": [f"**{p.name}** · {self._pkg_price(p)} per person · {p.tagline}" for p in self.packages]}])
         p = pkgs[0]
         blocks = [{"type": "text", "text": p.description}, {"type": "cards", "items": [self._pkg_card(p, long=True)]}]
         if p.excludes_list():
