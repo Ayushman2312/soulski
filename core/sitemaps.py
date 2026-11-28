@@ -14,7 +14,6 @@ class PageSitemap(Sitemap):
         ("catalog:stay", 0.7, "monthly"),
         ("core:faq", 0.8, "weekly"),
         ("core:about", 0.6, "monthly"),
-        ("core:safety", 0.6, "monthly"),
         ("core:contact", 0.5, "monthly"),
     ]
 

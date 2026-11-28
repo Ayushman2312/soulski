@@ -69,7 +69,7 @@
 <section class="sec moss">
   <div class="wrap">
     <div class="split"><div><div class="idx lt"><span>04</span><i></i><span>Our promises</span></div><h2 class="h-xl">What you can count on.</h2></div>
-      <p style="color:var(--mint)">Written down before you pay. <a class="lnk" href="{% url 'core:safety' %}">How we keep you safe</a></p></div>
+      <p style="color:var(--mint)">Written down before you pay.</p></div>
     <div class="prom">{% for p in promises %}<div><small>{{ forloop.counter|stringformat:"02d" }}</small><b>{{ p.title }}</b><p>{{ p.body }}</p></div>{% endfor %}</div>
   </div>
 </section>

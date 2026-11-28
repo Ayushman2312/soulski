@@ -91,7 +91,6 @@ def llms_txt(request):
         f"- [Festival Highlight]({url('catalog:week')}): the four elements of the festival, the day-by-day itinerary and packing list",
         f"- [Stay]({url('catalog:stay')}): Grand Mumtaz Resorts Gulmarg and room types",
         f"- [FAQ]({url('core:faq')}): cost, lessons, gear, weather, travel, payment and cancellation",
-        f"- [Safety and promises]({url('core:safety')}): instructors, first aid, bad-weather plan, our promises",
         f"- [About {BRAND}]({url('core:about')})",
         f"- [Contact]({url('core:contact')})",
         "", "## Frequently asked questions",

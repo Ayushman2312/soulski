@@ -79,7 +79,7 @@
         <p style="margin:16px 0 0;max-width:36ch;line-height:1.65">{# client wording, 26 Nov 2026 #}SoulSki by SocialSki Club. {% with b=festival.batches %}{% if b %}{{ b|fweeks:"y" }}{% else %}{{ festival.start_date|frange:festival.end_date }} {{ festival.end_date|date:"Y" }}{% endif %}{% endwith %}, {{ festival.location }}.</p>
       </div>
       <div><h5>Festival</h5><ul><li><a href="{% url 'catalog:week' %}">Festival Highlight</a></li><li><a href="{% url 'catalog:stay' %}">Accommodation</a></li><li><a href="{% url 'bookings:builder' %}">Book now</a></li></ul></div>
-      <div><h5>Help</h5><ul><li><a href="{% url 'core:faq' %}">FAQ</a></li><li><a href="{% url 'core:safety' %}">Safety &amp; promises</a></li><li><a href="{% url 'core:about' %}">About us</a></li><li><a href="{% url 'core:contact' %}">Contact</a></li><li><a href="{% url 'accounts:dashboard' %}">My account</a></li></ul></div>
+      <div><h5>Help</h5><ul><li><a href="{% url 'core:faq' %}">FAQ</a></li><li><a href="{% url 'core:about' %}">About us</a></li><li><a href="{% url 'core:contact' %}">Contact</a></li><li><a href="{% url 'accounts:dashboard' %}">My account</a></li></ul></div>
       <div><h5>Reach us</h5><ul>
         {% if festival.whatsapp %}<li>WhatsApp {{ festival.whatsapp }}</li>{% endif %}
         {% if festival.email %}<li>{{ festival.email }}</li>{% endif %}

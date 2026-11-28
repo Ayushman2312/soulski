@@ -23,7 +23,7 @@ class SiteTests(TestCase):
         call_command("load_soulski", verbosity=0)
 
     def test_public_pages_render(self):
-        urls = [reverse(n) for n in ["core:home", "core:about", "core:safety", "core:faq", "core:contact",
+        urls = [reverse(n) for n in ["core:home", "core:about", "core:faq", "core:contact",
                                      "catalog:stay", "catalog:week",
                                      "bookings:builder", "accounts:login"]]
         urls += [p.get_absolute_url() for p in LegalPage.objects.all()]
@@ -110,6 +110,12 @@ class SiteTests(TestCase):
         self.assertNotContains(page, "Après Pass")
         self.client.post(book, {"package": "freeride", "guests": "1", "week": "1"})
         self.assertContains(self.client.get(reverse("bookings:extras")), "₹16,500")  # the room cost table, step 2
+
+    def test_safety_page_removed(self):
+        # removed at the client's request (28 Nov 2026): the old address goes home and nothing links to it
+        self.assertRedirects(self.client.get("/safety/"), "/", status_code=301)
+        for url in ("/", reverse("core:about"), reverse("core:faq")):
+            self.assertNotContains(self.client.get(url), "/safety/")
 
     def test_404(self):
         self.assertEqual(self.client.get("/no-such-page/").status_code, 404)

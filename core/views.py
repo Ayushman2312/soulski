@@ -101,13 +101,6 @@ def about(request):
     })
 
 
-def safety(request):
-    return render(request, "core/safety.html", {
-        "safety": Promise.objects.filter(kind=Promise.SAFETY), "promises": Promise.objects.filter(kind=Promise.PROMISE),
-        "faqs": FAQ.objects.for_pages().filter(category__in=["safety", "travel"]),
-    })
-
-
 def faq(request):
     # Every question, whatever its placement: the home page no longer has FAQs, so this page is the one home for all of them.
     groups = []

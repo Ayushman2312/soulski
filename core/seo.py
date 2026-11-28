@@ -133,11 +133,6 @@ def _pages(f, ctx):
             f"Answers about {f.festival} in Gulmarg: cost, learning to ski as a beginner, gear, weather, altitude, "
             f"travel, stay, payment and cancellation.",
             "FAQ"),
-        "core:safety": (
-            f"Safety & Our Promises · {f.name} Gulmarg Ski Festival",
-            f"How {BRAND} keeps {f.name} guests safe in Gulmarg: certified instructors, first aid, a bad-weather plan, "
-            f"4x4 transfers and a team that replies.",
-            "Safety & promises"),
         "core:contact": (
             f"Contact {BRAND} · {f.name} Gulmarg Ski Festival",
             f"Questions about {f.festival}? Contact {BRAND} by email{' or WhatsApp' if f.fest and f.fest.whatsapp else ''}. "
@@ -375,7 +370,7 @@ def page_meta(context):
         if node:
             webpage.update({k: v for k, v in node.items() if k != "@type"})
         extra.append(event)
-    elif view in ("core:about", "core:contact", "core:safety"):
+    elif view in ("core:about", "core:contact"):
         webpage["about"] = {"@id": ids["org"]}
         if view == "core:contact":
             webpage["mainEntity"] = {"@id": ids["org"]}
