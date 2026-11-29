@@ -85,5 +85,19 @@
     if (p) { e.preventDefault(); err.hidden = false; err.textContent = p; drop.classList.add("invalid"); drop.focus?.(); return; }
     btn.disabled = true; btn.lastChild.textContent = " Uploading…";
   });
-  addEventListener("pageshow", () => { btn.disabled = false; });
+  /* Back after uploading brings the page back from the browser's memory: ask the server again instead. The link is
+     used up by then, so the guest lands on their booking ("verifying your payment"), never on a stale "I've paid". */
+  addEventListener("pageshow", (e) => { if (e.persisted) location.reload(); else btn.disabled = false; });
+
+  /* the link works for a few minutes: count down, then switch the page off and point to the account's Pay now */
+  const timer = $("#pay-timer"), expired = $("#pay-expired");
+  const ends = Date.now() + (+form.dataset.seconds || 0) * 1000;
+  const tick = () => {
+    const s = Math.max(0, Math.round((ends - Date.now()) / 1000));
+    if (timer) timer.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+    if (s > 0) return setTimeout(tick, 1000);
+    form.hidden = true; expired.hidden = false;
+    $$(".paysum-due").forEach((el) => { el.hidden = true; });
+  };
+  tick();
 })();

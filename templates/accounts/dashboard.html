@@ -22,13 +22,16 @@
       </div>
       <div class="acct-h"><div><div class="idx" style="margin-bottom:12px"><span>{{ bookings|length|stringformat:"02d" }}</span><i></i><span>Bookings</span></div><h2>My bookings</h2></div><a class="btn dk sm" href="{% url 'bookings:builder' %}">New booking</a></div>
       {% for b in bookings %}
-      <a class="bk" href="{% url 'accounts:booking' b.ref %}">
+      {# the whole card opens the booking; Pay now sits above that link and opens a new payment link (29 Nov 2026) #}
+      <div class="bk">
+        <a class="bk-link" href="{% url 'accounts:booking' b.ref %}" aria-label="Booking {{ b.ref }}: {{ b.package.name|default:'Activities only' }}"></a>
         <div class="ph"><img src="{% static b.package.image|default:'img/photos/s-powder.jpg' %}" alt="" loading="lazy"></div>
         <div style="min-width:0"><span class="status s-{{ b.status }}">{{ b.get_status_display }}</span> <span class="status p-{{ b.payment_status }}">Payment: {{ b.get_payment_status_display|lower }}</span>
           <h3 style="margin-top:8px">{{ b.package.name|default:"Activities only" }}</h3>
           <div class="meta"><span class="mono">{{ b.ref }}</span><span>{{ b.guests }} guest{{ b.guests|pluralize }}</span>{% if b.week %}<span>Week {{ b.week }}</span>{% endif %}{% if b.room %}<span>{{ b.room_label }}</span>{% endif %}<span>{{ b.lines.all|length }} activit{{ b.lines.all|length|pluralize:"y,ies" }}</span><span>{{ b.created_at|fdate:"y" }}</span></div></div>
-        <div class="tot"><b>{{ b.total|inr }}</b><span class="muted" style="font-size:13px">{% if b.can_pay %}<span class="lnk">Pay deposit →</span>{% elif b.amount_paid %}{{ b.amount_paid|inr }} paid{% else %}total{% endif %}</span></div>
-      </a>
+        <div class="tot"><b>{{ b.total|inr }}</b><span class="muted" style="font-size:13px">{% if b.amount_paid %}{{ b.amount_paid|inr }} paid{% else %}total{% endif %}</span>
+          {% if b.can_pay %}<a class="btn dk sm bk-pay" href="{% url 'bookings:pay_start' b.ref %}">{% icon 'lock' %} Pay now</a>{% endif %}</div>
+      </div>
       {% empty %}
       <div class="empty"><h3>No bookings yet</h3><p>Build your week in a couple of minutes, then pay securely by UPI or bank transfer.</p><a class="btn dk" href="{% url 'bookings:builder' %}">Start my booking</a></div>
       {% endfor %}

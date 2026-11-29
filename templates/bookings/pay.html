@@ -44,7 +44,10 @@ screenshot → the sales team verifies it. Only the booking's owner reaches it, 
       <div class="pnotice ok">{% icon 'check' %}<div><b>{{ b.amount_paid|inr }} received and verified.</b><span>Please pay the rest of your deposit, {{ plans.0.amount|inr }}, here.</span></div></div>
       {% endif %}
 
-      <form class="paybox" id="payform" method="post" enctype="multipart/form-data" novalidate>
+      {# shown by pay.js when the link runs out; the server refuses an expired link anyway #}
+      <div class="pnotice bad" id="pay-expired" role="alert" hidden>{% icon 'clock' %}<div><b>This payment link has expired.</b><span>For your security, payment links work for {{ link_minutes }} minutes. <a class="lnk" href="{% url 'accounts:booking' b.ref %}">Open your booking</a> and click Pay now for a new one.</span></div></div>
+
+      <form class="paybox" id="payform" method="post" enctype="multipart/form-data" novalidate data-seconds="{{ seconds_left }}">
         {% csrf_token %}
         <input type="hidden" name="method" id="pay-method" value="{{ form.method.value|default:'upi' }}">
         <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -136,7 +139,7 @@ screenshot → the sales team verifies it. Only the booking's owner reaches it, 
         <li class="{% if b.payment_status == 'submitted' or b.payment_status == 'approved' %}done{% endif %}"><span>2</span>Upload your screenshot</li>
         <li class="{% if b.payment_status == 'approved' %}done{% elif b.payment_status == 'submitted' %}on{% endif %}"><span>3</span>We verify and email you</li>
       </ol>
-      <p class="paysum-lock">{% icon 'lock' %}<span>This page is private to your account and expires in {{ link_hours }} hours.</span></p>
+      <p class="paysum-lock">{% icon 'lock' %}<span>This page is private to your account. The link works once and expires in <b id="pay-timer">{{ link_minutes }}:00</b>.</span></p>
     </aside>
   </div>
 </section>

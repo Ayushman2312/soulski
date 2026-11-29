@@ -575,3 +575,11 @@
 .paypanel-row{display:flex;justify-content:space-between;align-items:center;gap:14px 24px;flex-wrap:wrap}
 .paypanel-row p{margin:0;max-width:52ch;line-height:1.6;color:#33463D}
 .paypanel-row .btn .ico{width:18px;height:18px}
+/* dashboard booking cards: the card opens the booking, Pay now opens a new payment link (29 Nov 2026) */
+.bk{position:relative}
+.bk-link{position:absolute;inset:0;z-index:1}
+.bk-link:focus-visible{outline:2px solid var(--moss);outline-offset:3px}
+.bk .tot{display:grid;justify-items:end;gap:4px}
+.bk-pay{position:relative;z-index:2;margin-top:8px}
+.bk-pay .ico{width:16px;height:16px}
+@media (max-width:640px){.bk .tot{justify-items:start}}

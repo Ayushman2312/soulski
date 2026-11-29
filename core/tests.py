@@ -257,11 +257,11 @@ class SiteTests(TestCase):
         return d
 
     def test_rooms_sharing_and_solo(self):
-        self.client.force_login(User.objects.create_user("room@x.co"))
-        self._book(week="1", room="premium", occupancy="solo")
-        self._book(week="1", room="executive", occupancy="shared")
-        self._book(week="1", room="executive", occupancy="solo")
-        self._book(week="1")  # no accommodation
+        # one guest account each: the same guest booking the same pass and week again updates their unpaid booking
+        for n, room in enumerate([dict(room="premium", occupancy="solo"), dict(room="executive", occupancy="shared"),
+                                  dict(room="executive", occupancy="solo"), {}]):  # the last one: no accommodation
+            self.client.force_login(User.objects.create_user(f"room{n}@x.co"))
+            self._book(week="1", **room)
         got = list(Booking.objects.order_by("created_at").values_list("package__slug", "room__slug", "room_unit_price"))
         self.assertEqual(got, [("freeride", "premium", 84000), ("freeride", "executive", 49500), ("freeride", "executive", 99000),
                                ("freeride", None, 0)])
@@ -340,6 +340,7 @@ class SiteTests(TestCase):
         self._book(week="1", guests="4")  # more than the batch holds
         self.assertEqual(Booking.objects.count(), 0)
         self._book(week="1", guests="3")
+        self.client.force_login(User.objects.create_user("cap2@x.co"))
         self._book(week="1", guests="1")  # week 1 is now full
         self.assertEqual(list(Booking.objects.order_by("created_at").values_list("package__slug", "week", "guests")),
                          [("freeride", 1, 3)])

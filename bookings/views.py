@@ -70,8 +70,9 @@ def _clean_acts(d):
     return d
 
 
-def _batch_problem(draft):
-    """Why this draft can't be booked into its week, or "" when it can."""
+def _batch_problem(draft, user=None):
+    """Why this draft can't be booked into its week, or "" when it can. The places held by the guest's own unpaid
+    booking for the same pass and week count as free: booking again updates that booking (see _create)."""
     pkg = Package.objects.filter(slug=draft["package"]).first()
     if not pkg:
         return "Choose your Festival Pass."
@@ -81,10 +82,14 @@ def _batch_problem(draft):
     batch = next((b for b in (fest.batches() if fest else []) if b["n"] == draft.get("week")), None)
     if not batch:
         return "Choose which week you're coming."
-    if draft["guests"] > batch["left"]:
-        if not batch["left"]:
+    left = batch["left"]
+    if user is not None and user.is_authenticated:
+        twin = _unpaid_twin(user, pkg, batch["n"], lock=False)
+        left += twin.guests if twin else 0
+    if draft["guests"] > left:
+        if not left:
             return f"Week {batch['n']} is full. Please choose another week."
-        return f"Only {batch['left']} place{'s' if batch['left'] != 1 else ''} left in Week {batch['n']}. Choose fewer passes or another week."
+        return f"Only {left} place{'s' if left != 1 else ''} left in Week {batch['n']}. Choose fewer passes or another week."
     return ""
 
 
@@ -151,7 +156,7 @@ def autosave(request):
     step = request.POST.get("step")
     if step == "1":
         _save(request, _apply_step1(d, request.POST, list(Package.objects.all())))
-    elif step == "2" and not _batch_problem(d):
+    elif step == "2" and not _batch_problem(d, request.user):
         _save(request, _apply_step2(d, request.POST))
     return HttpResponse(status=204)
 
@@ -167,7 +172,7 @@ def builder(request):
     d = _draft(request)
     if request.method == "POST":
         _save(request, _apply_step1(d, request.POST, packages))
-        problem = _batch_problem(d)
+        problem = _batch_problem(d, request.user)
         if problem:
             messages.error(request, problem)
             return _to_step("bookings:builder")
@@ -200,7 +205,7 @@ def builder(request):
 # ---------------------------------------------------------------- 2 · accommodation and add-ons
 def extras(request):
     d = _draft(request)
-    if _batch_problem(d):
+    if _batch_problem(d, request.user):
         return _to_step("bookings:builder")
     if request.method == "POST":
         _save(request, _apply_step2(d, request.POST))
@@ -211,7 +216,7 @@ def extras(request):
 # ---------------------------------------------------------------- 3 · sign in, guest details, book
 def guests(request):
     d = _draft(request)
-    if _batch_problem(d):
+    if _batch_problem(d, request.user):
         return _to_step("bookings:builder")
     n = d["guests"]
     if not request.user.is_authenticated:
@@ -220,13 +225,13 @@ def guests(request):
 
     if request.method == "POST":
         formset = guest_formset(n, request.POST)
-        problem = _batch_problem(d)  # places may have gone while this form was open
+        problem = _batch_problem(d, request.user)  # places may have gone while this form was open
         if problem:
             messages.error(request, problem)
         elif formset.is_valid():
-            booking = _create(request.user, _clean_acts(d), [f.cleaned_data for f in formset.forms])
+            booking, created = _create(request.user, _clean_acts(d), [f.cleaned_data for f in formset.forms])
             request.session.pop(DRAFT, None)
-            _notify(request, booking)
+            _notify(request, booking, created)
             # Pay now (29 Nov 2026): straight on to the private payment page
             return redirect("bookings:pay_start", ref=booking.ref)
     else:
@@ -236,14 +241,35 @@ def guests(request):
     return render(request, "bookings/builder.html", _context(request, 3, d, formset=formset))
 
 
+def _unpaid_twin(user, pkg, week, lock=True):
+    """The guest's own unpaid booking for the same pass and week, if one is waiting (no screenshot ever sent).
+    Booking again then updates it instead of adding a second lead to the CRM (client, 29 Nov 2026)."""
+    qs = Booking.objects.select_for_update() if lock else Booking.objects
+    return (qs
+            .filter(user=user, package=pkg, week=week, status=Booking.REQUESTED, payment_status=Booking.PAY_PENDING,
+                    amount_paid=0, payments__isnull=True)
+            .order_by("-created_at").first())
+
+
 @transaction.atomic
 def _create(user, draft, people):
+    """The booking from the draft. Returns (booking, created): an unpaid booking for the same pass and week is
+    reused (same ref, new details), so the CRM keeps one lead per booking."""
     pkg = Package.objects.filter(slug=draft["package"]).first()
-    b = Booking.objects.create(
-        user=user, package=pkg, guests=draft["guests"], notes=draft.get("notes", ""),
-        week=draft.get("week") if pkg and pkg.needs_batch else None,
-        package_unit_price=pkg.price_now if pkg else 0, deposit_unit=pkg.deposit_per_person if pkg else 0,
-    )
+    fields = dict(package=pkg, guests=draft["guests"], notes=draft.get("notes", ""),
+                  week=draft.get("week") if pkg and pkg.needs_batch else None,
+                  package_unit_price=pkg.price_now if pkg else 0, deposit_unit=pkg.deposit_per_person if pkg else 0,
+                  room=None, occupancy="", room_nights=0, room_unit_price=0)
+    b = _unpaid_twin(user, pkg, fields["week"])
+    created = b is None
+    if created:
+        b = Booking.objects.create(user=user, **fields)
+    else:
+        for k, v in fields.items():
+            setattr(b, k, v)
+        b.save()
+        b.lines.all().delete()
+        b.people.all().delete()
     room = RoomType.objects.filter(slug=draft.get("room") or "").first()
     if room and pkg and pkg.stay_optional:
         fest = Festival.current()
@@ -268,12 +294,14 @@ def _create(user, draft, people):
         user.full_name = user.full_name or people[0]["name"]
         user.phone = user.phone or people[0]["phone"]
         user.save(update_fields=["full_name", "phone"])
-    return b
+    return b, created
 
 
-def _notify(request, b):
-    """Booking emails go out in the background (Celery): the guest's confirmation and the team alert."""
+def _notify(request, b, created=True):
+    """Booking emails go out in the background (Celery): the guest's confirmation, and the team alert for a new
+    booking only (an updated unpaid booking is the same lead)."""
     url = request.build_absolute_uri(reverse("accounts:booking", args=[b.ref]))
     pay_url = request.build_absolute_uri(reverse("bookings:pay_start", args=[b.ref]))
     queue(send_booking_confirmation, b.pk, url, pay_url)
-    queue(send_team_booking_alert, b.pk)
+    if created:
+        queue(send_team_booking_alert, b.pk)

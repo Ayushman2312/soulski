@@ -2,7 +2,8 @@
 
 How it stays private:
   * the payment page only opens for the signed-in guest who owns the booking, through a signed link that
-    expires (PAYMENT_LINK_HOURS) and only works in the browser session that opened it; anyone else gets a 404
+    expires after PAYMENT_LINK_MINUTES, only works in the browser session that opened it, and stops working once a
+    screenshot is uploaded with it; anyone else gets a 404. A new link comes from the Pay now button in the account
   * the page is never cached, indexed or framed, and sends no Referer to other sites
   * a screenshot must be a real JPEG/PNG/WebP image; it is re-drawn as a fresh JPEG (no hidden data or metadata
     survives) and stored outside the public folders
@@ -14,6 +15,8 @@ How it stays private:
 import hashlib
 import io
 import logging
+import secrets
+import time
 from functools import wraps
 
 from django.conf import settings
@@ -90,20 +93,28 @@ def _session_tag(request):
 
 
 def pay_token(request, booking):
+    """A payment link for one visit: it works for PAYMENT_LINK_MINUTES, in this browser session only, and stops
+    working once a screenshot is uploaded with it ("n" = payments sent so far). A new one comes from the account."""
     if not request.session.session_key:
         request.session.save()
-    return signing.dumps({"b": booking.pk, "u": request.user.pk, "s": _session_tag(request)}, salt=PAY_SALT, compress=True)
+    data = {"b": booking.pk, "u": request.user.pk, "s": _session_tag(request), "n": booking.payments.count(), "t": int(time.time()),
+            "r": secrets.token_hex(4)}  # every Pay now gives a different link
+    return signing.dumps(data, salt=PAY_SALT, compress=True)
+
+
+OK, EXPIRED, USED = "ok", "expired", "used"
 
 
 def booking_from_pay_token(request, token):
-    """(booking, expired) for a payment link: only for its owner, in the browser session that opened it; else 404.
-    expired is True for a genuine link that ran out, so the view can open a fresh one for the owner."""
+    """(booking, state, expires_at) for a payment link. Only its owner, in the browser session that opened it, gets
+    past here (anyone else: 404). state is EXPIRED after PAYMENT_LINK_MINUTES and USED once a screenshot was sent
+    with it or nothing is due any more: the guest then opens a new link from their account."""
     guard(request)
-    expired = False
+    state = OK
     try:
-        data = signing.loads(token, salt=PAY_SALT, max_age=settings.PAYMENT_LINK_HOURS * 3600)
+        data = signing.loads(token, salt=PAY_SALT, max_age=settings.PAYMENT_LINK_MINUTES * 60)
     except signing.SignatureExpired:
-        data, expired = signing.loads(token, salt=PAY_SALT), True  # still signed by us, just old
+        data, state = signing.loads(token, salt=PAY_SALT), EXPIRED  # still signed by us, just old
     except signing.BadSignature:
         bad_link(request)
     if data.get("u") != request.user.pk or data.get("s") != _session_tag(request):
@@ -111,7 +122,9 @@ def booking_from_pay_token(request, token):
     booking = Booking.objects.filter(pk=data.get("b"), user=request.user).select_related("package", "room").first()
     if not booking:
         bad_link(request)
-    return booking, expired
+    if state == OK and (data.get("n") != booking.payments.count() or not booking.can_pay):
+        state = USED
+    return booking, state, int(data.get("t", 0)) + settings.PAYMENT_LINK_MINUTES * 60
 
 
 def review_token(payment, email):

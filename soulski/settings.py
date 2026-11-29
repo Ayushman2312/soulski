@@ -141,7 +141,7 @@ PAYMENT_BANK = {
     "branch": env("PAYMENT_BANK_BRANCH", ""),
     "account_type": env("PAYMENT_BANK_ACCOUNT_TYPE", ""),
 }
-PAYMENT_LINK_HOURS = 6         # a payment page link works for this long (the guest's account opens a fresh one)
+PAYMENT_LINK_MINUTES = int(env("PAYMENT_LINK_MINUTES", "15"))  # a payment link works this long, once; Pay now in the account opens a new one
 PAYMENT_REVIEW_DAYS = 30       # Approve / Reject links in the sales email work for this long
 PAYMENT_MAX_UPLOAD_MB = 8      # Nginx allows 10M per request
 PAYMENT_UPLOADS_PER_HOUR = 5   # per booking

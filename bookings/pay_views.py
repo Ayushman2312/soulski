@@ -1,4 +1,6 @@
 """The payment page (guest) and the payment review page (sales team). See payments.py for how they stay private."""
+import time
+
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.admin.views.decorators import staff_member_required
@@ -14,29 +16,40 @@ from .models import Booking, Payment
 @login_required
 @require_GET
 def pay_start(request, ref):
-    """From the guest's account (or right after booking): open a fresh, private payment link for this booking."""
+    """Pay now, from the guest's account (or right after booking): a new private payment link for this booking.
+    It never creates anything in the CRM: the booking is the same one, only the link is new."""
     booking = Booking.objects.filter(ref=ref, user=request.user).first()
     if not booking:
         payments.bad_link(request)
+    if not booking.can_pay:
+        _nothing_due(request, booking)
+        return redirect("accounts:booking", ref=booking.ref)
     return redirect("bookings:pay", token=payments.pay_token(request, booking))
+
+
+def _nothing_due(request, booking):
+    if booking.payment_status == Booking.PAY_SUBMITTED:
+        messages.info(request, "Your payment screenshot is with our team for verification. We'll email you once it's verified.")
+    else:
+        messages.info(request, "There's no payment due on this booking right now.")
 
 
 @payments.private_page
 @login_required
 @require_http_methods(["GET", "POST"])
 def pay(request, token):
-    booking, expired = payments.booking_from_pay_token(request, token)
-    if expired:  # for safety links run out after a few hours: open a fresh one for the signed-in owner
-        if request.method == "POST":
-            messages.info(request, "For your security the payment page was refreshed. Please upload your screenshot again.")
-        return redirect("bookings:pay_start", ref=booking.ref)
+    booking, state, expires_at = payments.booking_from_pay_token(request, token)
+    if state == payments.EXPIRED:
+        messages.info(request, f"For your security, payment links work for {settings.PAYMENT_LINK_MINUTES} minutes. "
+                               "Click Pay now to open a new one" + (" and upload your screenshot again." if request.method == "POST" else "."))
+        return redirect("accounts:booking", ref=booking.ref)
+    if state == payments.USED:  # a screenshot was sent with this link, or nothing is due: the link is switched off
+        _nothing_due(request, booking)
+        return redirect("accounts:booking", ref=booking.ref)
     options = booking.pay_options()
     form = PaymentForm(request.POST or None, request.FILES or None, options=options)
 
     if request.method == "POST":
-        if not booking.can_pay:
-            messages.info(request, "This booking has no payment waiting.")
-            return redirect("bookings:pay", token=token)
         if form.data.get("website"):  # honeypot: a person never sees this field
             payments.bad_link(request)
         recent = booking.payments.filter(submitted_at__gte=_hour_ago()).count()
@@ -46,8 +59,9 @@ def pay(request, token):
             method = form.cleaned_data["method"] if form.cleaned_data["method"] in ("upi", "bank") else "upi"
             payments.submit(booking, form.cleaned_data["plan"], method, form.cleaned_data["reference"],
                             form.cleaned_data["proof"], payments.client_ip(request), payments.site_base(request))
-            messages.success(request, "Thank you. Your payment screenshot is with our team for verification.")
-            return redirect("bookings:pay", token=token)
+            # the link is now used up; the booking page shows the payment as under review
+            messages.success(request, "Thank you. Your payment screenshot is with our team for verification. We'll email you once it's verified.")
+            return redirect("accounts:booking", ref=booking.ref)
 
     last = booking.payments.first()
     plans = [{"plan": p, "label": label, "amount": amount, "qr": payments.qr_svg(payments.upi_uri(amount, booking)),
@@ -56,7 +70,8 @@ def pay(request, token):
     return render(request, "bookings/pay.html", {
         "b": booking, "form": form, "plans": plans, "last": last, "bank": bank,
         "upi_id": settings.PAYMENT_UPI_ID, "payee": payments.payee_name(), "payee_shown": bool(settings.PAYMENT_PAYEE_NAME),
-        "max_mb": settings.PAYMENT_MAX_UPLOAD_MB, "link_hours": settings.PAYMENT_LINK_HOURS,
+        "max_mb": settings.PAYMENT_MAX_UPLOAD_MB, "link_minutes": settings.PAYMENT_LINK_MINUTES,
+        "expires_at": expires_at, "seconds_left": max(0, expires_at - int(time.time())),
     })
 
 

@@ -127,14 +127,21 @@ class PaymentTests(TestCase):
         url = self._pay_url()
         mail.outbox.clear()
         r = self._upload(url)
-        self.assertRedirects(r, url)
+        booking_page = reverse("accounts:booking", args=[self.b.ref])
+        self.assertRedirects(r, booking_page)  # on to the booking: "verifying your payment", no I've paid
         p = Payment.objects.get()
         self.assertEqual((p.amount, p.plan, p.method, p.reference, p.status), (20000, "deposit", "upi", "433512345678", "submitted"))
         self.assertTrue(p.proof.name.endswith(".jpg"))  # re-drawn as a fresh JPEG
         self.b.refresh_from_db()
         self.assertEqual(self.b.payment_status, "submitted")
-        self.assertContains(self.client.get(url), "verifying your")
-        self.assertEqual(self._upload(url).status_code, 302)  # nothing to pay while under review
+        page = self.client.get(booking_page)
+        self.assertContains(page, "verifying your payment screenshot")
+        self.assertNotContains(page, reverse("bookings:pay_start", args=[self.b.ref]))  # no Pay now while under review
+        # the link is used up: opening it again (or Back) lands on the booking, never on "I've paid"
+        self.assertRedirects(self.client.get(url), booking_page)
+        self.assertNotContains(self.client.get(url, follow=True), "I&#x27;ve paid")
+        self.assertRedirects(self._upload(url), booking_page)
+        self.assertRedirects(self.client.get(reverse("bookings:pay_start", args=[self.b.ref])), booking_page)
         self.assertEqual(Payment.objects.count(), 1)
 
         sent, links = self._review_links()
@@ -170,11 +177,11 @@ class PaymentTests(TestCase):
         self.assertIn("successfully verified by our team", guest[0].body)
         self.assertIn("cid:ssc-logo", guest[0].alternatives[0][0])
 
-        # only the deposit is taken online: the page now says the place is secured, with no QR for the balance
-        r = self.client.get(self._pay_url())
-        self.assertContains(r, "Your place is <em>secured</em>", html=False)
+        # only the deposit is taken online: no new payment link once it's verified, the booking says the place is secured
+        r = self.client.get(reverse("bookings:pay_start", args=[self.b.ref]), follow=True)
+        self.assertEqual(r.redirect_chain[-1][0], reverse("accounts:booking", args=[self.b.ref]))
+        self.assertContains(r, "received and verified: your place is secured")
         self.assertNotContains(r, "upi://pay", html=False)
-        self.assertEqual(self._upload(self._pay_url()).status_code, 302)
         self.assertEqual(Payment.objects.count(), 1)
 
         # a removed reviewer's links stop working; a forged one never did
@@ -216,6 +223,60 @@ class PaymentTests(TestCase):
         self._decide(c, reverse("admin:bookings_payment_changelist"), action="approve_selected", _selected_action=[p.pk])
         p.refresh_from_db()
         self.assertEqual((p.status, p.reviewed_by), ("approved", "boss@x.co"))
+
+    # ---------------------------------------------------------------- links expire; Pay now opens a new one
+    def test_links_expire_and_pay_now_opens_a_new_one(self):
+        booking_page = reverse("accounts:booking", args=[self.b.ref])
+        url = self._pay_url()
+        r = self.client.get(url)
+        self.assertContains(r, 'data-seconds="900"', html=False)  # 15 minutes
+        self.assertContains(r, 'id="pay-timer"', html=False)
+        with override_settings(PAYMENT_LINK_MINUTES=0):  # time's up
+            r = self.client.get(url, follow=True)
+            self.assertEqual(r.redirect_chain[-1][0], booking_page)
+            self.assertContains(r, "payment links work for 0 minutes")
+            self.assertRedirects(self._upload(url), booking_page)
+        self.assertEqual(Payment.objects.count(), 0)
+        # the account shows Pay now on the booking and on the dashboard; each press opens a new link for the same booking
+        pay_now = reverse("bookings:pay_start", args=[self.b.ref])
+        self.assertContains(self.client.get(booking_page), pay_now)
+        self.assertContains(self.client.get(reverse("accounts:dashboard")), f'class="btn dk sm bk-pay" href="{pay_now}"', html=False)
+        fresh = self._pay_url()
+        self.assertNotEqual(fresh, url)
+        self.assertEqual(self.client.get(fresh).status_code, 200)
+        self.assertEqual(Booking.objects.count(), 1)
+
+    def test_booking_again_updates_the_unpaid_booking_instead_of_a_new_lead(self):
+        from catalog.models import Package
+
+        pkg = Package.objects.filter(needs_batch=True).first()
+        guest = Client()
+        guest.force_login(User.objects.create_user("again@x.co"))
+
+        def book(n):
+            guest.post(reverse("bookings:builder"), {"package": pkg.slug, "guests": str(n), "week": "1"})
+            guest.post(reverse("bookings:extras"), {"notes": f"try {n}"})
+            d = {"g-TOTAL_FORMS": str(n), "g-INITIAL_FORMS": "0", "g-MIN_NUM_FORMS": str(n), "g-MAX_NUM_FORMS": str(n)}
+            for i in range(n):
+                d.update({f"g-{i}-name": f"Guest {i + 1}", f"g-{i}-phone": "+91 98765 43210", f"g-{i}-email": f"g{i}@x.co",
+                          f"g-{i}-gender": "male", f"g-{i}-sport": "skier", f"g-{i}-level": "beginner", f"g-{i}-age": "28",
+                          f"g-{i}-weight_kg": "62", f"g-{i}-height_cm": "168", f"g-{i}-dietary": "veg"})
+            return guest.post(reverse("bookings:guests"), d)
+
+        mail.outbox.clear()
+        book(1)
+        book(2)  # the link ran out, so they booked again with one more pass
+        mine = Booking.objects.filter(user__email="again@x.co")
+        self.assertEqual(mine.count(), 1)
+        b = mine.get()
+        self.assertEqual((b.guests, b.notes, b.people.count()), (2, "try 2", 2))
+        self.assertEqual(len([m for m in mail.outbox if "New booking" in m.subject]), 1)  # one lead for the team
+        # once a screenshot is sent, a new booking is a new booking
+        b.payment_status = Booking.PAY_SUBMITTED
+        b.save()
+        Payment.objects.create(booking=b, amount=1, proof="x.jpg")
+        book(1)
+        self.assertEqual(mine.count(), 2)
 
 
 @override_settings(EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend", SECURE_SSL_REDIRECT=False)
