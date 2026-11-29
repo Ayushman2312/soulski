@@ -4,7 +4,7 @@ Good news: we've received your payment of {{ p.amount|inr }}. Your booking {{ b.
 
 Total: {{ b.total|inr }}
 Paid and verified: {{ b.amount_paid|inr }}
-{% if b.balance %}Balance: {{ b.balance|inr }}, due {{ festival.balance_due_days }} days before the festival begins.{% else %}Paid in full: nothing more is due.{% endif %}
+{% if b.balance %}Balance: {{ b.balance|inr }}, due {{ festival.balance_due_days }} days before the festival begins; our team will be in touch about it.{% else %}Paid in full: nothing more is due.{% endif %}
 
 View your booking: {{ url }}
 

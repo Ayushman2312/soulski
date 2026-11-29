@@ -108,20 +108,20 @@ class Booking(models.Model):
         return self.people.first()
 
     @property
+    def deposit_due(self):
+        """The part of the deposit still to pay. The website only ever takes the deposit (client, 29 Nov 2026);
+        the balance is arranged with the team. A booking with no deposit set treats its total as the deposit."""
+        deposit = min(self.deposit_total or self.total, self.total)
+        return max(0, deposit - self.amount_paid)
+
+    @property
     def can_pay(self):
-        """The guest can open the payment page: nothing under review, something still to pay, not cancelled."""
-        return self.status != self.CANCELLED and self.payment_status != self.PAY_SUBMITTED and self.balance > 0
+        """The guest can open the payment page: nothing under review, deposit still due, not cancelled."""
+        return self.status != self.CANCELLED and self.payment_status != self.PAY_SUBMITTED and self.deposit_due > 0
 
     def pay_options(self):
-        """What the guest can pay now: [(plan, label, amount)], the first one preselected.
-        First payment: the deposit (when there is one) or the full amount. After that: the balance."""
-        if self.balance <= 0:
-            return []
-        if not self.amount_paid and 0 < self.deposit_total < self.total:
-            return [(Payment.DEPOSIT, "Deposit", self.deposit_total), (Payment.FULL, "Full amount", self.total)]
-        if self.amount_paid:
-            return [(Payment.BALANCE, "Balance", self.balance)]
-        return [(Payment.FULL, "Full amount", self.total)]
+        """What the guest pays now: [(plan, label, amount)]. Only ever the deposit."""
+        return [(Payment.DEPOSIT, "Deposit", self.deposit_due)] if self.deposit_due > 0 else []
 
 
 class PrivateStorage(FileSystemStorage):

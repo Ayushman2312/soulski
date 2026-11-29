@@ -74,8 +74,10 @@ class PaymentTests(TestCase):
         self.assertContains(r, "tripntonic@axisbank")
         self.assertContains(r, "<svg", html=False)  # the QR code
         self.assertContains(r, "upi://pay?pa=tripntonic@axisbank", html=False)
-        self.assertContains(r, "am=20000.00", html=False)  # deposit 2 × ₹10,000 by default
-        self.assertContains(r, "am=100000.00", html=False)  # or the full amount
+        self.assertContains(r, "am=20000.00", html=False)  # the deposit, 2 × ₹10,000
+        self.assertNotContains(r, "am=100000.00", html=False)  # never the full amount (client, 29 Nov 2026)
+        self.assertNotContains(r, "Full amount")
+        self.assertNotContains(r, 'qr-c tl', html=False)  # no corner brackets on the QR
         self.assertContains(r, 'id="tab-bank"', html=False)
         self.assertIn("no-store", r["Cache-Control"])
         self.assertIn("noindex", r["X-Robots-Tag"])
@@ -110,7 +112,7 @@ class PaymentTests(TestCase):
         r = self.client.post(url, {"plan": "deposit", "method": "upi", "proof": fake})
         self.assertContains(r, "isn&#x27;t a readable image")
         self.assertEqual(Payment.objects.count(), 0)
-        r = self._upload(url, plan="balance")  # not an option for a first payment
+        r = self._upload(url, plan="full")  # only the deposit can be paid here
         self.assertEqual(Payment.objects.count(), 0)
         r = self._upload(url, reference="<script>")
         self.assertContains(r, "Use only letters and numbers")
@@ -168,10 +170,12 @@ class PaymentTests(TestCase):
         self.assertIn("successfully verified by our team", guest[0].body)
         self.assertIn("cid:ssc-logo", guest[0].alternatives[0][0])
 
-        # the balance comes next
+        # only the deposit is taken online: the page now says the place is secured, with no QR for the balance
         r = self.client.get(self._pay_url())
-        self.assertContains(r, "am=80000.00", html=False)
-        self.assertNotContains(r, "am=20000.00", html=False)
+        self.assertContains(r, "Your place is <em>secured</em>", html=False)
+        self.assertNotContains(r, "upi://pay", html=False)
+        self.assertEqual(self._upload(self._pay_url()).status_code, 302)
+        self.assertEqual(Payment.objects.count(), 1)
 
         # a removed reviewer's links stop working; a forged one never did
         SalesTeamEmail.objects.filter(email=sent[0].to[0]).update(is_active=False)

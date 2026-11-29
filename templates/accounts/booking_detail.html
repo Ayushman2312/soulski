@@ -22,11 +22,11 @@
         <p class="rule-note" style="margin:0;padding:0;border:0">{% icon 'clock' %}<span>Thank you. Our team is verifying your payment screenshot and will email you within 24 hours.</span></p>
         {% elif b.can_pay %}
         <div class="paypanel-row">
-          <p>{% if b.payment_status == 'rejected' %}We couldn't verify your last payment. Please try again or upload a clearer screenshot.{% elif b.amount_paid %}{{ b.amount_paid|inr }} paid and verified. Balance due: <b>{{ b.balance|inr }}</b>.{% else %}Complete your payment by UPI or bank transfer to confirm your booking.{% endif %}</p>
-          <a class="btn dk" href="{% url 'bookings:pay_start' b.ref %}">{% icon 'lock' %} {% if b.amount_paid %}Pay balance{% else %}Pay now{% endif %} <span class="arrow"></span></a>
+          <p>{% if b.payment_status == 'rejected' %}We couldn't verify your last payment. Please try again or upload a clearer screenshot.{% else %}Pay your deposit of <b>{{ b.deposit_due|inr }}</b> by UPI or bank transfer to confirm your booking.{% endif %}</p>
+          <a class="btn dk" href="{% url 'bookings:pay_start' b.ref %}">{% icon 'lock' %} Pay deposit <span class="arrow"></span></a>
         </div>
         {% else %}
-        <p class="rule-note" style="margin:0;padding:0;border:0">{% icon 'check' %}<span>Paid in full and verified: {{ b.amount_paid|inr }}. Thank you.</span></p>
+        <p class="rule-note" style="margin:0;padding:0;border:0">{% icon 'check' %}<span>{% if b.balance %}Deposit of {{ b.amount_paid|inr }} received and verified: your place is secured. The balance of <b>{{ b.balance|inr }}</b> is due {{ festival.balance_due_days }} days before the festival begins; our team will be in touch about it.{% else %}Paid in full and verified: {{ b.amount_paid|inr }}. Thank you.{% endif %}</span></p>
         {% endif %}
       </div>
       {% endif %}

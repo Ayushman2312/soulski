@@ -4,9 +4,9 @@
 {% block eyebrow %}Booking {{ b.ref }}{% endblock %}
 {% block heading %}Thank you, {{ user.first_name }}. Your booking is in.{% endblock %}
 {% block body %}
-<p style="margin:0 0 18px;font-size:15px;line-height:1.65">We've received your booking for {{ festival.name|default:"SOULSKI" }}. To confirm it, please complete your payment by UPI or bank transfer and upload the payment screenshot. Our team verifies every payment within 24 hours and will email you as soon as it's done.</p>
+<p style="margin:0 0 18px;font-size:15px;line-height:1.65">We've received your booking for {{ festival.name|default:"SOULSKI" }}. To confirm it, please pay your deposit by UPI or bank transfer and upload the payment screenshot. Our team verifies every payment within 24 hours and will email you as soon as it's done.</p>
 {% include "emails/_lines.html" %}
-{% if b.deposit_total and not b.amount_paid %}<p style="margin:6px 0 22px;font-size:14px;line-height:1.6;color:#5F7369">Reserve with a deposit of <b style="color:#14221C">{{ b.deposit_total|inr }}</b>, or pay in full. The balance is due {{ festival.balance_due_days }} days before the festival begins.</p>{% else %}<div style="height:16px"></div>{% endif %}
-{% include "emails/_button.html" with href=pay_url label="Complete my payment" bg="#24453A" %}{% include "emails/_button.html" with href=url label="View my booking" bg="#E4E9E1" fg="#24453A" %}
+{% if b.deposit_due %}<p style="margin:6px 0 22px;font-size:14px;line-height:1.6;color:#5F7369">Reserve your place with a deposit of <b style="color:#14221C">{{ b.deposit_due|inr }}</b>.{% if b.deposit_due < b.total %} The balance is due {{ festival.balance_due_days }} days before the festival begins.{% endif %}</p>{% else %}<div style="height:16px"></div>{% endif %}
+{% include "emails/_button.html" with href=pay_url label="Pay my deposit" bg="#24453A" %}{% include "emails/_button.html" with href=url label="View my booking" bg="#E4E9E1" fg="#24453A" %}
 {% endblock %}
 {% block footer_note %}Already paid? Ignore this reminder: we'll email you once your payment is verified.<br>{% endblock %}

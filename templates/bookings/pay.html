@@ -28,12 +28,12 @@ screenshot → the sales team verifies it. Only the booking's owner reaches it, 
         <div class="pstate-row"><a class="btn dk" href="{% url 'accounts:booking' b.ref %}">View my booking <span class="arrow"></span></a><a class="btn gl" href="{% url 'core:contact' %}">Contact us</a></div>
       </div>
       {% elif not plans %}
-      {# ---- nothing left to pay ---- #}
+      {# ---- deposit paid: the website only takes the deposit ---- #}
       <div class="pstate">
         <span class="pstate-ic ok">{% icon 'check' %}</span>
-        <div class="idx"><span>Payment</span><i></i><span>Complete</span></div>
-        <h2>You're <em>all paid</em></h2>
-        <p>We've verified {{ b.amount_paid|inr }} for booking {{ b.ref }}. Nothing more is due. See you on the snow.</p>
+        <div class="idx"><span>Deposit</span><i></i><span>Received</span></div>
+        <h2>Your place is <em>secured</em></h2>
+        <p>We've received and verified your deposit of {{ b.amount_paid|inr }} for booking {{ b.ref }}.{% if b.balance %} The balance of <b>{{ b.balance|inr }}</b> is due {{ festival.balance_due_days }} days before the festival begins; our team will be in touch about it.{% endif %} See you on the snow.</p>
         <div class="pstate-row"><a class="btn dk" href="{% url 'accounts:booking' b.ref %}">View my booking <span class="arrow"></span></a></div>
       </div>
       {% else %}
@@ -41,7 +41,7 @@ screenshot → the sales team verifies it. Only the booking's owner reaches it, 
       {% if last and last.status == 'rejected' %}
       <div class="pnotice bad" role="alert">{% icon 'x' %}<div><b>We couldn't verify your last payment.</b><span>{% if last.reason_text %}{{ last.reason_text }}.{% endif %}{% if last.note %} {{ last.note }}{% endif %} If money left your account, please upload a clearer screenshot or <a class="lnk" href="{% url 'core:contact' %}">contact us</a>.</span></div></div>
       {% elif b.amount_paid %}
-      <div class="pnotice ok">{% icon 'check' %}<div><b>{{ b.amount_paid|inr }} received and verified.</b><span>Pay the balance of {{ b.balance|inr }} here{% if festival.balance_due_days %}, {{ festival.balance_due_days }} days before the festival begins at the latest{% endif %}.</span></div></div>
+      <div class="pnotice ok">{% icon 'check' %}<div><b>{{ b.amount_paid|inr }} received and verified.</b><span>Please pay the rest of your deposit, {{ plans.0.amount|inr }}, here.</span></div></div>
       {% endif %}
 
       <form class="paybox" id="payform" method="post" enctype="multipart/form-data" novalidate>
@@ -49,19 +49,8 @@ screenshot → the sales team verifies it. Only the booking's owner reaches it, 
         <input type="hidden" name="method" id="pay-method" value="{{ form.method.value|default:'upi' }}">
         <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 
-        {% if plans|length > 1 %}
-        <fieldset class="pplan">
-          <legend>How much would you like to pay now?</legend>
-          <div class="pplan-g">
-            {% for pl in plans %}
-            <label class="pplan-o"><input type="radio" name="plan" value="{{ pl.plan }}" data-amount="{{ pl.amount|inr }}"{% if form.plan.value == pl.plan or not form.plan.value and forloop.first %} checked{% endif %}>
-              <span><small>{{ pl.label }}{% if pl.plan == 'deposit' %} · to reserve{% endif %}</small><b>{{ pl.amount|inr }}</b>{% if pl.later %}<em>{{ pl.later|inr }} due later</em>{% else %}<em>Nothing more to pay later</em>{% endif %}</span></label>
-            {% endfor %}
-          </div>
-        </fieldset>
-        {% else %}
+        {# only the deposit is paid here (client, 29 Nov 2026); the balance is arranged with the team #}
         <input type="hidden" name="plan" value="{{ plans.0.plan }}" data-amount="{{ plans.0.amount|inr }}">
-        {% endif %}
 
         <div class="ptabs" role="tablist" aria-label="How you pay">
           <button type="button" role="tab" id="tab-upi" aria-controls="panel-upi" aria-selected="true" data-method="upi">{% icon 'scan' %}<span>UPI QR code</span></button>
@@ -70,10 +59,10 @@ screenshot → the sales team verifies it. Only the booking's owner reaches it, 
 
         <div class="ppanel on" id="panel-upi" role="tabpanel" aria-labelledby="tab-upi" tabindex="0">
           <div class="qrcard">
-            <div class="qrcard-h"><span>Scan to pay</span><b data-amount>{{ plans.0.amount|inr }}</b></div>
+            <div class="qrcard-h"><span>Deposit · scan to pay</span><b data-amount>{{ plans.0.amount|inr }}</b></div>
             {% for pl in plans %}
             <figure class="qr{% if forloop.first %} on{% endif %}" data-plan="{{ pl.plan }}">
-              <div class="qr-code" role="img" aria-label="UPI QR code to pay {{ pl.amount|inr }} to {{ upi_id }}">{{ pl.qr|safe }}<span class="qr-logo"><img src="{% static 'img/brand/goggle-cream.png' %}" alt="" width="513" height="264"></span><i class="qr-c tl"></i><i class="qr-c tr"></i><i class="qr-c bl"></i><i class="qr-c br"></i></div>
+              <div class="qr-code" role="img" aria-label="UPI QR code to pay {{ pl.amount|inr }} to {{ upi_id }}">{{ pl.qr|safe }}<span class="qr-logo"><img src="{% static 'img/brand/goggle-cream.png' %}" alt="" width="513" height="264"></span></div>
               <figcaption><span class="nojs-only">{{ pl.label }}: {{ pl.amount|inr }} · </span>Scan with any UPI app</figcaption>
             </figure>
             {% endfor %}
@@ -141,7 +130,7 @@ screenshot → the sales team verifies it. Only the booking's owner reaches it, 
         {% if b.amount_paid %}<tr><td>Paid and verified</td><td>− {{ b.amount_paid|inr }}</td></tr>{% endif %}
       </table>
       <div class="total"><span>Total</span><b>{{ b.total|inr }}</b></div>
-      {% if plans and b.payment_status != 'submitted' %}<div class="paysum-due"><span>Pay now</span><b data-amount>{{ plans.0.amount|inr }}</b></div>{% endif %}
+      {% if plans and b.payment_status != 'submitted' %}<div class="paysum-due"><span>Deposit to pay now</span><b data-amount>{{ plans.0.amount|inr }}</b></div>{% endif %}
       <ol class="psteps">
         <li class="{% if b.payment_status != 'pending' and b.payment_status != 'rejected' %}done{% else %}on{% endif %}"><span>1</span>Pay by UPI or bank transfer</li>
         <li class="{% if b.payment_status == 'submitted' or b.payment_status == 'approved' %}done{% endif %}"><span>2</span>Upload your screenshot</li>

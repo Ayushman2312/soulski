@@ -51,7 +51,7 @@ def pay(request, token):
 
     last = booking.payments.first()
     plans = [{"plan": p, "label": label, "amount": amount, "qr": payments.qr_svg(payments.upi_uri(amount, booking)),
-              "uri": payments.upi_uri(amount, booking), "later": booking.balance - amount} for p, label, amount in options]
+              "uri": payments.upi_uri(amount, booking)} for p, label, amount in options]
     bank = settings.PAYMENT_BANK if settings.PAYMENT_BANK.get("account_number") else None
     return render(request, "bookings/pay.html", {
         "b": booking, "form": form, "plans": plans, "last": last, "bank": bank,

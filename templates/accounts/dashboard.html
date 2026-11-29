@@ -27,7 +27,7 @@
         <div style="min-width:0"><span class="status s-{{ b.status }}">{{ b.get_status_display }}</span> <span class="status p-{{ b.payment_status }}">Payment: {{ b.get_payment_status_display|lower }}</span>
           <h3 style="margin-top:8px">{{ b.package.name|default:"Activities only" }}</h3>
           <div class="meta"><span class="mono">{{ b.ref }}</span><span>{{ b.guests }} guest{{ b.guests|pluralize }}</span>{% if b.week %}<span>Week {{ b.week }}</span>{% endif %}{% if b.room %}<span>{{ b.room_label }}</span>{% endif %}<span>{{ b.lines.all|length }} activit{{ b.lines.all|length|pluralize:"y,ies" }}</span><span>{{ b.created_at|fdate:"y" }}</span></div></div>
-        <div class="tot"><b>{{ b.total|inr }}</b><span class="muted" style="font-size:13px">{% if b.can_pay %}<span class="lnk">{% if b.amount_paid %}Pay balance{% else %}Pay now{% endif %} →</span>{% elif b.amount_paid %}{{ b.amount_paid|inr }} paid{% else %}total{% endif %}</span></div>
+        <div class="tot"><b>{{ b.total|inr }}</b><span class="muted" style="font-size:13px">{% if b.can_pay %}<span class="lnk">Pay deposit →</span>{% elif b.amount_paid %}{{ b.amount_paid|inr }} paid{% else %}total{% endif %}</span></div>
       </a>
       {% empty %}
       <div class="empty"><h3>No bookings yet</h3><p>Build your week in a couple of minutes, then pay securely by UPI or bank transfer.</p><a class="btn dk" href="{% url 'bookings:builder' %}">Start my booking</a></div>

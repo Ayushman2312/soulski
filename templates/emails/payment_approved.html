@@ -7,7 +7,7 @@
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#E2F2E8;border-radius:12px;margin:0 0 20px">
   <tr><td style="padding:16px 18px;font-size:15px;line-height:1.55;color:#14221C"><b style="color:#2E7D4F">✓ Payment of {{ p.amount|inr }} received.</b><br>Your booking has been successfully verified by our team at {{ festival.name|default:"SOULSKI" }}, {{ festival.organiser|default:"Social Ski Club" }}.</td></tr>
 </table>
-<p style="margin:0 0 18px;font-size:15px;line-height:1.65">Thank you for booking with us. {% if b.balance %}Your places are secured. The balance of <b>{{ b.balance|inr }}</b> is due {{ festival.balance_due_days }} days before the festival begins; you can pay it any time from your booking page.{% else %}Your booking is paid in full: nothing more is due.{% endif %} We'll be in touch closer to the festival with everything you need for {{ festival.location|default:"Gulmarg" }}.</p>
+<p style="margin:0 0 18px;font-size:15px;line-height:1.65">Thank you for booking with us. {% if b.balance %}Your places are secured. The balance of <b>{{ b.balance|inr }}</b> is due {{ festival.balance_due_days }} days before the festival begins; our team will be in touch about it.{% else %}Your booking is paid in full: nothing more is due.{% endif %} We'll be in touch closer to the festival with everything you need for {{ festival.location|default:"Gulmarg" }}.</p>
 {% include "emails/_lines.html" %}
 <div style="height:18px"></div>
 {% include "emails/_button.html" with href=url label="View my booking" bg="#24453A" %}
