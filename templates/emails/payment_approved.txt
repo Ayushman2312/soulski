@@ -1,0 +1,12 @@
+{% load soulski %}Hi {{ user.first_name }},
+
+Good news: we've received your payment of {{ p.amount|inr }}. Your booking {{ b.ref }} has been successfully verified by our team at {{ festival.name|default:"SOULSKI" }}, {{ festival.organiser|default:"Social Ski Club" }}.
+
+Total: {{ b.total|inr }}
+Paid and verified: {{ b.amount_paid|inr }}
+{% if b.balance %}Balance: {{ b.balance|inr }}, due {{ festival.balance_due_days }} days before the festival begins.{% else %}Paid in full: nothing more is due.{% endif %}
+
+View your booking: {{ url }}
+
+Thank you for booking with us. See you on the snow,
+The {{ festival.organiser|default:"Social Ski Club" }} team

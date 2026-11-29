@@ -1,0 +1,15 @@
+{% load soulski %}Hi {{ user.first_name }},
+
+Thank you for sending your payment screenshot for booking {{ b.ref }}. Unfortunately our team was unable to verify the payment of {{ p.amount|inr }}.
+{% if p.reason_text %}
+Reason: {{ p.reason_text }}.{% endif %}{% if p.note %}
+{{ p.note }}{% endif %}
+
+This usually happens when a transaction didn't complete or hasn't reached our account yet. Please check with your UPI app or bank that the payment was successful. If money left your account, upload a clear screenshot showing the amount and transaction ID; otherwise you can make the payment again:
+
+{{ url }}
+
+If you were charged and believe this is a mistake, reply to this email with your transaction ID and we'll resolve it quickly. Your booking stays open in the meantime.
+
+With apologies for the inconvenience,
+The {{ festival.organiser|default:"Social Ski Club" }} team

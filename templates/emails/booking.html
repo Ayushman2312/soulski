@@ -1,22 +1,12 @@
-{% load soulski %}<!doctype html>
-<html><body style="margin:0;background:#F2F3EE;font-family:Arial,Helvetica,sans-serif;color:#14221C">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F2F3EE;padding:32px 12px">
-  <tr><td align="center">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:18px;overflow:hidden">
-      <tr><td style="background:#24453A;padding:26px 30px;color:#F2F3EE"><span style="font-family:Georgia,serif;font-size:24px;letter-spacing:4px">SOULSKI</span><br><span style="font-size:13px;color:#B9D3C6">Booking {{ b.ref }} received</span></td></tr>
-      <tr><td style="padding:30px">
-        <p style="margin:0 0 16px;font-size:16px;line-height:1.6">Hi {{ user.first_name }}, thank you! We'll confirm availability and send payment details within 24 hours.</p>
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;border-collapse:collapse">
-          {% if b.package %}<tr><td style="padding:10px 0;border-bottom:1px solid #E4E9E1"><b>{{ b.package.name }}</b><br><span style="color:#5F7369">{{ b.package_unit_price|inr }} × {{ b.guests }}{% if b.week %} · {{ b.week_label }}{% endif %}</span></td><td align="right" style="padding:10px 0;border-bottom:1px solid #E4E9E1">{{ b.package_total|inr }}</td></tr>{% endif %}
-          {% if b.room %}<tr><td style="padding:10px 0;border-bottom:1px solid #E4E9E1"><b>{{ b.room_label }}</b><br><span style="color:#5F7369">{{ b.room_night_rate|inr }} × {{ b.room_nights }} nights × {{ b.guests }} · breakfast and dinner</span></td><td align="right" style="padding:10px 0;border-bottom:1px solid #E4E9E1">{{ b.room_total|inr }}</td></tr>{% endif %}
-          {% for l in b.lines.all %}<tr><td style="padding:10px 0;border-bottom:1px solid #E4E9E1"><b>{{ l.activity.name }}</b><br><span style="color:#5F7369">{{ l.unit_price|inr }} {{ l.qty_label }}</span></td><td align="right" style="padding:10px 0;border-bottom:1px solid #E4E9E1">{{ l.line_total|inr }}</td></tr>{% endfor %}
-          <tr><td style="padding:14px 0;font-family:Georgia,serif;font-size:20px">Estimated total</td><td align="right" style="padding:14px 0;font-family:Georgia,serif;font-size:20px">{{ b.total|inr }}</td></tr>
-        </table>
-        {% if b.deposit_total %}<p style="margin:6px 0 20px;font-size:14px;color:#5F7369">Deposit to reserve: <b style="color:#14221C">{{ b.deposit_total|inr }}</b>. Balance due {{ festival.balance_due_days }} days before the festival begins.</p>{% endif %}
-        <a href="{{ url }}" style="display:inline-block;background:#24453A;color:#F2F3EE;text-decoration:none;padding:14px 22px;border-radius:12px;font-weight:bold">View my booking</a>
-      </td></tr>
-      <tr><td style="padding:18px 30px;background:#E4E9E1;font-size:12px;color:#5F7369">{{ festival.name|default:"SOULSKI" }} · {{ festival.location|default:"Gulmarg, Kashmir" }}{% if festival.whatsapp %} · WhatsApp {{ festival.whatsapp }}{% endif %}</td></tr>
-    </table>
-  </td></tr>
-</table>
-</body></html>
+{% extends "emails/_base.html" %}{% load soulski %}
+{% block title %}Booking {{ b.ref }} received{% endblock %}
+{% block preheader %}Your places are held. Complete your payment to confirm booking {{ b.ref }}.{% endblock %}
+{% block eyebrow %}Booking {{ b.ref }}{% endblock %}
+{% block heading %}Thank you, {{ user.first_name }}. Your booking is in.{% endblock %}
+{% block body %}
+<p style="margin:0 0 18px;font-size:15px;line-height:1.65">We've received your booking for {{ festival.name|default:"SOULSKI" }}. To confirm it, please complete your payment by UPI or bank transfer and upload the payment screenshot. Our team verifies every payment within 24 hours and will email you as soon as it's done.</p>
+{% include "emails/_lines.html" %}
+{% if b.deposit_total and not b.amount_paid %}<p style="margin:6px 0 22px;font-size:14px;line-height:1.6;color:#5F7369">Reserve with a deposit of <b style="color:#14221C">{{ b.deposit_total|inr }}</b>, or pay in full. The balance is due {{ festival.balance_due_days }} days before the festival begins.</p>{% else %}<div style="height:16px"></div>{% endif %}
+{% include "emails/_button.html" with href=pay_url label="Complete my payment" bg="#24453A" %}{% include "emails/_button.html" with href=url label="View my booking" bg="#E4E9E1" fg="#24453A" %}
+{% endblock %}
+{% block footer_note %}Already paid? Ignore this reminder: we'll email you once your payment is verified.<br>{% endblock %}

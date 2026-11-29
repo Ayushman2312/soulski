@@ -163,11 +163,11 @@ the server reads them from the session draft, never from these hidden fields.{% 
           </fieldset>
           {% endfor %}
         </div>
-        <div class="bnav"><a class="btn gl" href="{% url 'bookings:extras' %}#steps"><span aria-hidden="true">←</span> Back</a><button class="btn dk" type="submit">Book now <span class="arrow"></span></button></div>
+        <div class="bnav"><a class="btn gl" href="{% url 'bookings:extras' %}#steps"><span aria-hidden="true">←</span> Back</a><button class="btn dk" type="submit">{% icon 'lock' %} Pay now <span class="arrow"></span></button></div>
         {% endif %}
       </div>
 
-      {% if step == 3 %}{% include "bookings/_summary.html" with button="Book now" %}{% else %}{% include "bookings/_summary.html" with button="" %}{% endif %}
+      {% if step == 3 %}{% include "bookings/_summary.html" with button="Pay now" %}{% else %}{% include "bookings/_summary.html" with button="" %}{% endif %}
     </form>
     {% endif %}
   </div>

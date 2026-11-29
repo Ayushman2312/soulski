@@ -1,6 +1,22 @@
-from django.contrib import admin
+from django import forms
+from django.contrib import admin, messages
+from django.db.models import Count
+from django.http import HttpResponse
+from django.shortcuts import redirect, render
+from django.urls import path, reverse
+from django.utils import timezone
+from django.utils.html import format_html
 
-from .models import Booking, BookingActivity, BookingGuest
+from . import crm, payments
+from .models import Booking, BookingActivity, BookingGuest, CRMBooking, Payment, SalesTeamEmail
+
+PAY_COLOURS = {"pending": ("#F1F3EF", "#5F7369"), "submitted": ("#FBF4E2", "#8A6A1F"),
+               "approved": ("#E2F2E8", "#2E7D4F"), "rejected": ("#F8E5E1", "#A2412E")}
+
+
+def _pill(text, key):
+    bg, fg = PAY_COLOURS.get(key, PAY_COLOURS["pending"])
+    return format_html('<span style="display:inline-block;padding:3px 9px;border-radius:99px;background:{};color:{};font-weight:600;font-size:11.5px;white-space:nowrap">{}</span>', bg, fg, text)
 
 
 class GuestInline(admin.StackedInline):
@@ -13,15 +29,214 @@ class LineInline(admin.TabularInline):
     extra = 0
 
 
+class PaymentInline(admin.TabularInline):
+    model = Payment
+    extra = 0
+    can_delete = False
+    fields = ("submitted_at", "amount", "plan", "method", "reference", "screenshot", "status", "reviewed_by", "reviewed_at", "reason", "note")
+    readonly_fields = fields
+
+    def has_add_permission(self, request, obj=None):
+        return False
+
+    @admin.display(description="Screenshot")
+    def screenshot(self, obj):
+        if not obj.pk or not obj.proof:
+            return "-"
+        url = reverse("bookings:admin_proof", args=[obj.pk])
+        return format_html('<a href="{}" target="_blank" rel="noopener noreferrer"><img src="{}" style="height:70px;border:1px solid #ddd;border-radius:4px" alt="Payment screenshot"></a>', url, url)
+
+
+def _decide(modeladmin, request, queryset, approve):
+    base = payments.site_base(request)
+    done = 0
+    for p in queryset.filter(status=Payment.SUBMITTED):
+        ok = payments.approve(p, request.user.email, base) if approve else payments.reject(p, request.user.email, "not_received", "", base)
+        done += ok
+    verb = "approved" if approve else "rejected"
+    modeladmin.message_user(request, f"{done} payment{'s' if done != 1 else ''} {verb}; the guests have been emailed." if done
+                            else "Nothing changed: only payments awaiting verification can be decided.", messages.SUCCESS if done else messages.WARNING)
+
+
 @admin.register(Booking)
 class BookingAdmin(admin.ModelAdmin):
-    list_display = ("ref", "user", "package", "week", "room", "occupancy", "guests", "total_display", "status", "created_at")
-    list_filter = ("status", "package", "week")
+    list_display = ("ref", "user", "package", "week", "room", "occupancy", "guests", "total_display", "payment_pill", "status", "created_at")
+    list_filter = ("payment_status", "status", "package", "week", "source")
     list_editable = ("status",)
-    search_fields = ("ref", "user__email", "user__full_name")
+    search_fields = ("ref", "user__email", "user__full_name", "people__name", "people__phone", "people__email")
     readonly_fields = ("ref", "created_at", "updated_at")
-    inlines = [GuestInline, LineInline]
+    inlines = [GuestInline, LineInline, PaymentInline]
 
     @admin.display(description="Total (₹)")
     def total_display(self, obj):
         return f"{obj.total:,}"
+
+    @admin.display(description="Payment", ordering="payment_status")
+    def payment_pill(self, obj):
+        return _pill(obj.get_payment_status_display(), obj.payment_status)
+
+
+@admin.register(Payment)
+class PaymentAdmin(admin.ModelAdmin):
+    """Every payment a guest has sent. Decide here too, or from the Approve now / Reject buttons in the email."""
+    list_display = ("booking", "guest", "amount_display", "plan", "method", "reference", "status_pill", "submitted_at", "reviewed_by")
+    list_filter = ("status", "method", "plan")
+    search_fields = ("booking__ref", "booking__user__email", "reference")
+    readonly_fields = ("booking", "amount", "plan", "method", "reference", "screenshot", "submitted_at", "ip", "status", "reviewed_at", "reviewed_by")
+    fields = readonly_fields + ("reason", "note")
+    actions = ["approve_selected", "reject_selected"]
+    date_hierarchy = "submitted_at"
+
+    def has_add_permission(self, request):
+        return False
+
+    @admin.display(description="Guest")
+    def guest(self, obj):
+        return obj.booking.user.email
+
+    @admin.display(description="Amount (₹)", ordering="amount")
+    def amount_display(self, obj):
+        return f"{obj.amount:,}"
+
+    @admin.display(description="Status", ordering="status")
+    def status_pill(self, obj):
+        return _pill(obj.get_status_display(), obj.status)
+
+    @admin.display(description="Screenshot")
+    def screenshot(self, obj):
+        url = reverse("bookings:admin_proof", args=[obj.pk])
+        return format_html('<a href="{}" target="_blank" rel="noopener noreferrer"><img src="{}" style="max-height:420px;max-width:100%;border:1px solid #ddd;border-radius:6px" alt="Payment screenshot"></a>', url, url)
+
+    @admin.action(description="Approve selected payments (emails the guests)")
+    def approve_selected(self, request, queryset):
+        _decide(self, request, queryset, True)
+
+    @admin.action(description="Reject selected payments: not received (emails the guests)")
+    def reject_selected(self, request, queryset):
+        _decide(self, request, queryset, False)
+
+
+@admin.register(SalesTeamEmail)
+class SalesTeamEmailAdmin(admin.ModelAdmin):
+    """Each active address gets its own 'please verify this payment' email with Approve now / Reject buttons."""
+    list_display = ("email", "name", "is_active", "added_at")
+    list_editable = ("is_active",)
+    search_fields = ("email", "name")
+
+
+# ---------------------------------------------------------------- CRM
+class PaymentFilter(admin.SimpleListFilter):
+    title = "payment status"
+    parameter_name = "payment"
+
+    def lookups(self, request, model_admin):
+        counts = dict(Booking.objects.values_list("payment_status").annotate(n=Count("id")))
+        return [(k, f"{label} ({counts.get(k, 0)})") for k, label in Booking.PAYMENT_STATUSES]
+
+    def queryset(self, request, queryset):
+        return queryset.filter(payment_status=self.value()) if self.value() else queryset
+
+
+class ImportForm(forms.Form):
+    file = forms.FileField(label="Excel file (.xlsx)", widget=forms.ClearableFileInput(attrs={"accept": ".xlsx"}))
+
+    def clean_file(self):
+        f = self.cleaned_data["file"]
+        if not f.name.lower().endswith(".xlsx"):
+            raise forms.ValidationError("Please choose an .xlsx file.")
+        if f.size > 10 * 1024 * 1024:
+            raise forms.ValidationError("Please keep the file under 10 MB.")
+        return f
+
+
+@admin.register(CRMBooking)
+class CRMAdmin(admin.ModelAdmin):
+    """The CRM: every booking and its guests. Filter by payment status, export to Excel, import from Excel."""
+    change_list_template = "admin/bookings/crmbooking/change_list.html"
+    list_display = ("ref", "lead_name", "account", "phone", "package", "week", "guests", "total_display", "paid_display",
+                    "payment_pill", "status", "source", "created_at")
+    list_display_links = ("ref", "lead_name")
+    list_filter = (PaymentFilter, "status", "package", "week", "source", ("created_at", admin.DateFieldListFilter))
+    search_fields = ("ref", "user__email", "user__full_name", "user__phone", "people__name", "people__phone", "people__email")
+    readonly_fields = ("ref", "created_at", "updated_at")
+    inlines = [GuestInline, LineInline, PaymentInline]
+    actions = ["export_selected"]
+    list_per_page = 50
+
+    def get_queryset(self, request):
+        return super().get_queryset(request).select_related("user", "package", "room").prefetch_related("people", "lines")
+
+    @admin.display(description="Lead guest")
+    def lead_name(self, obj):
+        g = obj.people.all()[:1]
+        return (g[0].name if g else "") or obj.user.full_name or "-"
+
+    @admin.display(description="Account email", ordering="user__email")
+    def account(self, obj):
+        return obj.user.email
+
+    @admin.display(description="Mobile")
+    def phone(self, obj):
+        g = obj.people.all()[:1]
+        return (g[0].phone if g else "") or obj.user.phone or "-"
+
+    @admin.display(description="Total (₹)")
+    def total_display(self, obj):
+        return f"{obj.total:,}"
+
+    @admin.display(description="Paid (₹)", ordering="amount_paid")
+    def paid_display(self, obj):
+        return f"{obj.amount_paid:,}"
+
+    @admin.display(description="Payment", ordering="payment_status")
+    def payment_pill(self, obj):
+        return _pill(obj.get_payment_status_display(), obj.payment_status)
+
+    # ---- Excel
+    def get_urls(self):
+        info = self.model._meta.app_label, self.model._meta.model_name
+        return [
+            path("export/", self.admin_site.admin_view(self.export_view), name="%s_%s_export" % info),
+            path("import/", self.admin_site.admin_view(self.import_view), name="%s_%s_import" % info),
+        ] + super().get_urls()
+
+    def _xlsx(self, queryset):
+        resp = HttpResponse(crm.export_workbook(queryset), content_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+        resp["Content-Disposition"] = f'attachment; filename="soulski-crm-{timezone.localtime():%Y%m%d-%H%M}.xlsx"'
+        resp["Cache-Control"] = "no-store"
+        return resp
+
+    def export_view(self, request):
+        """Export Excel: the bookings in the current list (with its filters and search)."""
+        if not self.has_view_permission(request):
+            return redirect("admin:index")
+        cl = self.get_changelist_instance(request)
+        return self._xlsx(cl.get_queryset(request))
+
+    @admin.action(description="Export selected to Excel")
+    def export_selected(self, request, queryset):
+        return self._xlsx(queryset)
+
+    def import_view(self, request):
+        if not self.has_change_permission(request) or not self.has_add_permission(request):
+            messages.error(request, "You need permission to add and change CRM records to import.")
+            return redirect("admin:bookings_crmbooking_changelist")
+        form = ImportForm(request.POST or None, request.FILES or None)
+        result = None
+        if request.method == "POST" and form.is_valid():
+            result = crm.import_workbook(form.cleaned_data["file"])
+            if result.created or result.updated:
+                messages.success(request, f"Import done: {result.summary}.")
+            if result.errors:
+                messages.warning(request, f"{len(result.errors)} booking{'s' if len(result.errors) != 1 else ''} skipped. See the list below.")
+            if not result.errors:
+                return redirect("admin:bookings_crmbooking_changelist")
+        ctx = {**self.admin_site.each_context(request), "opts": self.model._meta, "form": form, "result": result,
+               "title": "Import CRM from Excel", "columns": crm.COLUMNS}
+        return render(request, "admin/bookings/crmbooking/import.html", ctx)
+
+    def changelist_view(self, request, extra_context=None):
+        counts = dict(Booking.objects.values_list("payment_status").annotate(n=Count("id")))
+        extra_context = {**(extra_context or {}), "pay_counts": [(k, label, counts.get(k, 0)) for k, label in Booking.PAYMENT_STATUSES],
+                         "export_query": request.GET.urlencode()}
+        return super().changelist_view(request, extra_context)

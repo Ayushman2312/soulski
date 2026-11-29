@@ -223,7 +223,9 @@ class SiteTests(TestCase):
         self.assertEqual(Booking.objects.count(), 0)
         r = self.client.post(reverse("bookings:guests"), self._guests(2))
         b = Booking.objects.get()
-        self.assertRedirects(r, reverse("accounts:booking", args=[b.ref]))
+        # Pay now (29 Nov 2026): on to the private payment page
+        self.assertRedirects(r, reverse("bookings:pay_start", args=[b.ref]), fetch_redirect_response=False)
+        self.assertEqual(b.payment_status, "pending")
         pkg = Package.objects.get(slug="freeride")
         snow = Activity.objects.get(slug="snowmobile")
         # Premium Room ₹14,000 a night, twin sharing: ₹7,000 x 6 nights = ₹42,000 per guest

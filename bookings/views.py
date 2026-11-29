@@ -2,7 +2,8 @@
 
   1 · /book/          the Festival Pass: how many passes and which week
   2 · /book/extras/   accommodation (optional) and paid add-ons
-  3 · /book/guests/   sign in with an email code, then one details form per pass, then book
+  3 · /book/guests/   sign in with an email code, then one details form per pass, then Pay now
+      → /book/pay/…   the private payment page (UPI QR or bank transfer + screenshot), see pay_views.py
 
 The choices live in the session as a draft, so Back, refresh and the sign-in detour keep them."""
 import json
@@ -226,8 +227,8 @@ def guests(request):
             booking = _create(request.user, _clean_acts(d), [f.cleaned_data for f in formset.forms])
             request.session.pop(DRAFT, None)
             _notify(request, booking)
-            messages.success(request, f"Booking {booking.ref} sent. We'll confirm within 24 hours.")
-            return redirect("accounts:booking", ref=booking.ref)
+            # Pay now (29 Nov 2026): straight on to the private payment page
+            return redirect("bookings:pay_start", ref=booking.ref)
     else:
         u = request.user
         first = {"email": u.email, "name": u.full_name, "phone": u.phone}
@@ -273,5 +274,6 @@ def _create(user, draft, people):
 def _notify(request, b):
     """Booking emails go out in the background (Celery): the guest's confirmation and the team alert."""
     url = request.build_absolute_uri(reverse("accounts:booking", args=[b.ref]))
-    queue(send_booking_confirmation, b.pk, url)
+    pay_url = request.build_absolute_uri(reverse("bookings:pay_start", args=[b.ref]))
+    queue(send_booking_confirmation, b.pk, url, pay_url)
     queue(send_team_booking_alert, b.pk)

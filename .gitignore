@@ -10,3 +10,6 @@ moodboards/photos/_raw/
 # local tools and scratch
 .claude/settings.local.json
 *.log
+
+# payment screenshots (never served by the web server)
+private_media/

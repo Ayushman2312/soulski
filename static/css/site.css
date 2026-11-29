@@ -471,6 +471,7 @@ table.cmp{width:100%;min-width:720px;border-collapse:collapse;color:var(--ink);f
 .bk .tot b{display:block;font:400 26px/1 var(--serif)}
 .status{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:99px;font:600 12px/1 var(--sans)}
 .status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.p-pending{background:#F1F3EF;color:#5F7369}.p-submitted{background:#FBF4E2;color:#8A6A1F}.p-approved{background:#E2F2E8;color:#2E7D4F}.p-rejected{background:#F8E5E1;color:#A2412E}
 .s-requested{background:#FBF4E2;color:#8A6A1F}.s-confirmed{background:#E4EEF8;color:#2C5F8E}.s-deposit_paid,.s-paid{background:#E2F2E8;color:#2E7D4F}.s-cancelled{background:#F8E5E1;color:#A2412E}
 .progress{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0 0;padding:0;list-style:none;counter-reset:pg}
 .progress li{position:relative;padding-top:18px;font-size:13px;color:var(--mute)}

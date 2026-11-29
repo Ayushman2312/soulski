@@ -2,7 +2,7 @@ import re
 
 from django import forms
 
-from .models import BookingGuest
+from .models import BookingGuest, Payment
 
 
 class GuestForm(forms.ModelForm):
@@ -26,6 +26,8 @@ class GuestForm(forms.ModelForm):
         super().__init__(*a, **kw)
         for f in ("gender", "sport", "level", "dietary"):
             self.fields[f].choices = [c for c in self.fields[f].choices if c[0]]  # no "---------" option
+        for name, field in self.fields.items():  # the model allows gaps (offline imports); the website doesn't
+            field.required = name != "allergies"
 
     def clean_phone(self):
         v = self.cleaned_data["phone"].strip()
@@ -53,3 +55,40 @@ def guest_formset(n, *args, **kwargs):
     """Exactly n guest forms, all required."""
     cls = forms.formset_factory(GuestForm, extra=0, min_num=n, max_num=n, validate_min=True, validate_max=True)
     return cls(*args, prefix="g", **kwargs)
+
+
+class PaymentForm(forms.Form):
+    """The screenshot upload on the payment page. The amount comes from the booking, never from the browser."""
+    plan = forms.ChoiceField(widget=forms.RadioSelect)
+    method = forms.ChoiceField(choices=[("upi", "UPI"), ("bank", "Bank transfer")], initial="upi", widget=forms.HiddenInput)
+    proof = forms.FileField(label="Payment screenshot", widget=forms.ClearableFileInput(attrs={"accept": "image/jpeg,image/png,image/webp"}))
+    reference = forms.CharField(label="UPI transaction ID / UTR", max_length=64, required=False,
+                                widget=forms.TextInput(attrs={"placeholder": "e.g. 433512345678 (optional)", "autocomplete": "off",
+                                                              "inputmode": "text", "spellcheck": "false"}))
+    website = forms.CharField(required=False, widget=forms.TextInput(attrs={"tabindex": "-1", "autocomplete": "off"}))  # bots fill this
+
+    def __init__(self, *a, options=(), **kw):
+        super().__init__(*a, **kw)
+        self.fields["plan"].choices = [(p, label) for p, label, _ in options]
+        if options:
+            self.fields["plan"].initial = options[0][0]
+
+    def clean_reference(self):
+        v = self.cleaned_data["reference"].strip()
+        if v and not re.fullmatch(r"[A-Za-z0-9\-_/ ]{4,64}", v):
+            raise forms.ValidationError("Use only letters and numbers from your payment app.")
+        return v
+
+    def clean_proof(self):
+        from .payments import BadImage, clean_screenshot
+
+        try:
+            return clean_screenshot(self.cleaned_data["proof"])
+        except BadImage as e:
+            raise forms.ValidationError(str(e))
+
+
+class RejectForm(forms.Form):
+    reason = forms.ChoiceField(choices=Payment.REASONS, initial="not_received", widget=forms.RadioSelect)
+    note = forms.CharField(label="Note to the guest (optional)", max_length=400, required=False,
+                           widget=forms.Textarea(attrs={"rows": 3, "placeholder": "Anything the guest should know"}))

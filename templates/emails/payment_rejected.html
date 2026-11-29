@@ -1,0 +1,20 @@
+{% extends "emails/_base.html" %}{% load soulski %}
+{% block title %}About your payment for {{ b.ref }}{% endblock %}
+{% block preheader %}We were unable to verify your payment of {{ p.amount|inr }}. Here is what to do next.{% endblock %}
+{% block eyebrow %}Payment not verified · {{ b.ref }}{% endblock %}
+{% block heading %}We couldn't verify your payment, {{ user.first_name }}.{% endblock %}
+{% block body %}
+<p style="margin:0 0 18px;font-size:15px;line-height:1.65">Thank you for sending your payment screenshot for booking {{ b.ref }}. Unfortunately our team was unable to verify the payment of <b>{{ p.amount|inr }}</b>{% if p.reason_text or p.note %}:{% else %}.{% endif %}</p>
+{% if p.reason_text or p.note %}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FBF3F1;border-left:4px solid #C8553D;border-radius:8px;margin:0 0 20px">
+  <tr><td style="padding:14px 18px;font-size:15px;line-height:1.6;color:#14221C">{% if p.reason_text %}<b>{{ p.reason_text }}.</b>{% endif %}{% if p.note %}{% if p.reason_text %}<br>{% endif %}{{ p.note }}{% endif %}</td></tr>
+</table>{% endif %}
+<p style="margin:0 0 10px;font-size:15px;line-height:1.65">This usually happens when a transaction didn't complete or hasn't reached our account yet. Please:</p>
+<ul style="margin:0 0 22px;padding-left:20px;font-size:15px;line-height:1.7">
+  <li>check with your UPI app or bank that the payment was successful,</li>
+  <li>if money left your account, upload a clear screenshot showing the amount and transaction ID, or</li>
+  <li>make the payment again from your booking page.</li>
+</ul>
+{% include "emails/_button.html" with href=url label="Retry payment" bg="#24453A" %}
+<p style="margin:16px 0 0;font-size:13.5px;line-height:1.6;color:#5F7369">If you were charged and believe this is a mistake, simply reply to this email with your transaction ID and we'll resolve it quickly. Your booking stays open in the meantime.</p>
+{% endblock %}
+{% block footer_note %}We're sorry for the inconvenience and thank you for your patience.<br>{% endblock %}

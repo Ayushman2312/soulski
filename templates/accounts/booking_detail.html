@@ -7,13 +7,29 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'accounts:dashboard' %}">My festival</a><span>/</span><span>{{ b.ref }}</span></nav>
     <div class="idx"><span>Booking</span><i></i><span class="status s-{{ b.status }}" style="letter-spacing:0;text-transform:none">{{ b.get_status_display }}</span></div>
     <h1>Booking <em class="mono" style="font-style:normal;font-size:.62em;letter-spacing:0">{{ b.ref }}</em></h1>
-    <p class="lede">Sent {{ b.created_at|fdate:"y" }}, {{ b.created_at|date:"H:i" }}. We confirm every booking within 24 hours by email.</p>
+    <p class="lede">Booked {{ b.created_at|fdate:"y" }}, {{ b.created_at|date:"H:i" }}. Our team verifies every payment within 24 hours and confirms by email.</p>
   </div>
 </section>
 <section class="sec light" style="padding-top:clamp(40px,5vw,70px)">
   <div class="wrap acct">
     {% include "accounts/_side.html" with active="" %}
     <div style="min-width:0">
+      {% if b.status != 'cancelled' %}
+      {# payment (29 Nov 2026) #}
+      <div class="panel paypanel">
+        <div class="idx"><span>Payment</span><i></i><span class="status p-{{ b.payment_status }}" style="letter-spacing:0;text-transform:none">{{ b.get_payment_status_display }}</span></div>
+        {% if b.payment_status == 'submitted' %}
+        <p class="rule-note" style="margin:0;padding:0;border:0">{% icon 'clock' %}<span>Thank you. Our team is verifying your payment screenshot and will email you within 24 hours.</span></p>
+        {% elif b.can_pay %}
+        <div class="paypanel-row">
+          <p>{% if b.payment_status == 'rejected' %}We couldn't verify your last payment. Please try again or upload a clearer screenshot.{% elif b.amount_paid %}{{ b.amount_paid|inr }} paid and verified. Balance due: <b>{{ b.balance|inr }}</b>.{% else %}Complete your payment by UPI or bank transfer to confirm your booking.{% endif %}</p>
+          <a class="btn dk" href="{% url 'bookings:pay_start' b.ref %}">{% icon 'lock' %} {% if b.amount_paid %}Pay balance{% else %}Pay now{% endif %} <span class="arrow"></span></a>
+        </div>
+        {% else %}
+        <p class="rule-note" style="margin:0;padding:0;border:0">{% icon 'check' %}<span>Paid in full and verified: {{ b.amount_paid|inr }}. Thank you.</span></p>
+        {% endif %}
+      </div>
+      {% endif %}
       {% if b.status != 'cancelled' %}
       <div class="panel"><div class="idx"><span>01</span><i></i><span>Progress</span></div>
         <ol class="progress">
@@ -32,7 +48,7 @@
           </tbody>
           <tfoot><tr><td>Estimated total</td><td>{{ b.total|inr }}</td></tr></tfoot>
         </table>
-        {% if b.deposit_total %}<p class="rule-note" style="margin-top:22px">{% icon 'ticket' %}<span>Deposit to reserve: <b>{{ b.deposit_total|inr }}</b>. We'll email payment details once confirmed. Balance due {{ festival.balance_due_days }} days before the festival begins.</span></p>{% endif %}
+        {% if b.deposit_total %}<p class="rule-note" style="margin-top:22px">{% icon 'ticket' %}<span>Deposit to reserve: <b>{{ b.deposit_total|inr }}</b>. Balance due {{ festival.balance_due_days }} days before the festival begins.</span></p>{% endif %}
         {% if b.notes %}<p style="margin:18px 0 0"><b>Your notes:</b> {{ b.notes }}</p>{% endif %}
       </div>
       {% if b.people.all %}

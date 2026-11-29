@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+{% load static soulski %}
+{% comment %}The private payment page (29 Nov 2026): UPI QR (default tab) or bank transfer, then "I've paid" → upload the
+screenshot → the sales team verifies it. Only the booking's owner reaches it, through a signed link (pay_views.py).{% endcomment %}
+{% block head %}<meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="same-origin"><link rel="stylesheet" href="{% static 'css/pay.css' %}">{% endblock %}
+{% block bodyclass %}paypage{% endblock %}
+{% block content %}
+<section class="ihero short">
+  {% include "partials/mark.html" %}
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'accounts:dashboard' %}">My festival</a><span>/</span><a href="{% url 'accounts:booking' b.ref %}">{{ b.ref }}</a><span>/</span><span>Payment</span></nav>
+    <div class="idx"><span class="pay-secure">{% icon 'lock' %}Secure payment</span><i></i><span>Booking {{ b.ref }}</span></div>
+    <h1>Complete your <em>payment</em></h1>
+    <p class="lede">Scan, pay and upload your screenshot. Our team verifies every payment within 24 hours.</p>
+  </div>
+</section>
+
+<section class="sec light pay-sec">
+  <div class="wrap pay">
+    <div class="pay-main">
+      {% if b.payment_status == 'submitted' %}
+      {# ---- under review ---- #}
+      <div class="pstate">
+        <span class="pstate-ic wait">{% icon 'clock' %}</span>
+        <div class="idx"><span>Payment received</span><i></i><span>Under review</span></div>
+        <h2>We're verifying your <em>payment</em></h2>
+        <p>Thank you. Your screenshot for <b>{{ last.amount|inr }}</b> is with our payments team. We'll email <b>{{ user.email }}</b> as soon as it's verified, usually within 24 hours.</p>
+        <div class="pstate-row"><a class="btn dk" href="{% url 'accounts:booking' b.ref %}">View my booking <span class="arrow"></span></a><a class="btn gl" href="{% url 'core:contact' %}">Contact us</a></div>
+      </div>
+      {% elif not plans %}
+      {# ---- nothing left to pay ---- #}
+      <div class="pstate">
+        <span class="pstate-ic ok">{% icon 'check' %}</span>
+        <div class="idx"><span>Payment</span><i></i><span>Complete</span></div>
+        <h2>You're <em>all paid</em></h2>
+        <p>We've verified {{ b.amount_paid|inr }} for booking {{ b.ref }}. Nothing more is due. See you on the snow.</p>
+        <div class="pstate-row"><a class="btn dk" href="{% url 'accounts:booking' b.ref %}">View my booking <span class="arrow"></span></a></div>
+      </div>
+      {% else %}
+      {# ---- pay ---- #}
+      {% if last and last.status == 'rejected' %}
+      <div class="pnotice bad" role="alert">{% icon 'x' %}<div><b>We couldn't verify your last payment.</b><span>{% if last.reason_text %}{{ last.reason_text }}.{% endif %}{% if last.note %} {{ last.note }}{% endif %} If money left your account, please upload a clearer screenshot or <a class="lnk" href="{% url 'core:contact' %}">contact us</a>.</span></div></div>
+      {% elif b.amount_paid %}
+      <div class="pnotice ok">{% icon 'check' %}<div><b>{{ b.amount_paid|inr }} received and verified.</b><span>Pay the balance of {{ b.balance|inr }} here{% if festival.balance_due_days %}, {{ festival.balance_due_days }} days before the festival begins at the latest{% endif %}.</span></div></div>
+      {% endif %}
+
+      <form class="paybox" id="payform" method="post" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+        <input type="hidden" name="method" id="pay-method" value="{{ form.method.value|default:'upi' }}">
+        <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+        {% if plans|length > 1 %}
+        <fieldset class="pplan">
+          <legend>How much would you like to pay now?</legend>
+          <div class="pplan-g">
+            {% for pl in plans %}
+            <label class="pplan-o"><input type="radio" name="plan" value="{{ pl.plan }}" data-amount="{{ pl.amount|inr }}"{% if form.plan.value == pl.plan or not form.plan.value and forloop.first %} checked{% endif %}>
+              <span><small>{{ pl.label }}{% if pl.plan == 'deposit' %} · to reserve{% endif %}</small><b>{{ pl.amount|inr }}</b>{% if pl.later %}<em>{{ pl.later|inr }} due later</em>{% else %}<em>Nothing more to pay later</em>{% endif %}</span></label>
+            {% endfor %}
+          </div>
+        </fieldset>
+        {% else %}
+        <input type="hidden" name="plan" value="{{ plans.0.plan }}" data-amount="{{ plans.0.amount|inr }}">
+        {% endif %}
+
+        <div class="ptabs" role="tablist" aria-label="How you pay">
+          <button type="button" role="tab" id="tab-upi" aria-controls="panel-upi" aria-selected="true" data-method="upi">{% icon 'scan' %}<span>UPI QR code</span></button>
+          <button type="button" role="tab" id="tab-bank" aria-controls="panel-bank" aria-selected="false" tabindex="-1" data-method="bank">{% icon 'bank' %}<span>Bank transfer</span></button>
+        </div>
+
+        <div class="ppanel on" id="panel-upi" role="tabpanel" aria-labelledby="tab-upi" tabindex="0">
+          <div class="qrcard">
+            <div class="qrcard-h"><span>Scan to pay</span><b data-amount>{{ plans.0.amount|inr }}</b></div>
+            {% for pl in plans %}
+            <figure class="qr{% if forloop.first %} on{% endif %}" data-plan="{{ pl.plan }}">
+              <div class="qr-code" role="img" aria-label="UPI QR code to pay {{ pl.amount|inr }} to {{ upi_id }}">{{ pl.qr|safe }}<span class="qr-logo"><img src="{% static 'img/brand/goggle-cream.png' %}" alt="" width="513" height="264"></span><i class="qr-c tl"></i><i class="qr-c tr"></i><i class="qr-c bl"></i><i class="qr-c br"></i></div>
+              <figcaption><span class="nojs-only">{{ pl.label }}: {{ pl.amount|inr }} · </span>Scan with any UPI app</figcaption>
+            </figure>
+            {% endfor %}
+            {% for pl in plans %}<a class="btn gold block upi-app{% if forloop.first %} on{% endif %}" data-plan="{{ pl.plan }}" href="{{ pl.uri }}">{% icon 'phone' %} Pay {{ pl.amount|inr }} with a UPI app</a>{% endfor %}
+          </div>
+          <dl class="pdl">
+            <div><dt>UPI ID</dt><dd><span class="mono" id="upi-id">{{ upi_id }}</span><button type="button" class="copy" data-copy="{{ upi_id }}" aria-label="Copy UPI ID">{% icon 'copy' %}<span>Copy</span></button></dd></div>
+            {% if payee_shown %}<div><dt>Paying to</dt><dd>{{ payee }}</dd></div>{% endif %}
+            <div><dt>Amount</dt><dd data-amount>{{ plans.0.amount|inr }}</dd></div>
+            <div><dt>Add this note</dt><dd><span class="mono">{{ b.ref }}</span><button type="button" class="copy" data-copy="{{ b.ref }}" aria-label="Copy booking reference">{% icon 'copy' %}<span>Copy</span></button></dd></div>
+          </dl>
+        </div>
+
+        <div class="ppanel" id="panel-bank" role="tabpanel" aria-labelledby="tab-bank" tabindex="0">
+          {% if bank %}
+          <dl class="pdl">
+            {% if bank.account_name %}<div><dt>Account name</dt><dd>{{ bank.account_name }}</dd></div>{% endif %}
+            <div><dt>Account number</dt><dd><span class="mono">{{ bank.account_number }}</span><button type="button" class="copy" data-copy="{{ bank.account_number }}" aria-label="Copy account number">{% icon 'copy' %}<span>Copy</span></button></dd></div>
+            {% if bank.ifsc %}<div><dt>IFSC</dt><dd><span class="mono">{{ bank.ifsc }}</span><button type="button" class="copy" data-copy="{{ bank.ifsc }}" aria-label="Copy IFSC">{% icon 'copy' %}<span>Copy</span></button></dd></div>{% endif %}
+            {% if bank.bank_name %}<div><dt>Bank</dt><dd>{{ bank.bank_name }}{% if bank.branch %} · {{ bank.branch }}{% endif %}</dd></div>{% endif %}
+            {% if bank.account_type %}<div><dt>Account type</dt><dd>{{ bank.account_type }}</dd></div>{% endif %}
+            <div><dt>Amount</dt><dd data-amount>{{ plans.0.amount|inr }}</dd></div>
+            <div><dt>Remarks</dt><dd><span class="mono">{{ b.ref }}</span><button type="button" class="copy" data-copy="{{ b.ref }}" aria-label="Copy booking reference">{% icon 'copy' %}<span>Copy</span></button></dd></div>
+          </dl>
+          <p class="pfine">{% icon 'clock' %}<span>NEFT, RTGS and IMPS all work. Please add <b class="mono">{{ b.ref }}</b> in the remarks so we can match your transfer.</span></p>
+          {% else %}
+          <div class="pempty">{% icon 'bank' %}<div><b>Bank transfer details are on their way.</b><span>Please pay by UPI for now, or <a class="lnk" href="{% url 'core:contact' %}">contact us</a> for our account details.</span></div></div>
+          {% endif %}
+        </div>
+
+        <div class="paid-cta" id="paid-cta">
+          <button type="button" class="btn gold block" id="ivepaid">{% icon 'check' %} I've paid</button>
+          <p>Paid? Upload a screenshot of the payment confirmation next.</p>
+        </div>
+
+        <div class="pupload" id="pupload"{% if not form.errors %} data-collapsed{% endif %}>
+          <div class="pupload-h"><span class="gc-n">02</span><div><h3>Upload your payment screenshot</h3><p>The confirmation screen from your UPI or banking app, showing the amount and transaction ID.</p></div></div>
+          {% if form.non_field_errors %}<div class="pnotice bad slim">{% icon 'x' %}<div><span>{{ form.non_field_errors|join:" " }}</span></div></div>{% endif %}
+          <label class="drop{% if form.proof.errors %} invalid{% endif %}" id="drop" for="{{ form.proof.id_for_label }}">
+            <input type="file" name="proof" id="{{ form.proof.id_for_label }}" accept="image/jpeg,image/png,image/webp" required>
+            <span class="drop-empty">{% icon 'upload' %}<b>Choose a screenshot</b><small>or drop it here · JPG, PNG or WebP · up to {{ max_mb }} MB</small></span>
+            <span class="drop-full" hidden><img id="drop-img" alt="Your payment screenshot"><span><b id="drop-name"></b><small>Tap to choose a different image</small></span></span>
+          </label>
+          {% if form.proof.errors %}<p class="err">{{ form.proof.errors|join:" " }}</p>{% endif %}
+          <p class="err" id="drop-err" hidden></p>
+          <div class="field">
+            <label for="{{ form.reference.id_for_label }}">UPI transaction ID / UTR <span class="help">(optional, helps us find it faster)</span></label>
+            {{ form.reference }}
+            {% if form.reference.errors %}<p class="err">{{ form.reference.errors|join:" " }}</p>{% endif %}
+          </div>
+          <button class="btn dk block" type="submit" id="upload-btn">{% icon 'upload' %} Upload now</button>
+          <p class="psafe">{% icon 'shield' %}<span>Only our payments team sees your screenshot. We never ask for your UPI PIN or card details.</span></p>
+        </div>
+      </form>
+      {% endif %}
+    </div>
+
+    <aside class="summary paysum">
+      <div class="idx" style="color:var(--dmute);margin-bottom:14px"><span>Booking</span><i></i><span class="mono">{{ b.ref }}</span></div>
+      <h2>Summary</h2>
+      <table>
+        {% if b.package %}<tr><td>{{ b.package.name }}<small>{{ b.package_unit_price|inr }} × {{ b.guests }}{% if b.week %} · {{ b.week_label }}{% endif %}</small></td><td>{{ b.package_total|inr }}</td></tr>{% endif %}
+        {% if b.room %}<tr><td>{{ b.room_label }}<small>{{ b.room_nights }} nights × {{ b.guests }}</small></td><td>{{ b.room_total|inr }}</td></tr>{% endif %}
+        {% for l in b.lines.all %}<tr><td>{{ l.activity.name }}<small>{{ l.unit_price|inr }} {{ l.qty_label }}</small></td><td>{{ l.line_total|inr }}</td></tr>{% endfor %}
+        {% if b.amount_paid %}<tr><td>Paid and verified</td><td>− {{ b.amount_paid|inr }}</td></tr>{% endif %}
+      </table>
+      <div class="total"><span>Total</span><b>{{ b.total|inr }}</b></div>
+      {% if plans and b.payment_status != 'submitted' %}<div class="paysum-due"><span>Pay now</span><b data-amount>{{ plans.0.amount|inr }}</b></div>{% endif %}
+      <ol class="psteps">
+        <li class="{% if b.payment_status != 'pending' and b.payment_status != 'rejected' %}done{% else %}on{% endif %}"><span>1</span>Pay by UPI or bank transfer</li>
+        <li class="{% if b.payment_status == 'submitted' or b.payment_status == 'approved' %}done{% endif %}"><span>2</span>Upload your screenshot</li>
+        <li class="{% if b.payment_status == 'approved' %}done{% elif b.payment_status == 'submitted' %}on{% endif %}"><span>3</span>We verify and email you</li>
+      </ol>
+      <p class="paysum-lock">{% icon 'lock' %}<span>This page is private to your account and expires in {{ link_hours }} hours.</span></p>
+    </aside>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/pay.js' %}" defer></script>{% endblock %}

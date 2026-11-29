@@ -20,7 +20,7 @@ AI_AND_SEARCH_BOTS = [
     "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User",
     "PerplexityBot", "Perplexity-User", "Meta-ExternalAgent", "Amazonbot", "CCBot",
 ]
-RULES = ["Allow: /", "Disallow: /admin/", "Disallow: /account/", "Disallow: /api/"]
+RULES = ["Allow: /", "Disallow: /admin/", "Disallow: /account/", "Disallow: /api/", "Disallow: /book/pay/", "Disallow: /book/review/", "Disallow: /book/proof/"]
 
 
 @require_GET

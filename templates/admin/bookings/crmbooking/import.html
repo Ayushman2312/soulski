@@ -1,0 +1,36 @@
+{% extends "admin/base_site.html" %}
+{% load i18n admin_urls %}
+{% block breadcrumbs %}
+<div class="breadcrumbs"><a href="{% url 'admin:index' %}">{% translate 'Home' %}</a> › <a href="{% url 'admin:app_list' app_label=opts.app_label %}">{{ opts.app_config.verbose_name }}</a> › <a href="{% url opts|admin_urlname:'changelist' %}">{{ opts.verbose_name_plural|capfirst }}</a> › Import Excel</div>
+{% endblock %}
+{% block content %}
+<div id="content-main" style="max-width:860px">
+  <p>Upload an Excel file in the CRM layout to add or update bookings. The easiest way: <a href="{% url opts|admin_urlname:'changelist' %}export/">export the CRM</a>, edit or add rows, then upload it here.</p>
+  <ul>
+    <li>Rows with the same <b>Booking ref</b> are one booking; <b>Guest no.</b> says which guest. A known ref updates that booking, and empty cells keep the current value.</li>
+    <li>Leave <b>Booking ref</b> empty to add an offline booking. Fill <b>Account email</b> (or the guest email of guest 1): that person can then sign in on the website with their email and a one-time code, and will see the booking. Without a ref, a booking with the same account email and lead guest name is updated rather than added again.</li>
+    <li>Columns marked <i>(read only)</i>, such as totals, are worked out by the website and ignored. No emails are sent by an import.</li>
+  </ul>
+
+  {% if result and result.errors %}
+  <div style="margin:18px 0;padding:14px 18px;border-left:4px solid #C8553D;background:#FBF3F1;color:#14221C">
+    <b>{% if result.created or result.updated %}Imported: {{ result.summary }}. {% endif %}These were skipped:</b>
+    <ul style="margin:8px 0 0">{% for e in result.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+    <p style="margin:8px 0 0">Fix those rows and upload the file again: rows already imported will simply update.</p>
+  </div>
+  {% endif %}
+
+  <form method="post" enctype="multipart/form-data" style="margin:20px 0">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <fieldset class="module aligned">
+      <div class="form-row">{{ form.file.errors }}<label for="{{ form.file.id_for_label }}" class="required">{{ form.file.label }}</label> {{ form.file }}</div>
+    </fieldset>
+    <div class="submit-row"><input type="submit" class="default" value="Import Excel"><a href="{% url opts|admin_urlname:'changelist' %}" class="closelink">Cancel</a></div>
+  </form>
+
+  <details><summary>Columns</summary>
+    <p>{% for h, ok in columns %}<code>{{ h }}{% if not ok %} (read only){% endif %}</code>{% if not forloop.last %} · {% endif %}{% endfor %}</p>
+  </details>
+</div>
+{% endblock %}

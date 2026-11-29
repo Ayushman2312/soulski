@@ -4,3 +4,6 @@ cryptography>=42          # needed by PyMySQL for MySQL 8 logins
 python-dotenv>=1.0
 celery[redis]>=5.4,<6     # background emails
 gunicorn>=23              # production web server (Linux)
+segno>=1.6               # UPI QR codes on the payment page
+openpyxl>=3.1             # CRM Excel export / import
+Pillow>=10.4              # checks and cleans payment screenshots

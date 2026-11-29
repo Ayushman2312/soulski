@@ -1,0 +1,14 @@
+{% load soulski %}A guest has sent a payment screenshot. Please verify it.
+
+Booking: {{ b.ref }} · {{ b.package.name|default:"Activities only" }} × {{ b.guests }}{% if b.week %} · Week {{ b.week }}{% endif %}
+Guest: {{ guest }} <{{ b.user.email }}>{% if phone %} · {{ phone }}{% endif %}
+Amount: {{ p.amount|inr }} ({{ p.get_plan_display }}, {{ p.get_method_display }})
+Transaction ID: {{ p.reference|default:"Not given" }}
+Booking total: {{ b.total|inr }}{% if b.amount_paid %} · {{ b.amount_paid|inr }} already verified{% endif %}
+
+The screenshot is attached.
+
+Approve now: {{ approve_url }}
+Reject: {{ reject_url }}
+
+Each link opens a secure page where you confirm the decision. The links expire in {{ days }} days.

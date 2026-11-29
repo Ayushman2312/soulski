@@ -1,0 +1,25 @@
+{% extends "emails/_base.html" %}{% load soulski %}
+{% block title %}Verify payment · {{ b.ref }}{% endblock %}
+{% block preheader %}{{ guest }} has sent a payment screenshot for {{ p.amount|inr }}. Please verify it.{% endblock %}
+{% block eyebrow %}Payment to verify · {{ b.ref }}{% endblock %}
+{% block heading %}A guest has sent a payment screenshot. Please verify it.{% endblock %}
+{% block body %}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#12261F;border-radius:12px;margin:0 0 18px">
+  <tr><td style="padding:16px 18px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#B9D3C6;font-weight:bold">{{ p.get_plan_display }} · {{ p.get_method_display }}</td>
+      <td align="right" style="padding:16px 18px;font-family:Georgia,serif;font-size:28px;color:#D6BE8A;white-space:nowrap">{{ p.amount|inr }}</td></tr>
+</table>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;border-collapse:collapse;margin:0 0 20px">
+  <tr><td style="padding:9px 0;border-bottom:1px solid #E4E9E1;color:#5F7369;width:42%">Guest</td><td style="padding:9px 0;border-bottom:1px solid #E4E9E1"><b>{{ guest }}</b></td></tr>
+  <tr><td style="padding:9px 0;border-bottom:1px solid #E4E9E1;color:#5F7369">Email</td><td style="padding:9px 0;border-bottom:1px solid #E4E9E1">{{ b.user.email }}</td></tr>
+  {% if phone %}<tr><td style="padding:9px 0;border-bottom:1px solid #E4E9E1;color:#5F7369">Mobile</td><td style="padding:9px 0;border-bottom:1px solid #E4E9E1">{{ phone }}</td></tr>{% endif %}
+  <tr><td style="padding:9px 0;border-bottom:1px solid #E4E9E1;color:#5F7369">Transaction ID</td><td style="padding:9px 0;border-bottom:1px solid #E4E9E1;font-family:'Courier New',monospace">{{ p.reference|default:"Not given" }}</td></tr>
+  <tr><td style="padding:9px 0;border-bottom:1px solid #E4E9E1;color:#5F7369">Booking</td><td style="padding:9px 0;border-bottom:1px solid #E4E9E1">{{ b.ref }} · {{ b.package.name|default:"Activities only" }} × {{ b.guests }}{% if b.week %} · Week {{ b.week }}{% endif %}</td></tr>
+  <tr><td style="padding:9px 0;border-bottom:1px solid #E4E9E1;color:#5F7369">Booking total</td><td style="padding:9px 0;border-bottom:1px solid #E4E9E1">{{ b.total|inr }}{% if b.amount_paid %} · {{ b.amount_paid|inr }} already verified{% endif %}</td></tr>
+  <tr><td style="padding:9px 0;color:#5F7369">Sent</td><td style="padding:9px 0">{{ p.submitted_at|date:"j M Y, H:i" }} IST</td></tr>
+</table>
+{% include "emails/_button.html" with href=approve_url label="✓  Approve now" bg="#2E7D4F" fg="#ffffff" %}{% include "emails/_button.html" with href=reject_url label="✕  Reject" bg="#ffffff" fg="#C8553D" border="#C8553D" %}
+<p style="margin:14px 0 0;font-size:12.5px;line-height:1.6;color:#5F7369">Each button opens a secure page where you confirm the decision; nothing changes until you do. Please check that the amount has reached the account before approving. These links are for {{ reviewer }} only and expire in {{ days }} days.</p>
+<p style="margin:26px 0 8px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#5F7369;font-weight:bold">Payment screenshot</p>
+<img src="cid:payment-proof" alt="Payment screenshot from the guest" width="516" style="display:block;width:100%;max-width:516px;height:auto;border:1px solid #E4E9E1;border-radius:10px">
+{% endblock %}
+{% block footer_note %}Internal · sent to the sales team emails set in the admin.<br>{% endblock %}

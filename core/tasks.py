@@ -2,12 +2,14 @@
 
 Use queue(task, *args): it hands the job to Celery, and if the queue (Redis) is unreachable
 it sends the email straight away instead, so a guest never loses a sign-in code.
+
+Every HTML email extends templates/emails/_base.html and carries the Social Ski Club logo, embedded by _with_logo.
 """
 import logging
 
 from celery import shared_task
 from django.conf import settings
-from django.core.mail import EmailMultiAlternatives, send_mail
+from django.core.mail import EmailMultiAlternatives
 from django.template.loader import render_to_string
 
 log = logging.getLogger(__name__)
@@ -24,20 +26,23 @@ def queue(task, *args):
         return task.apply(args=args)
 
 
-def _with_logo(msg):
-    """Embed the Social Ski Club logo in the email (cid:ssc-logo), so it shows without loading anything from the web."""
+def _inline_image(msg, data, cid, filename, subtype):
     from email.mime.image import MIMEImage
 
-    path = settings.BASE_DIR / "static" / "img" / "brand" / "logo-cream.png"
-    try:
-        img = MIMEImage(path.read_bytes(), _subtype="png")
-    except OSError:
-        log.warning("Email logo not found at %s", path)
-        return msg
-    img.add_header("Content-ID", "<ssc-logo>")
-    img.add_header("Content-Disposition", "inline", filename="social-ski-club.png")
+    img = MIMEImage(data, _subtype=subtype)
+    img.add_header("Content-ID", f"<{cid}>")
+    img.add_header("Content-Disposition", "inline", filename=filename)
     msg.mixed_subtype = "related"
     msg.attach(img)
+
+
+def _with_logo(msg):
+    """Embed the Social Ski Club logo in the email (cid:ssc-logo), so it shows without loading anything from the web."""
+    path = settings.BASE_DIR / "static" / "img" / "brand" / "logo-cream.png"
+    try:
+        _inline_image(msg, path.read_bytes(), "ssc-logo", "social-ski-club.png", "png")
+    except OSError:
+        log.warning("Email logo not found at %s", path)
     return msg
 
 
@@ -47,35 +52,44 @@ def _festival():
     return Festival.current()
 
 
-@shared_task(**RETRY)
-def send_otp_email(email, code):
-    ctx = {"code": code, "minutes": settings.OTP_TTL_MINUTES, "email": email, "festival": _festival()}
-    msg = EmailMultiAlternatives(f"{code} is your SOULSKI sign-in code", render_to_string("emails/otp.txt", ctx),
-                                 settings.DEFAULT_FROM_EMAIL, [email])
-    msg.attach_alternative(render_to_string("emails/otp.html", ctx), "text/html")
-    _with_logo(msg).send()
+def _send(subject, to, template, ctx, text=None, reply_to=None, extra=None):
+    """Render emails/<template>.html (+ .txt when there is one), add the logo and send."""
+    ctx = {"festival": _festival(), **ctx}
+    body = text if text is not None else render_to_string(f"emails/{template}.txt", ctx)
+    msg = EmailMultiAlternatives(subject, body, settings.DEFAULT_FROM_EMAIL, to if isinstance(to, list) else [to],
+                                 reply_to=reply_to)
+    msg.attach_alternative(render_to_string(f"emails/{template}.html", ctx), "text/html")
+    _with_logo(msg)
+    if extra:
+        extra(msg)
+    msg.send()
 
 
-@shared_task(**RETRY)
-def send_booking_confirmation(booking_id, url):
-    """The guest's 'booking received' email."""
+def _booking(booking_id):
     from bookings.models import Booking
 
-    b = Booking.objects.select_related("user", "package").get(pk=booking_id)
-    ctx = {"b": b, "user": b.user, "festival": _festival(), "url": url}
-    msg = EmailMultiAlternatives(f"Your SOULSKI booking {b.ref} is received", render_to_string("emails/booking.txt", ctx),
-                                 settings.DEFAULT_FROM_EMAIL, [b.user.email])
-    msg.attach_alternative(render_to_string("emails/booking.html", ctx), "text/html")
-    msg.send()
+    return Booking.objects.select_related("user", "package", "room").get(pk=booking_id)
+
+
+@shared_task(**RETRY)
+def send_otp_email(email, code):
+    _send(f"{code} is your SOULSKI sign-in code", email, "otp",
+          {"code": code, "minutes": settings.OTP_TTL_MINUTES, "email": email})
+
+
+@shared_task(**RETRY)
+def send_booking_confirmation(booking_id, url, pay_url=None):
+    """The guest's 'booking received, complete your payment' email."""
+    b = _booking(booking_id)
+    _send(f"Your SOULSKI booking {b.ref} · complete your payment", b.user.email, "booking",
+          {"b": b, "user": b.user, "url": url, "pay_url": pay_url or url})
 
 
 @shared_task(**RETRY)
 def send_team_booking_alert(booking_id):
-    from bookings.models import Booking
-
-    b = Booking.objects.select_related("user", "package").get(pk=booking_id)
-    send_mail(f"[SOULSKI] New booking {b.ref}", render_to_string("emails/booking_team.txt", {"b": b, "user": b.user, "festival": _festival()}),
-              settings.DEFAULT_FROM_EMAIL, [settings.TEAM_EMAIL])
+    b = _booking(booking_id)
+    _send(f"[SOULSKI] New booking {b.ref}", settings.TEAM_EMAIL, "booking_team", {"b": b, "user": b.user},
+          reply_to=[b.user.email])
 
 
 @shared_task(**RETRY)
@@ -83,5 +97,55 @@ def send_contact_email(message_id):
     from .models import ContactMessage
 
     m = ContactMessage.objects.get(pk=message_id)
-    send_mail(f"[SOULSKI] {m.get_topic_display()} from {m.name}", f"{m.message}\n\nFrom: {m.name} <{m.email}> {m.phone}",
-              settings.DEFAULT_FROM_EMAIL, [settings.TEAM_EMAIL])
+    _send(f"[SOULSKI] {m.get_topic_display()} from {m.name}", settings.TEAM_EMAIL, "contact_team", {"m": m},
+          text=f"{m.message}\n\nFrom: {m.name} <{m.email}> {m.phone}", reply_to=[m.email])
+
+
+# ---------------------------------------------------------------- payments (29 Nov 2026)
+@shared_task(**RETRY)
+def send_payment_for_review(payment_id, email, base):
+    """To one sales team address: the screenshot (embedded and attached) with Approve now / Reject links for them alone."""
+    from django.urls import reverse
+
+    from bookings.models import Payment
+    from bookings.payments import review_token
+
+    p = Payment.objects.select_related("booking__user", "booking__package").get(pk=payment_id)
+    b = p.booking
+    url = base + reverse("bookings:review", args=[review_token(p, email)])
+    lead = b.lead
+    ctx = {"p": p, "b": b, "reviewer": email, "days": settings.PAYMENT_REVIEW_DAYS,
+           "guest": (lead and lead.name) or b.user.full_name or b.user.email, "phone": (lead and lead.phone) or b.user.phone,
+           "approve_url": f"{url}?action=approve", "reject_url": f"{url}?action=reject"}
+
+    def attach_proof(msg):
+        with p.proof.open("rb") as f:
+            _inline_image(msg, f.read(), "payment-proof", f"{b.ref}-payment.jpg", "jpeg")
+
+    _send(f"[SOULSKI] Verify payment · {b.ref} · ₹{p.amount:,}", email, "payment_review", ctx,
+          reply_to=[b.user.email], extra=attach_proof)
+
+
+@shared_task(**RETRY)
+def send_payment_approved(payment_id, base):
+    from django.urls import reverse
+
+    from bookings.models import Payment
+
+    p = Payment.objects.select_related("booking__user", "booking__package").get(pk=payment_id)
+    b = p.booking
+    _send(f"Booking {b.ref} confirmed · payment verified", b.user.email, "payment_approved",
+          {"p": p, "b": b, "user": b.user, "url": base + reverse("accounts:booking", args=[b.ref])})
+
+
+@shared_task(**RETRY)
+def send_payment_rejected(payment_id, base):
+    from django.urls import reverse
+
+    from bookings.models import Payment
+
+    p = Payment.objects.select_related("booking__user", "booking__package").get(pk=payment_id)
+    b = p.booking
+    _send(f"About your payment for booking {b.ref}", b.user.email, "payment_rejected",
+          {"p": p, "b": b, "user": b.user, "url": base + reverse("bookings:pay_start", args=[b.ref])},
+          reply_to=[settings.TEAM_EMAIL])

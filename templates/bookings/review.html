@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% load static soulski %}
+{% comment %}Payment review (29 Nov 2026), opened from Approve now / Reject in the sales email. Nothing changes until a
+button on this page is pressed (a POST), so email link scanners can't approve anything.{% endcomment %}
+{% block head %}<meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="same-origin"><link rel="stylesheet" href="{% static 'css/pay.css' %}">{% endblock %}
+{% block bodyclass %}paypage rvpage{% endblock %}
+{% block nav %}
+<header class="rvbar"><img src="{% static 'img/brand/logo-cream.png' %}" alt="Social Ski Club" width="600" height="136"><span>{% icon 'lock' %}Payment verification</span></header>
+{% endblock %}
+{% block content %}
+<section class="sec light pay-sec">
+  <div class="wrap">
+    <div class="idx"><span>{{ festival.name|default:"SOULSKI" }} · Payments</span><i></i><span>Booking {{ b.ref }}</span></div>
+    <h1 style="font-size:clamp(38px,5vw,68px);margin-bottom:clamp(26px,3vw,40px)">Verify <em>payment</em></h1>
+    <div class="rv">
+      <figure class="rvshot">
+        <a href="{% url 'bookings:review_proof' token %}" target="_blank" rel="noopener noreferrer"><img src="{% url 'bookings:review_proof' token %}" alt="Payment screenshot sent by the guest"></a>
+        <figcaption><span>Screenshot from the guest</span><span>Sent {{ p.submitted_at|date:"j M Y, H:i" }}</span></figcaption>
+      </figure>
+
+      <div class="rvbox">
+        {% if p.status == 'approved' %}
+        <div class="pnotice ok slim">{% icon 'check' %}<div><b>Approved</b><span>by {{ p.reviewed_by }} on {{ p.reviewed_at|date:"j M Y, H:i" }}. The guest has been emailed a confirmation.</span></div></div>
+        {% elif p.status == 'rejected' %}
+        <div class="pnotice bad slim">{% icon 'x' %}<div><b>Rejected</b><span>by {{ p.reviewed_by }} on {{ p.reviewed_at|date:"j M Y, H:i" }}: {{ p.get_reason_display }}{% if p.note %} · “{{ p.note }}”{% endif %}. The guest has been emailed.</span></div></div>
+        {% else %}
+        <div class="pnotice wait slim">{% icon 'clock' %}<div><b>Awaiting verification</b><span>Check that this amount has reached the account before approving.</span></div></div>
+        {% endif %}
+
+        <div class="rvamt" style="margin-top:20px"><span>{{ p.get_plan_display }} · {{ p.get_method_display }}</span><b>{{ p.amount|inr }}</b></div>
+        <dl class="pdl">
+          <div><dt>Transaction ID</dt><dd>{% if p.reference %}<span class="mono">{{ p.reference }}</span>{% else %}<span class="muted">Not given</span>{% endif %}</dd></div>
+          <div><dt>Guest</dt><dd>{{ b.lead.name|default:b.user.full_name|default:b.user.email }}</dd></div>
+          <div><dt>Email</dt><dd>{{ b.user.email }}</dd></div>
+          {% if b.lead.phone or b.user.phone %}<div><dt>Mobile</dt><dd>{{ b.lead.phone|default:b.user.phone }}</dd></div>{% endif %}
+          <div><dt>Booking</dt><dd>{{ b.package.name|default:"Activities only" }} × {{ b.guests }}{% if b.week %} · Week {{ b.week }}{% endif %}</dd></div>
+          {% if b.room %}<div><dt>Accommodation</dt><dd>{{ b.room_label }}</dd></div>{% endif %}
+          <div><dt>Booking total</dt><dd>{{ b.total|inr }}</dd></div>
+          <div><dt>Verified so far</dt><dd>{{ b.amount_paid|inr }}</dd></div>
+        </dl>
+
+        {% if p.status == 'submitted' %}
+        <div class="rvact">
+          {% if action == 'reject' %}
+          <form method="post" class="form" style="gap:14px">
+            {% csrf_token %}<input type="hidden" name="decision" value="reject">
+            <b style="font:400 22px/1.2 var(--serif)">Why is it being rejected?</b>
+            <div class="reasons">{% for r in reject_form.reason %}<label>{{ r.tag }}<span>{{ r.choice_label }}</span></label>{% endfor %}</div>
+            <div class="field"><label for="{{ reject_form.note.id_for_label }}">{{ reject_form.note.label }}</label>{{ reject_form.note }}</div>
+            <div class="rvact-g"><button class="btn bad solid" type="submit">{% icon 'x' %} Reject payment</button><a class="btn gl" href="?action=approve">Back</a></div>
+            <p class="muted" style="margin:0;font-size:13px">The guest is emailed the reason and can upload a new screenshot.</p>
+          </form>
+          {% else %}
+          <form method="post">
+            {% csrf_token %}<input type="hidden" name="decision" value="approve">
+            <div class="rvact-g"><button class="btn ok" type="submit">{% icon 'check' %} Approve now</button><a class="btn bad" href="?action=reject">{% icon 'x' %} Reject</a></div>
+          </form>
+          <p class="muted" style="margin:0;font-size:13px">Approving emails {{ b.user.email }} that their booking is verified by the {{ festival.organiser|default:"Social Ski Club" }} team.</p>
+          {% endif %}
+        </div>
+        {% endif %}
+
+        {% if history %}
+        <ul class="rvh" style="list-style:none;padding:0">
+          <li><b>Earlier payments on this booking</b></li>
+          {% for h in history %}<li>{{ h.submitted_at|date:"j M Y" }} · {{ h.amount|inr }} · {{ h.get_status_display }}{% if h.reviewed_by %} by {{ h.reviewed_by }}{% endif %}</li>{% endfor %}
+        </ul>
+        {% endif %}
+        <p class="rvh">Signed in by link as {{ reviewer }}.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block footer %}{% endblock %}

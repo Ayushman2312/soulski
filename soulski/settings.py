@@ -127,6 +127,25 @@ else:
 DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", "SOULSKI <no-reply@soulski.in>")
 TEAM_EMAIL = env("TEAM_EMAIL", "soulski@socialskiclub.com")  # receives booking + contact notifications
 
+# ---------- Payments (UPI QR + bank transfer, verified by the sales team) ----------
+# Payment screenshots are kept here, outside static/ and media/, so Nginx never serves them.
+PRIVATE_MEDIA_ROOT = Path(env("PRIVATE_MEDIA_ROOT", str(BASE_DIR / "private_media")))
+PAYMENT_UPI_ID = env("PAYMENT_UPI_ID", "tripntonic@axisbank")
+PAYMENT_PAYEE_NAME = env("PAYMENT_PAYEE_NAME", "")  # the UPI account's registered name; empty: the organiser name, not shown on the page
+# Bank transfer tab. Leave the account number empty to show "details coming soon" instead.
+PAYMENT_BANK = {
+    "account_name": env("PAYMENT_BANK_ACCOUNT_NAME", ""),
+    "bank_name": env("PAYMENT_BANK_NAME", ""),
+    "account_number": env("PAYMENT_BANK_ACCOUNT_NUMBER", ""),
+    "ifsc": env("PAYMENT_BANK_IFSC", ""),
+    "branch": env("PAYMENT_BANK_BRANCH", ""),
+    "account_type": env("PAYMENT_BANK_ACCOUNT_TYPE", ""),
+}
+PAYMENT_LINK_HOURS = 6         # a payment page link works for this long (the guest's account opens a fresh one)
+PAYMENT_REVIEW_DAYS = 30       # Approve / Reject links in the sales email work for this long
+PAYMENT_MAX_UPLOAD_MB = 8      # Nginx allows 10M per request
+PAYMENT_UPLOADS_PER_HOUR = 5   # per booking
+
 # ---------- OTP login ----------
 OTP_LENGTH = 6
 OTP_TTL_MINUTES = int(env("OTP_TTL_MINUTES", "10"))
