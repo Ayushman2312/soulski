@@ -1,5 +1,6 @@
 import logging
 
+from django.contrib.staticfiles import finders
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -94,7 +95,9 @@ def highlight(request, slug):
     })
 
 def about(request):
-    return render(request, "core/about.html")
+    # client, 30 Nov 2026: the founder's photo goes beside the story; drop the file in and it shows up
+    photo = "img/people/mihir-golani.jpg"
+    return render(request, "core/about.html", {"founder_photo": photo if finders.find(photo) else ""})
 
 
 def faq(request):

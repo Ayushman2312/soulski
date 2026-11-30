@@ -6,16 +6,32 @@ promises were removed at the client's request). The first line is the page's hea
 <section class="sec light about-only">
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'core:home' %}">Home</a><span>/</span><span>About</span></nav>
-    <div class="idx"><span>About</span><i></i><span>Our story</span></div>
-    <div class="story">
-      <h1>Social Ski Club began with a love for <em>winter sports.</em></h1>
-      <div class="body">
-        <p>Social Ski Club was founded by Mihir Golani, a travel and lifestyle content creator from Bhopal, Madhya Pradesh. He is also the Managing Director of Effotel by Sayaji and Amber by Sayaji in Bhopal, so hospitality is in everything he does.</p>
-        <p>Mihir is a backcountry snowboarder. For the last five years, he has come to Gulmarg every winter, drawn by its deep powder and open terrain. Each season brought new friends and more people asking how to experience it for themselves. That is how the community took shape: a community built around one belief, that the mountains are best experienced together.</p>
-        <p>Meeting so many people and organizing community trips taught him what makes a great mountain experience and his years of running hotels taught him how to deliver it through thoughtful planning and attention to every detail.</p>
-        <p>Now he wants to start a new culture in India altogether, where skiing trips are not just about skiing but so much more. Inspired by the French and Swiss Alps, and rooted in the richness of Kashmiri culture, he brings together adventure, wellness, and cultural experiences at the SoulSki Festival, happening in February 2027. His favorite idea is simple: ski by day, après ski by night.</p>
-        <p>Social Ski Club is just getting started. Soon, it will bring more international winter sports experiences, so members can ride the world's best mountains together.</p>
-        <p><a class="lnk" href="https://www.instagram.com/mihirgolani/" target="_blank" rel="noopener">Follow Mihir on Instagram, @mihirgolani</a></p>
+    {% comment %}One square box (client, 30 Nov 2026): heading on top, then the founder's photo and the story side by side,
+       both columns starting and ending on the same lines; the photo is shown whole, never cropped.{% endcomment %}
+    <div class="abox">
+      <header class="abox-h">
+        <div class="idx"><span>About</span><i></i><span>Our story</span></div>
+        <h1>Social Ski Club began with a love for <em>winter sports.</em></h1>
+      </header>
+      <div class="abox-g">
+        <figure class="fcard">
+          {% if founder_photo %}
+          <div class="fcard-ph has-photo" style="--ph:url('{% static founder_photo %}')"><img src="{% static founder_photo %}" alt="Mihir Golani, founder of Social Ski Club" width="1000" height="1333" loading="lazy" decoding="async"></div>
+          {% else %}
+          <div class="fcard-ph"><span class="fcard-mono" aria-hidden="true">MG</span></div>
+          {% endif %}
+          <figcaption>
+            <div><b>Mihir Golani</b><small>Founder, {{ festival.organiser }}</small></div>
+            <a class="btn gold" href="https://www.instagram.com/mihirgolani/" target="_blank" rel="noopener">{% icon 'insta' %}<span>@mihirgolani</span></a>
+          </figcaption>
+        </figure>
+        <div class="abox-t">
+          <p>Social Ski Club was founded by Mihir Golani, a travel and lifestyle content creator from Bhopal, Madhya Pradesh. He is also the Managing Director of Effotel by Sayaji and Amber by Sayaji in Bhopal, so hospitality is in everything he does.</p>
+          <p>Mihir is a backcountry snowboarder. For the last five years, he has come to Gulmarg every winter, drawn by its deep powder and open terrain. Each season brought new friends and more people asking how to experience it for themselves. That is how the community took shape: a community built around one belief, that the mountains are best experienced together.</p>
+          <p>Meeting so many people and organizing community trips taught him what makes a great mountain experience and his years of running hotels taught him how to deliver it through thoughtful planning and attention to every detail.</p>
+          <p>Now he wants to start a new culture in India altogether, where skiing trips are not just about skiing but so much more. Inspired by the French and Swiss Alps, and rooted in the richness of Kashmiri culture, he brings together adventure, wellness, and cultural experiences at the SoulSki Festival, happening in February 2027. His favorite idea is simple: ski by day, après ski by night.</p>
+          <p>Social Ski Club is just getting started. Soon, it will bring more international winter sports experiences, so members can ride the world's best mountains together.</p>
+        </div>
       </div>
     </div>
   </div>
