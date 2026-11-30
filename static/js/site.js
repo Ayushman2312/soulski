@@ -489,13 +489,17 @@
   const fitSteps = () => {
     const labels = $$(".bprog .bp-t");
     if (!labels.length) return;
+    const bar = labels[0].closest(".bprog");
+    bar.classList.remove("brk");
     labels.forEach((el) => (el.style.fontSize = ""));
     const over = (el) => el.scrollWidth > el.clientWidth + 0.5;
     let size = Math.min(...labels.map((el) => parseFloat(getComputedStyle(el).fontSize)));
-    while (size > 8 && labels.some(over)) {
+    while (size > 10 && labels.some(over)) {
       size -= 0.5;
       labels.forEach((el) => (el.style.fontSize = size + "px"));
     }
+    // still too long at a readable 10px (tiny phones, very large system text): let the long word hyphenate instead
+    if (labels.some(over)) bar.classList.add("brk");
   };
   fitSteps();
   addEventListener("resize", fitSteps);

@@ -121,7 +121,7 @@ def _context(request, step, draft, **extra):
                    "shared_night": r.night_rate(RoomType.SHARED)} for r in rooms],
         "room_costs": rooms_with_prices(), "nights": nights,
         "batches": fest.batches() if fest else [],
-        "steps": [(1, "Passes"), (2, "Accommodation & add-ons"), (3, "Your details")],
+        "steps": [(1, "Passes"), (2, "Accom\u00admodation & add-ons"), (3, "Your details")],
         **extra,
     }
 
