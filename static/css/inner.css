@@ -173,7 +173,7 @@
 .abox h1 em{color:var(--moss)}
 .abox-g{display:grid;grid-template-columns:var(--fw,minmax(0,.82fr)) minmax(0,1fr);gap:clamp(24px,3.4vw,48px);align-items:stretch}
 .abox-t{min-width:0;max-width:60ch;align-self:start}  /* its own height sets the row; the card stretches to match. Lines stay readable, which also gives the photo a fuller column */
-.abox-t p{margin:0 0 18px;line-height:1.75;color:#33463D;font-size:17px}
+.abox-t p{margin:0 0 18px;line-height:1.75;color:#33463D;font-size:17px;text-align:justify}
 .abox-t p:last-child{margin-bottom:0}
 /* the founder card fills its column's height; site.js sizes the column so the photo fills it exactly (contain until then) */
 .fcard{margin:0;display:flex;flex-direction:column;min-width:0;background:var(--pine);color:var(--paper)}
