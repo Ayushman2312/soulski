@@ -484,4 +484,20 @@
   };
   if (document.readyState === "complete") boot(); else addEventListener("DOMContentLoaded", boot);
 
+  /* booking step boxes (30 Nov 2026): the labels shrink until none overflows its box, whatever the screen width or the
+     phone's text size. All three share the smallest size so they stay even; CSS (container units) does most of it first. */
+  const fitSteps = () => {
+    const labels = $$(".bprog .bp-t");
+    if (!labels.length) return;
+    labels.forEach((el) => (el.style.fontSize = ""));
+    const over = (el) => el.scrollWidth > el.clientWidth + 0.5;
+    let size = Math.min(...labels.map((el) => parseFloat(getComputedStyle(el).fontSize)));
+    while (size > 8 && labels.some(over)) {
+      size -= 0.5;
+      labels.forEach((el) => (el.style.fontSize = size + "px"));
+    }
+  };
+  fitSteps();
+  addEventListener("resize", fitSteps);
+  if (document.fonts) document.fonts.ready.then(fitSteps);
 })();

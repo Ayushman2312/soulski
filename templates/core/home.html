@@ -90,15 +90,7 @@
   </div>
 </section>
 
-<!-- 5 · Accommodation: the same content as the Accommodation page (28 Nov 2026) -->
-<section class="sec light" id="accommodation">
-  <div class="wrap">
-    <div class="split"><div><h2 class="h-xl">Accommodation</h2></div></div>
-    {% include "catalog/_stay_rows.html" %}
-  </div>
-</section>
-
-<!-- 6 · Pricing -->
+<!-- 5 · Pricing -->
 <section class="sec deep home-pk" id="packages">
   <div class="wrap">
     <div class="split"><div>{# section label, hidden: <div class="idx"><span>06</span><i></i><span>Festival Pass · per person</span></div> #}<h2 class="h-xl">Festival Pass</h2></div>
@@ -116,6 +108,15 @@
       </article>
       {% endfor %}
     </div>
+  </div>
+</section>
+
+<!-- 6 · Accommodation: the same content as the Accommodation page (28 Nov 2026); below the Festival Pass (30 Nov 2026) -->
+<section class="sec light home-stay" id="accommodation">
+  <div class="wrap">
+    <div class="split"><div><h2 class="h-xl">Accommodation</h2></div>
+      <p>Six nights with breakfast and dinner at our partner hotel in Gulmarg. Accommodation is booked separately from the Festival Pass. <a class="lnk" href="{% url 'catalog:stay' %}">The accommodation page</a></p></div>
+    {% include "catalog/_stay_rows.html" %}
   </div>
 </section>
 

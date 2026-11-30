@@ -1,16 +1,23 @@
-{% load static soulski %}{# The stay: hotel, description, room categories, photos. Same on the Accommodation page and the home page (28 Nov 2026). #}
+{% load static soulski %}{% comment %}The stay: hotel, description, room categories, photos. Same on the Accommodation page and the home page (28 Nov 2026).
+Layout (30 Nov 2026): a full-width header (name + key facts), then photo and text side by side at equal height.{% endcomment %}
     <div class="srows">
       {% for s in stays %}
       <article id="{{ s.slug }}" data-reveal>
-        <div class="ph"><img src="{% static s.image %}" alt="{{ s.name }}" loading="lazy"></div>
-        <div>
-          <span class="n">{{ forloop.counter|stringformat:"02d" }} · {{ s.kind }} · {{ s.location }}</span>
-          <h2>{{ s.name }}</h2>
-          <div class="lead">{{ s.description|linebreaks }}</div>
+        <header class="stay-hd">
+          <div>
+            <span class="n">{{ forloop.counter|stringformat:"02d" }} · {{ s.kind }} · {{ s.location }}</span>
+            <h2>{{ s.name }}</h2>
+          </div>
           <span class="dist2">{% icon 'pin' %}{{ s.distance }} · {{ s.nights }}</span>
-          <div class="speclist">
-            <div><h4>Room Category</h4><ul>{% for r in s.room_list %}<li>{{ r }}</li>{% endfor %}</ul></div>
-            <div><h4>With your room</h4><ul>{% for a in s.amenity_list %}<li>{{ a }}</li>{% endfor %}</ul></div>
+        </header>
+        <div class="stay-bd">
+          <div class="ph"><img src="{% static s.image %}" alt="{{ s.name }}" loading="lazy"></div>
+          <div class="stay-tx">
+            <div class="lead">{{ s.description|linebreaks }}</div>
+            <div class="speclist">
+              <div><h4>Room Category</h4><ul>{% for r in s.room_list %}<li>{{ r }}</li>{% endfor %}</ul></div>
+              <div><h4>With your room</h4><ul>{% for a in s.amenity_list %}<li>{{ a }}</li>{% endfor %}</ul></div>
+            </div>
           </div>
         </div>
       </article>

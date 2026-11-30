@@ -124,22 +124,33 @@
 @media (max-width:1080px){.daynav a b{display:none}}
 .tl .day{scroll-margin-top:170px}
 
-/* ---------- stay: detailed rows ---------- */
-.srows>article{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,70px);align-items:center;padding:clamp(40px,5vw,72px) 0;border-top:1px solid var(--line-l)}
-.srows>article:last-of-type{border-bottom:1px solid var(--line-l)}
-.srows>article:nth-of-type(even) .ph{order:2}
-.srows .ph{border-radius:24px;aspect-ratio:4/3}
-.srows .n{font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-.srows h2{font-size:clamp(36px,4vw,62px);margin:14px 0 16px}
-.srows .lead{color:#33463D;margin:0}
-.srows .lead p{margin:0 0 .9em}.srows .lead p:last-child{margin:0}
+/* ---------- stay: detailed rows (30 Nov 2026) ----------
+   header: name + key facts across the full width, one rule under it;
+   body: photo and text side by side at the same height, so nothing floats in empty space. */
+.srows>article{padding:clamp(40px,5vw,72px) 0 clamp(28px,3vw,44px);border-top:1px solid var(--line-l)}
 .srows>article:first-of-type{border-top:0;padding-top:0}
-.speclist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:30px}
-.speclist h4{margin:0 0 10px;font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.stay-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:14px 40px;flex-wrap:wrap;padding-bottom:clamp(20px,2.4vw,30px);margin-bottom:clamp(24px,3vw,40px);border-bottom:1px solid var(--line-l)}
+.srows .n{display:block;font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.srows h2{font-size:clamp(34px,3.6vw,56px);line-height:1.02;margin:14px 0 0}
+.dist2{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--line-l);border-radius:999px;font:600 11.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--moss);white-space:nowrap}
+.stay-bd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:stretch}
+.srows>article:nth-of-type(even) .stay-bd .ph{order:2}
+.stay-bd .ph{border-radius:24px;height:100%;min-height:380px}
+.stay-bd .ph>img{position:absolute;inset:0}
+.stay-tx{display:flex;flex-direction:column}
+.srows .lead{color:#33463D;margin:0;font-size:16.5px;line-height:1.7;text-align:justify;text-justify:inter-word;-webkit-hyphens:auto;hyphens:auto}
+.srows .lead p{margin:0 0 1em}.srows .lead p:last-child{margin:0}
+.speclist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px;margin-top:auto;padding-top:clamp(26px,3vw,36px)}
+.speclist h4{margin:0 0 12px;font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .speclist ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-l)}
-.speclist li{padding:10px 0;border-bottom:1px solid var(--line-l);font-size:15px;line-height:1.45}
-.dist2{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font:600 11.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--moss)}
-@media (max-width:860px){.srows>article{grid-template-columns:minmax(0,1fr)}.srows>article:nth-child(even) .ph{order:0}}
+.speclist li{padding:11px 0;border-bottom:1px solid var(--line-l);font-size:15px;line-height:1.45}
+.srows .sgal{margin-top:0}
+@media (max-width:860px){
+  .stay-bd{grid-template-columns:minmax(0,1fr)}
+  .srows>article:nth-of-type(even) .stay-bd .ph{order:0}
+  .stay-bd .ph{height:auto;min-height:0;aspect-ratio:4/3}
+  .dist2{white-space:normal}
+}
 @media (max-width:480px){.speclist{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- about ---------- */
@@ -520,6 +531,15 @@
 .bp-t{display:grid;gap:3px;min-width:0;font:400 clamp(15px,1.3vw,18px)/1.15 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bp-t small{font:600 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 @media (max-width:600px){.bprog{gap:6px}.bprog li>a,.bprog li:not(:has(a)){flex-direction:column;align-items:flex-start;gap:8px;padding:10px}.bp-t{font-size:14px;white-space:normal}}
+/* phones: each label scales with its own box so a long word like "Accommodation" never runs out of it (site.js fitSteps
+   shrinks it further for large system text); the box clips rather than spills as a last resort */
+@media (max-width:600px){
+  .bprog li{container-type:inline-size}
+  .bprog li>a,.bprog li:not(:has(a)){overflow:hidden}
+  .bp-t{width:100%;font-size:clamp(10px,11cqi,14px);line-height:1.2}
+  .bp-t small{font-size:clamp(8.5px,8cqi,10.5px);letter-spacing:.1em}
+  .bp-n{width:30px;height:30px;font-size:13px}
+}
 
 .bnav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:clamp(22px,2.6vw,30px);border-top:1px solid var(--line-l)}
 .bnav.end{justify-content:flex-end}
@@ -598,3 +618,5 @@
 .bk-pay{position:relative;z-index:2;margin-top:8px}
 .bk-pay .ico{width:16px;height:16px}
 @media (max-width:640px){.bk .tot{justify-items:start}}
+/* home: the accommodation heading sits closer to the hotel below it (30 Nov 2026) */
+.home-stay .split{margin-bottom:clamp(32px,4vw,56px)}
