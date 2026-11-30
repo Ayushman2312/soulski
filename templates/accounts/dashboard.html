@@ -5,7 +5,7 @@
   {% include "partials/mark.html" %}
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'core:home' %}">Home</a><span>/</span><span>My festival</span></nav>
-    <div class="idx"><span>My festival</span><i></i><span>Opens in <span data-cd="d">--</span> days</span></div>
+    <div class="idx"><span>My festival</span></div>
     <h1>Hello, <em>{{ user.first_name|default:"there" }}</em></h1>
     <p class="lede">Your bookings, your details and the countdown to {{ festival.location }}.</p>
   </div>
@@ -15,7 +15,7 @@
     {% include "accounts/_side.html" with active="dash" %}
     <div style="display:grid;gap:22px;min-width:0">
       {% if not user.profile_complete %}<p class="rule-note" style="margin:0;padding:0 0 18px;border-top:0;border-bottom:1px solid var(--line-l)">{% icon 'user' %}<span>Add your name and phone so your host can reach you. <a class="lnk" href="{% url 'accounts:profile' %}">Complete profile</a></span></p>{% endif %}
-      <p class="rule-note" style="margin:0;padding:0 0 18px;border-top:0;border-bottom:1px solid var(--line-l)">{% icon 'list' %}<span>Packing for Gulmarg? <a class="lnk" href="{% url 'catalog:week' %}#pack">See the things to carry</a> and tick them off as you go.</span></p>
+      <p class="rule-note" style="margin:0;padding:0 0 18px;border-top:0;border-bottom:1px solid var(--line-l)">{% icon 'list' %}<span>Packing for Gulmarg? <a class="lnk" href="{% url 'core:faq' %}#pack">See the things to carry</a> and tick them off as you go.</span></p>
       <div class="kpis n2">
         <div class="kpi"><small>Festival starts in</small><b><span data-cd="d">--</span> days</b></div>
         <div class="kpi"><small>Bookings</small><b>{{ bookings|length }}</b></div>

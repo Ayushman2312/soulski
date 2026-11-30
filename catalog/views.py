@@ -1,6 +1,6 @@
 from django.shortcuts import render
 
-from .models import FAQ, Activity, Festival, ItineraryDay, PackingGroup, RoomType, Stay
+from .models import FAQ, Activity, Festival, ItineraryDay, RoomType, Stay
 
 # Room categories at Grand Mumtaz Resorts Gulmarg, with the client's photos and wording only (WhatsApp, 26 Nov 2026).
 # Shown in the home Accommodation section and on the Stay page.
@@ -73,4 +73,4 @@ def stay(request):
 
 
 def week(request):
-    return render(request, "catalog/week.html", {**week_plan(request), "packing": PackingGroup.objects.all()})
+    return render(request, "catalog/week.html", week_plan(request))  # Things to carry moved to the FAQ page (30 Nov 2026)

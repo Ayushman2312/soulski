@@ -167,10 +167,8 @@
 .about-only{padding-top:calc(var(--nav-h) + clamp(60px,8vw,110px))}
 .about-only .crumbs{display:flex;gap:10px;margin-bottom:28px;font:600 11.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 .about-only .crumbs a{color:inherit;text-decoration:none}.about-only .crumbs a:hover{color:var(--ink)}
-/* the About box (client, 30 Nov 2026): one square card; photo and story columns share the same top and bottom */
-.abox{border:1px solid var(--line-l);padding:clamp(22px,3.4vw,48px)}  /* no fill or shadow, just the square outline (client, 30 Nov 2026) */
+/* About (client, 30 Nov 2026): heading, then photo and story columns sharing the same top and bottom; no fill, outline or shadow */
 .abox-h{padding-bottom:clamp(22px,3vw,36px);margin-bottom:clamp(22px,3vw,36px);border-bottom:1px solid var(--line-l)}
-.abox-h .idx{margin-bottom:18px;color:var(--mute)}
 .abox h1{margin:0;font:300 clamp(34px,4.2vw,64px)/1.06 var(--serif);letter-spacing:-.02em;color:var(--ink)}
 .abox h1 em{color:var(--moss)}
 .abox-g{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(24px,3.4vw,48px);align-items:stretch}

@@ -5,7 +5,7 @@ from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 
-from catalog.models import FAQ, Activity, LegalPage, Package, Stay
+from catalog.models import FAQ, Activity, LegalPage, Package, PackingGroup, Stay
 
 from catalog.views import activity_groups, rooms_with_prices, week_plan
 
@@ -107,7 +107,7 @@ def faq(request):
         rows = list(FAQ.objects.filter(category=key))
         if rows:
             groups.append({"key": key, "label": label, "items": rows})
-    return render(request, "core/faq.html", {"groups": groups})
+    return render(request, "core/faq.html", {"groups": groups, "packing": PackingGroup.objects.all()})
 
 
 def contact(request):

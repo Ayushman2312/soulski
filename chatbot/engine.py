@@ -425,9 +425,9 @@ class Barfi:
         if fmt in ("short", "list"):
             blocks = [{"type": "list", "items": [f"**{g.title}**: " + ", ".join(g.item_list()) for g in self.packing]}]
         else:
-            blocks = [{"type": "text", "text": "Gulmarg in February is properly cold. Here's what to carry:"},
+            blocks = [{"type": "text", "text": "Gulmarg gets freezing cold in February, so make sure you pack warm and layer up! Here's what to carry:"},
                       {"type": "steps", "items": [{"title": g.title, "text": "; ".join(g.item_list())} for g in self.packing]}]
-        blocks.append({"type": "links", "items": [{"label": "Open the packing checklist", "url": reverse("catalog:week") + "#pack"}]})
+        blocks.append({"type": "links", "items": [{"label": "Open the packing checklist", "url": reverse("core:faq") + "#pack"}]})
         return self._reply("packing", blocks, ["What happens on day 1?", "What's the weather like?", "What's in the Festival Pass?"], "packing")
 
     def answer_stay(self, fmt):
