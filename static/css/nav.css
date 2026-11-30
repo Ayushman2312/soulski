@@ -51,7 +51,7 @@
     background:radial-gradient(90% 55% at 100% 0%,rgba(46,88,72,.85),transparent 70%),radial-gradient(70% 50% at 0% 100%,rgba(214,190,138,.1),transparent 70%),#0E1F18;
     clip-path:circle(0px at var(--ox,92%) var(--oy,40px));visibility:hidden;transition:clip-path .75s cubic-bezier(.7,0,.2,1),visibility 0s .75s}
   .mnav.on{clip-path:circle(160vmax at var(--ox,92%) var(--oy,40px));visibility:visible;transition:clip-path .9s cubic-bezier(.7,0,.2,1),visibility 0s}
-  .mnav .mark{position:absolute;right:-38%;top:6%;width:min(120vw,820px);aspect-ratio:1;opacity:.05;pointer-events:none;animation:mnspin 80s linear infinite}
+  .mnav .mark{position:absolute;right:20px;top:6%;width:min(86vw,560px);aspect-ratio:1;opacity:.05;pointer-events:none;animation:mnspin 80s linear infinite}
   .mnav .mark{object-fit:contain;height:auto;animation:none}
   @keyframes mnspin{to{transform:rotate(360deg)}}
   .mn-in{position:relative;min-height:100%;display:flex;flex-direction:column;gap:24px;
@@ -181,7 +181,7 @@ html.menu-open .bot>*{pointer-events:none}
   .mn-row .btn{min-height:44px}
   .mn-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding-top:10px}
   .mn-meta div:nth-child(3){display:none}
-  .mnav .mark{width:70vh;right:-10%;top:-10%}
+  .mnav .mark{width:min(60vh,420px);right:20px;top:4%}
 }
 
 /* ---------- sticky tab bars ([data-dock]): float under the nav, then dock to it ----------

@@ -18,7 +18,8 @@
 .ihero .idx{color:var(--mint);margin-bottom:22px}
 .ihero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 .ihero.short{min-height:0;padding-top:calc(var(--nav-h) + 120px);background:radial-gradient(60% 120% at 100% 0%,rgba(46,88,72,.75),transparent 70%),var(--pine);border-bottom:1px solid var(--glass-line)}
-.ihero .mark{position:absolute;right:-4%;top:50%;width:min(50vw,600px);aspect-ratio:1;transform:translateY(-44%);opacity:.08;pointer-events:none}
+/* the goggle sits fully on screen, its right edge on the page margin (client, 30 Nov 2026: it used to run off the edge) */
+.ihero .mark{position:absolute;right:max(20px,calc((100% - 1280px) / 2 + 20px));top:50%;width:min(40vw,540px);aspect-ratio:1;transform:translateY(-44%);opacity:.08;pointer-events:none}
 .ihero .mark{object-fit:contain;height:auto}
 .ihero .crumbs{font:600 11.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;gap:10px;margin-bottom:28px}
 .hmeta{display:grid;min-width:260px;margin:0;border-top:1px solid var(--glass-line)}
@@ -29,7 +30,7 @@
   .ihero{min-height:min(88svh,720px)}
   .ihero .grid2{grid-template-columns:minmax(0,1fr)}
   .hmeta{min-width:0}
-  .ihero .mark{width:90vw;right:-34%;opacity:.06}
+  .ihero .mark{width:min(78vw,520px);right:20px;opacity:.06}
 }
 
 /* ---------- section index line helpers ---------- */
