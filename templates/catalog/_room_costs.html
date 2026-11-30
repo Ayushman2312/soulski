@@ -8,7 +8,7 @@ whole 6 nights (client, 28 Nov 2026), so guests see exactly what they pay. rooms
   </ul>
   <div class="rcost-h">
     <h3>Room cost for {{ rooms.0.nights }} nights</h3>
-    <span>Per person, {{ rooms.0.nights }} nights</span>
+    <span>Per person</span>{# the heading already says the nights (client, 30 Nov 2026) #}
   </div>
   <div class="rcost-tw">
     <table>
@@ -27,7 +27,7 @@ whole 6 nights (client, 28 Nov 2026), so guests see exactly what they pay. rooms
       </tbody>
     </table>
   </div>
-  <p class="rcost-sub">Single: one guest in the room. Twin sharing: two guests share the room, each pays half. Prices are per person for the full {{ rooms.0.nights }} nights, with breakfast and dinner.</p>
+  <p class="rcost-sub">All prices are per person for {{ rooms.0.nights }} nights.</p>{# client, 30 Nov 2026: replaces the longer single / twin sharing explanation #}
   <p class="rcost-note">You can add your preferred room category and room sharing while booking.</p>
   {% if festival.phone %}<a class="rcost-call" href="tel:{{ festival.phone|cut:' '|cut:'-' }}">{% icon 'phone' %}<span>Click here to contact us for any queries</span></a>
   {% else %}<a class="rcost-call" href="{% url 'core:contact' %}">{% icon 'phone' %}<span>Click here to contact us for any queries</span></a>{% endif %}
