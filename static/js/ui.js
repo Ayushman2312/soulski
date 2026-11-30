@@ -27,7 +27,8 @@
       const svg = $("svg", intro), word = $(".im-word", intro), text = $(".im-text", intro), tag = $(".im-tag", intro);
       let L = {};
       const layout = () => {
-        const W = innerWidth, H = innerHeight, fs = Math.min(W * 0.2, H * 0.34);
+        // the svg's own box, not innerWidth: while the gate is up the scrollbar gutter is reserved
+        const W = svg.clientWidth || innerWidth, H = svg.clientHeight || innerHeight, fs = Math.min(W * 0.2, H * 0.34);
         svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
         text.setAttribute("x", W / 2); text.setAttribute("y", H * 0.5); text.style.fontSize = fs + "px";
         tag.setAttribute("x", W / 2); tag.setAttribute("y", H * 0.5 + fs * 0.74); tag.style.fontSize = Math.max(10, fs * 0.075) + "px";
@@ -47,24 +48,54 @@
         cleanup(); root.classList.remove("gate"); intro.remove(); heroIn();
         if (window.ScrollTrigger) ScrollTrigger.refresh();
       };
+      // ink of one glyph, drawn in the intro's own font: x = centre of its first vertical stroke
+      // from the pen position, y = middle of that stroke above any foot, from the central baseline
+      const stemOf = (ch) => {
+        const fs = L.fs, cs = getComputedStyle(text), pad = Math.ceil(fs * 0.5);
+        const c = document.createElement("canvas"), w = Math.ceil(fs * 1.2) + pad, h = Math.ceil(fs * 1.6);
+        c.width = w; c.height = h;
+        const g = c.getContext("2d", { willReadFrequently: true });
+        g.font = `${cs.fontStyle} ${cs.fontWeight} ${fs}px ${cs.fontFamily}`;
+        g.textBaseline = "middle"; g.fillText(ch, pad, h / 2);
+        const px = g.getImageData(0, 0, w, h).data, ink = (cx, cy) => px[(cy * w + cx) * 4 + 3] > 127;
+        let top = -1, bot = -1;
+        for (let cy = 0; cy < h && top < 0; cy++) for (let cx = 0; cx < w; cx++) if (ink(cx, cy)) { top = cy; break; }
+        for (let cy = h - 1; cy >= 0 && bot < 0; cy--) for (let cx = 0; cx < w; cx++) if (ink(cx, cy)) { bot = cy; break; }
+        if (top < 0) return null;
+        const row = Math.round(top + (bot - top) * 0.35);
+        let a = -1, b = -1;
+        for (let cx = 0; cx < w; cx++) { if (ink(cx, row)) { if (a < 0) a = cx; b = cx; } else if (a >= 0) break; }
+        if (a < 0) return null;
+        // the foot of an L starts where ink reappears just right of the stem
+        let foot = bot + 1;
+        const probe = Math.min(w - 1, b + 1 + Math.round((b - a + 1) * 0.6));
+        for (let cy = top; cy <= bot; cy++) if (ink(probe, cy)) { foot = cy; break; }
+        return { x: (a + b + 1) / 2 - pad, y: (top + foot) / 2 - h / 2 };
+      };
       const go = (e) => {
         block(e || {});
         if (gone) return; gone = true;
         if (!window.gsap) { intro.style.transition = "opacity .8s"; intro.style.opacity = 0; setTimeout(finish, 800); return; }
-        // fly through a vertical stem near the middle of the word: the "L" in SOULSKI sits almost dead centre
+        // fly through the vertical stem of the "L" (it sits almost dead centre in SOULSKI).
+        // The zoom is magnified ~95x, so the anchor must be the stem's true centre: half a pixel off
+        // and the stem opens lopsided, one dark edge racing out while the other lags and then sweeps
+        // sideways. So measure the real glyph in the real font instead of guessing a ratio.
         let x = L.W / 2, y = L.H / 2;
         try {
           const word = text.textContent, li = word.indexOf("L"), ii = word.lastIndexOf("I");
-          if (li >= 0) { const ex = text.getExtentOfChar(li); x = ex.x + L.fs * 0.145; y = ex.y + ex.height * 0.45; }
-          else if (ii >= 0) { const ex = text.getExtentOfChar(ii); x = ex.x + (ex.width - L.fs * 0.06) / 2; y = ex.y + ex.height * 0.5; }
+          const k = li >= 0 ? li : ii;
+          if (k >= 0) {
+            const stem = stemOf(word[k]), x0 = text.getStartPositionOfChar(k).x;
+            if (stem) { x = x0 + stem.x; y = L.H * 0.5 + stem.y; }
+            else { const ex = text.getExtentOfChar(k); x = ex.x + L.fs * 0.15; y = ex.y + ex.height * 0.45; }
+          }
         } catch (err) {}
-        // zoom straight into the centre of the screen: the target stroke is usually left of centre
-        // (very visible on wide desktop screens), so as the word grows it glides that stroke to the
-        // middle instead of the view drifting sideways. At scale s the stroke sits (offset / s) from centre.
-        const cx = L.W / 2, cy = L.H / 2, z = { p: 0 };
+        // a pure zoom about that point: the stem never moves sideways, it just grows evenly
+        // in both directions until it fills the screen
+        const z = { p: 0 };
         const zoom = () => {
-          const s = 1 + 94 * z.p, tx = cx + (x - cx) / s - s * x, ty = cy + (y - cy) / s - s * y;
-          word.setAttribute("transform", `matrix(${s} 0 0 ${s} ${tx} ${ty})`);
+          const s = 1 + 94 * z.p;
+          word.setAttribute("transform", `matrix(${s} 0 0 ${s} ${x - s * x} ${y - s * y})`);
         };
         gsap.timeline({ onComplete: finish })
           .to(tag, { opacity: 0, duration: 0.35, ease: "power1.out" }, 0)

@@ -14,6 +14,8 @@
   border:0;background:none;color:var(--paper);font:600 11px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;cursor:pointer;padding:10px}
 .intro .cue i{width:1px;height:44px;background:var(--paper);transform-origin:top;animation:drip 2s ease-in-out infinite}
 html.gate,html.gate body{overflow:hidden;height:100%}
+/* keep the scrollbar's room while the intro hides it, so the page doesn't jump sideways when it returns */
+html.gate{scrollbar-gutter:stable}
 html.gate .nav,html.gate .bot{opacity:0;pointer-events:none}
 .nav,.bot{transition:opacity .7s ease}
 html.gate .h2o .content>*{opacity:0}
