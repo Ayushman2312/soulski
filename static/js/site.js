@@ -504,4 +504,29 @@
   fitSteps();
   addEventListener("resize", fitSteps);
   if (document.fonts) document.fonts.ready.then(fitSteps);
+
+  /* About (30 Nov 2026): the founder card is exactly the photo's shape (no crop, no side bars) and ends level with the
+     story. Taller text needs a wider photo, so search for the photo width whose height matches the text column. */
+  const fitFounder = () => {
+    const g = $(".abox-g"), img = g && $(".fcard-ph.has-photo img", g);
+    if (!img) return;
+    g.classList.remove("fitted", "stack");
+    if (matchMedia("(max-width:860px)").matches) return;   // phones stack in CSS
+    const text = $(".abox-t", g), cap = $(".fcard figcaption", g);
+    const ratio = (img.naturalWidth || 1000) / (img.naturalHeight || 1333);
+    const want = (w) => { g.style.setProperty("--fw", w + "px"); return (text.offsetHeight - cap.offsetHeight) * ratio; };
+    let lo = 220, hi = g.clientWidth * 0.62;
+    for (let i = 0; i < 16; i++) {
+      const w = (lo + hi) / 2;
+      if (want(w) > w) lo = w; else hi = w;   // want: the photo width that fills the column's height at this width
+    }
+    const w = Math.round(lo);
+    if (Math.abs(want(w) - w) > 3) { g.classList.add("stack"); return; }   // no side-by-side width fits exactly: stack, never crop
+    g.classList.add("fitted");
+  };
+  fitFounder();
+  addEventListener("resize", fitFounder);   // the window's width (and with it the text's height) is all that changes the fit
+  if (document.fonts) document.fonts.ready.then(fitFounder);
+  const fimg = $(".fcard-ph.has-photo img");
+  if (fimg && !fimg.complete) fimg.addEventListener("load", fitFounder);
 })();

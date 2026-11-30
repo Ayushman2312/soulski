@@ -171,14 +171,15 @@
 .abox-h{padding-bottom:clamp(22px,3vw,36px);margin-bottom:clamp(22px,3vw,36px);border-bottom:1px solid var(--line-l)}
 .abox h1{margin:0;font:300 clamp(34px,4.2vw,64px)/1.06 var(--serif);letter-spacing:-.02em;color:var(--ink)}
 .abox h1 em{color:var(--moss)}
-.abox-g{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(24px,3.4vw,48px);align-items:stretch}
-.abox-t{min-width:0}
+.abox-g{display:grid;grid-template-columns:var(--fw,minmax(0,.82fr)) minmax(0,1fr);gap:clamp(24px,3.4vw,48px);align-items:stretch}
+.abox-t{min-width:0;max-width:60ch;align-self:start}  /* its own height sets the row; the card stretches to match. Lines stay readable, which also gives the photo a fuller column */
 .abox-t p{margin:0 0 18px;line-height:1.75;color:#33463D;font-size:17px}
 .abox-t p:last-child{margin-bottom:0}
-/* the founder card fills its column's height; the photo sits whole inside it (contain), over a soft blur of itself */
+/* the founder card fills its column's height; site.js sizes the column so the photo fills it exactly (contain until then) */
 .fcard{margin:0;display:flex;flex-direction:column;min-width:0;background:var(--pine);color:var(--paper)}
 .fcard-ph{position:relative;flex:1;min-height:320px;overflow:hidden;display:grid;place-items:center;background:radial-gradient(80% 60% at 100% 0%,rgba(46,88,72,.9),transparent 70%),var(--pine)}
-.fcard-ph.has-photo::before{content:"";position:absolute;inset:-30px;background:var(--ph) center/cover no-repeat;filter:blur(22px) brightness(.7) saturate(1.1)}
+.fcard-ph.has-photo{min-height:0}
+.abox-g.fitted .fcard-ph img{object-fit:cover}  /* fitted to the photo's shape: at most a pixel of rounding, no bars */
 .fcard-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .fcard-mono{display:grid;place-items:center;width:clamp(110px,14vw,150px);aspect-ratio:1;border-radius:50%;border:1px solid var(--gold);font:300 clamp(40px,5vw,56px)/1 var(--serif);letter-spacing:.04em;color:var(--gold)}
 .fcard figcaption{position:relative;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:18px 20px;border-top:1px solid var(--glass-line)}
@@ -187,15 +188,21 @@
 .fcard figcaption small{font:600 10.5px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
 .fcard .btn{gap:8px;min-height:44px;padding:0 16px;font-size:14px}
 .fcard .btn .ico{width:18px;height:18px}
-@media (max-width:1100px){.abox-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.abox-t p{font-size:16px}}  /* narrower screens: a wider photo fills more of the taller text column */
-/* stacked (tablets, phones): the photo at its own full shape, the story under it */
+@media (max-width:1100px){.abox-g{grid-template-columns:var(--fw,minmax(0,1fr)) minmax(0,1fr)}.abox-t p{font-size:16px}}
+/* stacked (phones, or whenever site.js finds no exact side-by-side fit): the photo at its own full shape, the story under it */
+.abox-g.stack{grid-template-columns:minmax(0,1fr)!important}
+.abox-g.stack .abox-t{align-self:auto;max-width:none}
+.abox-g.stack .fcard{max-width:560px}
+.abox-g.stack .fcard-ph{flex:none;min-height:0;display:block}
+.abox-g.stack .fcard-ph img{position:static;height:auto;object-fit:fill}
 @media (max-width:860px){
-  .abox-g{grid-template-columns:minmax(0,1fr)}
+  .abox-g{grid-template-columns:minmax(0,1fr)!important}
+  .abox-t{align-self:auto;max-width:none}
+  .fcard{max-width:none!important}
   .fcard-ph{flex:none;min-height:0}
   .fcard-ph:not(.has-photo){aspect-ratio:1}
   .fcard-ph.has-photo{display:block}
-  .fcard-ph.has-photo::before{display:none}
-  .fcard-ph img{position:static;height:auto}
+  .fcard-ph img{position:static;height:auto;object-fit:fill}
 }
 .plist{border-top:1px solid var(--line-l)}
 .plist>div{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:20px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line-l)}
