@@ -1,92 +1,23 @@
 {% extends "base.html" %}
-{% load static soulski humanize %}
+{% load static soulski %}
 {% block content %}
-{% comment %}Client copy, 30 Nov 2026: the founder's story word for word, and Mihir Golani's Instagram in place of the sample team.{% endcomment %}
-<section class="ihero">
-  <div class="bg"><img src="{% static 'img/photos/s-friends.jpg' %}" alt="Friends together on a snowy slope" fetchpriority="high"></div>
+{% comment %}Client copy, 30 Nov 2026: only the founder's story, word for word (the hero, founder card, facts, partners and
+promises were removed at the client's request). The first line is the page's heading.{% endcomment %}
+<section class="sec light about-only">
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'core:home' %}">Home</a><span>/</span><span>About</span></nav>
-    <div class="grid2">
-      <div>
-        <div class="idx"><span>About</span><i></i><span>{{ festival.organiser }}</span></div>
-        <h1 class="about-h1">Social Ski Club began with a love for <em>winter sports.</em></h1>
-        <p class="lede">Ski by day, après ski by night.</p>
-      </div>
-      <dl class="hmeta">
-        <div><dt>Founder</dt><dd>Mihir Golani</dd></div>
-        <div><dt>Where</dt><dd>{{ festival.location }}</dd></div>
-        <div><dt>Festival</dt><dd>{{ festival.name }} · February 2027</dd></div>
-      </dl>
-    </div>
-  </div>
-</section>
-
-<!-- 01 · story -->
-<section class="sec light">
-  <div class="wrap">
-    <div class="idx"><span>01</span><i></i><span>Our story</span></div>
+    <div class="idx"><span>About</span><i></i><span>Our story</span></div>
     <div class="story">
-      <blockquote>The mountains are best experienced <em>together.</em></blockquote>
+      <h1>Social Ski Club began with a love for <em>winter sports.</em></h1>
       <div class="body">
         <p>Social Ski Club was founded by Mihir Golani, a travel and lifestyle content creator from Bhopal, Madhya Pradesh. He is also the Managing Director of Effotel by Sayaji and Amber by Sayaji in Bhopal, so hospitality is in everything he does.</p>
         <p>Mihir is a backcountry snowboarder. For the last five years, he has come to Gulmarg every winter, drawn by its deep powder and open terrain. Each season brought new friends and more people asking how to experience it for themselves. That is how the community took shape: a community built around one belief, that the mountains are best experienced together.</p>
         <p>Meeting so many people and organizing community trips taught him what makes a great mountain experience and his years of running hotels taught him how to deliver it through thoughtful planning and attention to every detail.</p>
         <p>Now he wants to start a new culture in India altogether, where skiing trips are not just about skiing but so much more. Inspired by the French and Swiss Alps, and rooted in the richness of Kashmiri culture, he brings together adventure, wellness, and cultural experiences at the SoulSki Festival, happening in February 2027. His favorite idea is simple: ski by day, après ski by night.</p>
         <p>Social Ski Club is just getting started. Soon, it will bring more international winter sports experiences, so members can ride the world's best mountains together.</p>
+        <p><a class="lnk" href="https://www.instagram.com/mihirgolani/" target="_blank" rel="noopener">Follow Mihir on Instagram, @mihirgolani</a></p>
       </div>
     </div>
-    <div class="facts4">
-      <div><b>5</b><span>Winters in Gulmarg</span></div>
-      <div><b>{{ festival.batch_size }}</b><span>Guests per week, never more</span></div>
-      <div><b>{{ festival.top_altitude_m|intcomma }} m</b><span>Top of the gondola</span></div>
-      <div><b>{{ festival.days }}</b><span>Days on the mountain</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- 02 · founder -->
-<section class="sec">
-  <div class="wrap">
-    <div class="founder">
-      <div class="founder-id">
-        <div class="idx lt"><span>02</span><i></i><span>The founder</span></div>
-        <span class="founder-mono" aria-hidden="true">MG</span>
-        <h2 class="h-xl">Mihir Golani</h2>
-        <small>Founder, {{ festival.organiser }}</small>
-      </div>
-      <div class="founder-b">
-        <ul class="founder-facts">
-          <li>{% icon 'snow' %}<span>Backcountry snowboarder</span></li>
-          <li>{% icon 'mountain' %}<span>Five winters in Gulmarg</span></li>
-          <li>{% icon 'bed' %}<span>Managing Director, Effotel by Sayaji and Amber by Sayaji, Bhopal</span></li>
-          <li>{% icon 'image' %}<span>Travel and lifestyle content creator</span></li>
-        </ul>
-        <p>Follow Mihir for the build-up to {{ festival.name }}: powder days, Gulmarg and life on the road.</p>
-        <a class="btn gold" href="https://www.instagram.com/mihirgolani/" target="_blank" rel="noopener">{% icon 'insta' %} Follow @mihirgolani <span class="arrow"></span></a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 03 · partners -->
-<section class="sec stone">
-  <div class="wrap">
-    <div class="split"><div><div class="idx"><span>03</span><i></i><span>Partners</span></div><h2 class="h-xl">Who we work with.</h2></div>
-      <p>We only name partners once they've confirmed in writing. Everyone else remains “to be announced”.</p></div>
-    <div class="plist">
-      {% for p in partners %}
-      <div class="{% if not p.confirmed %}tba{% endif %}" data-reveal><span class="n">{{ forloop.counter|stringformat:"02d" }}</span><b>{% if p.confirmed %}{{ p.name }}{% else %}To be announced{% endif %}</b><span>{{ p.kind }}</span></div>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-
-<!-- 04 · promises -->
-<section class="sec moss">
-  <div class="wrap">
-    <div class="split"><div><div class="idx lt"><span>04</span><i></i><span>Our promises</span></div><h2 class="h-xl">What you can count on.</h2></div>
-      <p style="color:var(--mint)">Written down before you pay.</p></div>
-    <div class="prom">{% for p in promises %}<div><small>{{ forloop.counter|stringformat:"02d" }}</small><b>{{ p.title }}</b><p>{{ p.body }}</p></div>{% endfor %}</div>
   </div>
 </section>
 {% endblock %}

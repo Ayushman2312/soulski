@@ -48,29 +48,57 @@
         cleanup(); root.classList.remove("gate"); intro.remove(); heroIn();
         if (window.ScrollTrigger) ScrollTrigger.refresh();
       };
-      // ink of one glyph, drawn in the intro's own font: x = centre of its first vertical stroke
-      // from the pen position, y = middle of that stroke above any foot, from the central baseline
-      const stemOf = (ch) => {
-        const fs = L.fs, cs = getComputedStyle(text), pad = Math.ceil(fs * 0.5);
-        const c = document.createElement("canvas"), w = Math.ceil(fs * 1.2) + pad, h = Math.ceil(fs * 1.6);
-        c.width = w; c.height = h;
+      /* Browsers cap how large they will draw text (Chrome stops at ~8000 device px). On 2x/3x
+         screens (MacBooks, phones) a 95x zoom of the word passes that cap: the letters stop growing
+         while the zoom keeps moving them, so the L slides sideways right as you go through it.
+         So the L is also drawn as plain rectangles (stem + foot), measured from the real glyph,
+         and the text is dropped once the other letters have left the screen. Rectangles have no cap. */
+      // one glyph in the intro's own font, drawn q times larger so edges can be read to a fraction of a pixel
+      const glyph = (ch, q) => {
+        const fs = L.fs * q, cs = getComputedStyle(text), pad = Math.ceil(fs * 0.3);
+        const w = Math.ceil(fs * 1.3) + pad * 2, h = Math.ceil(fs * 1.6), base = Math.round(h * 0.75);
+        const c = document.createElement("canvas"); c.width = w; c.height = h;
         const g = c.getContext("2d", { willReadFrequently: true });
         g.font = `${cs.fontStyle} ${cs.fontWeight} ${fs}px ${cs.fontFamily}`;
-        g.textBaseline = "middle"; g.fillText(ch, pad, h / 2);
-        const px = g.getImageData(0, 0, w, h).data, ink = (cx, cy) => px[(cy * w + cx) * 4 + 3] > 127;
-        let top = -1, bot = -1;
-        for (let cy = 0; cy < h && top < 0; cy++) for (let cx = 0; cx < w; cx++) if (ink(cx, cy)) { top = cy; break; }
-        for (let cy = h - 1; cy >= 0 && bot < 0; cy--) for (let cx = 0; cx < w; cx++) if (ink(cx, cy)) { bot = cy; break; }
-        if (top < 0) return null;
-        const row = Math.round(top + (bot - top) * 0.35);
-        let a = -1, b = -1;
-        for (let cx = 0; cx < w; cx++) { if (ink(cx, row)) { if (a < 0) a = cx; b = cx; } else if (a >= 0) break; }
-        if (a < 0) return null;
-        // the foot of an L starts where ink reappears just right of the stem
-        let foot = bot + 1;
-        const probe = Math.min(w - 1, b + 1 + Math.round((b - a + 1) * 0.6));
-        for (let cy = top; cy <= bot; cy++) if (ink(probe, cy)) { foot = cy; break; }
-        return { x: (a + b + 1) / 2 - pad, y: (top + foot) / 2 - h / 2 };
+        g.fillText(ch, pad, base);
+        const m = g.measureText(ch), px = g.getImageData(0, 0, w, h).data;
+        return { w, h, base, a: (cx, cy) => px[(cy * w + cx) * 4 + 3] / 255,
+          ux: (cx) => (cx - pad) / q, uy: (cy) => (cy - base) / q,
+          asc: m.fontBoundingBoxAscent, desc: m.fontBoundingBoxDescent };
+      };
+      // first run of ink along a line, with anti-aliased edges turned into sub-pixel positions
+      const span = (n, f) => {
+        let i = 0; while (i < n && f(i) === 0) i++;
+        if (i >= n) return null;
+        const l = i + 1 - f(i); i++;
+        while (i < n && f(i) === 1) i++;
+        return { l, r: i + (i < n ? f(i) : 0) };
+      };
+      const lastSpan = (n, f) => { const s = span(n, (i) => f(n - 1 - i)); return s && { l: n - s.r, r: n - s.l }; };
+      // the L as rectangles, in user units from its pen position (x) and baseline (y)
+      const shapeOf = (ch) => {
+        const q = Math.max(1, Math.min(4, 1000 / L.fs)), G = glyph(ch, q);
+        const stem = span(G.w, (cx) => G.a(cx, Math.round(G.base - L.fs * q * 0.3)));
+        if (!stem) return null;
+        const sc = Math.round((stem.l + stem.r) / 2), v = span(G.h, (cy) => G.a(sc, cy));
+        const pc = Math.min(G.w - 1, Math.round(stem.r + (stem.r - stem.l) * 0.6));
+        const fv = span(G.h, (cy) => G.a(pc, cy));
+        const rects = [{ x0: G.ux(stem.l), x1: G.ux(stem.r), y0: G.uy(v.l), y1: G.uy(v.r) }];
+        let midTop = v.l, midBot = v.r;
+        if (fv && fv.l > v.l + (v.r - v.l) * 0.4) {   // a foot, not the next stroke of a wider letter
+          const fr = lastSpan(G.w, (cx) => G.a(cx, Math.round((fv.l + v.r) / 2)));
+          rects.push({ x0: G.ux(stem.l), x1: G.ux(fr.r), y0: G.uy(fv.l), y1: G.uy(v.r) });
+          midBot = fv.l;
+        }
+        return { rects, cx: G.ux((stem.l + stem.r) / 2), cy: G.uy((midTop + midBot) / 2), asc: G.asc, desc: G.desc };
+      };
+      // horizontal ink extent of a glyph, from its pen position
+      const inkX = (ch) => {
+        const G = glyph(ch, 1), col = (cx) => { for (let cy = 0; cy < G.h; cy++) if (G.a(cx, cy) > 0) return 1; return 0; };
+        let l = 0, r = G.w - 1;
+        while (l < G.w && !col(l)) l++;
+        while (r > l && !col(r)) r--;
+        return l < G.w ? { l: G.ux(l), r: G.ux(r + 1) } : null;
       };
       const go = (e) => {
         block(e || {});
@@ -78,24 +106,46 @@
         if (!window.gsap) { intro.style.transition = "opacity .8s"; intro.style.opacity = 0; setTimeout(finish, 800); return; }
         // fly through the vertical stem of the "L" (it sits almost dead centre in SOULSKI).
         // The zoom is magnified ~95x, so the anchor must be the stem's true centre: half a pixel off
-        // and the stem opens lopsided, one dark edge racing out while the other lags and then sweeps
-        // sideways. So measure the real glyph in the real font instead of guessing a ratio.
-        let x = L.W / 2, y = L.H / 2;
+        // and the stem opens lopsided, so it is measured from the real glyph, not guessed.
+        let x = L.W / 2, y = L.H / 2, dropAt = Infinity, fadeFrom = Infinity;
         try {
-          const word = text.textContent, li = word.indexOf("L"), ii = word.lastIndexOf("I");
+          const str = text.textContent, li = str.indexOf("L"), ii = str.lastIndexOf("I");
           const k = li >= 0 ? li : ii;
-          if (k >= 0) {
-            const stem = stemOf(word[k]), x0 = text.getStartPositionOfChar(k).x;
-            if (stem) { x = x0 + stem.x; y = L.H * 0.5 + stem.y; }
-            else { const ex = text.getExtentOfChar(k); x = ex.x + L.fs * 0.15; y = ex.y + ex.height * 0.45; }
+          const sh = k >= 0 ? shapeOf(str[k]) : null;
+          if (sh) {
+            const ex = text.getExtentOfChar(k), x0 = text.getStartPositionOfChar(k).x;
+            const by = ex.y + ex.height * sh.asc / (sh.asc + sh.desc);   // the glyph's baseline in the svg
+            x = x0 + sh.cx; y = by + sh.cy;
+            sh.rects.forEach((r) => {
+              const el = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+              el.setAttribute("x", x0 + r.x0); el.setAttribute("y", by + r.y0);
+              el.setAttribute("width", r.x1 - r.x0); el.setAttribute("height", r.y1 - r.y0);
+              el.setAttribute("fill", "#000"); word.appendChild(el);
+            });
+            // the text can go once its neighbours are off screen; at scale s a point p sits at x + s(p - x)
+            let sx = 1;
+            const prev = k > 0 && inkX(str[k - 1]), next = k < str.length - 1 && inkX(str[k + 1]);
+            if (prev) { const p = text.getStartPositionOfChar(k - 1).x + prev.r; if (p < x) sx = Math.max(sx, x / (x - p)); else sx = Infinity; }
+            if (next) { const p = text.getStartPositionOfChar(k + 1).x + next.l; if (p > x) sx = Math.max(sx, (L.W - x) / (p - x)); else sx = Infinity; }
+            sx *= 1.04;
+            // never let the text itself get near the browser's size cap: on big Retina screens
+            // the neighbours fade out just before it instead
+            const sLim = 6000 / (L.fs * (devicePixelRatio || 1));
+            if (sx <= sLim) dropAt = sx; else { dropAt = sLim; fadeFrom = sLim * 0.7; }
+          } else if (k >= 0) {
+            const ex = text.getExtentOfChar(k); x = ex.x + L.fs * 0.15; y = ex.y + ex.height * 0.45;
           }
         } catch (err) {}
         // a pure zoom about that point: the stem never moves sideways, it just grows evenly
         // in both directions until it fills the screen
         const z = { p: 0 };
+        let dropped = false;
         const zoom = () => {
           const s = 1 + 94 * z.p;
           word.setAttribute("transform", `matrix(${s} 0 0 ${s} ${x - s * x} ${y - s * y})`);
+          if (dropped) return;
+          if (s >= dropAt) { text.style.display = "none"; dropped = true; }
+          else if (s > fadeFrom) text.style.opacity = 1 - (s - fadeFrom) / (dropAt - fadeFrom);
         };
         gsap.timeline({ onComplete: finish })
           .to(tag, { opacity: 0, duration: 0.35, ease: "power1.out" }, 0)
