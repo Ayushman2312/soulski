@@ -733,3 +733,6 @@ sup.ord{font-size:.62em;line-height:0;vertical-align:.5em;margin-left:.04em;text
 /* booking: per-person deposit, first thing in each pass box */
 .popt .pdep{align-self:flex-start;width:fit-content;max-width:100%;margin-bottom:6px;padding:7px 12px;border-radius:12px;background:rgba(36,69,58,.09);font:600 12.5px/1.35 var(--sans);color:var(--moss)}
 .popt .pdep b{font:inherit;font-weight:700}
+
+/* phone numbers never break across lines (client, 30 Nov 2026) */
+.tel{white-space:nowrap}

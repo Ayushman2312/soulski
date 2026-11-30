@@ -55,7 +55,7 @@
       </div>
       <dl class="mn-meta">
         <div><dt>Opens in</dt><dd><span data-cd="d">--</span> days</dd></div>
-        {% if festival.whatsapp %}<div><dt>WhatsApp</dt><dd>{{ festival.whatsapp }}</dd></div>{% endif %}
+        {% if festival.whatsapp %}<div><dt>WhatsApp</dt><dd class="tel">{{ festival.whatsapp }}</dd></div>{% endif %}
       </dl>
     </div>
   </div>
@@ -81,7 +81,7 @@
       <div><h5>Festival</h5><ul><li><a href="{% url 'catalog:week' %}">Festival Highlight</a></li><li><a href="{% url 'catalog:stay' %}">Accommodation</a></li><li><a href="{% url 'bookings:builder' %}">Book now</a></li></ul></div>
       <div><h5>Help</h5><ul><li><a href="{% url 'core:faq' %}">FAQ</a></li><li><a href="{% url 'core:about' %}">About us</a></li><li><a href="{% url 'core:contact' %}">Contact</a></li><li><a href="{% url 'accounts:dashboard' %}">My account</a></li></ul></div>
       <div><h5>Reach us</h5><ul>
-        {% if festival.whatsapp %}<li>WhatsApp {{ festival.whatsapp }}</li>{% endif %}
+        {% if festival.whatsapp %}<li>WhatsApp <a class="tel" href="https://wa.me/{{ festival.whatsapp|cut:' '|cut:'+'|cut:'-' }}" target="_blank" rel="noopener">{{ festival.whatsapp }}</a></li>{% endif %}
         {% if festival.email %}<li>{{ festival.email }}</li>{% endif %}
         {% if festival.instagram %}<li><a href="{{ festival.instagram }}" target="_blank" rel="noopener">Instagram</a></li>{% endif %}
         {% if festival.youtube %}<li><a href="{{ festival.youtube }}" target="_blank" rel="noopener">YouTube</a></li>{% endif %}

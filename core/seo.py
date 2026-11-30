@@ -124,9 +124,9 @@ def _pages(f, ctx):
             f"six nights, breakfast and dinner, sharing or single.",
             "Accommodation"),
         "core:about": (
-            f"About {BRAND} · The Team Behind {f.name}",
-            f"Meet {BRAND}, the team behind {f.name}: a small-group ski festival in {f.location} with {f.size} guests "
-            f"a week and certified instructors.",
+            f"About {BRAND} · Founded by Mihir Golani · {f.name}",
+            f"{BRAND} was founded by backcountry snowboarder Mihir Golani after five winters in Gulmarg. "
+            f"{f.name}: ski by day, après ski by night, {f.size} guests a week.",
             "About"),
         "core:faq": (
             f"Gulmarg Ski Festival FAQs: Cost, Lessons, Gear, Travel · {f.name}",
@@ -151,7 +151,7 @@ def _pages(f, ctx):
         # Book Now replaced the Passes page (27 Nov 2026): it shows the Festival Pass and the room cost table, so it is indexed
         "bookings:builder": (f"Book the {f.name} Festival Pass · Gulmarg Ski Festival {f.year}",
                              f"The {f.name} Festival Pass{' ' + price if price else ''}: 4 ski or snowboard days with instructor and gear. "
-                             f"Rooms at Grand Mumtaz Resorts are booked separately, at extra cost. We confirm within 24 hours.",
+                             f"Rooms at Grand Mumtaz Resorts are booked separately, at extra cost. Pay the deposit by UPI or bank transfer.",
                              "Book now"),
     }
 
@@ -174,6 +174,8 @@ def organization(request, f, ids):
         "areaServed": {"@type": "Country", "name": "India"},
         "address": {"@type": "PostalAddress", "addressLocality": GEO["locality"], "addressRegion": GEO["region"],
                     "postalCode": GEO["postcode"], "addressCountry": GEO["country"]},
+        "founder": {"@type": "Person", "name": "Mihir Golani", "jobTitle": "Founder",
+                    "sameAs": ["https://www.instagram.com/mihirgolani/"]},
         "knowsAbout": ["Skiing", "Snowboarding", "Ski lessons for beginners", "Gulmarg", "Ski festivals", "Après ski"],
     }
     if fest and fest.email:

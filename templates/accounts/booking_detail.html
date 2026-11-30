@@ -7,7 +7,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'accounts:dashboard' %}">My festival</a><span>/</span><span>{{ b.ref }}</span></nav>
     <div class="idx"><span>Booking</span><i></i><span class="status s-{{ b.status }}" style="letter-spacing:0;text-transform:none">{{ b.get_status_display }}</span></div>
     <h1>Booking <em class="mono" style="font-style:normal;font-size:.62em;letter-spacing:0">{{ b.ref }}</em></h1>
-    <p class="lede">Booked {{ b.created_at|fdate:"y" }}, {{ b.created_at|date:"H:i" }}. Our team verifies every payment within 24 hours and confirms by email.</p>
+    <p class="lede">Booked {{ b.created_at|fdate:"y" }}, {{ b.created_at|date:"H:i" }}. Our team verifies every payment and confirms by email.</p>
   </div>
 </section>
 <section class="sec light" style="padding-top:clamp(40px,5vw,70px)">
@@ -19,7 +19,7 @@
       <div class="panel paypanel">
         <div class="idx"><span>Payment</span><i></i><span class="status p-{{ b.payment_status }}" style="letter-spacing:0;text-transform:none">{{ b.get_payment_status_display }}</span></div>
         {% if b.payment_status == 'submitted' %}
-        <p class="rule-note" style="margin:0;padding:0;border:0">{% icon 'clock' %}<span>Thank you. Our team is verifying your payment screenshot and will email you within 24 hours.</span></p>
+        <p class="rule-note" style="margin:0;padding:0;border:0">{% icon 'clock' %}<span>Thank you. Our team is verifying your payment screenshot and will email you once it is verified.</span></p>
         {% elif b.can_pay %}
         <div class="paypanel-row">
           <p>{% if b.payment_status == 'rejected' %}We couldn't verify your last payment. Please try again or upload a clearer screenshot.{% else %}Pay your deposit of <b>{{ b.deposit_due|inr }}</b> by UPI or bank transfer to confirm your booking.{% endif %}</p>

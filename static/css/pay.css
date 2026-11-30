@@ -2,6 +2,9 @@
    Glacier Green: square ruled cards with the offset stone shadow, pine summary, gold accents. */
 .pay-secure{display:inline-flex;align-items:center;gap:8px}
 .pay-secure .ico{width:15px;height:15px;color:var(--gold)}
+.paypage .ihero .idx{flex-wrap:wrap;row-gap:10px}
+.pay-ref b{font-weight:600;color:var(--paper);white-space:nowrap}
+.paysum .idx{flex-wrap:wrap;row-gap:8px}.paysum .idx span{white-space:nowrap}
 .pay-sec{padding-top:clamp(40px,5vw,70px)}
 .pay{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(24px,3vw,40px);align-items:start}
 .pay-main{min-width:0}
@@ -28,10 +31,10 @@ html:not(.js) .ptabs{display:none}
 html:not(.js) .ppanel+.ppanel{margin-top:28px;padding-top:28px;border-top:1px solid var(--line-l)}
 
 /* the QR card */
-.qrcard{position:relative;display:grid;gap:16px;padding:20px 22px 22px;background:radial-gradient(90% 70% at 100% 0%,rgba(46,88,72,.85),transparent 70%),var(--pine);color:var(--paper)}
-.qrcard-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.qrcard{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0;padding:20px 22px 22px;background:radial-gradient(90% 70% at 100% 0%,rgba(46,88,72,.85),transparent 70%),var(--pine);color:var(--paper)}
+.qrcard-h{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 12px;min-width:0}
 .qrcard-h span{font:600 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--sage)}
-.qrcard-h b{font:400 27px/1 var(--serif);font-variant-numeric:lining-nums}
+.qrcard-h b{font:400 27px/1 var(--serif);font-variant-numeric:lining-nums;white-space:nowrap}
 .qr{margin:0}
 .js .qr:not(.on){display:none}
 .qr-code{position:relative;padding:14px;background:#fff;border-radius:6px}
@@ -40,7 +43,7 @@ html:not(.js) .ppanel+.ppanel{margin-top:28px;padding-top:28px;border-top:1px so
 .qr-logo img{width:72%;height:auto}
 .qr figcaption{margin-top:14px;text-align:center;font-size:13px;color:var(--dmute)}
 .js .nojs-only{display:none}
-.upi-app{display:none}
+.upi-app{display:none;white-space:normal;text-align:center;line-height:1.25;min-width:0}
 .upi-app .ico{width:19px;height:19px}
 @media (hover:none),(max-width:760px){.upi-app{display:inline-flex}.js .upi-app:not(.on){display:none}}
 
@@ -160,4 +163,25 @@ html:not(.js) .paid-cta{display:none}
   .pdl dd[data-amount]{font-size:21px}
   .paybox,.pstate,.rvbox{box-shadow:6px 6px 0 var(--stone)}
   .rvact-g{grid-template-columns:minmax(0,1fr)}
+}
+
+/* the smallest phones (320–380px, or large system text): nothing may push the card past the screen (client, 30 Nov 2026) */
+@media (max-width:400px){
+  .pay-sec .wrap{padding-inline:14px}
+  .paybox,.pstate{padding:18px 14px;box-shadow:4px 4px 0 var(--stone)}
+  .ptabs [role=tab]{gap:7px;padding:0 6px;font-size:14px}
+  .ptabs .ico{width:18px;height:18px}
+  .qrcard{padding:16px 14px 16px}
+  .qrcard-h b{font-size:23px}
+  .qr-code{padding:10px}
+  .upi-app{padding-inline:14px;font-size:14px}
+  .pdl>div{flex-wrap:wrap;gap:8px 12px}
+  .pdl dd{flex:1 1 auto}
+  .pdl dd .mono{font-size:13.5px}
+  .pupload-h{gap:10px}
+  .drop-empty{padding:28px 14px}
+  .drop-full{gap:12px;padding:10px}
+  .drop-full img{width:64px;height:84px}
+  .paysum-due{flex-wrap:wrap}
+  .paysum .idx i{flex-basis:28px}
 }

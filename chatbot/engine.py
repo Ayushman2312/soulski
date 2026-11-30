@@ -26,7 +26,7 @@ from django.templatetags.static import static
 from django.urls import reverse
 
 from catalog.models import FAQ, Activity, Festival, ItineraryDay, Package, PackingGroup, RoomType, Stay
-from core.dates import nice, span
+from core.dates import nice, span, spans
 
 STOP = set("""a an the i im i'm me my we our you your is are am was be been do does did can could would should will
 to of in on at for with and or but if so it its this that these those there here what whats which who whom how
@@ -201,6 +201,14 @@ class Barfi:
                 return n
         return None
 
+    def _when(self):
+        """Every week's dates in one line, e.g. 1–7 & 5–11 February 2027 (the client's two weeks, not one long run)."""
+        f = self.fest
+        if not f:
+            return ""
+        b = f.batches()
+        return spans([(x["start"], x["end"]) for x in b], year=True) if b else span(f.start_date, f.end_date, year=True)
+
     def _week_label(self, wk):
         dates = [d.date for d in self.weeks.get(wk, []) if d.date]
         if not dates:
@@ -291,12 +299,12 @@ class Barfi:
     # ---------------- answers ----------------
     def welcome(self):
         f = self.fest
-        when = f"{f.start_date.day}–{f.end_date.day} {f.end_date:%B %Y}" if f else ""
+        when = self._when()
         return self._reply("welcome", [
             {"type": "text", "text": f"Hi! I'm **Barfi**, your snow buddy from {f.location if f else 'Gulmarg'} ❄"},
             {"type": "text", "text": f"Ask me about the Festival Pass, activities, the {f.days if f else 7}-day plan, accommodation or booking. "
                                      f"Say **compare**, **list** or **short** and I'll answer that way." + (f" The festival runs {when}." if when else "")},
-        ], ["Which pass suits me?", "What's in the Festival Pass?", "Show all activities", "How much does it cost?"])
+        ], ["What's in the Festival Pass?", "Show all activities", "How much does it cost?", "How do I book?"])
 
     def answer_packages(self, pkgs, fmt, text):
         if fmt == "table" or (len(pkgs) != 1 and fmt in ("auto", "long")):
@@ -304,7 +312,7 @@ class Barfi:
             return self._reply("packages", [
                 {"type": "text", "text": "Here's the Festival Pass. Prices are per person; extra activities are paid add-ons."},
                 self._pkg_table(pk),
-            ], ["Which pass suits me?", "Show all activities", "How does payment work?", "Book now"], ", ".join(p.slug for p in pk))
+            ], ["Show all activities", "How does payment work?", "Book now"], ", ".join(p.slug for p in pk))
         if fmt == "short":
             p = pkgs[0] if pkgs else None
             if p:
@@ -441,21 +449,21 @@ class Barfi:
         return self._reply("stay", blocks, ["Can I get a private room?", "What's in the Festival Pass?", "How do I get to Gulmarg?"], "stay")
 
     def answer_book(self):
-        f = self.fest
         steps = [{"title": "1 · Build your booking", "text": "Pick a pass, number of guests and any activities."},
                  {"title": "2 · Sign in with your email", "text": "We send a 6-digit code. No password needed."},
-                 {"title": "3 · We confirm in 24 hours", "text": "You get an email with your booking and payment details."},
-                 {"title": "4 · Pay the deposit", "text": (f"Reserve with {inr(self.packages[0].deposit_per_person)} per person. " if self.packages else "")
-                  + f"The balance is due {self.fest.balance_due_days if self.fest else 20} days before the festival begins."}]
+                 {"title": "3 · Pay the deposit", "text": (f"Reserve with {inr(self.packages[0].deposit_per_person)} per person. " if self.packages else "")
+                  + f"The balance is due {self.fest.balance_due_days if self.fest else 20} days before the festival begins."},
+                 {"title": "4 · Upload your payment screenshot", "text": "Upload it on your private payment page and we email you once it's verified."}]
         return self._reply("book", [{"type": "steps", "items": steps},
-                                    {"type": "links", "items": [{"label": "Start my booking", "url": reverse("bookings:builder")}]}]
-                           + ([{"type": "text", "text": f"Only **{f.places_left} of {f.places_total}** places are left for {f.edition}."}] if f else []),
+                                    {"type": "links", "items": [{"label": "Start my booking", "url": reverse("bookings:builder")}]}],
                            ["How does payment work?", "What is the cancellation policy?", "What's in the Festival Pass?"], "book")
 
     def answer_dates(self):
         f = self.fest
         left = (f.start_date - date.today()).days
-        txt = f"**{f.name} {f.edition}** runs from **{f.start_date.day} {f.start_date:%B} to {f.end_date.day} {f.end_date:%B %Y}** in {f.location}: {f.days} days, {f.nights} nights."
+        n = len(f.batches())
+        txt = (f"**{f.name} {f.edition}** runs in {n} weeks, **{self._when()}**, in {f.location}. Each week is {f.days} days, {f.nights} nights; pick the one that suits you."
+               if n > 1 else f"**{f.name} {f.edition}** runs **{self._when()}** in {f.location}: {f.days} days, {f.nights} nights.")
         if left > 0:
             txt += f" That's **{left} days** from today."
         return self._reply("dates", [{"type": "text", "text": txt}], ["What happens on day 1?", "What's in the Festival Pass?", "How do I book?"], "dates")
@@ -516,7 +524,7 @@ class Barfi:
             {"type": "text", "text": "Prices are per person. Pick a pass, then add the extras you want."},
             {"type": "table", "columns": ["Festival pass", "Price", "Deposit"], "rows": [[p.name, inr(p.price_now), inr(p.deposit_per_person) + (f" ({inr(p.stay_deposit_per_person)} with a room)" if p.has_stay_deposit else "")] for p in self.packages]},
             {"type": "text", "text": f"Add-ons range from **{inr(lo)}** to **{inr(hi)}**, and extra hotel nights are priced per person, per night. Ask \"compare activity prices\" for the full list."},
-        ], ["Compare activity prices", "Which pass suits me?", "How does payment work?"], "price")
+        ], ["Compare activity prices", "What's in the Festival Pass?", "How does payment work?"], "price")
 
     def answer_faq(self, f):
         blocks = [{"type": "text", "text": f.answer}]
@@ -529,8 +537,8 @@ class Barfi:
         f = self.fest
         if f:
             out.append(f"FESTIVAL: {f.name} {f.edition} ({f.tagline}) by {f.organiser}, {f.location}. "
-                       f"{nice(f.start_date)} to {nice(f.end_date)}, {f.days} days / {f.nights} nights. "
-                       f"{f.batch_size} guests per week; {f.places_left} of {f.places_total} places left. "
+                       f"Dates: {self._when()} ({len(f.batches()) or 1} separate weeks to choose from), each {f.days} days / {f.nights} nights. "
+                       f"Only {f.batch_size} guests per week. Never promise a confirmation time (no '24 hours') and never quote places left. "
                        f"Nearest airport {f.airport}, then {f.transfer_time} by road. Village {f.village_altitude_m} m, "
                        f"gondola top {f.top_altitude_m} m. Balance due {f.balance_due_days} days before the festival. "
                        f"Contact: " + ", ".join(x for x in (f.whatsapp and f"WhatsApp {f.whatsapp}", f.phone and f"phone {f.phone}",

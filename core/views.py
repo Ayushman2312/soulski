@@ -4,7 +4,7 @@ from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 
-from catalog.models import FAQ, Activity, LegalPage, Package, Partner, Promise, Stay, TeamMember
+from catalog.models import FAQ, Activity, LegalPage, Package, Partner, Promise, Stay
 
 from catalog.views import activity_groups, rooms_with_prices, week_plan
 
@@ -96,7 +96,7 @@ def highlight(request, slug):
 def about(request):
     return render(request, "core/about.html", {
         "packages": Package.objects.all(),
-        "team": TeamMember.objects.all(), "partners": Partner.objects.all(),
+        "partners": Partner.objects.all(),
         "promises": Promise.objects.filter(kind=Promise.PROMISE),
     })
 

@@ -151,6 +151,20 @@
 .facts4 b{display:block;font:400 clamp(30px,3vw,44px)/1 var(--serif);color:var(--moss)}
 .facts4 span{display:block;margin-top:10px;font:600 11px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 @media (max-width:860px){.story{grid-template-columns:minmax(0,1fr)}.facts4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ihero h1.about-h1{max-width:16ch;font-size:clamp(40px,5.6vw,92px)}
+/* the founder (client, 30 Nov 2026) */
+.founder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,90px);align-items:end}
+.founder-id{min-width:0}
+.founder-mono{display:grid;place-items:center;width:84px;height:84px;margin:8px 0 26px;border-radius:50%;border:1px solid var(--gold);font:400 30px/1 var(--serif);letter-spacing:.04em;color:var(--gold)}
+.founder-id h2{margin:0}
+.founder-id small{display:block;margin-top:16px;font:600 11px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.founder-b{min-width:0;display:grid;gap:22px;justify-items:start}
+.founder-facts{list-style:none;margin:0;padding:0;width:100%;border-top:1px solid var(--glass-line)}
+.founder-facts li{display:flex;gap:14px;align-items:flex-start;padding:15px 0;border-bottom:1px solid var(--glass-line);font-size:16px;line-height:1.5;color:var(--paper)}
+.founder-facts .ico{flex-shrink:0;width:20px;height:20px;margin-top:2px;color:var(--sage)}
+.founder-b p{margin:0;max-width:46ch;line-height:1.7;color:var(--mint)}
+.founder-b .btn .ico{width:19px;height:19px}
+@media (max-width:860px){.founder{grid-template-columns:minmax(0,1fr);align-items:start}}
 .plist{border-top:1px solid var(--line-l)}
 .plist>div{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:20px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line-l)}
 .plist .n{font:600 12px/1 var(--mono);color:var(--mute)}

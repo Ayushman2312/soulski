@@ -2,7 +2,7 @@
 
 Thank you! We've received your {{ festival.name|default:"SOULSKI" }} booking {{ b.ref }}.
 
-To confirm it, please pay your deposit of {{ b.deposit_due|inr }} by UPI or bank transfer and upload the payment screenshot. Our team verifies every payment within 24 hours and will email you as soon as it's done.
+To confirm it, please pay your deposit of {{ b.deposit_due|inr }} by UPI or bank transfer and upload the payment screenshot. Our team verifies every payment and will email you as soon as it's done.
 
 {% if b.package %}{{ b.package.name }}{% if b.week %} ({{ b.week_label }}){% endif %} · {{ b.package_unit_price|inr }} × {{ b.guests }} = {{ b.package_total|inr }}
 {% endif %}{% if b.room %}{{ b.room_label }} · {{ b.room_night_rate|inr }} × {{ b.room_nights }} nights × {{ b.guests }} = {{ b.room_total|inr }} (breakfast and dinner)

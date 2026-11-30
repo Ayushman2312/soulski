@@ -571,7 +571,7 @@
       "order": 2,
       "question": "How does payment work?",
       "keywords": "payment, pay, deposit, installment, balance, upi, card, how much is the deposit, deposit amount, advance, advance payment, 30000, 30,000",
-      "answer": "Pay in full, or reserve with an advance of ₹30,000 per person for the Festival Pass. We confirm your booking within 24 hours and send payment details. The balance is due 30 days before the festival begins.",
+      "answer": "Pay in full, or reserve with an advance of ₹30,000 per person for the Festival Pass. After you book, you pay the deposit by UPI or bank transfer on your private payment page. The balance is due 30 days before the festival begins.",
       "placement": "pages",
       "home_order": 0
     },
@@ -598,7 +598,7 @@
       "order": 2,
       "question": "How do I book?",
       "keywords": "book, booking, reserve, how to book, sign up, register",
-      "answer": "Choose a pass, add guests and any activities, and send the request. You'll sign in with a one-time code sent to your email, and we confirm within 24 hours.",
+      "answer": "Choose a pass, add guests and any activities, and send the request. You'll sign in with a one-time code sent to your email, then pay your deposit by UPI or bank transfer.",
       "placement": "pages",
       "home_order": 0
     },
