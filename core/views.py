@@ -31,7 +31,7 @@ HIGHLIGHTS = [
                {"label": "Spa & Massage", "icon": "sparkle", "image": "img/photos/a-spa.jpg"}]},
     {"slug": "culture", "title": "Culture", "image": "img/photos/a-wazwan.jpg",
      "line": "Experience the soul of Kashmir through its music, traditions and unforgettable flavours.",
-     "items": [{"label": "Kashmiri Folk Music & Dance", "icon": "music", "image": "img/photos/b10-hands.jpg"},
+     "items": [{"label": "Kashmiri Sufi Night", "icon": "music", "image": "img/photos/b10-hands.jpg"},
                {"label": "Traditional Kashmiri Wazwan Dinner", "icon": "food", "image": "img/photos/a-wazwan.jpg"}]},
     {"slug": "apres-ski", "title": "Après Ski", "image": "img/photos/s-apres.jpg",
      "line": "The mountain fun doesn’t end when the lifts stop. Come together for evenings filled with music, laughter, games "

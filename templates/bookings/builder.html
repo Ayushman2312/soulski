@@ -66,6 +66,7 @@ the server reads them from the session draft, never from these hidden fields.{% 
               <p class="tg">{{ p.tagline }}</p>
               {% include "catalog/_pass_price.html" %}
               <p class="dep">Reserve with {{ p.deposit_per_person|inr }} per person{% if p.has_stay_deposit %} · {{ p.stay_deposit_per_person|inr }} with accommodation{% endif %}</p>
+              <p class="inc-h">Inclusions</p>
               <ul>{% for i in p.all_includes %}<li>{% icon 'check' %}<span>{{ i }}</span></li>{% endfor %}</ul>
               {% if p.note %}<p class="pnote">{% icon 'pin' %}<span><b>Please note:</b> {{ p.note }}</span></p>{% endif %}
             </label>

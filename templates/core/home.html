@@ -1,7 +1,6 @@
 {% extends "base.html" %}
 {% load static soulski humanize %}
 {% block content %}
-<!-- Intro: the festival name. The first scroll, swipe, tap or key press flies through the letters into the hero. -->
 <div class="intro" id="intro" role="button" tabindex="0" aria-label="{{ festival.name }} {{ festival.tagline }}. Scroll or tap to enter.">
   <svg aria-hidden="true">
     <defs>
@@ -102,6 +101,7 @@
         <h3>{{ p.name }}</h3><p class="tg">{{ p.tagline }}</p>
         {% include "catalog/_pass_price.html" %}
         <p class="dep">Reserve with {{ p.deposit_per_person|inr }} per person{% if p.has_stay_deposit %} · {{ p.stay_deposit_per_person|inr }} with accommodation{% endif %}</p>
+        <p class="inc-h">Inclusions</p>
         <ul>{% for i in p.all_includes %}<li>{% icon 'check' %}<span>{{ i }}</span></li>{% endfor %}</ul>
         {% if p.note %}<p class="pnote">{% icon 'pin' %}<span><b>Please note:</b> {{ p.note }}</span></p>{% endif %}
         <a class="btn {% if p.is_popular %}dk{% else %}gl{% endif %} block" href="{% url 'bookings:builder' %}?package={{ p.slug }}">Choose {{ p.name }}</a>
@@ -124,8 +124,17 @@
   <div class="wrap">
     <div class="split"><div>{# section label, hidden: <div class="idx"><span>03</span><i></i><span>Activities · paid add-ons</span></div> #}<h2 class="h-xl">Add what moves you.</h2></div>
       <p>Every add-on is optional and priced on its own, so your week is exactly as wild or as calm as you want it.</p></div>
-    {# every add-on as its own row (client, 28 Nov 2026); extra ski day and extra nights grouped together #}
+    {# every add-on as its own row (client, 28 Nov 2026); snow experiences only.
+       Extend your week (extra ski days / extra nights) is handled on request (client, 1 Dec 2026): a note to contact replaces the priced list #}
     {% for g in addons %}
+    {% if g.label == "Extend your week" %}
+    <p class="agrp"><span>{{ g.label }}</span><i></i></p>
+    <div class="arows one">
+      <div class="arow arow-note">
+        <span><h3>Want to stay longer?</h3><span class="names">Extra ski or snowboard days and extra nights can be arranged on request. <a class="lnk" href="{% url 'core:contact' %}">Contact us</a> and we’ll set it up for you.</span></span>
+      </div>
+    </div>
+    {% else %}
     <p class="agrp"><span>{{ g.label }}</span><i></i></p>
     <div class="arows one">
       {% for a in g.items %}
@@ -139,6 +148,7 @@
       </a>
       {% endfor %}
     </div>
+    {% endif %}
     {% endfor %}
     <div class="peek" aria-hidden="true"><img alt=""></div>
   </div>

@@ -15,9 +15,9 @@
     "whatsapp": "+91 97529 95289",
     "phone": "+91 97529 95289",
     "email": "soulski@socialskiclub.com",
-    "address": "Social Ski Club, Gulmarg Road, Tangmarg, Jammu & Kashmir 193402",
-    "company_name": "Social Ski Club (registered name to be confirmed)",
-    "gst_number": "To be added",
+    "address": "",
+    "company_name": "",
+    "gst_number": "",
     "instagram": "https://www.instagram.com/socialskiclub_?dmpr=bmVtbWF4b3BmeWQz",
     "youtube": "https://youtube.com/",
     "is_sample": true,
@@ -39,9 +39,9 @@
       "is_popular": true,
       "image": "img/photos/s-powder.jpg",
       "aliases": "free ride, free ride pass, freeride, freeride pass, alpine, alpine pass, festival pass, the pass, without stay, no stay, own stay, with stay, accommodation",
-      "includes": "4 days of Skiing / Snowboarding\nPersonal instructor for beginners and Intermediate Skiers / Snowboarders\nEquipment: Helmet, Goggles, Snowboard/Ski, Ski poles, Gloves, Boots\n4x4 Vehicle Airport transfers\nDaily transfer from Hotel to ski slope/ Gondola and back\n1-time complimentary Gondola pass for Phase 1\nKashmiri Wazwan Dinner\nKashmiri Live Folk Music / Dance\nAprès Ski Party\nBonfire\nYoga and Sound Meditation Sessions",
+      "includes": "4 days of Skiing / Snowboarding\nPersonal instructor for beginners and Intermediate Skiers / Snowboarders\nEquipment: Helmet, Goggles, Snowboard/Ski, Ski poles, Gloves, Boots\n4x4 Vehicle Airport transfers\nDaily transfer from Hotel to ski slope/ Gondola and back\n1-time complimentary Gondola pass for Phase 1\nKashmiri Wazwan Dinner\nKashmiri Sufi Night\nAprès Ski Party\nBonfire\nYoga and Sound Meditation Sessions",
       "excludes": "Accommodation and meals (not included in the Festival Pass and have to be booked separately, either through us or on your own)\nTransfers to SOULSKI's partner accommodation for Snow Yoga and Après Ski\nInstructor pass for Gondola / Chair Car / Phase 2\nInstructor fee for Pro Skiers / Snowboarders for Phase 2 / Backcountry\nLunch\nExtra activities: Snowmobile, ATV, Ice Skating, Sightseeing, Hiking etc.\nSpa & Massage\nAnything not mentioned in the inclusions",
-      "note": "Experiences like Snow Yoga, Bonfire and Après-Ski take place at SOULSKI’s partner accommodation. Guests staying outside our partner accommodation will need to arrange their own transfers to and from the venue.",
+      "note": "Guests staying outside SoulSki’s partner accommodation will only be provided with airport transfers and daily transfers between their hotel and the ski slopes/Gondola. Transfers for Après-Ski and all other events and activities hosted at SoulSki’s partner accommodation or at any other venue must be arranged by the guests themselves.",
       "early_bird": false,
       "needs_batch": true,
       "stay_optional": true,
@@ -840,7 +840,7 @@
     {
       "order": 2,
       "title": "Festival nights",
-      "body": "Bonfires, Kashmiri folk music and the grand après ski party.",
+      "body": "Bonfires, the Kashmiri Sufi Night and the grand après ski party.",
       "packages": "freeride"
     },
     {

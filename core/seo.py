@@ -136,7 +136,7 @@ def _pages(f, ctx):
         "core:contact": (
             f"Contact {BRAND} · {f.name} Gulmarg Ski Festival",
             f"Questions about {f.festival}? Contact {BRAND} by email{' or WhatsApp' if f.fest and f.fest.whatsapp else ''}. "
-            f"We reply within a day about the Festival Pass, dates, rooms and group bookings.",
+            f"Ask us about the Festival Pass, dates, rooms and group bookings.",
             "Contact"),
         "core:legal": (
             f"{page.title} · {BRAND}" if page else "",
