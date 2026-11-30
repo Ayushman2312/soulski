@@ -1,7 +1,9 @@
 """Barfi: a data-driven FAQ assistant.
 
 It answers only from the site's own data (Festival, Package, Activity, Stay,
-ItineraryDay, FAQ) so answers always match the website. No external AI service.
+ItineraryDay, FAQ) so answers always match the website. Questions the rules can't
+answer go to Google Gemini (chatbot/gemini.py) when GEMINI_API_KEY is set, with the
+same site data as its only source.
 
 Replies are a list of typed blocks the widget renders:
     text   {"text": "..."}                        (**bold** allowed)
@@ -521,7 +523,61 @@ class Barfi:
         related = [x for x in self.faqs if x.category == f.category and x.pk != f.pk][:3]
         return self._reply("faq", blocks, [x.question for x in related] or None, f.question[:200])
 
-    def fallback(self, text):
+    def knowledge(self):
+        """The site's data as plain text, for Gemini to answer from."""
+        out = []
+        f = self.fest
+        if f:
+            out.append(f"FESTIVAL: {f.name} {f.edition} ({f.tagline}) by {f.organiser}, {f.location}. "
+                       f"{nice(f.start_date)} to {nice(f.end_date)}, {f.days} days / {f.nights} nights. "
+                       f"{f.batch_size} guests per week; {f.places_left} of {f.places_total} places left. "
+                       f"Nearest airport {f.airport}, then {f.transfer_time} by road. Village {f.village_altitude_m} m, "
+                       f"gondola top {f.top_altitude_m} m. Balance due {f.balance_due_days} days before the festival. "
+                       f"Contact: " + ", ".join(x for x in (f.whatsapp and f"WhatsApp {f.whatsapp}", f.phone and f"phone {f.phone}",
+                                                           f.email and f"email {f.email}") if x))
+        for p in self.packages:
+            out.append(f"PASS {p.name}: {self._pkg_price(p)} per person; deposit {inr(p.deposit_per_person)} per person"
+                       + (f" ({inr(p.stay_deposit_per_person)} with accommodation)" if p.has_stay_deposit else "")
+                       + f". {p.tagline}. {p.description} Includes: {'; '.join(p.includes_list())}."
+                       + (f" Not included: {'; '.join(p.excludes_list())}." if p.excludes_list() else "")
+                       + (f" Note: {p.note}" if p.note else ""))
+        for a in self.activities:
+            out.append(f"ACTIVITY {a.name} ({a.get_category_display()}): {self._price(a)}; {a.duration}; level {a.level}; "
+                       f"when {a.when}" + (f"; age {a.min_age}+" if a.min_age else "") + f". {a.summary}")
+        n = f.nights if f else 6
+        for r in RoomType.objects.all():
+            out.append(f"ROOM {r.name}: {inr(r.per_guest(RoomType.SHARED, n))} per person twin sharing, "
+                       f"{inr(r.per_guest(RoomType.SOLO, n))} solo, for {n} nights (accommodation is booked separately from the pass).")
+        for s in self.stays:
+            out.append(f"ACCOMMODATION {s.name} ({s.kind}), {s.distance}: {s.summary} Amenities: {', '.join(s.amenity_list())}.")
+        for wk, days in sorted(self.weeks.items()):
+            for d in days:
+                items = "; ".join((x["time"] + " " if x["time"] else "") + x["item"] for x in d.schedule_list())
+                out.append(f"WEEK {wk} {self._day_name(d)}: {items}")
+        for g in self.packing:
+            out.append(f"PACKING {g.title}: {', '.join(g.item_list())}")
+        for q in self.faqs:
+            out.append(f"FAQ Q: {q.question} A: {q.answer}")
+        return "\n".join(out)
+
+    def ask_gemini(self, raw):
+        from . import gemini
+
+        if not gemini.enabled():
+            return None
+        history = self.ctx.get("ai_history") or []
+        answer = gemini.ask(raw, self.knowledge(), history)
+        if not answer:
+            return None
+        history = (history + [{"q": raw[:500], "a": answer[:1500]}])[-3:]
+        return self._reply("ai", [{"type": "text", "text": p.strip()} for p in answer.split("\n\n") if p.strip()],
+                           ["What's in the Festival Pass?", "Show all activities", "How do I book?", "Talk to a person"],
+                           "gemini", {"ai_history": history})
+
+    def fallback(self, text, raw=""):
+        ai = self.ask_gemini(raw) if raw else None
+        if ai:
+            return ai
         best, _ = self._faq(text)
         sugg = [best.question] if best else []
         return self._reply("fallback", [
@@ -620,4 +676,4 @@ class Barfi:
             return self.answer_location()
         if faq and fscore >= 2:
             return self.answer_faq(faq)
-        return self.fallback(text)
+        return self.fallback(text, raw)

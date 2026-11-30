@@ -64,7 +64,7 @@ All text, prices, activities, stays, the 7 days, FAQs, team, partners, promises 
 
 It updates rows in place (matched by slug / day number / question), so it's safe to run again. You can also edit everything in `/admin/`.
 
-**Barfi answers only from this data**, so it always matches the website. To teach it new words, add them to an activity's or package's `aliases`, or to an FAQ's `keywords`. Every question guests ask is logged in *Admin → Chatbot → Chat questions*; filter by intent `fallback` to see what it couldn't answer, then add an FAQ for it.
+**Barfi answers only from this data**, so it always matches the website. Questions its rules can't answer can go to **Google Gemini**: set `GEMINI_API_KEY` in `.env` (key from https://aistudio.google.com/apikey; optional `GEMINI_MODEL`, default `gemini-flash-latest`). Gemini is given the same site data and told to answer only from it; with no key, or if Gemini is down, Barfi gives its usual "not sure" reply. Gemini answers are logged with intent `ai`. To teach it new words, add them to an activity's or package's `aliases`, or to an FAQ's `keywords`. Every question guests ask is logged in *Admin → Chatbot → Chat questions*; filter by intent `fallback` to see what it couldn't answer, then add an FAQ for it.
 
 Barfi replies in the format the guest asks for: "compare …" or "… in a table" gives a table, "list …" a list, "short" a one-liner, "tell me about …" a full card. It also understands follow-ups such as "how much is it?" or "book it", and recommends a package from "I've never skied" or "I won't ski".
 

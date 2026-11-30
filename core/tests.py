@@ -363,6 +363,7 @@ class SiteTests(TestCase):
         self.assertEqual(r.status_code, 200)
         return r.json()
 
+    @override_settings(GEMINI_API_KEY="")
     def test_chatbot_structured_answers(self):
         self.assertEqual(self._chat("")["intent"], "welcome")
         self.assertIn("table", [b["type"] for b in self._chat("compare the packages")["blocks"]])
@@ -375,3 +376,20 @@ class SiteTests(TestCase):
         self.assertEqual(self._chat("book it")["intent"], "book")  # follow-up uses the last topic
         self.assertEqual(self._chat("qwerty zxcv")["intent"], "fallback")
         self.assertTrue(ChatLog.objects.filter(intent="fallback").exists())
+
+    @override_settings(GEMINI_API_KEY="test-key")
+    def test_chatbot_gemini_fallback(self):
+        from unittest import mock
+
+        with mock.patch("chatbot.gemini.ask", return_value="Yes, **Gulmarg** has snow in February.") as ask:
+            r = self._chat("qwerty zxcv")
+            self.assertEqual(r["intent"], "ai")
+            self.assertIn("Gulmarg", r["blocks"][0]["text"])
+            question, knowledge, history = ask.call_args.args
+            self.assertEqual(question, "qwerty zxcv")
+            self.assertIn("PASS ", knowledge)  # Gemini gets the site's data
+            self._chat("asdf ghjk")  # the earlier exchange is passed as history
+            self.assertEqual(ask.call_args.args[2][0]["q"], "qwerty zxcv")
+            self.assertEqual(self._chat("compare the packages")["intent"], "packages")  # rules still answer first
+        with mock.patch("chatbot.gemini.ask", return_value=None):  # Gemini down: the normal reply
+            self.assertEqual(self._chat("qwerty zxcv")["intent"], "fallback")

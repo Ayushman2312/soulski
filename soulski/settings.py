@@ -169,6 +169,13 @@ GOOGLE_SITE_VERIFICATION = env("GOOGLE_SITE_VERIFICATION", "")  # Search Console
 BING_SITE_VERIFICATION = env("BING_SITE_VERIFICATION", "")  # Bing Webmaster Tools msvalidate.01 content value
 INDEXNOW_KEY = env("INDEXNOW_KEY", "")  # 8-128 letters/digits; served at /<key>.txt for Bing/Yandex IndexNow
 
+# ---------- Barfi chatbot: Google Gemini (optional) ----------
+# Barfi answers from its own rules first. Questions it can't answer go to Gemini, with the site's data as the only
+# source. Get a key at https://aistudio.google.com/apikey. Empty: Barfi works without AI, as before.
+GEMINI_API_KEY = env("GEMINI_API_KEY", "") or env("GOOGLE_API_KEY", "")
+GEMINI_MODEL = env("GEMINI_MODEL", "gemini-flash-latest")
+GEMINI_TIMEOUT = int(env("GEMINI_TIMEOUT", "12"))  # seconds to wait before giving the normal reply instead
+
 # ---------- Celery (background emails) ----------
 # Production: Redis on the same server. With no broker set, tasks run immediately (local preview, tests).
 CELERY_BROKER_URL = env("CELERY_BROKER_URL", "")
