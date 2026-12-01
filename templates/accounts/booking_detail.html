@@ -44,6 +44,7 @@
           <tbody>
             {% if b.package %}<tr><td><b>{{ b.package.name }}</b><br><span class="muted" style="font-size:13.5px">{{ b.package_unit_price|inr }} × {{ b.guests }} guest{{ b.guests|pluralize }}{% if b.week %} · {{ b.week_label }}{% endif %}</span></td><td>{{ b.package_total|inr }}</td></tr>{% endif %}
             {% if b.room %}<tr><td><b>{{ b.room_label }}</b><br><span class="muted" style="font-size:13.5px">{{ b.room_night_rate|inr }} × {{ b.room_nights }} nights × {{ b.guests }} guest{{ b.guests|pluralize }} · breakfast and dinner</span></td><td>{{ b.room_total|inr }}</td></tr>{% endif %}
+            {% if b.stay_discount_total %}<tr><td><b>Pre-sale discount</b><br><span class="muted" style="font-size:13.5px">{{ b.stay_discount_unit|inr }} off × {{ b.guests }} pass{{ b.guests|pluralize:"es" }} booked with accommodation</span></td><td>−{{ b.stay_discount_total|inr }}</td></tr>{% endif %}
             {% for l in b.lines.all %}<tr><td><b>{{ l.activity.name }}</b><br><span class="muted" style="font-size:13.5px">{{ l.unit_price|inr }} {{ l.activity.price_unit }} {{ l.qty_label }}</span></td><td>{{ l.line_total|inr }}</td></tr>{% endfor %}
           </tbody>
           <tfoot><tr><td>Estimated total</td><td>{{ b.total|inr }}</td></tr></tfoot>

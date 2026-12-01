@@ -128,6 +128,7 @@ screenshot → the sales team verifies it. Only the booking's owner reaches it, 
       <table>
         {% if b.package %}<tr><td>{{ b.package.name }}<small>{{ b.package_unit_price|inr }} × {{ b.guests }}{% if b.week %} · {{ b.week_label }}{% endif %}</small></td><td>{{ b.package_total|inr }}</td></tr>{% endif %}
         {% if b.room %}<tr><td>{{ b.room_label }}<small>{{ b.room_nights }} nights × {{ b.guests }}</small></td><td>{{ b.room_total|inr }}</td></tr>{% endif %}
+        {% if b.stay_discount_total %}<tr><td>Pre-sale discount<small>{{ b.stay_discount_unit|inr }} off × {{ b.guests }} with accommodation</small></td><td>−{{ b.stay_discount_total|inr }}</td></tr>{% endif %}
         {% for l in b.lines.all %}<tr><td>{{ l.activity.name }}<small>{{ l.unit_price|inr }} {{ l.qty_label }}</small></td><td>{{ l.line_total|inr }}</td></tr>{% endfor %}
         {% if b.amount_paid %}<tr><td>Paid and verified</td><td>− {{ b.amount_paid|inr }}</td></tr>{% endif %}
       </table>

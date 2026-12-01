@@ -108,6 +108,9 @@ class Package(models.Model):
     accommodation_price = models.PositiveIntegerField(
         null=True, blank=True, help_text="INR. The stay's share of the price per person. When set, the pass shows its price as "
         "'Festival pass ₹X + Accommodation cost ₹Y = Total'.")
+    stay_discount_per_person = models.PositiveIntegerField(
+        null=True, blank=True, help_text="INR off each pass when the guest also books accommodation, for bookings made before "
+        "the festival's pre-sale (early-bird) date. Empty: no discount.")
     needs_batch = models.BooleanField(default=True, help_text="Guests choose a week (batch) and count towards its places")
     stay_optional = models.BooleanField(default=False, help_text="Guests on this pass can add accommodation (a room type, twin sharing or solo) when they book")
     is_popular = models.BooleanField(default=False)
@@ -151,6 +154,15 @@ class Package(models.Model):
                 return self.presale_price
             return int(round(self.price_per_person * (100 - Festival.current().early_bird_percent) / 100))
         return self.price_per_person
+
+    @property
+    def stay_discount_now(self):
+        """INR off each pass for booking it with accommodation, today: the pre-sale discount (client, 1 Dec 2026),
+        only before the festival's early-bird date. 0 once that date has passed or when none is set."""
+        fest = Festival.current()
+        if self.stay_optional and self.stay_discount_per_person and fest and fest.early_bird_active():
+            return self.stay_discount_per_person
+        return 0
 
     def deposit_for(self, with_stay):
         """Deposit per person: the higher one when the guest adds accommodation."""

@@ -5,6 +5,7 @@ Ski level: {{ user.get_ski_level_display|default:"-" }} · Dietary: {{ user.diet
 
 {% if b.package %}{{ b.package.name }}{% if b.week %} ({{ b.week_label }}){% endif %} × {{ b.guests }} = {{ b.package_total|inr }}
 {% endif %}{% if b.room %}Room: {{ b.room_label }} × {{ b.guests }} = {{ b.room_total|inr }}
+{% endif %}{% if b.stay_discount_total %}Pre-sale discount (pass + accommodation) · −{{ b.stay_discount_unit|inr }} × {{ b.guests }} = −{{ b.stay_discount_total|inr }}
 {% endif %}{% for l in b.lines.all %}{{ l.activity.name }} {{ l.qty_label }} = {{ l.line_total|inr }}
 {% endfor %}
 {% if b.people.all %}

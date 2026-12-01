@@ -18,7 +18,7 @@ from django.views.decorators.http import require_POST
 from django.urls import reverse
 
 from catalog.models import Activity, Festival, Package, RoomType
-from catalog.views import rooms_with_prices
+from catalog.views import pass_with_rooms, rooms_with_prices
 from core.tasks import queue, send_booking_confirmation, send_team_booking_alert
 
 from .forms import guest_formset
@@ -105,21 +105,23 @@ def _context(request, step, draft, **extra):
     fest = Festival.current()
     rooms = list(RoomType.objects.all())
     nights = fest.nights if fest else 6
+    pkg = Package.objects.filter(slug=draft["package"]).first()
     data = {
         "nights": nights,
         "rooms": {r.slug: {"name": r.name, "rate": r.price_per_night} for r in rooms},
         "balanceDays": fest.balance_due_days if fest else 20,
-        "packages": {p.slug: {"name": p.name, "price": p.price_now, "deposit": p.deposit_per_person, "stayDeposit": p.deposit_for(True),
+        "packages": {p.slug: {"name": p.name, "price": p.price_now, "deposit": p.deposit_per_person, "stayDeposit": p.deposit_for(True), "stayOff": p.stay_discount_now,
                               "batch": p.needs_batch, "stay": p.stay_optional} for p in packages},
         "activities": {a.slug: {"name": a.name, "price": a.price_per_person, "unit": a.price_unit, "included": a.included_slugs(),
                                  "night": a.per_night, "room": a.room.slug if a.room_id else ""} for a in activities},
     }
-    pkg = Package.objects.filter(slug=draft["package"]).first()
     return {
         "step": step, "draft": draft, "packages": packages, "pkg": pkg, "groups": groups, "data_json": json.dumps(data),
         "rooms": [{"r": r, "shared": r.per_guest(RoomType.SHARED, nights), "solo": r.per_guest(RoomType.SOLO, nights),
                    "shared_night": r.night_rate(RoomType.SHARED)} for r in rooms],
         "room_costs": rooms_with_prices(), "nights": nights,
+        # the pass guests add a room to: the one picked in step 1, else the first that allows accommodation
+        "combo": pass_with_rooms(pkg if pkg and pkg.stay_optional else next((p for p in packages if p.stay_optional), None)),
         "batches": fest.batches() if fest else [],
         "steps": [(1, "Passes"), (2, "Accom\u00admodation & add-ons"), (3, "Your details")],
         **extra,
@@ -259,7 +261,7 @@ def _create(user, draft, people):
     fields = dict(package=pkg, guests=draft["guests"], notes=draft.get("notes", ""),
                   week=draft.get("week") if pkg and pkg.needs_batch else None,
                   package_unit_price=pkg.price_now if pkg else 0, deposit_unit=pkg.deposit_per_person if pkg else 0,
-                  room=None, occupancy="", room_nights=0, room_unit_price=0)
+                  room=None, occupancy="", room_nights=0, room_unit_price=0, stay_discount_unit=0)
     b = _unpaid_twin(user, pkg, fields["week"])
     created = b is None
     if created:
@@ -276,7 +278,8 @@ def _create(user, draft, people):
         b.room, b.occupancy, b.room_nights = room, draft.get("occupancy") or RoomType.SHARED, fest.nights if fest else 6
         b.room_unit_price = room.per_guest(b.occupancy, b.room_nights)
         b.deposit_unit = pkg.deposit_for(True)  # a higher deposit when accommodation is added, if one is set
-        b.save(update_fields=["room", "occupancy", "room_nights", "room_unit_price", "deposit_unit"])
+        b.stay_discount_unit = pkg.stay_discount_now  # pre-sale: ₹ off each pass booked with accommodation (1 Dec 2026)
+        b.save(update_fields=["room", "occupancy", "room_nights", "room_unit_price", "deposit_unit", "stay_discount_unit"])
     for slug, n in draft["acts"].items():
         act = Activity.objects.filter(slug=slug, is_active=True, is_addon=True).first()
         if act and not (pkg and pkg.slug in act.included_slugs()):

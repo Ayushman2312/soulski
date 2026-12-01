@@ -98,8 +98,6 @@ def llms_txt(request):
     for q in FAQ.objects.all():
         out += ["", f"### {q.question}", plain(q.answer)]
     out += ["", "## Policies"] + [f"- [{p.title}]({o}{p.get_absolute_url()})" for p in LegalPage.objects.all()]
-    if f.sample:
-        out += ["", "_Note: some details on this site (photos, contact numbers, partner names) are still samples until confirmed._"]
     return HttpResponse("\n".join(out) + "\n", content_type="text/plain; charset=utf-8")
 
 

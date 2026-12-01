@@ -91,7 +91,6 @@
       <span>© {{ festival.start_date|date:"Y" }} {{ festival.company_name|default:festival.organiser }}{% if festival.gst_number %} · GST {{ festival.gst_number }}{% endif %}</span>
       <span><a href="{% url 'core:legal' 'terms' %}">Terms</a> · <a href="{% url 'core:legal' 'privacy' %}">Privacy</a> · <a href="{% url 'core:legal' 'cancellation' %}">Cancellation</a></span>
     </div>
-    {% if festival.is_sample %}<p class="sample">Photos are AI concept images. Prices, dates, names and partners are samples until confirmed.</p>{% endif %}
   </div>
 </footer>
 {% endblock %}

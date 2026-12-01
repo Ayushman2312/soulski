@@ -40,6 +40,16 @@ HIGHLIGHTS = [
                {"label": "Post Dinner Après", "icon": "users", "image": "img/photos/b09-lodge.jpg"}, {"label": "The Grand Après Ski Party", "icon": "music", "image": "img/photos/b03-hero.jpg"}]},
 ]
 
+# The client's four films (1 Dec 2026), shown as portrait cards after the highlights. Files in static/video/:
+# <slug>-card.mp4 (540x960, muted loop in the card), <slug>.mp4 (1080x1920 with sound, opened on tap), <slug>.jpg (cover).
+# Titles describe what each film shows; the small line is the client's own name for it.
+VIDEOS = [
+    {"slug": "soulski-film", "title": "The SoulSki film", "kicker": "Cinematic promo"},
+    {"slug": "in-the-moment-1", "title": "Up on the ridge", "kicker": "In the moment · 01"},
+    {"slug": "in-the-moment-2", "title": "Snow to sundown", "kicker": "In the moment · 02"},
+    {"slug": "in-the-moment-3", "title": "Fire and snow", "kicker": "In the moment · 03"},
+]
+
 # The scrolling strip under the cover: the client's list, in their order (26 Nov 2026). Title and photo only.
 MARQUEE = [
     ("Skiing / Snowboarding Lessons", "img/photos/s-powder.jpg"),
@@ -73,6 +83,8 @@ def home(request):
         "categories": cats,
         "addons": home_addons(),
         "highlights": HIGHLIGHTS,
+        "videos": [{**v, "card": f"video/{v['slug']}-card.mp4", "full": f"video/{v['slug']}.mp4", "poster": f"video/{v['slug']}.jpg"}
+                   for v in VIDEOS],
         "marquee": MARQUEE,
         "days": plan["days"],
         "weeks": plan["weeks"],

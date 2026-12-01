@@ -22,6 +22,10 @@ class SiteTests(TestCase):
     @classmethod
     def setUpTestData(cls):
         call_command("load_soulski", verbosity=0)
+        from datetime import timedelta
+
+        from django.utils import timezone
+        Festival.objects.update(early_bird_ends=timezone.localdate() - timedelta(days=1))  # pre-sale over (see test_presale_*)
 
     def test_public_pages_render(self):
         urls = [reverse(n) for n in ["core:home", "core:about", "core:faq", "core:contact",
@@ -124,18 +128,22 @@ class SiteTests(TestCase):
         self.assertContains(page, "₹63,500")
         self.assertNotContains(page, "Après Pass")
         self.client.post(book, {"package": "freeride", "guests": "1", "week": "1"})
-        # step 2: the room cost table shows the whole 6 nights per person, solo and twin sharing
+        # step 2 (client, 1 Dec 2026): first the two room rates, per room, per night, and nothing else
         extras = self.client.get(reverse("bookings:extras"))
-        table = extras.content.decode().split('class="rcost"')[1].split("<table>")[1].split("</table>")[0]
-        for price in ("₹84,000", "₹42,000", "₹99,000", "₹49,500"):  # Premium solo / twin, Executive solo / twin
+        html = extras.content.decode()
+        rates = html.split('class="rcost"')[1]
+        self.assertIn("₹14,000</b> per room, per night", rates)
+        self.assertIn("₹16,500</b> per room, per night", rates)
+        for gone in ("₹7,000", "₹8,250", "<table"):
+            self.assertNotIn(gone, rates)
+        # then Festival Pass + Accommodation: the ₹63,500 pass plus 6 nights, per person, single and twin sharing
+        combo = html.split('class="rcost"')[2]
+        self.assertIn("Festival Pass + Accommodation", combo)
+        table = combo.split("<table>")[1].split("</table>")[0]
+        for price in ("₹1,47,500", "₹1,05,500", "₹1,62,500", "₹1,13,000"):  # Premium single / twin, Executive single / twin
             self.assertIn(price, table)
-        for price in ("₹14,000", "₹7,000", "₹16,500", "₹8,250"):
-            self.assertNotIn(price, table)
-        # the per-night cost is a plain statement above the table; rooms are "single", never "solo"
-        above = extras.content.decode().split('class="rcost"')[1].split("<table")[0]
-        for line in ("Premium Room:</b> ₹14,000 per night for a single room, or ₹7,000 per person per night",
-                     "Premium Executive Room:</b> ₹16,500 per night for a single room, or ₹8,250 per person per night"):
-            self.assertIn(line, above)
+        self.assertNotIn("<s>", table)  # no pre-sale price once it has ended
+        self.assertNotIn("Pre-sale", combo)
         self.assertNotIn("Solo", table)
         # add-ons show their price but not their duration
         for a in Activity.objects.filter(is_active=True, is_addon=True).exclude(duration=""):
@@ -274,11 +282,62 @@ class SiteTests(TestCase):
         # the room cost table shows on Book Now only (28 Nov 2026): not on the home or Accommodation page
         self.client.post(reverse("bookings:builder"), {"package": "freeride", "guests": "1", "week": "1"})
         book = self.client.get(reverse("bookings:extras"))
-        for price in ("₹14,000", "₹7,000", "₹16,500", "₹8,250"):
+        for price in ("₹14,000", "₹16,500"):
             self.assertContains(book, price)
         for url in ("/", reverse("catalog:stay")):
             self.assertNotContains(self.client.get(url), 'class="rcost"')
         self.assertNotContains(self.client.get(reverse("catalog:stay")), "Add extra nights")
+
+    def test_presale_discount_for_pass_and_accommodation(self):
+        """Client, 1 Dec 2026: before 15 December, ₹5,000 off each Festival Pass booked with accommodation."""
+        from datetime import timedelta
+
+        from django.utils import timezone
+        fest, pkg = Festival.current(), Package.objects.get(slug="freeride")
+        fest.early_bird_ends = timezone.localdate() + timedelta(days=5)
+        fest.save()
+        self.assertEqual(pkg.stay_discount_now, 5000)
+        self.client.post(reverse("bookings:builder"), {"package": "freeride", "guests": "1", "week": "1"})
+        combo = self.client.get(reverse("bookings:extras")).content.decode().split('class="rcost"')[2]
+        self.assertIn("₹5,000 off each Festival Pass booked with accommodation", combo)
+        self.assertIn("<s>₹1,05,500</s><b>₹1,00,500</b>", combo)  # Premium twin sharing
+        self.assertIn("<s>₹1,62,500</s><b>₹1,57,500</b>", combo)  # Executive single
+        # with a room: the discount is fixed on the booking and taken off the total, for every pass
+        self.client.force_login(User.objects.create_user("pre@x.co"))
+        self._book(guests="2", week="2", room="premium", occupancy="shared")
+        b = Booking.objects.get()
+        self.assertEqual((b.stay_discount_unit, b.stay_discount_total), (5000, 10000))
+        self.assertEqual(b.total, 2 * 63500 + 2 * 42000 - 10000)
+        self.assertIn("Pre-sale discount", mail.outbox[-2].body + mail.outbox[-1].body)
+        # the pass alone: no discount
+        self.client.force_login(User.objects.create_user("alone@x.co"))
+        self._book(week="2")
+        self.assertEqual(Booking.objects.order_by("-created_at").first().total, 63500)
+        # after the pre-sale date: regular prices, and earlier bookings keep their discount
+        fest.early_bird_ends = timezone.localdate()
+        fest.save()
+        self.assertEqual(pkg.stay_discount_now, 0)
+        self.client.force_login(User.objects.create_user("late@x.co"))
+        self._book(week="2", room="premium", occupancy="shared")
+        self.assertEqual(Booking.objects.order_by("-created_at").first().total, 63500 + 42000)
+        self.assertEqual(Booking.objects.get(pk=b.pk).total, 2 * 63500 + 2 * 42000 - 10000)
+
+    def test_home_films_section(self):
+        """Client, 1 Dec 2026: the four films after the highlights, as portrait cards; every file is in static/video/."""
+        from django.contrib.staticfiles import finders
+
+        from core.views import VIDEOS
+        home = self.client.get("/").content.decode()
+        self.assertEqual(len(VIDEOS), 4)
+        self.assertLess(home.index('id="highlight"'), home.index('id="films"'))  # after the highlights,
+        self.assertLess(home.index('id="films"'), home.index('id="week"'))       # before the day plan
+        self.assertEqual(home.count('class="vid-open"'), 4)
+        for v in VIDEOS:
+            self.assertIn(v["title"], home)
+            for path in (f"video/{v['slug']}-card.mp4", f"video/{v['slug']}.mp4", f"video/{v['slug']}.jpg"):
+                self.assertTrue(finders.find(path), path)
+                self.assertIn(path, home)
+        self.assertIn('muted loop playsinline preload="none"', home)  # the card loops load only when on screen (site.js)
 
     def test_extra_days_and_nights_are_not_bookable(self):
         """Client, 1 Dec 2026: no extra ski / snowboard days or extra nights on a pass. Guests contact the team."""

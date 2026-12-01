@@ -284,6 +284,12 @@
       if (room) {
         const night = occ === "solo" ? room.rate : room.rate / 2, t = night * DATA.nights * g; total += t;
         rows.push(`<tr><td>${room.name} · ${occ === "solo" ? "single room" : "twin sharing"}<small>${inr(night)} × ${DATA.nights} nights × ${g} guest${g > 1 ? "s" : ""} · breakfast and dinner</small></td><td>${inr(t)}</td></tr>`);
+        /* pre-sale: ₹ off each pass booked with accommodation, before the pre-sale date (client, 1 Dec 2026) */
+        const off = pkg && DATA.packages[pkg] ? DATA.packages[pkg].stayOff || 0 : 0;
+        if (off) {
+          total -= off * g;
+          rows.push(`<tr class="disc"><td>Pre-sale discount<small>${inr(off)} off × ${g} pass${g > 1 ? "es" : ""} booked with accommodation</small></td><td>−${inr(off * g)}</td></tr>`);
+        }
       }
       Object.keys(DATA.activities).forEach((slug) => {
         const inp = bf.querySelector(`input[name="act_${slug}"]`), a = DATA.activities[slug];
@@ -529,4 +535,43 @@
   if (document.fonts) document.fonts.ready.then(fitFounder);
   const fimg = $(".fcard-ph.has-photo img");
   if (fimg && !fimg.complete) fimg.addEventListener("load", fitFounder);
+
+  /* Films (client, 1 Dec 2026): each card's muted loop loads and plays only while the card is on screen; a tap opens the full
+     film with sound. Phones: the row moves on to the next film every 6 s while it is in view, and waits after a swipe or tap.
+     Reduced motion: covers only, nothing plays or moves by itself. */
+  const vrow = $("[data-vids]");
+  if (vrow) {
+    const cards = $$(".vid-open", vrow), lb = $("#vid-lb"), lv = lb && $("video", lb);
+    const play = (v) => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+    if ("IntersectionObserver" in window && !RM) {
+      const vio = new IntersectionObserver((es) => es.forEach((e) => {
+        const v = $("video", e.target);
+        if (e.isIntersecting) { if (!v.getAttribute("src")) v.src = v.dataset.src; play(v); } else v.pause();
+      }), { threshold: 0.5 });
+      cards.forEach((c) => vio.observe(c));
+      let inView = false, wait = 0;
+      new IntersectionObserver((es) => { inView = es[0].isIntersecting; }, { threshold: 0.6 }).observe(vrow);
+      ["pointerdown", "touchstart", "wheel"].forEach((t) => vrow.addEventListener(t, () => { wait = Date.now() + 9000; }, { passive: true }));
+      const phone = matchMedia("(max-width: 760px)");
+      setInterval(() => {
+        if (!phone.matches || !inView || document.hidden || Date.now() < wait || (lb && lb.open)) return;
+        const items = $$(".vid-card", vrow), x0 = items[0].offsetLeft, x = vrow.scrollLeft;
+        const i = items.reduce((best, it, n) => (Math.abs(it.offsetLeft - x0 - x) < Math.abs(items[best].offsetLeft - x0 - x) ? n : best), 0);
+        const atEnd = x + vrow.clientWidth >= vrow.scrollWidth - 4;
+        const next = atEnd || i + 1 >= items.length ? 0 : i + 1;
+        vrow.scrollTo({ left: items[next].offsetLeft - x0, behavior: "smooth" });
+      }, 6000);
+    }
+    const stop = () => { if (!lv) return; lv.pause(); lv.removeAttribute("src"); lv.load(); };
+    cards.forEach((c) => c.addEventListener("click", () => {
+      if (!lb || typeof lb.showModal !== "function") { location.href = c.dataset.full; return; }  // older browsers: the film on its own
+      lv.src = c.dataset.full; lb.setAttribute("aria-label", c.dataset.title);
+      lb.showModal(); lv.muted = false; play(lv);
+    }));
+    if (lb) {
+      $(".vid-x", lb).addEventListener("click", () => lb.close());
+      lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });  // a tap outside the film closes it
+      lb.addEventListener("close", stop);
+    }
+  }
 })();

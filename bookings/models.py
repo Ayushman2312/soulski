@@ -38,6 +38,8 @@ class Booking(models.Model):
     occupancy = models.CharField(max_length=10, choices=RoomType.OCCUPANCY, blank=True)
     room_nights = models.PositiveSmallIntegerField(default=0)
     room_unit_price = models.PositiveIntegerField(default=0, help_text="INR per guest for the whole stay")
+    stay_discount_unit = models.PositiveIntegerField(
+        default=0, help_text="INR off each pass for booking it with accommodation (pre-sale), fixed when the booking is made")
     notes = models.TextField(blank=True)
     status = models.CharField(max_length=20, choices=STATUSES, default=REQUESTED)
     payment_status = models.CharField(max_length=12, choices=PAYMENT_STATUSES, default=PAY_PENDING, db_index=True,
@@ -62,6 +64,11 @@ class Booking(models.Model):
         return self.room_unit_price * self.guests if self.room_id else 0
 
     @property
+    def stay_discount_total(self):
+        """The pre-sale discount for booking the pass with accommodation, for every guest (0 without a room)."""
+        return self.stay_discount_unit * self.guests if self.room_id else 0
+
+    @property
     def room_label(self):
         """e.g. "Premium Room · twin sharing"."""
         if not self.room_id:
@@ -78,7 +85,7 @@ class Booking(models.Model):
 
     @property
     def total(self):
-        return self.package_total + self.room_total + self.activities_total
+        return self.package_total + self.room_total + self.activities_total - self.stay_discount_total
 
     @property
     def deposit_total(self):

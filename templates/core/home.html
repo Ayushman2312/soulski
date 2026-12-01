@@ -77,6 +77,30 @@
   </div>
 </section>
 
+<!-- 3 · Films: the client's four videos (VIDEOS in core/views.py), 1 Dec 2026. Portrait cards: a muted loop plays while a card
+     is on screen; tap a card to watch the full film with sound. Desktop: four side by side. Phones: a swipeable row that moves on slowly. -->
+<section class="sec stone vids" id="films" aria-labelledby="vids-h">
+  <div class="wrap">
+    <div class="split"><div><div class="idx"><span>Real moments</span><i></i></div><h2 class="h-xl" id="vids-h">In the <em>moment</em></h2></div>
+      <p>The slopes, the ridges, the fires and the nights, as they happened. Tap a film to watch it with sound.</p></div>
+    <ul class="vid-row" data-vids>
+      {% for v in videos %}
+      <li class="vid-card">
+        <button type="button" class="vid-open" data-full="{% static v.full %}" data-title="{{ v.title }}" aria-label="Watch {{ v.title }} with sound">
+          <video muted loop playsinline preload="none" poster="{% static v.poster %}" data-src="{% static v.card %}" aria-hidden="true" tabindex="-1"></video>
+          <span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+        </button>
+        <p class="vid-cap"><b>{{ v.title }}</b><span>{{ v.kicker }}</span></p>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+<dialog class="vid-lb" id="vid-lb" aria-label="Film">
+  <button class="vid-x" type="button" aria-label="Close the film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <video controls playsinline preload="none"></video>
+</dialog>
+
 {# 'Who is SOULSKI for?' removed at the client's request (26 Nov 2026): the festival is for everyone #}
 
 <!-- 4 · Day-wise plan (Week 1 and Week 2) -->

@@ -32,6 +32,18 @@ def rooms_with_prices():
     return out
 
 
+def pass_with_rooms(pkg, rooms=None):
+    """Festival Pass + Accommodation, per person for the festival's nights (client, 1 Dec 2026): the pass price plus
+    each room's single / twin sharing cost, and the same less the pre-sale discount for booking both (Package.stay_discount_now)."""
+    if not pkg:
+        return {"pass": None, "off": 0, "rows": []}
+    rooms = rooms if rooms is not None else rooms_with_prices()
+    price, off = pkg.price_now, pkg.stay_discount_now
+    rows = [{**r, "single": price + r["solo"], "twin": price + r["shared"],
+             "single_now": price + r["solo"] - off, "twin_now": price + r["shared"] - off} for r in rooms if r["rate"]]
+    return {"pass": pkg, "off": off, "rows": rows}
+
+
 def activity_groups(items=None, addons_only=False):
     """Active activities grouped by category, with the lowest add-on price and a cover image per group.
     addons_only=True keeps only what can be bought as a paid add-on."""

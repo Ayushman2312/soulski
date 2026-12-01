@@ -300,6 +300,7 @@ def _import_booking(group, result):
         raise ValueError("Room sharing should be Twin sharing or Single room")
     if room_v.lower() in ("none", "no", "-"):
         booking.room, booking.occupancy, booking.room_nights, booking.room_unit_price = None, "", 0, 0
+        booking.stay_discount_unit = 0
     elif room_v:
         room = _find(RoomType, room_v, "Accommodation")
         occ = occ or booking.occupancy or RoomType.SHARED
@@ -309,6 +310,8 @@ def _import_booking(group, result):
             booking.room_unit_price = room.per_guest(occ, booking.room_nights)
             if booking.package:
                 booking.deposit_unit = booking.package.deposit_for(True)
+                if created or not booking.stay_discount_unit:  # the pre-sale discount, while it runs
+                    booking.stay_discount_unit = booking.package.stay_discount_now
     elif occ and booking.room_id and occ != booking.occupancy:
         booking.occupancy, booking.room_unit_price = occ, booking.room.per_guest(occ, booking.room_nights)
 

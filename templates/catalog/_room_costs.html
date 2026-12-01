@@ -1,15 +1,22 @@
-{% load soulski %}{% comment %}Room cost table (client, 27 Nov 2026): room category x single / twin sharing, per person for the
-whole 6 nights (client, 28 Nov 2026), so guests see exactly what they pay. rooms = rooms_with_prices(). Shown on the Accommodation page, the home page and Book Now.{% endcomment %}
+{% load soulski %}{% comment %}Book Now, accommodation step (client, 1 Dec 2026), two boxes:
+  1 · Accommodation: each room category's rate, per room, per night. Nothing else.
+  2 · Festival Pass + Accommodation: the final cost per person for the festival's nights, single or twin sharing
+      (the pass price plus the room), with the pre-sale price for booking both while it runs (Package.stay_discount_now).
+rooms = rooms_with_prices(), combo = pass_with_rooms(pass). Shown on Book Now only.{% endcomment %}
 {% if rooms.0.rate %}
 <div class="rcost">
-  {# per-night cost, stated simply above the 6-night table (client, 28 Nov 2026) #}
-  <ul class="rcost-night">
-    {% for r in rooms %}{% if r.rate %}<li><b>{{ r.name }}:</b> {{ r.rate|inr }} per night for a single room, or {{ r.twin_night|inr }} per person per night on twin sharing</li>{% endif %}{% endfor %}
+  <div class="rcost-h"><h3>Accommodation</h3></div>
+  <ul class="rcost-rates">
+    {% for r in rooms %}{% if r.rate %}<li><span class="rr-n">{{ r.name }}{% if r.note %}<small>{{ r.note }}</small>{% endif %}</span><span class="rr-p"><b>{{ r.rate|inr }}</b> per room, per night</span></li>{% endif %}{% endfor %}
   </ul>
+</div>
+{% if combo.rows %}
+<div class="rcost">
   <div class="rcost-h">
-    <h3>Room cost for {{ rooms.0.nights }} nights</h3>
-    <span>Per person</span>{# the heading already says the nights (client, 30 Nov 2026) #}
+    <h3>{{ combo.pass.name }} + Accommodation</h3>
+    <span>Per person · {{ rooms.0.nights }} nights</span>
   </div>
+  {% if combo.off %}<p class="rcost-offer"><b>Pre-sale:</b> {{ combo.off|inr }} off each {{ combo.pass.name }} booked with accommodation, before {{ festival.early_bird_ends|fdate }}.</p>{% endif %}
   <div class="rcost-tw">
     <table>
       <thead>
@@ -17,19 +24,20 @@ whole 6 nights (client, 28 Nov 2026), so guests see exactly what they pay. rooms
         <tr><th scope="col">Single</th><th scope="col">Twin sharing</th></tr>
       </thead>
       <tbody>
-        {% for r in rooms %}{% if r.rate %}
+        {% for r in combo.rows %}
         <tr>
           <th scope="row">{{ r.name }}{% if r.note %}<small>{{ r.note }}</small>{% endif %}</th>
-          <td><b>{{ r.solo|inr }}</b></td>
-          <td><b>{{ r.shared|inr }}</b></td>
+          <td>{% if combo.off %}<s>{{ r.single|inr }}</s>{% endif %}<b>{{ r.single_now|inr }}</b></td>
+          <td>{% if combo.off %}<s>{{ r.twin|inr }}</s>{% endif %}<b>{{ r.twin_now|inr }}</b></td>
         </tr>
-        {% endif %}{% endfor %}
+        {% endfor %}
       </tbody>
     </table>
   </div>
-  <p class="rcost-sub">All prices are per person for {{ rooms.0.nights }} nights.</p>{# client, 30 Nov 2026: replaces the longer single / twin sharing explanation #}
+  <p class="rcost-sub">All prices are per person: the {{ combo.pass.name }} ({{ combo.pass.price_now|inr }}) plus {{ rooms.0.nights }} nights of accommodation with breakfast and dinner.</p>
   <p class="rcost-note">You can add your preferred room category and room sharing while booking.</p>
   {% if festival.phone %}<a class="rcost-call" href="tel:{{ festival.phone|cut:' '|cut:'-' }}">{% icon 'phone' %}<span>Click here to contact us for any queries</span></a>
   {% else %}<a class="rcost-call" href="{% url 'core:contact' %}">{% icon 'phone' %}<span>Click here to contact us for any queries</span></a>{% endif %}
 </div>
+{% endif %}
 {% endif %}
