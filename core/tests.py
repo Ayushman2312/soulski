@@ -93,7 +93,7 @@ class SiteTests(TestCase):
         # extra ski / snowboard days and extra nights are not sold (client, 1 Dec 2026): one line points to Contact
         for slug in ("ski-snowboard", "extra-night-premium", "extra-night-executive"):
             self.assertNotContains(home, f"?add={slug}")
-        self.assertContains(home, f'please <a href="{reverse("core:contact")}">contact us</a> directly', html=False)
+        self.assertContains(home, f'Please <a href="{reverse("core:contact")}">contact us</a> for customised arrangements', html=False)
 
     def test_client_changes_28_nov(self):
         book = self.client.get(reverse("bookings:builder"))
@@ -357,7 +357,7 @@ class SiteTests(TestCase):
         self.assertEqual(extras.status_code, 200)
         for g in gone:
             self.assertNotContains(extras, f'data-slug="{g}"')
-        self.assertContains(extras, f'please <a href="{reverse("core:contact")}">contact us</a> directly', html=False)
+        self.assertContains(extras, f'Please <a href="{reverse("core:contact")}">contact us</a> for customised arrangements', html=False)
 
     def test_accommodation_only_when_the_guest_adds_it(self):
         """Client, 1 Dec 2026: accommodation never shows as added until the guest picks it on step 2."""
@@ -501,7 +501,7 @@ class SiteTests(TestCase):
             self.assertNotRegex(text.lower(), r"\bstay(s|ing)?\b|\bhotel|\bpackage")
             self.assertNotIn("Pre-sale", text)  # the pre-sale is over in the test data
         stay = blocks_text(bot.answer_stay("auto")["blocks"])
-        self.assertIn("contact us directly", stay)  # extra nights aren't sold online
+        self.assertIn("contact us for customised arrangements", stay)  # extra nights aren't sold online
         k = bot.knowledge()
         self.assertIn("PASS + ACCOMMODATION", k)
         self.assertIn("EXTRAS NOT SOLD ONLINE", k)

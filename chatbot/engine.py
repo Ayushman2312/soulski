@@ -107,7 +107,7 @@ def has_phrase(text, phrase):
     return re.search(rf"(?<![a-z0-9]){re.escape(phrase)}(?![a-z0-9])", text) is not None
 
 
-EXTEND_NOTE = "If you want any kind of extra ski or snowboard day or an extra night in a room, please contact us directly."
+EXTEND_NOTE = "Looking to extend your ski or snowboard day or your accommodation? Please contact us for customised arrangements."
 
 # Signs that a message leans on the earlier chat, so the rules (which read one message at a time) would miss it.
 FOLLOW_START = ("and ", "what about", "how about", "also ", "so ", "but ", "then ", "same ", "what if", "if i ", "if we ",

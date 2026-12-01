@@ -111,8 +111,8 @@ the server reads them from the session draft, never from these hidden fields.{% 
               <span class="aco-t"><b>No accommodation</b><small>I'll arrange my own</small></span><span class="aco-p"><b>₹0</b></span></label>
             {% for x in rooms %}
             <div class="acr">
-              <p class="acr-h"><span class="acr-n">{{ x.r.name }}</span><span class="acr-rate"><b>{{ x.r.price_per_night|inr }}</b> per room, per night</span></p>
-              {% if x.r.note %}<p class="acr-note">{{ x.r.note }}</p>{% endif %}
+              {# phones: name, then note, then rate, each on its own line (client, 1 Dec 2026); wider screens keep the rate on the right #}
+              <div class="acr-h"><span class="acr-n">{{ x.r.name }}</span>{% if x.r.note %}<span class="acr-note">{{ x.r.note }}</span>{% endif %}<span class="acr-rate"><b>{{ x.r.price_per_night|inr }}</b> per room, per night</span></div>
               <div class="acr-opts">
                 <label class="aco"><input type="radio" name="acc" value="{{ x.r.slug }}:shared"{% if draft.room == x.r.slug and draft.occupancy != "solo" %} checked{% endif %}>
                   <span class="aco-t"><b>Twin sharing</b><small>{{ x.shared_night|inr }} per person, per night</small></span>
@@ -132,7 +132,7 @@ the server reads them from the session draft, never from these hidden fields.{% 
 
         <div class="bstep">
           <div class="sh"><h2>Add activities</h2></div>
-          <p style="margin:-6px 0 18px;color:var(--mute)">Optional extras, priced on their own. Set how many people want each one. Anything your pass already includes is marked “Included”.</p>
+          <p style="margin:-6px 0 18px;color:var(--mute)">Enhance your SoulSki experience with additional snow adventures. Select your preferred activities and the number of participants for each.</p>
           <div class="alist">
             {% for g in groups %}
               <p class="agh">{{ g.label }}</p>
@@ -146,7 +146,7 @@ the server reads them from the session draft, never from these hidden fields.{% 
             {% endfor %}
           </div>
           {# extra ski / snowboard days and extra nights are arranged by the team, not booked here (client, 1 Dec 2026) #}
-          <p class="extend-note">If you want any kind of extra ski or snowboard day or an extra night in a room, please <a href="{% url 'core:contact' %}">contact us</a> directly.</p>
+          <p class="extend-note">Looking to extend your ski or snowboard day or your accommodation? Please <a href="{% url 'core:contact' %}">contact us</a> for customised arrangements.</p>
         </div>
 
         <div class="bstep">

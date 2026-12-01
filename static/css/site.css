@@ -622,6 +622,11 @@ table.cmp{width:100%;min-width:720px;border-collapse:collapse;color:var(--ink);f
 .bcard a{justify-self:start;margin-top:4px;font:600 13px var(--sans);color:var(--paper);text-decoration:none;padding:9px 12px;border-radius:10px;background:rgba(242,243,238,.12)}
 .blk-links{display:flex;flex-wrap:wrap;gap:8px}
 .blk-links a{display:inline-flex;align-items:center;gap:6px;padding:10px 14px;border-radius:12px;background:var(--paper);color:var(--pine);font:600 13.5px var(--sans);text-decoration:none}
+/* Barfi's replies appear word by word out of a soft blur, like smoke clearing (static/js/barfi.js sets each --d) */
+.smoke>*,.smoke li,.smoke tr{animation:smoke-in .32s ease-out both;animation-delay:var(--d,0ms)}
+.smoke .sw{display:inline-block;animation:smoke-word .42s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0ms)}
+@keyframes smoke-in{from{opacity:0}}
+@keyframes smoke-word{from{opacity:0;filter:blur(7px);transform:translateY(3px)}60%{opacity:.85;filter:blur(1px)}to{opacity:1;filter:none;transform:none}}
 .typing{display:flex;gap:4px;padding:14px;border-radius:16px;background:rgba(242,243,238,.09);align-self:flex-start}
 .typing i{width:7px;height:7px;border-radius:50%;background:var(--sage);animation:bob 1s infinite}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}

@@ -37,9 +37,39 @@
     if (store) { history.push({ u: text }); save(); }
     chm.scrollTop = chm.scrollHeight;
   };
+  /* a new reply appears word by word, each word fading in out of a soft blur, like smoke clearing. Fast on purpose:
+     at most 22 ms between words and the whole reply is in within about 1.1 s, however long it is. Words keep their
+     place from the start (only opacity and blur change), so nothing jumps. Off with reduced motion. */
+  const smoke = (root) => {
+    if (RM) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) if (walker.currentNode.nodeValue.trim()) nodes.push(walker.currentNode);
+    const total = nodes.reduce((n, t) => n + t.nodeValue.trim().split(/\s+/).length, 0);
+    const step = Math.min(22, 1100 / Math.max(total, 1));
+    let i = 0;
+    nodes.forEach((t) => {
+      const frag = document.createDocumentFragment();
+      t.nodeValue.split(/(\s+)/).forEach((part) => {
+        if (!part) return;
+        if (!part.trim()) { frag.appendChild(document.createTextNode(part)); return; }
+        const s = document.createElement("span"); s.className = "sw"; s.textContent = part;
+        s.style.setProperty("--d", `${Math.round(i++ * step)}ms`);
+        frag.appendChild(s);
+      });
+      t.parentNode.replaceChild(frag, t);
+    });
+    [...root.children, ...root.querySelectorAll("li, tr")].forEach((blk) => {  // each bubble, card, list line (with its bullet) and table row fades in as its first word starts
+      const first = blk.querySelector(".sw");
+      blk.style.setProperty("--d", first ? first.style.getPropertyValue("--d") : `${Math.round(i * step)}ms`);
+    });
+    root.classList.add("smoke");
+  };
+
   const addBot = (data, store = true) => {
     const d = document.createElement("div"); d.className = "msg b";
     d.innerHTML = (data.blocks || []).map((b) => (render[b.type] ? render[b.type](b) : "")).join("");
+    if (store) smoke(d);  // only new replies; restored history shows at once
     chm.appendChild(d);
     setChips(data.suggestions || []);
     if (store) { history.push({ b: data }); save(); }
@@ -58,7 +88,7 @@
       const res = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json", "X-CSRFToken": token }, body: JSON.stringify({ message }), credentials: "same-origin" });
       if (!res.ok) throw new Error(res.status);
       const data = await res.json();
-      const delay = RM ? 0 : Math.max(0, 550 - (performance.now() - started));
+      const delay = RM ? 0 : Math.max(0, 250 - (performance.now() - started));  // a short typing beat, then the reply
       setTimeout(() => { ty.remove(); addBot(data); busy = false; }, delay);
     } catch (e) {
       ty.remove(); busy = false;

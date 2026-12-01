@@ -63,7 +63,7 @@
       {% for h in highlights %}
       <li>
         <a class="shl-card" href="{% url 'core:highlight' h.slug %}">
-          <img src="{% static h.image %}" alt="" loading="lazy" decoding="async" width="1536" height="864">
+          <picture>{% with ph=h.image|phone_photo %}{% if ph %}<source media="(max-width:560px)" srcset="{% static ph %}">{% endif %}{% endwith %}<img src="{% static h.image %}" alt="" loading="lazy" decoding="async" width="960" height="1280"></picture>
           <span class="shl-n">{{ forloop.counter|stringformat:"02d" }}</span>
           <span class="shl-cap">
             <h3>{{ h.title }}</h3>
@@ -166,7 +166,7 @@
     </div>
     {% endfor %}
     <p class="agrp"><span>Extend your week</span><i></i></p>
-    <p class="extend-note">If you want any kind of extra ski or snowboard day or an extra night in a room, please <a href="{% url 'core:contact' %}">contact us</a> directly.</p>
+    <p class="extend-note">Looking to extend your ski or snowboard day or your accommodation? Please <a href="{% url 'core:contact' %}">contact us</a> for customised arrangements.</p>
     <div class="peek" aria-hidden="true"><img alt=""></div>
   </div>
 </section>

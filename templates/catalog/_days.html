@@ -11,7 +11,7 @@
       <ul class="sched{% if not d.schedule_list.0.time %} plain{% endif %}">{% for s in d.schedule_list %}<li>{% if s.time %}<b>{{ s.time }}</b>{% endif %}<span>{{ s.item }}</span></li>{% endfor %}</ul>
     </div>
     {# the day's photo, large on the card's right (across the top on narrow phones) #}
-    <div class="day-ph"><img src="{% static d.image %}" alt="Day {{ d.number }}: {{ d.title }}" loading="lazy" decoding="async" width="600" height="750"></div>
+    <div class="day-ph"><picture>{% with ph=d.image|phone_photo %}{% if ph %}<source media="(max-width:560px)" srcset="{% static ph %}">{% endif %}{% endwith %}<img src="{% static d.image %}" alt="Day {{ d.number }}: {{ d.title }}" loading="lazy" decoding="async" width="600" height="750"></picture></div>
   </article>
   {% endfor %}
 </div>

@@ -118,3 +118,23 @@ CAT_ICON = {"adventure": "mountain", "wellness": "spa", "culture": "food", "musi
 @register.filter
 def cat_icon(cat):
     return CAT_ICON.get(cat, "sparkle")
+
+
+# The client's photos of 1 Dec 2026 come in several shapes. Where a slot is tall on desktop but wide on phones
+# (home highlight cards, itinerary day photos), the phone gets the wide version of the same scene through <picture>.
+# Desktop photo -> phone photo. The Adventure cover has no wide ATV shot, so phones show the wide snowmobile photo.
+PHONE_PHOTOS = {
+    "img/photos/c-atv-tall.webp": "img/photos/c-snowmobile-wide.webp",
+    "img/photos/c-yoga-tall.webp": "img/photos/c-yoga-wide.webp",
+    "img/photos/c-sufi-tall.webp": "img/photos/c-sufi-wide.webp",
+    "img/photos/c-apres-tall.webp": "img/photos/c-apres-wide.webp",
+    "img/photos/c-skiing-sq.webp": "img/photos/c-skiing-wide.webp",
+    "img/photos/c-yoga-sq.webp": "img/photos/c-yoga-wide.webp",
+    "img/photos/c-apres-sq.webp": "img/photos/c-apres-wide-2.webp",
+}
+
+
+@register.filter
+def phone_photo(path):
+    """The wide phone version of a photo, or "" when the photo has none."""
+    return PHONE_PHOTOS.get(path, "")
