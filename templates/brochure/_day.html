@@ -1,0 +1,8 @@
+{% load static soulski %}<article class="day">
+  <div>
+    <small>Day {{ d.number }}{% if d.date %} · {{ d.date|fdate }}{% endif %}</small>
+    <h3>{{ d.title }}</h3>
+    <ul>{% for s in d.schedule_list %}<li><span>{% if s.time %}<b>{{ s.time }}</b> {% endif %}{{ s.item }}</span></li>{% endfor %}</ul>
+  </div>
+  <div class="ph"><img src="{% static d.image %}" data-w="100" alt="Day {{ d.number }}: {{ d.title }}"></div>
+</article>

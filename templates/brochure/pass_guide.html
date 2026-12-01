@@ -1,0 +1,533 @@
+{% load static soulski humanize %}<!doctype html>
+{% comment %}Festival Pass Guide (A4 PDF), built by `manage.py build_pass_guide`, printed by brochure/render_pdf.py.
+Follows the home page section by section, with the website's own wording only (client, 1 Dec 2026). No countdown.
+Print rules for a light, fast PDF: no backdrop blur, no blurred shadows, and no see-through border on a gradient
+(Chrome turns those into images); fonts are static TrueType copies in brochure/assets/fonts.{% endcomment %}
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ festival.name }} {{ festival.start_date|date:"Y" }} · {{ festival.tagline }}</title>
+<style>
+@font-face{font-family:"Newsreader";src:url(assets/fonts/SoulskiSerif-300.ttf);font-weight:300}
+@font-face{font-family:"Newsreader";src:url(assets/fonts/SoulskiSerif-300i.ttf);font-weight:300;font-style:italic}
+@font-face{font-family:"Newsreader";src:url(assets/fonts/SoulskiSerif-400.ttf);font-weight:400}
+@font-face{font-family:"Newsreader";src:url(assets/fonts/SoulskiSerif-400i.ttf);font-weight:400;font-style:italic}
+@font-face{font-family:"Newsreader Display";src:url(assets/fonts/SoulskiSerifDisplay-300.ttf);font-weight:300}
+@font-face{font-family:"Newsreader Display";src:url(assets/fonts/SoulskiSerifDisplay-300i.ttf);font-weight:300;font-style:italic}
+@font-face{font-family:"Newsreader Display";src:url(assets/fonts/SoulskiSerifDisplay-400.ttf);font-weight:400}
+@font-face{font-family:"Newsreader Display";src:url(assets/fonts/SoulskiSerifDisplay-400i.ttf);font-weight:400;font-style:italic}
+@font-face{font-family:"Public Sans";src:url(assets/fonts/SoulskiSans-300.ttf);font-weight:300}
+@font-face{font-family:"Public Sans";src:url(assets/fonts/SoulskiSans-400.ttf);font-weight:400}
+@font-face{font-family:"Public Sans";src:url(assets/fonts/SoulskiSans-500.ttf);font-weight:500}
+@font-face{font-family:"Public Sans";src:url(assets/fonts/SoulskiSans-600.ttf);font-weight:600}
+@font-face{font-family:"Public Sans";src:url(assets/fonts/SoulskiSans-700.ttf);font-weight:700}
+@font-face{font-family:"Public Sans";src:url(assets/fonts/SoulskiSans-800.ttf);font-weight:800}
+@font-face{font-family:"JetBrains Mono";src:url(assets/fonts/SoulskiMono-500.ttf);font-weight:500}
+@font-face{font-family:"JetBrains Mono";src:url(assets/fonts/SoulskiMono-600.ttf);font-weight:600}
+:root{
+  --pine:#12261F; --deodar:#1F3D33; --moss:#24453A; --leaf:#2E5848; --sage:#B9D3C6; --mint:#DCE9E2;
+  --paper:#F2F3EE; --stone:#E4E9E1; --line-l:#D3DBD3; --gold:#D6BE8A; --ink:#14221C; --mute:#5F7369; --dmute:#9DB5AA;
+  --line-d:#34483F;           /* rgba(220,233,226,.2) on pine, mixed solid for print */
+  --card-d1:#2B3D36; --card-d2:#1A2C25;   /* the site's glass card on pine, mixed solid for print */
+  --serif:"Newsreader","JetBrains Mono",Georgia,serif;
+  --display:"Newsreader Display","Newsreader","JetBrains Mono",Georgia,serif;
+  --sans:"Public Sans","JetBrains Mono",sans-serif;
+  --mono:"JetBrains Mono","Public Sans",monospace;
+  --r:22px; --px:44px;
+}
+@page{size:210mm 297mm;margin:0}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{margin:0;padding:0}
+body{background:#7d8782;font:400 11px/1.55 var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;margin:0;text-wrap:balance}
+p{margin:0} ul,ol{margin:0;padding:0;list-style:none}
+sup{font-size:.58em;line-height:0;vertical-align:.62em;letter-spacing:0}
+.ico{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- page shell ---------- */
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;break-after:page;background:var(--paper);color:var(--ink);padding:0 var(--px)}
+.page:last-child{break-after:auto}
+@media screen{body{padding:24px 0}.page{margin:0 auto 24px;box-shadow:0 20px 50px -20px rgba(0,0,0,.45)}}
+.deep{background:radial-gradient(70% 50% at 82% 16%,#22433A,var(--pine) 72%);color:var(--paper)}
+.moss{background:var(--moss);color:var(--paper)}
+.stone{background:var(--stone)}
+.addon{background:linear-gradient(180deg,#2C5446,#1E3B31 55%,#18322A);color:var(--paper)}
+.dk{color:var(--paper)}
+
+.run{position:absolute;left:var(--px);right:var(--px);top:22px;height:22px;display:flex;justify-content:space-between;align-items:center;z-index:5}
+.run .lg{height:19px;width:auto}
+.run a{display:inline-flex;align-items:center;gap:7px;font:600 8px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.run a i{display:block;width:16px;height:1px;background:currentColor;opacity:.6}
+.deep .run a,.moss .run a,.addon .run a,.reserve .run a{color:var(--dmute)}
+.foot{position:absolute;left:var(--px);right:var(--px);bottom:20px;display:flex;justify-content:space-between;align-items:center;font:600 8px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);border-top:1px solid var(--line-l);padding-top:10px;z-index:5}
+.deep .foot,.moss .foot,.addon .foot{color:var(--dmute);border-color:var(--line-d)}
+
+/* site type: .idx label, .h-xl heading, .split intro */
+.idx{display:flex;align-items:center;gap:12px;font:600 9px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:14px}
+.idx i{flex:0 0 44px;height:1px;background:currentColor;opacity:.55}
+.deep .idx,.moss .idx,.addon .idx{color:var(--dmute)}
+.h-xl{font-family:var(--display);font-size:60px;line-height:.94;letter-spacing:-.035em;max-width:13ch}
+.h-xl em{font-style:italic;color:var(--moss)}
+.deep .h-xl em,.moss .h-xl em,.addon .h-xl em{color:var(--sage)}
+.top{padding-top:70px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:end}
+.split>p{font:400 11.5px/1.6 var(--sans);color:var(--mute);max-width:42ch;padding-bottom:6px}
+.deep .split>p,.moss .split>p,.addon .split>p{color:var(--dmute)}
+.lnk{color:inherit;font-weight:600;border-bottom:1px solid currentColor}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:500 11.5px/1 var(--sans);letter-spacing:.02em;padding:13px 20px;border-radius:12px;background:var(--paper);color:var(--pine)}
+.btn.dk{background:var(--moss);color:var(--paper)}
+.btn.gl{background:rgba(242,243,238,.12);color:var(--paper);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.btn .ico{width:13px;height:13px}
+
+/* ---------- cover (the home page's intro mark + cover) ---------- */
+.cover{padding:0;background:var(--pine);color:var(--paper)}
+.cover .mark{position:absolute;left:0;right:0;top:0;height:430px;background:var(--pine)}
+.cover .mark svg{position:absolute;left:var(--px);right:var(--px);top:118px;width:calc(100% - 2*var(--px));height:auto}
+.cover .tag{position:absolute;left:0;right:0;top:268px;text-align:center;font:500 10px/1 var(--sans);letter-spacing:.55em;padding-left:.55em;color:var(--sage);text-transform:uppercase}
+.cover .rule{position:absolute;left:50%;top:296px;width:46px;height:1px;margin-left:-23px;background:var(--gold);opacity:.75}
+.cover .corner{position:absolute;top:340px;font:600 8.5px/1.6 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dmute)}
+.cover .corner.l{left:var(--px)} .cover .corner.r{right:var(--px);text-align:right}
+.cover .lg{position:absolute;left:var(--px);top:30px;height:30px;width:auto}
+.cover .hero{position:absolute;left:0;right:0;top:428px;bottom:0;overflow:hidden}
+.cover::after{content:"";position:absolute;left:0;right:0;top:418px;height:70px;z-index:2;background:linear-gradient(180deg,var(--pine) 0%,var(--pine) 22%,rgba(18,38,31,0) 100%)}
+.cover .hero>img{width:100%;height:100%;object-fit:cover;object-position:62% 55%}
+.cover .hero::before{content:"";position:absolute;left:0;right:0;top:-2px;height:124px;background:linear-gradient(180deg,var(--pine),rgba(18,38,31,0));z-index:1}
+.cover .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,38,31,0) 30%,rgba(18,38,31,.55) 62%,rgba(18,38,31,.92) 100%)}
+.cover .copy{position:absolute;left:var(--px);right:var(--px);bottom:44px;z-index:3}
+.cover .copy .idx{color:var(--mint);margin-bottom:14px}
+.cover h1{font-family:var(--display);font-size:48px;line-height:1;letter-spacing:-.03em;max-width:15ch}
+.cover h1 em{color:var(--sage)}
+.cover .lede{font:400 12.5px/1.6 var(--sans);color:var(--mint);max-width:52ch;margin-top:14px}
+.cover .row{display:flex;gap:10px;margin-top:20px}
+.cover dl{display:flex;gap:34px;margin:24px 0 0;padding-top:16px;border-top:1px solid rgba(220,233,226,.25)}
+.cover dt{font:600 8px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dmute);display:flex;align-items:center;gap:6px}
+.cover dd{margin:7px 0 0;font:400 17px/1.15 var(--serif);color:var(--paper)}
+
+/* ---------- contents ---------- */
+.toc{margin-top:26px;border-top:1px solid var(--line-l)}
+.toc a{display:grid;grid-template-columns:34px 150px 1fr auto;gap:14px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line-l)}
+.toc .n{font:600 9px/1 var(--mono);color:var(--moss);letter-spacing:.08em}
+.toc .k{font:600 8px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.toc .t{font:400 21px/1.15 var(--serif);color:var(--ink)}
+.toc .t em{font-style:italic;color:var(--moss)}
+.toc .p{font:600 9px/1 var(--mono);color:var(--mute);display:flex;align-items:center;gap:8px}
+.toc .p .ico{width:12px;height:12px;color:var(--moss)}
+.toc a.sub{padding:10px 0}
+.toc a.sub .t{font-size:15px;color:var(--mute)}
+.marq{margin-top:34px}
+.mq{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.mq li{display:flex;align-items:center;gap:11px;padding:10px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px var(--line-l)}
+.mq img{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none}
+.mq span{font:500 10px/1.25 var(--sans);color:var(--ink)}
+
+/* ---------- highlights ---------- */
+.shl{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+.shl article{border-radius:var(--r);overflow:hidden;background:linear-gradient(160deg,var(--card-d1),var(--card-d2));border:1px solid var(--line-d)}
+.shl .ph{position:relative;height:204px;overflow:hidden}
+.shl .ph img{width:100%;height:100%;object-fit:cover}
+.shl .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,38,31,0) 35%,rgba(18,38,31,.82))}
+.shl .no{position:absolute;left:12px;top:12px;z-index:2;font:600 8.5px/1 var(--mono);color:var(--gold);background:rgba(18,38,31,.6);padding:6px 9px;border-radius:99px}
+.shl .cap{position:absolute;left:16px;bottom:13px;z-index:2}
+.shl .cap h3{font:400 24px/1 var(--display);text-transform:uppercase;letter-spacing:.02em;color:var(--paper)}
+.shl .cap span{display:block;font:600 8px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mint);margin-top:6px}
+.shl .bd{padding:13px 16px 15px}
+.shl .bd p{font:400 10px/1.55 var(--sans);color:var(--mint)}
+.shl .its{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}
+.shl .its li{display:flex;align-items:center;gap:8px;padding:5px;border-radius:12px;background:rgba(242,243,238,.06)}
+.shl .its img{width:32px;height:32px;border-radius:9px;object-fit:cover;flex:none}
+.shl .its span{font:500 9px/1.25 var(--sans);color:var(--paper)}
+.shl .lv{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px;align-items:center}
+.shl .lv small{font:600 7.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dmute);margin-right:3px}
+.shl .lv span{font:500 8.5px/1 var(--sans);color:var(--mint);padding:5px 9px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line-d)}
+
+/* ---------- day-wise plan (site: one centre line, cards alternating) ---------- */
+.wksw{display:inline-flex;gap:6px;padding:5px;border-radius:16px;background:var(--stone);box-shadow:inset 0 0 0 1px var(--line-l);margin-top:20px}
+.stone .wksw{background:var(--paper)}
+.wksw a{display:block;padding:9px 14px;border-radius:12px;font:600 7.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.wksw a b{display:block;margin-top:6px;font:400 13px/1 var(--serif);letter-spacing:0;text-transform:none;color:var(--ink)}
+.wksw a.on{background:var(--moss);color:var(--sage)}
+.wksw a.on b{color:var(--paper)}
+.tl{position:relative;display:grid;grid-template-columns:1fr 1fr;column-gap:34px;margin-top:20px}
+.tl::before{content:"";position:absolute;left:50%;top:6px;bottom:6px;width:1px;margin-left:-.5px;background:var(--moss);opacity:.55}
+.tl .col{display:grid;gap:14px;align-content:start}
+.tl .col.r{padding-top:70px}
+.day{position:relative;display:grid;grid-template-columns:1fr 118px;gap:12px;padding:14px;border-radius:18px;background:#FAFBF8;box-shadow:inset 0 0 0 1px var(--line-l)}
+.stone .day{background:#F6F7F3}
+.day::after{content:"";position:absolute;top:22px;width:11px;height:11px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 2px var(--moss),0 0 0 3px var(--paper)}
+.stone .day::after{background:var(--stone);box-shadow:inset 0 0 0 2px var(--moss),0 0 0 3px var(--stone)}
+.col.l .day::after{right:-23px} .col.r .day::after{left:-23px}
+.day small{font:600 7.5px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.day h3{font-size:19px;line-height:1.1;margin-top:5px}
+.day ul{margin-top:8px;display:grid;gap:3.5px}
+.day li{display:grid;grid-template-columns:9px 1fr;gap:5px;font:400 9.8px/1.38 var(--sans);color:#2b3a33}
+.day li::before{content:"";width:5px;height:5px;margin-top:4px;border-radius:50%;background:#A9BDB3}
+.day .ph{border-radius:12px;overflow:hidden;min-height:146px}
+.day .ph img{width:100%;height:100%;object-fit:cover}
+
+/* ---------- Festival Pass ---------- */
+.pkc{margin-top:28px;padding:30px 32px 28px;border-radius:var(--r);background:linear-gradient(160deg,#F2F3EE,#DDE7E1);color:var(--ink);border:1px solid #fff}
+.pkc h3{font-size:36px;line-height:1}
+.pkc .tg{font:400 13.5px/1.4 var(--sans);color:var(--mute);margin-top:8px}
+.pkc .pbreak{display:flex;gap:16px;margin-top:14px;font:400 11px/1.3 var(--sans);color:var(--mute)}
+.pkc .pbreak b{color:var(--ink);font-weight:600}
+.pkc .price{display:flex;align-items:baseline;gap:8px;margin-top:16px;padding:14px 0;border-top:1px solid var(--line-l);border-bottom:1px solid var(--line-l)}
+.pkc .price b{font:400 56px/1 var(--display);letter-spacing:-.02em}
+.pkc .price span{font:400 10px/1 var(--sans);color:var(--mute)}
+.pkc .price .tot{font:600 8px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.pkc .price.was b s{text-decoration-thickness:2px}
+.pkc .presale{display:flex;gap:10px;align-items:baseline;margin-top:10px;font:400 10px/1.3 var(--sans);color:var(--mute)}
+.pkc .presale b{font:400 26px/1 var(--display);color:var(--moss)}
+.pkc .dep{font:400 10.5px/1.3 var(--sans);color:var(--mute);margin-top:14px}
+.pkc ul{margin-top:18px;display:grid;gap:11px}
+.pkc li{display:flex;gap:12px;align-items:flex-start;font:400 13px/1.4 var(--sans)}
+.pkc li .ico{width:13px;height:13px;margin-top:2px;color:var(--moss)}
+.pnote{display:flex;gap:10px;margin-top:22px;padding:14px 16px;border-radius:14px;background:#E8E6D9;font:400 10.5px/1.5 var(--sans);color:var(--ink)}
+.pnote .ico{color:#B49A5E;margin-top:2px}
+.pkc .btn{display:flex;margin-top:16px;padding:14px}
+.pass-ph{margin-top:14px;height:178px;border-radius:var(--r);overflow:hidden}
+.pass-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+
+/* ---------- accommodation ---------- */
+.stay-hd{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-top:22px;padding-bottom:16px;border-bottom:1px solid var(--line-l)}
+.stay-hd .n{font:600 8px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.stay-hd h2{font-size:30px;line-height:1.05;margin-top:8px}
+.dist2{display:inline-flex;align-items:center;gap:7px;font:600 7.5px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding:9px 12px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line-l);white-space:nowrap}
+.stay-bd{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:18px}
+.stay-bd .ph{border-radius:var(--r);overflow:hidden;min-height:300px}
+.stay-bd .ph img{width:100%;height:100%;object-fit:cover}
+.stay-tx .lead p{font:400 10.5px/1.62 var(--sans);color:#33463d;text-align:justify}
+.speclist{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.speclist h4{font:600 7.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding-bottom:8px;border-bottom:1px solid var(--line-l)}
+.speclist li{font:400 9.8px/1.4 var(--sans);padding:7px 0;border-bottom:1px solid var(--line-l)}
+.sgal-h{display:flex;justify-content:space-between;align-items:baseline;margin-top:24px}
+.sgal-h h3{font-size:20px}
+.sgal-h span{font:600 7.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.rgal{display:flex;gap:8px;margin-top:10px;height:150px}
+.rgal figure{margin:0;flex:var(--w) 1 0;border-radius:14px;overflow:hidden}
+.rgal img{width:100%;height:100%;object-fit:cover}
+.sgal{display:flex;gap:8px;margin-top:12px;height:120px}
+.sgal figure{margin:0;flex:1;border-radius:14px;overflow:hidden}
+.sgal img{width:100%;height:100%;object-fit:cover}
+
+/* ---------- add-ons ---------- */
+.agrp{display:flex;align-items:center;gap:12px;margin-top:30px;font:600 8.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.agrp i{width:70px;height:1px;background:var(--gold);opacity:.55}
+.arows{margin-top:10px;border-top:1px solid #3F5D52}
+.arow{display:grid;grid-template-columns:24px 100px 1fr 190px 96px;gap:16px;align-items:center;padding:24px 0;border-bottom:1px solid #3F5D52}
+.arow .n{font:600 8.5px/1 var(--mono);color:var(--gold)}
+.arow .thumb{width:100px;height:72px;border-radius:10px;overflow:hidden}
+.arow .thumb img{width:100%;height:100%;object-fit:cover}
+.arow h3{font-size:24px;line-height:1.05;color:var(--paper)}
+.arow .names{font:400 10px/1.5 var(--sans);color:var(--mint)}
+.arow .from{text-align:right;font:400 8.5px/1.2 var(--sans);color:var(--dmute)}
+.arow .from b{display:block;font:400 24px/1.1 var(--serif);color:var(--paper);margin-top:3px}
+
+/* ---------- booking + inclusions (one page, two bands) ---------- */
+.band{position:absolute;left:0;right:0;padding:0 var(--px)}
+.band.b1{top:0;height:430px;background:var(--stone)}
+.band.b2{top:430px;bottom:0;background:radial-gradient(70% 50% at 82% 20%,#22433A,var(--pine) 72%);color:var(--paper)}
+.hsteps{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.hsteps::before{content:"";position:absolute;left:24px;right:24px;top:20px;height:1px;background:#9CB0A6}
+.hsteps li{position:relative}
+.hsteps li:nth-child(2){text-align:center}.hsteps li:nth-child(3){text-align:right}
+.hsteps .dot{position:relative;display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--stone);box-shadow:inset 0 0 0 1px var(--moss);font:400 15px/1 var(--serif);color:var(--moss)}
+.hsteps li:nth-child(3) .dot{background:var(--moss);color:var(--paper)}
+.hsteps b{display:block;font:400 18px/1.15 var(--serif);margin-top:12px}
+.hsteps p{font:400 10px/1.55 var(--sans);color:var(--mute);margin-top:5px}
+.b2 .split{padding-top:40px}
+.b2 .split>p{color:var(--dmute)}
+.foot.dkf{color:var(--dmute);border-color:var(--line-d)}
+.b2 .h-xl{font-size:50px}
+.tabs{display:inline-flex;padding:5px;border-radius:14px;background:#1D3129;box-shadow:inset 0 0 0 1px var(--line-d);margin-top:18px}
+.tabs span{padding:9px 14px;border-radius:10px;background:var(--paper);color:var(--pine);font:500 10px/1 var(--sans)}
+.incx{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.incx .col{padding:16px 18px;border-radius:var(--r);background:linear-gradient(160deg,var(--card-d1),var(--card-d2));border:1px solid var(--line-d)}
+.incx h3{display:flex;justify-content:space-between;align-items:baseline;font-size:20px}
+.incx h3 small{font:600 8px/1 var(--mono);letter-spacing:.1em;color:var(--dmute)}
+.incx ul{margin-top:12px;display:grid;gap:8px}
+.incx li{display:flex;gap:9px;align-items:flex-start;font:400 10.3px/1.45 var(--sans);color:var(--paper)}
+.incx li .ico{width:12px;height:12px;margin-top:1px;color:var(--sage)}
+.incx .no li .ico{color:var(--dmute)}
+
+/* ---------- terms ---------- */
+.terms{columns:2;column-gap:24px;margin-top:22px}
+.tsec{break-inside:avoid;padding:14px 16px 15px;margin-bottom:11px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px var(--line-l)}
+.tsec h3{display:flex;gap:8px;align-items:flex-start;font-size:15px;line-height:1.2}
+.tsec h3 .ico{width:14px;height:14px;color:var(--moss);margin-top:1px}
+.tsec h3 .tn{font-family:var(--mono);font-size:9px;color:var(--moss);margin-top:3px}
+.tsec .tb{margin-top:6px}
+.tsec .tb p,.tsec .tb li{font:400 9.7px/1.6 var(--sans);color:#33463d}
+.tsec .tb p+p,.tsec .tb ul+p,.tsec .tb p+ul{margin-top:5px}
+.tsec .tb li{display:grid;grid-template-columns:8px 1fr;gap:5px;margin-top:2px}
+.tsec .tb li::before{content:"";width:4px;height:4px;margin-top:5.5px;border-radius:50%;background:var(--moss)}
+.tsec .lnk{color:var(--moss)}
+
+/* ---------- reserve + reach us ---------- */
+.reserve{background:var(--moss);color:var(--paper)}
+.reserve .eyebrow{font:500 9px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--dmute)}
+.reserve h2{font-family:var(--display);font-size:58px;line-height:.98;letter-spacing:-.03em;margin-top:16px;max-width:12ch}
+.reserve h2 em{color:var(--sage)}
+.reserve .l{font:400 12.5px/1.6 var(--sans);color:var(--mint);margin-top:16px}
+.reserve .ph{margin-top:30px;height:440px;border-radius:var(--r);overflow:hidden}
+.reserve .ph img{width:100%;height:100%;object-fit:cover}
+.reserve .go{margin-top:22px}
+.ft{position:absolute;left:var(--px);right:var(--px);bottom:52px;padding-top:22px;border-top:1px solid #3F5D52;display:grid;grid-template-columns:1.25fr 1fr;gap:28px}
+.ft .logo{height:34px;width:auto}
+.ft .about{font:400 10.5px/1.65 var(--sans);color:var(--mint);margin-top:14px;max-width:36ch}
+.ft h5{margin:0;font:600 8px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--dmute)}
+.ft ul{margin-top:12px;display:grid;gap:8px}
+.ft li{font:400 11px/1.3 var(--sans);color:var(--paper)}
+.ft li a{border-bottom:1px solid rgba(220,233,226,.35)}
+.legal{position:absolute;left:var(--px);right:var(--px);bottom:20px;display:flex;justify-content:space-between;gap:20px;font:400 8.5px/1.4 var(--sans);color:var(--dmute)}
+</style>
+</head>
+<body>
+{% with dates=weeks|fweeks:"y" %}
+
+<!-- ======================================================= cover -->
+<section class="page cover" id="cover">
+  <div class="mark">
+    <img class="lg" src="{% static 'img/brand/logo-cream.png' %}" alt="Social Ski Club">
+    <svg viewBox="0 0 700 132" role="img" aria-label="{{ festival.name|upper }}">
+      <defs><pattern id="wm" patternUnits="userSpaceOnUse" width="700" height="132"><image href="{% static 'img/photos/b01-hero.jpg' %}" data-w="700" x="-40" y="-200" width="780" height="439" preserveAspectRatio="xMidYMid slice"/></pattern></defs>
+      <text x="350" y="118" text-anchor="middle" fill="url(#wm)" font-family="Public Sans" font-weight="800" font-size="142" letter-spacing="9">{{ festival.name|upper }}</text>
+    </svg>
+    <div class="tag">{{ festival.tagline }}</div>
+    <div class="rule"></div>
+    <div class="corner l">{{ festival.edition }}<br>{{ dates }}</div>
+    <div class="corner r">{{ festival.location }}<br>Altitude {{ festival.village_altitude_m|intcomma }} m</div>
+  </div>
+  <div class="hero">
+    <img src="{% static 'img/photos/b01-hero.jpg' %}" data-w="794" alt="Snowy Himalayan peak rising above a sea of clouds at dawn">
+    <div class="copy">
+      <div class="idx"><span>{{ festival.name }}</span><i></i><span>Season One</span></div>
+      <h1>{{ festival.batch_size }} really cool people, {{ festival.days }} days and <em>the mighty Himalayas</em></h1>
+      <p class="lede">It’s time to redefine the ski culture in India. A week of skiing, snowboarding, music, wellness and après ski in Gulmarg.</p>
+      <div class="row"><a class="btn" href="#highlight">Explore Programme {% icon 'arrow' %}</a>{% if book_url %}<a class="btn gl" href="{{ book_url }}">Book now</a>{% endif %}</div>
+      <dl>
+        <div><dt>Dates</dt><dd>{{ dates }}</dd></div>
+        <div><dt>{% icon 'pin' %}Location</dt><dd>Gulmarg, Kashmir</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= contents -->
+<section class="page" id="contents">
+  <div class="run"><img class="lg" src="{% static 'img/brand/logo-dark.png' %}" alt="Social Ski Club"><a href="#cover"><i></i>{{ festival.name }}</a></div>
+  <div class="top">
+    <div class="idx"><span>{{ festival.name }}</span><i></i><span>{{ festival.edition }}</span></div>
+    <h2 class="h-xl">Contents</h2>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    {% for c in contents %}
+    <a href="#{{ c.id }}"{% if c.sub %} class="sub"{% endif %}><span class="n">{% if not c.sub %}{{ c.n }}{% endif %}</span><span class="k">{{ c.kind }}</span><span class="t">{{ c.title|safe }}</span><span class="p">{{ c.page|stringformat:"02d" }} {% icon 'arrow' %}</span></a>
+    {% endfor %}
+  </nav>
+  <div class="marq">
+    <div class="idx" style="margin:0"><span>What you can do at {{ festival.name }}</span><i></i></div>
+    <ul class="mq">{% for title, img in marquee %}<li><img src="{% static img %}" data-w="40" alt=""><span>{{ title }}</span></li>{% endfor %}</ul>
+  </div>
+  <div class="foot"><span>{{ festival.name }} · {{ festival.tagline }}</span><span>02</span></div>
+</section>
+
+<!-- ======================================================= highlights -->
+<section class="page deep" id="highlight">
+  <div class="run"><img class="lg" src="{% static 'img/brand/logo-cream.png' %}" alt="Social Ski Club"><a href="#contents"><i></i>Contents</a></div>
+  <div class="top">
+    <div class="idx"><span>What your week holds</span><i></i></div>
+    <h2 class="h-xl">{{ festival.name }} <em>highlights</em></h2>
+  </div>
+  <div class="shl">
+    {% for h in highlights %}
+    <article>
+      <div class="ph"><img src="{% static h.image %}" data-w="340" alt=""><span class="no">{{ forloop.counter|stringformat:"02d" }}</span>
+        <div class="cap"><h3>{{ h.title }}</h3><span>{{ h.items|length }} experiences</span></div></div>
+      <div class="bd">
+        <p>{{ h.line }}</p>
+        <ul class="its">{% for it in h.items %}<li><img src="{% static it.image %}" data-w="34" alt=""><span>{{ it.label }}</span></li>{% endfor %}</ul>
+        {% for it in h.items %}{% if it.levels %}<div class="lv"><small>Choose your level</small>{% for l in it.levels %}<span>{{ l }}</span>{% endfor %}</div>{% endif %}{% endfor %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  <div class="foot"><span>{{ festival.name }} highlights</span><span>{{ pages.highlight|stringformat:"02d" }}</span></div>
+</section>
+
+<!-- ======================================================= day-wise plan, one page per week -->
+{% for w in weeks %}
+<section class="page {% if forloop.counter|divisibleby:2 %}stone{% endif %}" id="week-{{ w.n }}">
+  <div class="run"><img class="lg" src="{% static 'img/brand/logo-dark.png' %}" alt="Social Ski Club"><a href="#contents"><i></i>Contents</a></div>
+  <div class="top split">
+    <div><h2 class="h-xl">{{ festival.days }} days, one line.</h2></div>
+    <p>Two weeks to choose from.</p>
+  </div>
+  <nav class="wksw" aria-label="Weeks">{% for x in weeks %}<a href="#week-{{ x.n }}"{% if x.n == w.n %} class="on"{% endif %}>Week {{ x.n }}{% if x.start %}<b>{{ x.start|frange:x.end }}</b>{% endif %}</a>{% endfor %}</nav>
+  <div class="tl">
+    <div class="col l">{% for d in w.days %}{% if forloop.counter|divisibleby:2 %}{% else %}{% include "brochure/_day.html" %}{% endif %}{% endfor %}</div>
+    <div class="col r">{% for d in w.days %}{% if forloop.counter|divisibleby:2 %}{% include "brochure/_day.html" %}{% endif %}{% endfor %}</div>
+  </div>
+  <div class="foot"><span>Week {{ w.n }} · {{ w.start|frange:w.end }}</span><span>{{ w.page|stringformat:"02d" }}</span></div>
+</section>
+{% endfor %}
+
+<!-- ======================================================= Festival Pass -->
+<section class="page deep" id="packages">
+  <div class="run"><img class="lg" src="{% static 'img/brand/logo-cream.png' %}" alt="Social Ski Club"><a href="#contents"><i></i>Contents</a></div>
+  <div class="top split">
+    <div><h2 class="h-xl">Festival Pass</h2></div>
+    <p>Reserve with a deposit and pay the balance {{ festival.balance_due_days }} days before the festival. Extra activities are optional add-ons.</p>
+  </div>
+  {% for p in packages %}
+  <article class="pkc">
+    <h3>{{ p.name }}</h3><p class="tg">{{ p.tagline }}</p>
+    {% include "catalog/_pass_price.html" %}
+    <p class="dep">Reserve with {{ p.deposit_per_person|inr }} per person{% if p.has_stay_deposit %} · {{ p.stay_deposit_per_person|inr }} with accommodation{% endif %}</p>
+    <ul>{% for i in p.all_includes %}<li>{% icon 'check' %}<span>{{ i }}</span></li>{% endfor %}</ul>
+    {% if p.note %}<p class="pnote">{% icon 'pin' %}<span><b>Please note:</b> {{ p.note }}</span></p>{% endif %}
+    {% if book_url %}<a class="btn dk" href="{% if site %}{{ site }}/book/?package={{ p.slug }}{% else %}{{ book_url }}{% endif %}">Choose {{ p.name }}</a>{% endif %}
+  </article>
+  {% endfor %}
+  <div class="pass-ph"><img src="{% static 'img/photos/day-first-tracks.jpg' %}" data-w="706" alt=""></div>
+  <div class="foot"><span>Festival Pass</span><span>{{ pages.packages|stringformat:"02d" }}</span></div>
+</section>
+
+<!-- ======================================================= accommodation -->
+<section class="page" id="accommodation">
+  <div class="run"><img class="lg" src="{% static 'img/brand/logo-dark.png' %}" alt="Social Ski Club"><a href="#contents"><i></i>Contents</a></div>
+  <div class="top"><h2 class="h-xl">Accommodation</h2></div>
+  {% for s in stays %}
+  <header class="stay-hd">
+    <div><span class="n">{{ forloop.counter|stringformat:"02d" }} · {{ s.kind }} · {{ s.location }}</span><h2>{{ s.name }}</h2></div>
+    <span class="dist2">{% icon 'pin' %}{{ s.distance }} · {{ s.nights }}</span>
+  </header>
+  <div class="stay-bd">
+    <div class="ph"><img src="{% static s.image %}" data-w="340" alt="{{ s.name }}"></div>
+    <div class="stay-tx">
+      <div class="lead">{{ s.description|linebreaks }}</div>
+      <div class="speclist">
+        <div><h4>Room Category</h4><ul>{% for r in s.room_list %}<li>{{ r }}</li>{% endfor %}</ul></div>
+        <div><h4>With your room</h4><ul>{% for a in s.amenity_list %}<li>{{ a }}</li>{% endfor %}</ul></div>
+      </div>
+    </div>
+  </div>
+  {% if s.gallery_list %}<div class="sgal">{% for g in s.gallery_list %}<figure><img src="{% static g %}" data-w="240" alt=""></figure>{% endfor %}</div>{% endif %}
+  {% if s.slug == "grand-mumtaz" %}
+  {% for r in rooms %}
+  <div class="sgal-h"><h3>{{ r.name }}</h3>{% if r.note %}<span>{{ r.note }}</span>{% endif %}</div>
+  {% for row in r.rows %}<div class="rgal">{% for src, iw, ih in row %}<figure style="--w:{{ iw }}"><img src="{% static src %}" data-w="240" alt="{{ r.name }}"></figure>{% endfor %}</div>{% endfor %}
+  {% endfor %}
+  {% endif %}
+  {% endfor %}
+  <div class="foot"><span>Accommodation</span><span>{{ pages.accommodation|stringformat:"02d" }}</span></div>
+</section>
+
+<!-- ======================================================= add-ons -->
+<section class="page addon" id="activities">
+  <div class="run"><img class="lg" src="{% static 'img/brand/logo-cream.png' %}" alt="Social Ski Club"><a href="#contents"><i></i>Contents</a></div>
+  <div class="top split">
+    <div><h2 class="h-xl">Add what moves you.</h2></div>
+    <p>Every add-on is optional and priced on its own, so your week is exactly as wild or as calm as you want it.</p>
+  </div>
+  {% for g in addons %}
+  <p class="agrp"><span>{{ g.label }}</span><i></i></p>
+  <div class="arows">
+    {% for a in g.items %}
+    <a class="arow" {% if site %}href="{{ site }}/book/?add={{ a.slug }}"{% elif book_url %}href="{{ book_url }}"{% endif %}>
+      <span class="n">{{ forloop.counter|stringformat:"02d" }}</span>
+      <span class="thumb"><img src="{% static a.image %}" data-w="60" alt=""></span>
+      <h3>{{ a.name }}</h3>
+      <span class="names">{{ a.summary }}{% if a.room %} Only with accommodation booked.{% endif %}</span>
+      <span class="from">{{ a.price_unit }}<b>{{ a.price_per_person|inr }}</b></span>
+    </a>
+    {% endfor %}
+  </div>
+  {% endfor %}
+  <div class="foot"><span>Add-ons</span><span>{{ pages.activities|stringformat:"02d" }}</span></div>
+</section>
+
+<!-- ======================================================= booking process + inclusions -->
+<section class="page" style="padding:0">
+  <div class="band b1" id="how">
+    <div class="run" style="left:var(--px);right:var(--px)"><img class="lg" src="{% static 'img/brand/logo-dark.png' %}" alt="Social Ski Club"><a href="#contents"><i></i>Contents</a></div>
+    <div class="top split">
+      <div><h2 class="h-xl" style="font-size:52px">Three steps, no stress.</h2></div>
+      <p>Nothing is charged when you send a booking. We confirm availability first.{% if site %} <a class="lnk" href="{{ site }}/book/">Start my booking</a>{% endif %}</p>
+    </div>
+    <ol class="hsteps">
+      <li><span class="dot">1</span><b>Build your week</b><p>Pick your pass, select the number of guests, and any activities you want.</p></li>
+      <li><span class="dot">2</span><b>Sign in with your email</b><p>We send a 6-digit code. No password to remember.</p></li>
+      <li><span class="dot">3</span><b>Pay and pack</b><p>Pay booking amount now.</p><p>Remaining balance due {{ festival.balance_due_days }} days before the festival.</p></li>
+    </ol>
+  </div>
+  <div class="band b2" id="inclusions">
+    <div class="split">
+      <div><h2 class="h-xl">Inclusions &amp; exclusions.</h2></div>
+      <p>Exactly what the pass covers, and what it doesn't. Please read these carefully before you book.</p>
+    </div>
+    {% for p in packages %}
+    <div class="tabs"><span>{{ p.name }}</span></div>
+    <div class="incx">
+      <div class="col yes"><h3>Included <small>{% if p.on_offer %}<s>{{ p.price_per_person|inr }}</s> {% endif %}{{ p.price_now|inr }} pp</small></h3><ul>{% for i in p.all_includes %}<li>{% icon 'check' %}<span>{{ i }}</span></li>{% endfor %}</ul></div>
+      <div class="col no"><h3>Not included</h3><ul>{% for x in p.excludes_list %}<li>{% icon 'x' %}<span>{{ x }}</span></li>{% endfor %}</ul></div>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="foot dkf" style="left:var(--px);right:var(--px)"><span>Booking process · Inclusions &amp; exclusions</span><span>{{ pages.how|stringformat:"02d" }}</span></div>
+</section>
+
+<!-- ======================================================= terms (two pages) -->
+{% for part in terms_parts %}
+<section class="page"{% if forloop.first %} id="terms"{% endif %}>
+  <div class="run"><img class="lg" src="{% static 'img/brand/logo-dark.png' %}" alt="Social Ski Club"><a href="#contents"><i></i>Contents</a></div>
+  {% if forloop.first %}
+  <div class="top split">
+    <div><h2 class="h-xl">Terms &amp; conditions.</h2></div>
+    <p>The essentials of booking with us.</p>
+  </div>
+  {% else %}<div style="height:62px"></div>{% endif %}
+  <div class="terms">
+    {% for s in part.sections %}
+    <div class="tsec">
+      <h3>{% icon 'doc' %}<span><span class="tn">{{ s.n }}.</span> {{ s.title }}</span></h3>
+      {% if "ticket includes" in s.title|lower %}
+      <div class="tb"><p>Please read the above <a class="lnk" href="#inclusions">inclusions/exclusions</a>.</p></div>
+      {% else %}
+      <div class="tb">{% for b in s.blocks %}{% if b.ul %}<ul>{% for i in b.ul %}<li>{{ i }}</li>{% endfor %}</ul>{% else %}<p>{{ b.p|linebreaksbr }}</p>{% endif %}{% endfor %}</div>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  <div class="foot"><span>Terms &amp; conditions</span><span>{{ part.page|stringformat:"02d" }}</span></div>
+</section>
+{% endfor %}
+
+<!-- ======================================================= reserve + reach us (no countdown) -->
+<section class="page reserve" id="reserve">
+  <div class="run"><img class="lg" src="{% static 'img/brand/logo-cream.png' %}" alt="Social Ski Club"><a href="#contents"><i></i>Contents</a></div>
+  <div class="top">
+    <span class="eyebrow">Last call · Reserve</span>
+    <h2>Places for <em>{{ festival.name }}, {{ festival.start_date|date:"Y" }}</em> are limited</h2>
+    <p class="l">Each batch is capped at {{ festival.batch_size }} guests.</p>
+    {% if book_url %}<div class="go"><a class="btn" href="{{ book_url }}">Reserve your place {% icon 'arrow' %}</a></div>{% endif %}
+    <div class="ph"><img src="{% static 'img/photos/day-grand-apres.jpg' %}" data-w="706" alt=""></div>
+  </div>
+  <div class="ft">
+    <div>
+      <img class="logo" src="{% static 'img/brand/logo-cream.png' %}" alt="Social Ski Club">
+      <p class="about">SoulSki by SocialSki Club. {{ dates }}, Gulmarg, Kashmir.</p>
+    </div>
+    <div><h5>Reach us</h5><ul>
+      {% if festival.whatsapp %}<li>WhatsApp <a href="{{ wa_url }}">{{ festival.whatsapp }}</a></li>{% endif %}
+      {% if festival.email %}<li><a href="mailto:{{ festival.email }}">{{ festival.email }}</a></li>{% endif %}
+      {% if festival.instagram %}<li><a href="{{ festival.instagram }}">Instagram</a></li>{% endif %}
+      {% if festival.youtube %}<li><a href="{{ festival.youtube }}">YouTube</a></li>{% endif %}
+    </ul></div>
+  </div>
+  <div class="legal"><span>© {{ festival.start_date|date:"Y" }} {{ festival.company_name|default:festival.organiser }}{% if festival.gst_number %} · GST {{ festival.gst_number }}{% endif %}</span></div>{# no sample-content line in the PDF (client, 1 Dec 2026) #}
+</section>
+{% endwith %}
+</body>
+</html>

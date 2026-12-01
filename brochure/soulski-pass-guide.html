@@ -1,941 +1,875 @@
 <!doctype html>
+
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>SOULSKI 2027 · Festival Pass Guide</title>
+<title>SOULSKI 2027 · Himalayan Ski Festival</title>
 <style>
-@font-face{font-family:"Newsreader";src:url(assets/fonts/SoulskiSerif-300.ttf) format("truetype");font-weight:300;font-style:normal;font-display:block}
-@font-face{font-family:"Newsreader";src:url(assets/fonts/SoulskiSerif-300i.ttf) format("truetype");font-weight:300;font-style:italic;font-display:block}
-@font-face{font-family:"Newsreader";src:url(assets/fonts/SoulskiSerif-400.ttf) format("truetype");font-weight:400;font-style:normal;font-display:block}
-@font-face{font-family:"Newsreader";src:url(assets/fonts/SoulskiSerif-400i.ttf) format("truetype");font-weight:400;font-style:italic;font-display:block}
-@font-face{font-family:"Newsreader Display";src:url(assets/fonts/SoulskiSerifDisplay-300.ttf) format("truetype");font-weight:300;font-style:normal;font-display:block}
-@font-face{font-family:"Newsreader Display";src:url(assets/fonts/SoulskiSerifDisplay-300i.ttf) format("truetype");font-weight:300;font-style:italic;font-display:block}
-@font-face{font-family:"Newsreader Display";src:url(assets/fonts/SoulskiSerifDisplay-400.ttf) format("truetype");font-weight:400;font-style:normal;font-display:block}
-@font-face{font-family:"Newsreader Display";src:url(assets/fonts/SoulskiSerifDisplay-400i.ttf) format("truetype");font-weight:400;font-style:italic;font-display:block}
-@font-face{font-family:"Public Sans";src:url(assets/fonts/SoulskiSans-300.ttf) format("truetype");font-weight:300;font-style:normal;font-display:block}
-@font-face{font-family:"Public Sans";src:url(assets/fonts/SoulskiSans-400.ttf) format("truetype");font-weight:400;font-style:normal;font-display:block}
-@font-face{font-family:"Public Sans";src:url(assets/fonts/SoulskiSans-500.ttf) format("truetype");font-weight:500;font-style:normal;font-display:block}
-@font-face{font-family:"Public Sans";src:url(assets/fonts/SoulskiSans-600.ttf) format("truetype");font-weight:600;font-style:normal;font-display:block}
-@font-face{font-family:"Public Sans";src:url(assets/fonts/SoulskiSans-700.ttf) format("truetype");font-weight:700;font-style:normal;font-display:block}
-@font-face{font-family:"Public Sans";src:url(assets/fonts/SoulskiSans-800.ttf) format("truetype");font-weight:800;font-style:normal;font-display:block}
-@font-face{font-family:"JetBrains Mono";src:url(assets/fonts/SoulskiMono-500.ttf) format("truetype");font-weight:500;font-style:normal;font-display:block}
-@font-face{font-family:"JetBrains Mono";src:url(assets/fonts/SoulskiMono-600.ttf) format("truetype");font-weight:600;font-style:normal;font-display:block}
-/* SOULSKI Festival Pass Guide. Theme = website tokens (static/css/site.css) = Glacier Green moodboard:
-   Glacier Glass layout (glass panels, bento, route timeline) in the Deodar Green palette, Newsreader + Public Sans + JetBrains Mono. */
+@font-face{font-family:"Newsreader";src:url(assets/fonts/SoulskiSerif-300.ttf);font-weight:300}
+@font-face{font-family:"Newsreader";src:url(assets/fonts/SoulskiSerif-300i.ttf);font-weight:300;font-style:italic}
+@font-face{font-family:"Newsreader";src:url(assets/fonts/SoulskiSerif-400.ttf);font-weight:400}
+@font-face{font-family:"Newsreader";src:url(assets/fonts/SoulskiSerif-400i.ttf);font-weight:400;font-style:italic}
+@font-face{font-family:"Newsreader Display";src:url(assets/fonts/SoulskiSerifDisplay-300.ttf);font-weight:300}
+@font-face{font-family:"Newsreader Display";src:url(assets/fonts/SoulskiSerifDisplay-300i.ttf);font-weight:300;font-style:italic}
+@font-face{font-family:"Newsreader Display";src:url(assets/fonts/SoulskiSerifDisplay-400.ttf);font-weight:400}
+@font-face{font-family:"Newsreader Display";src:url(assets/fonts/SoulskiSerifDisplay-400i.ttf);font-weight:400;font-style:italic}
+@font-face{font-family:"Public Sans";src:url(assets/fonts/SoulskiSans-300.ttf);font-weight:300}
+@font-face{font-family:"Public Sans";src:url(assets/fonts/SoulskiSans-400.ttf);font-weight:400}
+@font-face{font-family:"Public Sans";src:url(assets/fonts/SoulskiSans-500.ttf);font-weight:500}
+@font-face{font-family:"Public Sans";src:url(assets/fonts/SoulskiSans-600.ttf);font-weight:600}
+@font-face{font-family:"Public Sans";src:url(assets/fonts/SoulskiSans-700.ttf);font-weight:700}
+@font-face{font-family:"Public Sans";src:url(assets/fonts/SoulskiSans-800.ttf);font-weight:800}
+@font-face{font-family:"JetBrains Mono";src:url(assets/fonts/SoulskiMono-500.ttf);font-weight:500}
+@font-face{font-family:"JetBrains Mono";src:url(assets/fonts/SoulskiMono-600.ttf);font-weight:600}
 :root{
   --pine:#12261F; --deodar:#1F3D33; --moss:#24453A; --leaf:#2E5848; --sage:#B9D3C6; --mint:#DCE9E2;
   --paper:#F2F3EE; --stone:#E4E9E1; --line-l:#D3DBD3; --gold:#D6BE8A; --ink:#14221C; --mute:#5F7369; --dmute:#9DB5AA;
-  --glass-line:rgba(220,233,226,.22);
+  --line-d:#34483F;           /* rgba(220,233,226,.2) on pine, mixed solid for print */
+  --card-d1:#2B3D36; --card-d2:#1A2C25;   /* the site's glass card on pine, mixed solid for print */
   --serif:"Newsreader","JetBrains Mono",Georgia,serif;
   --display:"Newsreader Display","Newsreader","JetBrains Mono",Georgia,serif;
   --sans:"Public Sans","JetBrains Mono",sans-serif;
   --mono:"JetBrains Mono","Public Sans",monospace;
-  --r:22px; --px:46px;
+  --r:22px; --px:44px;
 }
 @page{size:210mm 297mm;margin:0}
 *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 html,body{margin:0;padding:0}
-body{background:#8a948e;font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums}
+body{background:#7d8782;font:400 11px/1.55 var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
 h1,h2,h3,h4{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;margin:0;text-wrap:balance}
-p{margin:0}
-ul{margin:0;padding:0;list-style:none}
-em{font-style:italic}
+p{margin:0} ul,ol{margin:0;padding:0;list-style:none}
+sup{font-size:.58em;line-height:0;vertical-align:.62em;letter-spacing:0}
+.ico{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
 /* ---------- page shell ---------- */
-.page{width:210mm;height:297mm;position:relative;overflow:hidden;break-after:page;page-break-after:always;background:var(--paper);color:var(--ink);padding:0 var(--px)}
-.page:last-child{break-after:auto;page-break-after:auto}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;break-after:page;background:var(--paper);color:var(--ink);padding:0 var(--px)}
+.page:last-child{break-after:auto}
 @media screen{body{padding:24px 0}.page{margin:0 auto 24px;box-shadow:0 20px 50px -20px rgba(0,0,0,.45)}}
-.dark{background:var(--pine);color:var(--paper)}
-.deep{background:radial-gradient(70% 55% at 85% 18%,#274C3E,var(--pine) 70%);color:var(--paper)}
+.deep{background:radial-gradient(70% 50% at 82% 16%,#22433A,var(--pine) 72%);color:var(--paper)}
 .moss{background:var(--moss);color:var(--paper)}
 .stone{background:var(--stone)}
+.addon{background:linear-gradient(180deg,#2C5446,#1E3B31 55%,#18322A);color:var(--paper)}
+.dk{color:var(--paper)}
 
-.run{position:absolute;left:var(--px);right:var(--px);top:24px;display:flex;justify-content:space-between;align-items:center;font:600 8.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);z-index:5}
-.run b{font-weight:600;color:var(--ink)}
-.dark .run,.deep .run,.moss .run{color:var(--dmute)}
-.dark .run b,.deep .run b,.moss .run b{color:var(--paper)}
-.run .lg{height:20px;width:auto}
-.foot{position:absolute;left:var(--px);right:var(--px);bottom:22px;display:flex;justify-content:space-between;align-items:center;font:600 8.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);border-top:1px solid var(--line-l);padding-top:11px;z-index:5}
-.dark .foot,.deep .foot,.moss .foot{color:var(--dmute);border-color:rgba(220,233,226,.16)}
-.foot .nx{color:var(--moss)}
-.dark .foot .nx,.deep .foot .nx,.moss .foot .nx{color:var(--gold)}
+.run{position:absolute;left:var(--px);right:var(--px);top:22px;height:22px;display:flex;justify-content:space-between;align-items:center;z-index:5}
+.run .lg{height:19px;width:auto}
+.run a{display:inline-flex;align-items:center;gap:7px;font:600 8px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.run a i{display:block;width:16px;height:1px;background:currentColor;opacity:.6}
+.deep .run a,.moss .run a,.addon .run a,.reserve .run a{color:var(--dmute)}
+.foot{position:absolute;left:var(--px);right:var(--px);bottom:20px;display:flex;justify-content:space-between;align-items:center;font:600 8px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);border-top:1px solid var(--line-l);padding-top:10px;z-index:5}
+.deep .foot,.moss .foot,.addon .foot{color:var(--dmute);border-color:var(--line-d)}
 
-.eyebrow{font:500 9px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
-.dark .eyebrow,.deep .eyebrow,.moss .eyebrow{color:var(--dmute)}
-.eyebrow .n{font-family:var(--mono);font-weight:600;letter-spacing:.12em;color:var(--moss);margin-right:8px}
-.dark .eyebrow .n,.deep .eyebrow .n,.moss .eyebrow .n{color:var(--gold)}
-.h2{font-family:var(--display);font-size:58px;line-height:.96;margin-top:14px}
-.h2 em{color:var(--moss)}
-.dark .h2 em,.deep .h2 em,.moss .h2 em{color:var(--sage)}
-.lead{font:300 15.5px/1.45 var(--serif);color:var(--mute);max-width:42ch}
-.dark .lead,.deep .lead,.moss .lead{color:var(--mint)}
-.top{padding-top:68px}
-.headrow{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:end}
+/* site type: .idx label, .h-xl heading, .split intro */
+.idx{display:flex;align-items:center;gap:12px;font:600 9px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:14px}
+.idx i{flex:0 0 44px;height:1px;background:currentColor;opacity:.55}
+.deep .idx,.moss .idx,.addon .idx{color:var(--dmute)}
+.h-xl{font-family:var(--display);font-size:60px;line-height:.94;letter-spacing:-.035em;max-width:13ch}
+.h-xl em{font-style:italic;color:var(--moss)}
+.deep .h-xl em,.moss .h-xl em,.addon .h-xl em{color:var(--sage)}
+.top{padding-top:70px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:end}
+.split>p{font:400 11.5px/1.6 var(--sans);color:var(--mute);max-width:42ch;padding-bottom:6px}
+.deep .split>p,.moss .split>p,.addon .split>p{color:var(--dmute)}
+.lnk{color:inherit;font-weight:600;border-bottom:1px solid currentColor}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:500 11.5px/1 var(--sans);letter-spacing:.02em;padding:13px 20px;border-radius:12px;background:var(--paper);color:var(--pine)}
+.btn.dk{background:var(--moss);color:var(--paper)}
+.btn.gl{background:rgba(242,243,238,.12);color:var(--paper);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.btn .ico{width:13px;height:13px}
 
-.mono{font-family:var(--mono)}
-.tag{display:inline-flex;align-items:center;gap:5px;font:600 7.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:5px 8px;border-radius:999px;background:var(--pine);color:var(--paper);white-space:nowrap}
-.tag.l{background:#fff;color:var(--moss);box-shadow:inset 0 0 0 1px var(--line-l)}
-.tag.g{background:transparent;color:#8a6d2f;box-shadow:inset 0 0 0 1px #cfb57a}
-.tag.s{background:var(--mint);color:var(--moss)}
-.pill{display:inline-block;font:500 8.5px/1 var(--sans);padding:6px 9px;border-radius:999px;background:var(--mint);color:var(--moss)}
-.dark .pill,.deep .pill{background:rgba(242,243,238,.08);color:var(--mint);box-shadow:inset 0 0 0 1px var(--glass-line)}
+/* ---------- cover (the home page's intro mark + cover) ---------- */
+.cover{padding:0;background:var(--pine);color:var(--paper)}
+.cover .mark{position:absolute;left:0;right:0;top:0;height:430px;background:var(--pine)}
+.cover .mark svg{position:absolute;left:var(--px);right:var(--px);top:118px;width:calc(100% - 2*var(--px));height:auto}
+.cover .tag{position:absolute;left:0;right:0;top:268px;text-align:center;font:500 10px/1 var(--sans);letter-spacing:.55em;padding-left:.55em;color:var(--sage);text-transform:uppercase}
+.cover .rule{position:absolute;left:50%;top:296px;width:46px;height:1px;margin-left:-23px;background:var(--gold);opacity:.75}
+.cover .corner{position:absolute;top:340px;font:600 8.5px/1.6 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dmute)}
+.cover .corner.l{left:var(--px)} .cover .corner.r{right:var(--px);text-align:right}
+.cover .lg{position:absolute;left:var(--px);top:30px;height:30px;width:auto}
+.cover .hero{position:absolute;left:0;right:0;top:428px;bottom:0;overflow:hidden}
+.cover::after{content:"";position:absolute;left:0;right:0;top:418px;height:70px;z-index:2;background:linear-gradient(180deg,var(--pine) 0%,var(--pine) 22%,rgba(18,38,31,0) 100%)}
+.cover .hero>img{width:100%;height:100%;object-fit:cover;object-position:62% 55%}
+.cover .hero::before{content:"";position:absolute;left:0;right:0;top:-2px;height:124px;background:linear-gradient(180deg,var(--pine),rgba(18,38,31,0));z-index:1}
+.cover .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,38,31,0) 30%,rgba(18,38,31,.55) 62%,rgba(18,38,31,.92) 100%)}
+.cover .copy{position:absolute;left:var(--px);right:var(--px);bottom:44px;z-index:3}
+.cover .copy .idx{color:var(--mint);margin-bottom:14px}
+.cover h1{font-family:var(--display);font-size:48px;line-height:1;letter-spacing:-.03em;max-width:15ch}
+.cover h1 em{color:var(--sage)}
+.cover .lede{font:400 12.5px/1.6 var(--sans);color:var(--mint);max-width:52ch;margin-top:14px}
+.cover .row{display:flex;gap:10px;margin-top:20px}
+.cover dl{display:flex;gap:34px;margin:24px 0 0;padding-top:16px;border-top:1px solid rgba(220,233,226,.25)}
+.cover dt{font:600 8px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dmute);display:flex;align-items:center;gap:6px}
+.cover dd{margin:7px 0 0;font:400 17px/1.15 var(--serif);color:var(--paper)}
 
-.glass{background:linear-gradient(150deg,#2F413A,#1B2E27);border:1px solid #3E514A;border-radius:var(--r);}
-.lglass{background:linear-gradient(150deg,#FEFEFD,#E9EDE6);border:1px solid #fff;border-radius:var(--r);box-shadow:0 1.5px 0 rgba(18,38,31,.06)}
-.ph{position:relative;overflow:hidden;border-radius:var(--r);background:var(--deodar)}
-.ph img{width:100%;height:100%;object-fit:cover}
-.cap{position:absolute;left:10px;right:10px;bottom:10px;padding:11px 14px;border-radius:15px;background:rgba(18,38,31,.62);border:1px solid rgba(220,233,226,.25);color:var(--paper)}
-.cap b{display:block;font:400 17px/1.05 var(--serif)}
-.cap span{display:block;font:400 9px/1.35 var(--sans);color:var(--mint);margin-top:4px}
-.ptag{position:absolute;left:12px;top:12px;z-index:2}
+/* ---------- contents ---------- */
+.toc{margin-top:26px;border-top:1px solid var(--line-l)}
+.toc a{display:grid;grid-template-columns:34px 150px 1fr auto;gap:14px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line-l)}
+.toc .n{font:600 9px/1 var(--mono);color:var(--moss);letter-spacing:.08em}
+.toc .k{font:600 8px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.toc .t{font:400 21px/1.15 var(--serif);color:var(--ink)}
+.toc .t em{font-style:italic;color:var(--moss)}
+.toc .p{font:600 9px/1 var(--mono);color:var(--mute);display:flex;align-items:center;gap:8px}
+.toc .p .ico{width:12px;height:12px;color:var(--moss)}
+.toc a.sub{padding:10px 0}
+.toc a.sub .t{font-size:15px;color:var(--mute)}
+.marq{margin-top:34px}
+.mq{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.mq li{display:flex;align-items:center;gap:11px;padding:10px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px var(--line-l)}
+.mq img{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none}
+.mq span{font:500 10px/1.25 var(--sans);color:var(--ink)}
 
-.tick{width:16px;height:16px;border-radius:50%;background:var(--moss);display:inline-grid;place-items:center;flex:none}
-.tick svg{width:9px;height:9px}
-.dash{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line-l);display:inline-grid;place-items:center;flex:none}
-.dash i{width:6px;height:1px;background:#9aa9a1}
+/* ---------- highlights ---------- */
+.shl{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+.shl article{border-radius:var(--r);overflow:hidden;background:linear-gradient(160deg,var(--card-d1),var(--card-d2));border:1px solid var(--line-d)}
+.shl .ph{position:relative;height:204px;overflow:hidden}
+.shl .ph img{width:100%;height:100%;object-fit:cover}
+.shl .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,38,31,0) 35%,rgba(18,38,31,.82))}
+.shl .no{position:absolute;left:12px;top:12px;z-index:2;font:600 8.5px/1 var(--mono);color:var(--gold);background:rgba(18,38,31,.6);padding:6px 9px;border-radius:99px}
+.shl .cap{position:absolute;left:16px;bottom:13px;z-index:2}
+.shl .cap h3{font:400 24px/1 var(--display);text-transform:uppercase;letter-spacing:.02em;color:var(--paper)}
+.shl .cap span{display:block;font:600 8px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mint);margin-top:6px}
+.shl .bd{padding:13px 16px 15px}
+.shl .bd p{font:400 10px/1.55 var(--sans);color:var(--mint)}
+.shl .its{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}
+.shl .its li{display:flex;align-items:center;gap:8px;padding:5px;border-radius:12px;background:rgba(242,243,238,.06)}
+.shl .its img{width:32px;height:32px;border-radius:9px;object-fit:cover;flex:none}
+.shl .its span{font:500 9px/1.25 var(--sans);color:var(--paper)}
+.shl .lv{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px;align-items:center}
+.shl .lv small{font:600 7.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dmute);margin-right:3px}
+.shl .lv span{font:500 8.5px/1 var(--sans);color:var(--mint);padding:5px 9px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line-d)}
 
-/* ---------- 0. cover ---------- */
-.cover{padding:0;background:var(--pine)}
-.cover .bg{position:absolute;inset:0}
-.cover .bg img{width:100%;height:100%;object-fit:cover;object-position:60% 50%}
-.cover .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(242,243,238,.28) 0%,rgba(242,243,238,0) 30%,rgba(18,38,31,0) 52%,rgba(18,38,31,.55) 78%,rgba(18,38,31,.9) 100%)}
-.cover .run{color:var(--pine)}
-.cover .run b{color:var(--pine)}
-.cover .copy{position:absolute;left:0;right:0;top:112px;text-align:center;z-index:3;padding:0 40px}
-.cover .copy .eyebrow{color:var(--pine);opacity:.8}
-.cover h1{font-family:var(--display);font-size:86px;line-height:.9;color:var(--pine);margin:18px auto 16px;max-width:9.5ch}
-.cover h1 em{color:var(--moss)}
-.cover .copy p{font:400 13.5px/1.5 var(--sans);color:#203a31;max-width:40ch;margin:0 auto}
-.cover .panel{position:absolute;left:var(--px);right:var(--px);bottom:40px;z-index:3;padding:22px 24px 20px;color:var(--paper);background:rgba(18,38,31,.74)}
-.cover .weeks{display:grid;grid-template-columns:1fr 1fr 1.05fr;gap:12px;align-items:stretch}
-.cover .wk{padding:13px 15px;border-radius:15px;background:rgba(242,243,238,.08);border:1px solid var(--glass-line)}
-.cover .wk small{display:block;font:600 8px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
-.cover .wk b{display:block;font:400 24px/1 var(--serif);margin-top:9px}
-.cover .wk span{display:block;font:400 9px/1.3 var(--sans);color:var(--dmute);margin-top:6px}
-.cover .wk.cta{background:var(--paper);color:var(--pine);border-color:#fff}
-.cover .wk.cta small{color:var(--moss)}
-.cover .wk.cta span{color:var(--mute)}
-.cover .toc{margin-top:16px;padding-top:14px;border-top:1px solid rgba(220,233,226,.16);display:grid;grid-template-columns:repeat(5,1fr);gap:7px 12px;font:500 8.5px/1.25 var(--sans);color:var(--mint)}
-.cover .toc i{font:600 8px/1 var(--mono);font-style:normal;color:var(--gold);margin-right:5px}
-.cover .partner{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font:600 8px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dmute)}
+/* ---------- day-wise plan (site: one centre line, cards alternating) ---------- */
+.wksw{display:inline-flex;gap:6px;padding:5px;border-radius:16px;background:var(--stone);box-shadow:inset 0 0 0 1px var(--line-l);margin-top:20px}
+.stone .wksw{background:var(--paper)}
+.wksw a{display:block;padding:9px 14px;border-radius:12px;font:600 7.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.wksw a b{display:block;margin-top:6px;font:400 13px/1 var(--serif);letter-spacing:0;text-transform:none;color:var(--ink)}
+.wksw a.on{background:var(--moss);color:var(--sage)}
+.wksw a.on b{color:var(--paper)}
+.tl{position:relative;display:grid;grid-template-columns:1fr 1fr;column-gap:34px;margin-top:20px}
+.tl::before{content:"";position:absolute;left:50%;top:6px;bottom:6px;width:1px;margin-left:-.5px;background:var(--moss);opacity:.55}
+.tl .col{display:grid;gap:14px;align-content:start}
+.tl .col.r{padding-top:70px}
+.day{position:relative;display:grid;grid-template-columns:1fr 118px;gap:12px;padding:14px;border-radius:18px;background:#FAFBF8;box-shadow:inset 0 0 0 1px var(--line-l)}
+.stone .day{background:#F6F7F3}
+.day::after{content:"";position:absolute;top:22px;width:11px;height:11px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 2px var(--moss),0 0 0 3px var(--paper)}
+.stone .day::after{background:var(--stone);box-shadow:inset 0 0 0 2px var(--moss),0 0 0 3px var(--stone)}
+.col.l .day::after{right:-23px} .col.r .day::after{left:-23px}
+.day small{font:600 7.5px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.day h3{font-size:19px;line-height:1.1;margin-top:5px}
+.day ul{margin-top:8px;display:grid;gap:3.5px}
+.day li{display:grid;grid-template-columns:9px 1fr;gap:5px;font:400 9.8px/1.38 var(--sans);color:#2b3a33}
+.day li::before{content:"";width:5px;height:5px;margin-top:4px;border-radius:50%;background:#A9BDB3}
+.day .ph{border-radius:12px;overflow:hidden;min-height:146px}
+.day .ph img{width:100%;height:100%;object-fit:cover}
 
-/* ---------- 1. highlights ---------- */
-.hl .mark{text-align:center;padding-top:72px}
-.hl .mark .wm{display:block;width:100%;height:auto}
-.hl .mark small{display:block;margin-top:12px;text-transform:uppercase;font:500 10.5px/1 var(--sans);letter-spacing:.55em;padding-left:.55em;color:var(--sage)}
-.hl .mark i{display:block;width:46px;height:1px;background:var(--gold);opacity:.75;margin:16px auto 0}
-.hl .intro{display:grid;grid-template-columns:1.2fr 1fr;gap:26px;margin-top:22px;align-items:end}
-.hl .intro p.big{font:300 19px/1.38 var(--serif);color:var(--mint)}
-.hl .intro p.big em{color:var(--sage)}
-.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.chip{padding:11px 13px;border-radius:15px}
-.chip b{display:block;font:400 23px/1 var(--serif);color:var(--paper)}
-.chip span{display:block;font:400 8.5px/1.25 var(--sans);color:var(--dmute);margin-top:5px}
-.bento{display:grid;grid-template-columns:1.25fr .9fr .9fr;grid-template-rows:196px 176px 168px;gap:10px;margin-top:22px}
-.bento .a{grid-row:1/3}
-.bento .e{grid-column:2/4;grid-row:3}
-.bento .f{grid-column:1;grid-row:3}
-.bento .stat{border-radius:var(--r);background:linear-gradient(150deg,#fff,var(--mint));color:var(--ink);padding:16px 16px 14px;display:flex;flex-direction:column;justify-content:space-between}
-.bento .stat small{font:500 8px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
-.bento .stat b{font:300 46px/.9 var(--display);letter-spacing:-.03em;color:var(--pine)}
-.bento .stat span{font:400 9px/1.35 var(--sans);color:var(--mute)}
+/* ---------- Festival Pass ---------- */
+.pkc{margin-top:28px;padding:30px 32px 28px;border-radius:var(--r);background:linear-gradient(160deg,#F2F3EE,#DDE7E1);color:var(--ink);border:1px solid #fff}
+.pkc h3{font-size:36px;line-height:1}
+.pkc .tg{font:400 13.5px/1.4 var(--sans);color:var(--mute);margin-top:8px}
+.pkc .pbreak{display:flex;gap:16px;margin-top:14px;font:400 11px/1.3 var(--sans);color:var(--mute)}
+.pkc .pbreak b{color:var(--ink);font-weight:600}
+.pkc .price{display:flex;align-items:baseline;gap:8px;margin-top:16px;padding:14px 0;border-top:1px solid var(--line-l);border-bottom:1px solid var(--line-l)}
+.pkc .price b{font:400 56px/1 var(--display);letter-spacing:-.02em}
+.pkc .price span{font:400 10px/1 var(--sans);color:var(--mute)}
+.pkc .price .tot{font:600 8px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.pkc .price.was b s{text-decoration-thickness:2px}
+.pkc .presale{display:flex;gap:10px;align-items:baseline;margin-top:10px;font:400 10px/1.3 var(--sans);color:var(--mute)}
+.pkc .presale b{font:400 26px/1 var(--display);color:var(--moss)}
+.pkc .dep{font:400 10.5px/1.3 var(--sans);color:var(--mute);margin-top:14px}
+.pkc ul{margin-top:18px;display:grid;gap:11px}
+.pkc li{display:flex;gap:12px;align-items:flex-start;font:400 13px/1.4 var(--sans)}
+.pkc li .ico{width:13px;height:13px;margin-top:2px;color:var(--moss)}
+.pnote{display:flex;gap:10px;margin-top:22px;padding:14px 16px;border-radius:14px;background:#E8E6D9;font:400 10.5px/1.5 var(--sans);color:var(--ink)}
+.pnote .ico{color:#B49A5E;margin-top:2px}
+.pkc .btn{display:flex;margin-top:16px;padding:14px}
+.pass-ph{margin-top:14px;height:178px;border-radius:var(--r);overflow:hidden}
+.pass-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
 
-/* ---------- 2. who ---------- */
-.who .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
-.who .card{padding:10px 10px 16px;border-radius:var(--r)}
-.who .card .ph{height:178px;border-radius:15px}
-.who .card .body{padding:14px 8px 0}
-.who .card h3{font-size:23px;line-height:1.02}
-.who .card h3 em{color:var(--moss)}
-.who .card p{font:400 10.3px/1.5 var(--sans);color:var(--mute);margin-top:7px}
-.who .card .fit{display:flex;align-items:center;gap:6px;margin-top:11px;flex-wrap:wrap}
-.who .card .fit span{font:600 7.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-right:2px}
-.gtk{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
-.gtk div{padding:12px 13px;border-radius:15px;background:var(--stone)}
-.gtk small{display:block;font:600 7.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--moss)}
-.gtk p{font:400 9.3px/1.42 var(--sans);color:var(--ink);margin-top:7px}
+/* ---------- accommodation ---------- */
+.stay-hd{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-top:22px;padding-bottom:16px;border-bottom:1px solid var(--line-l)}
+.stay-hd .n{font:600 8px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.stay-hd h2{font-size:30px;line-height:1.05;margin-top:8px}
+.dist2{display:inline-flex;align-items:center;gap:7px;font:600 7.5px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding:9px 12px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line-l);white-space:nowrap}
+.stay-bd{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:18px}
+.stay-bd .ph{border-radius:var(--r);overflow:hidden;min-height:300px}
+.stay-bd .ph img{width:100%;height:100%;object-fit:cover}
+.stay-tx .lead p{font:400 10.5px/1.62 var(--sans);color:#33463d;text-align:justify}
+.speclist{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.speclist h4{font:600 7.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding-bottom:8px;border-bottom:1px solid var(--line-l)}
+.speclist li{font:400 9.8px/1.4 var(--sans);padding:7px 0;border-bottom:1px solid var(--line-l)}
+.sgal-h{display:flex;justify-content:space-between;align-items:baseline;margin-top:24px}
+.sgal-h h3{font-size:20px}
+.sgal-h span{font:600 7.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.rgal{display:flex;gap:8px;margin-top:10px;height:150px}
+.rgal figure{margin:0;flex:var(--w) 1 0;border-radius:14px;overflow:hidden}
+.rgal img{width:100%;height:100%;object-fit:cover}
+.sgal{display:flex;gap:8px;margin-top:12px;height:120px}
+.sgal figure{margin:0;flex:1;border-radius:14px;overflow:hidden}
+.sgal img{width:100%;height:100%;object-fit:cover}
 
-/* ---------- 3. weeks ---------- */
-.wk-head{display:grid;grid-template-columns:1fr 292px;gap:22px;align-items:end}
-.wk-head .h2{font-size:54px}
-.route{padding:13px 15px 12px;border-radius:18px}
-.route small{font:500 7.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
-.route .line{position:relative;display:grid;grid-template-columns:repeat(3,1fr);margin-top:12px}
-.route .line::before{content:"";position:absolute;left:6px;right:24%;top:6px;border-top:1px dashed #9fb2a8}
-.route .st{position:relative}
-.route .st i{display:block;width:13px;height:13px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--pine)}
-.route .st:last-child i{background:var(--gold);box-shadow:inset 0 0 0 1.5px var(--pine)}
-.route .st b{display:block;font:600 9.5px/1 var(--sans);letter-spacing:.04em;text-transform:uppercase;margin-top:8px}
-.route .st span{display:block;font:500 6.8px/1.3 var(--mono);white-space:nowrap;color:var(--mute);margin-top:4px}
-.legend{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;margin-top:16px;white-space:nowrap;font:400 8.5px/1 var(--sans);color:var(--mute)}
-.legend span{display:inline-flex;align-items:center;gap:6px}
-.days{margin-top:16px;position:relative}
-.days::before{content:"";position:absolute;left:44px;top:24px;bottom:40px;width:1px;background:#b7c6bd}
-.day{position:relative;display:grid;grid-template-columns:88px 96px 1fr 240px;gap:0 14px;align-items:start;padding:14px 0;border-bottom:1px solid var(--line-l)}
-.day:last-child{border-bottom:0}
-.day .dn{position:relative;z-index:1;display:grid;justify-items:center;gap:6px;padding:2px 0 6px;background:var(--paper)}
-.stone .day .dn{background:var(--stone)}
+/* ---------- add-ons ---------- */
+.agrp{display:flex;align-items:center;gap:12px;margin-top:30px;font:600 8.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.agrp i{width:70px;height:1px;background:var(--gold);opacity:.55}
+.arows{margin-top:10px;border-top:1px solid #3F5D52}
+.arow{display:grid;grid-template-columns:24px 100px 1fr 190px 96px;gap:16px;align-items:center;padding:24px 0;border-bottom:1px solid #3F5D52}
+.arow .n{font:600 8.5px/1 var(--mono);color:var(--gold)}
+.arow .thumb{width:100px;height:72px;border-radius:10px;overflow:hidden}
+.arow .thumb img{width:100%;height:100%;object-fit:cover}
+.arow h3{font-size:24px;line-height:1.05;color:var(--paper)}
+.arow .names{font:400 10px/1.5 var(--sans);color:var(--mint)}
+.arow .from{text-align:right;font:400 8.5px/1.2 var(--sans);color:var(--dmute)}
+.arow .from b{display:block;font:400 24px/1.1 var(--serif);color:var(--paper);margin-top:3px}
 
-.day .dn .tag{font-size:7.5px;padding:5px 8px}
-.day .dn small{font:600 7.5px/1.2 var(--mono);color:var(--mute);text-align:center;letter-spacing:.06em;background:inherit}
-.stone .day .dn small{background:var(--stone)}
-.paperbg .day .dn small{background:var(--paper)}
-.day .th{height:84px;border-radius:12px;overflow:hidden}
-.day .th img{width:100%;height:100%;object-fit:cover}
-.day h4{font-size:19.5px;line-height:1.05}
-.day h4 em{color:var(--moss)}
-.day p{font:400 9.7px/1.45 var(--sans);color:var(--mute);margin-top:5px}
-.day .sch{display:grid;gap:4px;padding-top:1px}
-.day .sch div{display:grid;grid-template-columns:36px 1fr auto;gap:6px;align-items:baseline;font:400 9.3px/1.28 var(--sans);color:var(--ink)}
-.day .sch b{font:600 8px/1 var(--mono);color:var(--moss)}
-.day .sch em{font:600 6.5px/1 var(--mono);font-style:normal;letter-spacing:.1em;text-transform:uppercase;padding:2.5px 5px;border-radius:99px}
-.day .sch em.ad{color:#8a6d2f;box-shadow:inset 0 0 0 1px #cfb57a}
-.day .sch em.ap{color:var(--moss);background:var(--mint)}
-.day.hi .dn .tag{background:var(--gold);color:var(--pine)}
+/* ---------- booking + inclusions (one page, two bands) ---------- */
+.band{position:absolute;left:0;right:0;padding:0 var(--px)}
+.band.b1{top:0;height:430px;background:var(--stone)}
+.band.b2{top:430px;bottom:0;background:radial-gradient(70% 50% at 82% 20%,#22433A,var(--pine) 72%);color:var(--paper)}
+.hsteps{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.hsteps::before{content:"";position:absolute;left:24px;right:24px;top:20px;height:1px;background:#9CB0A6}
+.hsteps li{position:relative}
+.hsteps li:nth-child(2){text-align:center}.hsteps li:nth-child(3){text-align:right}
+.hsteps .dot{position:relative;display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--stone);box-shadow:inset 0 0 0 1px var(--moss);font:400 15px/1 var(--serif);color:var(--moss)}
+.hsteps li:nth-child(3) .dot{background:var(--moss);color:var(--paper)}
+.hsteps b{display:block;font:400 18px/1.15 var(--serif);margin-top:12px}
+.hsteps p{font:400 10px/1.55 var(--sans);color:var(--mute);margin-top:5px}
+.b2 .split{padding-top:40px}
+.b2 .split>p{color:var(--dmute)}
+.foot.dkf{color:var(--dmute);border-color:var(--line-d)}
+.b2 .h-xl{font-size:50px}
+.tabs{display:inline-flex;padding:5px;border-radius:14px;background:#1D3129;box-shadow:inset 0 0 0 1px var(--line-d);margin-top:18px}
+.tabs span{padding:9px 14px;border-radius:10px;background:var(--paper);color:var(--pine);font:500 10px/1 var(--sans)}
+.incx{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.incx .col{padding:16px 18px;border-radius:var(--r);background:linear-gradient(160deg,var(--card-d1),var(--card-d2));border:1px solid var(--line-d)}
+.incx h3{display:flex;justify-content:space-between;align-items:baseline;font-size:20px}
+.incx h3 small{font:600 8px/1 var(--mono);letter-spacing:.1em;color:var(--dmute)}
+.incx ul{margin-top:12px;display:grid;gap:8px}
+.incx li{display:flex;gap:9px;align-items:flex-start;font:400 10.3px/1.45 var(--sans);color:var(--paper)}
+.incx li .ico{width:12px;height:12px;margin-top:1px;color:var(--sage)}
+.incx .no li .ico{color:var(--dmute)}
 
-/* ---------- 4. stay ---------- */
-.stay .feat{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin-top:24px}
-.stay .feat .ph{height:318px}
-.stay .feat .txt{padding:4px 0}
-.stay h3{font-size:30px;line-height:1}
-.stay h3 em{color:var(--sage)}
-.stay .kind{font:600 8px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
-.stay .txt p{font:400 11px/1.55 var(--sans);color:var(--mint);margin-top:10px}
-.stay .am{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin-top:14px}
-.stay .am li{font:400 9.3px/1.2 var(--sans);color:var(--paper);display:flex;gap:7px;align-items:center}
-.stay .am li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--sage);flex:none}
-.stay .rt{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.stay .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
-.stay .mini{padding:10px;border-radius:var(--r)}
-.stay .mini .ph{height:168px;border-radius:15px}
-.stay .mini .b{padding:12px 6px 4px}
-.stay .mini h3{font-size:21px}
-.stay .mini p{font:400 9.5px/1.48 var(--sans);color:var(--mint);margin-top:6px}
-.rooms{margin-top:14px;padding:16px 18px;display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center}
-.rooms h4{font-size:19px;line-height:1.1}
-.rooms h4 small{display:block;font:500 7.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--dmute);margin-bottom:8px}
-.rooms table{width:100%;border-collapse:collapse;font:400 9.5px/1.2 var(--sans)}
-.rooms td{padding:6px 0;border-bottom:1px solid rgba(220,233,226,.14);color:var(--mint)}
-.rooms tr:last-child td{border-bottom:0}
-.rooms td:last-child{text-align:right;font:600 9px/1 var(--mono);color:var(--paper)}
-.rooms td.inc{color:var(--sage)}
+/* ---------- terms ---------- */
+.terms{columns:2;column-gap:24px;margin-top:22px}
+.tsec{break-inside:avoid;padding:14px 16px 15px;margin-bottom:11px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px var(--line-l)}
+.tsec h3{display:flex;gap:8px;align-items:flex-start;font-size:15px;line-height:1.2}
+.tsec h3 .ico{width:14px;height:14px;color:var(--moss);margin-top:1px}
+.tsec h3 .tn{font-family:var(--mono);font-size:9px;color:var(--moss);margin-top:3px}
+.tsec .tb{margin-top:6px}
+.tsec .tb p,.tsec .tb li{font:400 9.7px/1.6 var(--sans);color:#33463d}
+.tsec .tb p+p,.tsec .tb ul+p,.tsec .tb p+ul{margin-top:5px}
+.tsec .tb li{display:grid;grid-template-columns:8px 1fr;gap:5px;margin-top:2px}
+.tsec .tb li::before{content:"";width:4px;height:4px;margin-top:5.5px;border-radius:50%;background:var(--moss)}
+.tsec .lnk{color:var(--moss)}
 
-/* ---------- 5. pricing ---------- */
-.passes{display:grid;grid-template-columns:1.08fr 1fr 1fr;gap:12px;margin-top:26px;align-items:stretch}
-.pass{padding:22px 18px 20px;min-height:520px;border-radius:var(--r);display:flex;flex-direction:column;position:relative}
-.pass.hero{background:linear-gradient(160deg,#fff,var(--mint));color:var(--ink);box-shadow:0 0 0 1.5px var(--gold)}
-.pass .badge{position:absolute;top:-9px;left:18px;font:600 7.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;background:var(--gold);color:var(--pine);padding:5px 9px;border-radius:99px}
-.pass small.k{font:600 8px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
-.pass.hero small.k{color:var(--moss)}
-.pass h3{font-size:28px;line-height:1;margin-top:10px}
-.pass .tl{font:400 italic 13px/1.3 var(--serif);color:var(--sage);margin-top:5px;min-height:34px}
-.pass.hero .tl{color:var(--moss)}
-.pass .price{margin-top:16px;padding-top:14px;border-top:1px solid rgba(220,233,226,.18)}
-.pass.hero .price{border-color:var(--line-l)}
-.pass .price b{display:block;font:400 34px/1 var(--serif);letter-spacing:-.02em}
-.pass .price span{display:block;font:400 8.8px/1.35 var(--sans);color:var(--dmute);margin-top:5px}
-.pass.hero .price span{color:var(--mute)}
-.pass ul{margin-top:16px;display:grid;gap:8.5px;margin-bottom:16px}
-.pass li{display:grid;grid-template-columns:14px 1fr;gap:7px;font:400 9.9px/1.35 var(--sans);color:var(--mint)}
-.pass.hero li{color:var(--ink)}
-.pass li::before{content:"";width:12px;height:12px;margin-top:1px;border-radius:50%;background:var(--sage) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3.2 6.2l1.8 1.8 3.8-4' fill='none' stroke='%2312261F' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
-.pass.hero li::before{background-color:var(--moss);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3.2 6.2l1.8 1.8 3.8-4' fill='none' stroke='%23F2F3EE' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
-.pass li.no{color:var(--dmute)}
-.pass.hero li.no{color:var(--mute)}
-.pass li.no::before{background:transparent;box-shadow:inset 0 0 0 1px rgba(157,181,170,.6);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M4 6h4' stroke='%239DB5AA' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E")}
-.pass .best{padding-top:14px;font:400 9px/1.4 var(--sans);color:var(--dmute)}
-.pass .best b{display:block;font:600 7.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
-.pass.hero .best{color:var(--mute)}
-.pass.hero .best b{color:var(--moss)}
-.pass .dep{display:flex;justify-content:space-between;margin-top:auto;padding:9px 11px;border-radius:12px;background:rgba(242,243,238,.07);font:400 9px/1 var(--sans);color:var(--mint)}
-.pass.hero .dep{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-l)}
-.pass .dep b{font:600 9px/1 var(--mono)}
-.ex-h{display:flex;justify-content:space-between;align-items:end;margin-top:28px}
-.ex-h h4{font-size:22px}
-.ex-h h4 em{color:var(--sage)}
-.ex-h span{font:400 9px/1.3 var(--sans);color:var(--dmute)}
-.ex{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
-.ex div{padding:14px 14px 13px;border-radius:17px}
-.ex small{display:block;font:600 7.5px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-.ex b{display:block;font:400 25px/1 var(--serif);margin-top:10px}
-.ex span{display:block;font:400 8.6px/1.4 var(--sans);color:var(--dmute);margin-top:6px}
-.fine{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px;padding-top:14px;border-top:1px solid rgba(220,233,226,.14)}
-.fine div{font:400 8.8px/1.45 var(--sans);color:var(--dmute)}
-.fine b{display:block;font:500 10px/1.2 var(--sans);color:var(--paper);margin-bottom:4px}
-
-/* ---------- 6. add-ons ---------- */
-.xday{display:grid;grid-template-columns:230px 1fr 1fr;gap:12px;margin-top:24px}
-.xday .ph{height:auto;min-height:290px}
-.xopt{padding:18px 18px 16px;border-radius:var(--r);display:flex;flex-direction:column}
-.xopt small{font:600 8px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--moss)}
-.xopt h3{font-size:24px;line-height:1.02;margin-top:9px}
-.xopt h3 em{color:var(--moss)}
-.xopt .pr{margin-top:12px;font:400 30px/1 var(--serif)}
-.xopt .pr span{display:block;font:400 9px/1 var(--sans);color:var(--mute);margin-top:6px}
-.xopt ul{margin-top:12px;display:grid;gap:6px}
-.xopt li{display:flex;gap:7px;font:400 9.3px/1.35 var(--sans);color:var(--ink)}
-.xopt li::before{content:"";width:5px;height:5px;margin-top:4px;border-radius:50%;background:var(--moss);flex:none}
-.xopt .nt{margin-top:auto;padding-top:12px;font:400 8.5px/1.4 var(--sans);color:var(--mute)}
-.xopt.dk{background:var(--pine);color:var(--paper)}
-.xopt.dk small{color:var(--gold)}
-.xopt.dk h3 em{color:var(--sage)}
-.xopt.dk .pr span,.xopt.dk .nt{color:var(--dmute)}
-.xopt.dk li{color:var(--mint)}
-.xopt.dk li::before{background:var(--sage)}
-.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
-.act{padding:9px 9px 14px;border-radius:var(--r)}
-.act .ph{height:170px;border-radius:15px}
-.act .b{padding:12px 7px 0}
-.act h3{font-size:20px;line-height:1.05}
-.act .pr{display:flex;align-items:baseline;gap:5px;margin-top:6px}
-.act .pr b{font:400 22px/1 var(--serif);color:var(--pine)}
-.act .pr span{font:400 8.5px/1 var(--sans);color:var(--mute)}
-.act p{font:400 9.2px/1.45 var(--sans);color:var(--mute);margin-top:7px}
-.act dl{display:grid;grid-template-columns:auto 1fr;gap:5px 10px;margin:11px 0 0;padding-top:10px;border-top:1px solid var(--line-l)}
-.act dt{font:600 7px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
-.act dd{margin:0;font:500 8.8px/1.3 var(--sans);color:var(--ink)}
-.also{margin-top:16px;display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center;padding:14px 18px;border-radius:18px;background:var(--pine);color:var(--paper)}
-.also h4{font-size:18px;line-height:1.1}
-.also h4 em{color:var(--sage)}
-.also ul{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.also li{font:400 8.8px/1.35 var(--sans);color:var(--dmute)}
-.also li b{display:block;font:500 10px/1.2 var(--sans);color:var(--paper);margin-bottom:3px}
-
-/* ---------- 7. booking ---------- */
-.steps{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:30px}
-.steps::before{content:"";position:absolute;left:8px;right:12%;top:8px;border-top:1px dashed #9fb2a8}
-.step i{position:relative;display:block;width:17px;height:17px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 1.6px var(--pine)}
-.step:last-child i{background:var(--gold)}
-.step small{display:block;font:600 7.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--moss);margin-top:12px}
-.step h4{font-size:18px;line-height:1.05;margin-top:7px;min-height:38px}
-.step p{font:400 9.4px/1.45 var(--sans);color:var(--mute);margin-top:6px;min-height:56px}
-.step .when{display:inline-block;margin-top:8px}
-.bk2{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin-top:32px}
-.pay{padding:18px 20px}
-.pay h4{font-size:20px}
-.pay h4 em{color:var(--moss)}
-.pay table{width:100%;border-collapse:collapse;margin-top:12px;font:400 9.5px/1.2 var(--sans)}
-.pay th{text-align:left;font:600 7px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding:0 0 8px;border-bottom:1px solid var(--line-l)}
-.pay th:not(:first-child),.pay td:not(:first-child){text-align:right}
-.pay td{padding:8px 0;border-bottom:1px solid var(--line-l)}
-.pay tr:last-child td{border-bottom:0}
-.pay td b{font:400 15px/1 var(--serif)}
-.pay td .mono{font-size:9px;font-weight:600}
-.pay .meth{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
-.status{padding:18px 20px;border-radius:var(--r);background:var(--pine);color:var(--paper)}
-.status h4{font-size:20px}
-.status h4 em{color:var(--sage)}
-.status p{font:400 9.3px/1.45 var(--sans);color:var(--dmute);margin-top:6px}
-.track{display:grid;gap:8px;margin-top:14px}
-.track div{display:grid;grid-template-columns:20px 1fr auto;gap:10px;align-items:center;padding:9px 12px;border-radius:12px;background:rgba(242,243,238,.06);border:1px solid rgba(220,233,226,.12)}
-.track i{width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 4px rgba(127,214,164,.15);background:#7FD6A4;justify-self:center}
-.track div:nth-child(2) i{background:var(--sage);box-shadow:none}
-.track div:nth-child(3) i{background:transparent;box-shadow:inset 0 0 0 1.5px var(--sage)}
-.track div:nth-child(4) i{background:transparent;box-shadow:inset 0 0 0 1.5px var(--dmute)}
-.track b{font:500 10px/1 var(--sans)}
-.track span{font:500 7.5px/1 var(--mono);color:var(--dmute);letter-spacing:.06em}
-.reach{display:grid;grid-template-columns:118px 1fr 1fr;gap:18px;align-items:center;margin-top:14px;padding:16px 18px}
-.qr{width:118px;height:118px;padding:10px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px var(--line-l)}
-.reach small{display:block;font:600 7.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--moss)}
-.reach b{display:block;font:400 20px/1.1 var(--serif);margin-top:7px}
-.reach p{font:400 9.2px/1.45 var(--sans);color:var(--mute);margin-top:6px}
-
-.qa{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
-.qa div{padding:18px 16px 20px;border-radius:16px;background:var(--stone)}
-.qa b{display:block;font:400 15px/1.15 var(--serif);color:var(--pine)}
-.qa p{font:400 9.6px/1.5 var(--sans);color:var(--mute);margin-top:6px}
-
-/* ---------- 8. inclusions ---------- */
-.mx{width:100%;border-collapse:separate;border-spacing:0;margin-top:26px;font:400 10.2px/1.25 var(--sans)}
-.mx thead th{padding:0 0 10px;text-align:center;vertical-align:bottom}
-.mx thead th:first-child{text-align:left}
-.mx thead th b{display:block;font:400 17px/1 var(--serif);color:var(--ink)}
-.mx thead th span{display:block;font:500 7.5px/1 var(--mono);color:var(--mute);margin-top:5px;letter-spacing:.06em}
-.mx thead th.hi{background:var(--pine);border-radius:14px 14px 0 0;padding-top:12px}
-.mx thead th.hi b{color:var(--paper)}
-.mx thead th.hi span{color:var(--gold)}
-.mx td{padding:8.4px 0;border-bottom:1px solid var(--line-l);text-align:center;width:92px}
-.mx td:first-child{text-align:left;width:auto;padding-right:10px}
-.mx td:first-child small{display:block;font:400 8.3px/1.25 var(--sans);color:var(--mute);margin-top:2px}
-.mx td.hi{background:rgba(36,69,58,.07)}
-.mx tr.grp td{border-bottom:0;padding:13px 0 5px;font:600 7.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--moss);text-align:left}
-.mx tr.grp td.hi{background:rgba(36,69,58,.07)}
-.mx tr:last-child td.hi{border-radius:0 0 14px 14px}
-.mx .t{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:var(--moss)}
-.mx .t svg{width:9px;height:9px}
-.mx .d{display:inline-block;width:8px;height:1px;background:#a3b1a9;vertical-align:middle}
-.mx .o{font:600 7px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#8a6d2f;box-shadow:inset 0 0 0 1px #cfb57a;padding:3px 6px;border-radius:99px}
-.notinc{margin-top:22px;display:grid;grid-template-columns:170px 1fr;gap:18px;padding:16px 18px;border-radius:18px;background:var(--stone)}
-.notinc h4{font-size:19px;line-height:1.1}
-.notinc h4 em{color:var(--moss)}
-.notinc ul{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}
-.notinc li{display:flex;gap:7px;font:400 9.2px/1.35 var(--sans)}
-.notinc li::before{content:"×";font:600 10px/1.1 var(--mono);color:#a2552f}
-
-/* ---------- 9. terms ---------- */
-.terms{columns:2;column-gap:26px;margin-top:24px}
-.term{break-inside:avoid;padding:0 0 15px;margin-bottom:15px;border-bottom:1px solid var(--line-l)}
-.term h4{display:flex;gap:9px;align-items:baseline;font-size:16.5px;line-height:1.1}
-.term h4 i{font:600 8px/1 var(--mono);font-style:normal;color:var(--moss);letter-spacing:.08em}
-.term p,.term li{font:400 10.3px/1.6 var(--sans);color:#33463d;margin-top:5px}
-.term ul{margin-top:2px}
-.term li{display:grid;grid-template-columns:auto 1fr;gap:8px;margin-top:3px}
-.term li b{font:600 8.3px/1.6 var(--mono);color:var(--ink)}
-.refund{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:24px}
-.refund div{padding:12px 14px;border-radius:15px;background:var(--pine);color:var(--paper)}
-.refund div:nth-child(2){background:var(--moss)}
-.refund div:nth-child(3){background:var(--stone);color:var(--ink)}
-.refund small{display:block;font:600 7.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-.refund div:nth-child(3) small{color:var(--moss)}
-.refund b{display:block;font:400 24px/1 var(--serif);margin-top:8px}
-.refund span{display:block;font:400 8.6px/1.35 var(--sans);opacity:.8;margin-top:5px}
-
-/* ---------- 10. carry ---------- */
-.layers{position:relative;height:236px;border-radius:var(--r);overflow:hidden;margin-top:22px}
-.layers>img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
-.layers::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,38,31,.15),rgba(18,38,31,.55))}
-.lay{position:absolute;right:12px;top:12px;bottom:12px;left:34%;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;z-index:2}
-.lay div{padding:13px 14px;border-radius:15px;background:rgba(18,38,31,.62);border:1px solid rgba(220,233,226,.25);color:var(--paper)}
-.lay small{display:block;font:600 7px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-.lay b{display:block;font:400 19px/1 var(--serif);margin-top:9px}
-.lay span{display:block;font:400 8.6px/1.4 var(--sans);color:var(--mint);margin-top:6px}
-.carry{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:22px}
-.box{padding:18px 17px 16px;border-radius:var(--r)}
-.box h4{font-size:19px;line-height:1.05;display:flex;justify-content:space-between;align-items:baseline}
-.box h4 small{font:600 7px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-.box ul{margin-top:13px;display:grid;gap:9.5px}
-.box li{display:grid;grid-template-columns:12px 1fr;gap:8px;font:400 10px/1.35 var(--sans);color:var(--ink)}
-.box li::before{content:"";width:10px;height:10px;margin-top:1px;border-radius:3px;box-shadow:inset 0 0 0 1.2px var(--moss)}
-.box li span{display:block;font-size:8.3px;color:var(--mute)}
-.box.ph-box{padding:0;overflow:hidden;position:relative}
-.box.ph-box img{width:100%;height:100%;object-fit:cover}
-.box.dk{background:var(--pine);color:var(--paper)}
-.box.dk h4 small{color:var(--gold)}
-.box.dk li{color:var(--mint)}
-.box.dk li::before{border-radius:50%;box-shadow:none;background:var(--sage) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3.2 6.2l1.8 1.8 3.8-4' fill='none' stroke='%2312261F' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/10px no-repeat}
-.tips{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
-.tips div{padding:16px 15px 18px;border-radius:16px;background:var(--paper)}
-.tips b{display:block;font:400 19px/1 var(--serif);color:var(--pine)}
-.tips small{display:block;font:600 7px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--moss);margin-bottom:8px}
-.tips p{font:400 8.7px/1.42 var(--sans);color:var(--mute);margin-top:6px}
-
-/* ---------- back cover ---------- */
-.back{background:var(--moss);color:var(--paper);text-align:center}
-.back .bg{position:absolute;inset:0}
-.back .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
-.back .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,38,31,.55) 0%,rgba(18,38,31,.35) 30%,rgba(36,69,58,.75) 58%,var(--moss) 80%)}
-.back>*:not(.bg){position:relative;z-index:2}
-.back .contact,.back .small{position:absolute!important}
-.back .lead{color:var(--mint)}
-.back .facts{display:flex;justify-content:center;gap:10px;margin-top:30px}
-.back .facts div{padding:12px 16px;border-radius:15px;text-align:left}
-.back .facts b{display:block;font:400 22px/1 var(--serif)}
-.back .facts span{display:block;font:400 8.5px/1.2 var(--sans);color:var(--dmute);margin-top:5px}
-.back .lg{width:190px;margin:96px auto 0}
-.back h2{font-size:66px;line-height:.95;margin-top:40px}
-.back h2 em{color:var(--sage)}
-.back .lead{margin:16px auto 0;text-align:center}
-.back .cta{display:inline-flex;gap:10px;align-items:center;margin-top:26px;padding:15px 22px;border-radius:14px;background:var(--paper);color:var(--pine);font:500 12px/1 var(--sans);letter-spacing:.02em}
-.back .contact{position:absolute;left:var(--px);right:var(--px);bottom:72px;display:grid;grid-template-columns:118px repeat(3,1fr);gap:16px;align-items:center;text-align:left;padding:18px 20px}
-.back .contact .qr{width:118px;height:118px}
-.back .contact small{display:block;font:600 7.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-.back .contact b{display:block;font:400 15px/1.2 var(--serif);margin-top:7px}
-.back .contact span{display:block;font:400 8.8px/1.45 var(--sans);color:var(--dmute);margin-top:4px}
-.back .small{position:absolute;left:var(--px);right:var(--px);bottom:30px;font:400 8px/1.5 var(--sans);color:var(--dmute);text-align:center}
-
-/* print-safe glass: opaque mixes per background (transparent gradients get rasterised in PDF) */
-.stone .lglass{background:linear-gradient(150deg,#FCFDFC,#E4E9E1)}
-.back .glass,.cover .wk{background:rgba(242,243,238,.09);border-color:rgba(220,233,226,.22)}
-.cover .wk.cta{background:var(--paper)}
-.cover .panel{border-color:rgba(220,233,226,.22)}
+/* ---------- reserve + reach us ---------- */
+.reserve{background:var(--moss);color:var(--paper)}
+.reserve .eyebrow{font:500 9px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--dmute)}
+.reserve h2{font-family:var(--display);font-size:58px;line-height:.98;letter-spacing:-.03em;margin-top:16px;max-width:12ch}
+.reserve h2 em{color:var(--sage)}
+.reserve .l{font:400 12.5px/1.6 var(--sans);color:var(--mint);margin-top:16px}
+.reserve .ph{margin-top:30px;height:440px;border-radius:var(--r);overflow:hidden}
+.reserve .ph img{width:100%;height:100%;object-fit:cover}
+.reserve .go{margin-top:22px}
+.ft{position:absolute;left:var(--px);right:var(--px);bottom:52px;padding-top:22px;border-top:1px solid #3F5D52;display:grid;grid-template-columns:1.25fr 1fr;gap:28px}
+.ft .logo{height:34px;width:auto}
+.ft .about{font:400 10.5px/1.65 var(--sans);color:var(--mint);margin-top:14px;max-width:36ch}
+.ft h5{margin:0;font:600 8px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--dmute)}
+.ft ul{margin-top:12px;display:grid;gap:8px}
+.ft li{font:400 11px/1.3 var(--sans);color:var(--paper)}
+.ft li a{border-bottom:1px solid rgba(220,233,226,.35)}
+.legal{position:absolute;left:var(--px);right:var(--px);bottom:20px;display:flex;justify-content:space-between;gap:20px;font:400 8.5px/1.4 var(--sans);color:var(--dmute)}
 </style>
 </head>
 <body>
 
-<!-- =========================================================== COVER -->
-<section class="page cover">
-  <div class="bg"><img src="assets/img/full/b01-hero.jpg" alt=""></div>
-  <div class="run"><img class="lg" src="../static/img/logo-black.png" alt="SOULSKI" style="height:30px;opacity:.9"><b>Festival Pass Guide · 2027</b></div>
-  <div class="copy">
-    <div class="eyebrow">Gulmarg, Kashmir · Two festival weeks · February 2027</div>
-    <h1>Find your line <em>above the clouds</em></h1>
-    <p>Seven days of Himalayan powder, music and mountain calm, hosted by Social Ski Club. Everything you need to choose your week, your pass and your stay is in this guide.</p>
-  </div>
-  <div class="panel glass">
-    <div class="weeks">
-      <div class="wk"><small>Week one</small><b>1 – 7 Feb 2027</b><span>Mon to Sun · 6 nights · 60 places</span></div>
-      <div class="wk"><small>Week two</small><b>8 – 14 Feb 2027</b><span>Mon to Sun · 6 nights · 60 places</span></div>
-      <div class="wk cta"><small>Passes from</small><b>₹18,000</b><span>per person · reserve at soulski.in/book</span></div>
-    </div>
-    <div class="toc">
-      <div><i>01</i>SOULSKI highlights</div>
-      <div><i>02</i>Who it’s for</div>
-      <div><i>03</i>Day-wise plan</div>
-      <div><i>04</i>Where you’ll stay</div>
-      <div><i>05</i>Passes &amp; pricing</div>
-      <div><i>06</i>Add-ons</div>
-      <div><i>07</i>Booking process</div>
-      <div><i>08</i>Inclusions &amp; exclusions</div>
-      <div><i>09</i>Terms &amp; conditions</div>
-      <div><i>10</i>Things to carry</div>
-    </div>
-    <div class="partner"><span>SOULSKI · Season 01 · by Social Ski Club</span><span>Turn the page →</span></div>
-  </div>
-</section>
 
-<!-- =========================================================== 01 HIGHLIGHTS -->
-<section class="page deep hl">
-  <div class="run"><b>SOULSKI · Festival Pass Guide 2027</b><span>01 — Highlights</span></div>
+<!-- ======================================================= cover -->
+<section class="page cover" id="cover">
   <div class="mark">
-    <svg class="wm" viewBox="0 0 700 120" aria-label="SOULSKI"><defs><pattern id="wmimg" patternUnits="userSpaceOnUse" width="700" height="120"><image href="assets/img/card/b01-hero.jpg" x="-60" y="-250" width="820" height="461" preserveAspectRatio="xMidYMid slice"/></pattern></defs><text x="350" y="108" text-anchor="middle" fill="url(#wmimg)" font-family="Public Sans" font-weight="800" font-size="132" letter-spacing="8">SOULSKI</text></svg>
-    <small>Himalayan Ski Festival</small>
-    <i></i>
+    <img class="lg" src="assets/img/brand/logo-cream.png" alt="Social Ski Club">
+    <svg viewBox="0 0 700 132" role="img" aria-label="SOULSKI">
+      <defs><pattern id="wm" patternUnits="userSpaceOnUse" width="700" height="132"><image href="assets/img/photos/b01-hero-700.jpg" data-w="700" x="-40" y="-200" width="780" height="439" preserveAspectRatio="xMidYMid slice"/></pattern></defs>
+      <text x="350" y="118" text-anchor="middle" fill="url(#wm)" font-family="Public Sans" font-weight="800" font-size="142" letter-spacing="9">SOULSKI</text>
+    </svg>
+    <div class="tag">Himalayan Ski Festival</div>
+    <div class="rule"></div>
+    <div class="corner l">Season 01<br>1<sup class="ord">st</sup>–7<sup class="ord">th</sup> & 5<sup class="ord">th</sup>–11<sup class="ord">th</sup> February 2027</div>
+    <div class="corner r">Gulmarg, Kashmir<br>Altitude 2,650 m</div>
   </div>
-  <div class="intro">
-    <p class="big">A winter festival on one of the highest ski mountains in Asia. Powder by day, <em>après by the fire</em> at night, and a valley full of kahwa, Wazwan and stories in between.</p>
-    <div class="chips">
-      <div class="chip glass"><b>2 weeks</b><span>Two separate festival weeks</span></div>
-      <div class="chip glass"><b>60 guests</b><span>Per week, so the host knows your name</span></div>
-      <div class="chip glass"><b>6 days</b><span>On the snow, every level welcome</span></div>
-      <div class="chip glass"><b>~2 hrs</b><span>From Srinagar airport (SXR)</span></div>
+  <div class="hero">
+    <img src="assets/img/photos/b01-hero-794.jpg" data-w="794" alt="Snowy Himalayan peak rising above a sea of clouds at dawn">
+    <div class="copy">
+      <div class="idx"><span>SOULSKI</span><i></i><span>Season One</span></div>
+      <h1>25 really cool people, 7 days and <em>the mighty Himalayas</em></h1>
+      <p class="lede">It’s time to redefine the ski culture in India. A week of skiing, snowboarding, music, wellness and après ski in Gulmarg.</p>
+      <div class="row"><a class="btn" href="#highlight">Explore Programme <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn gl" href="https://wa.me/919752995289">Book now</a></div>
+      <dl>
+        <div><dt>Dates</dt><dd>1<sup class="ord">st</sup>–7<sup class="ord">th</sup> & 5<sup class="ord">th</sup>–11<sup class="ord">th</sup> February 2027</dd></div>
+        <div><dt><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Location</dt><dd>Gulmarg, Kashmir</dd></div>
+      </dl>
     </div>
   </div>
-  <div class="bento">
-    <div class="ph a"><img src="assets/img/card/s-powder.jpg" alt=""><div class="cap"><b>The mountain</b><span>Six days of coached sessions in groups of six or fewer, from first slides to Apharwat bowls.</span></div></div>
-    <div class="ph"><img src="assets/img/card/s-apres.jpg" alt=""><div class="cap"><b>Après</b><span>Live sets every night</span></div></div>
-    <div class="stat"><small>Top station</small><b>3,980</b><span>metres on Mt. Apharwat, by Gondola Phase 2</span></div>
-    <div class="ph"><img src="assets/img/card/s-yoga.jpg" alt=""><div class="cap"><b>Wellness</b><span>Sunrise yoga, sound baths</span></div></div>
-    <div class="ph"><img src="assets/img/card/a-wazwan.jpg" alt=""><div class="cap"><b>Kashmir</b><span>A Wazwan feast and kahwa</span></div></div>
-    <div class="ph e"><img src="assets/img/card/s-gondola.jpg" alt="" style="object-position:50% 40%"><div class="cap" style="right:auto;max-width:56%"><b>The gondola</b><span>Two stages from 2,650 m village to 3,980 m, included in the Comfort and Alpine passes.</span></div></div>
-    <div class="ph f"><img src="assets/img/card/s-bonfire.jpg" alt=""><div class="cap"><b>Fire circles</b><span>Opening and farewell nights</span></div></div>
-  </div>
-  <div class="foot"><span>soulski.in</span><span class="nx">Next: who it’s for →</span><span>02</span></div>
 </section>
 
-<!-- =========================================================== 02 WHO -->
-<section class="page who">
-  <div class="run"><b>SOULSKI · Festival Pass Guide 2027</b><span>02 — Who it’s for</span></div>
-  <div class="top headrow">
-    <div><div class="eyebrow"><span class="n">02</span>Who it’s for</div><h2 class="h2">Who is this festival <em>for?</em></h2></div>
-    <p class="lead">You don’t need to ski to come, and you don’t need to know anyone. Find yourself below; the pass that fits you best is marked on each card.</p>
+<!-- ======================================================= contents -->
+<section class="page" id="contents">
+  <div class="run"><img class="lg" src="assets/img/brand/logo-dark.png" alt="Social Ski Club"><a href="#cover"><i></i>SOULSKI</a></div>
+  <div class="top">
+    <div class="idx"><span>SOULSKI</span><i></i><span>Season 01</span></div>
+    <h2 class="h-xl">Contents</h2>
   </div>
-  <div class="grid">
-    <div class="card lglass">
-      <div class="ph"><img src="assets/img/card/b08-hero.jpg" alt="" style="object-position:50% 30%"><span class="tag ptag">Most guests</span></div>
-      <div class="body"><h3>First-timers. <em>Never skied? Perfect.</em></h3>
-      <p>Certified instructors in groups of six or fewer, on the gentle Kongdori slopes. Gear is fitted for you on Day 1. By Day 5 you’re racing the fun slalom.</p>
-      <div class="fit"><span>Best pass</span><i class="tag">Comfort</i></div></div>
-    </div>
-    <div class="card lglass">
-      <div class="ph"><img src="assets/img/card/s-jump.jpg" alt="" style="object-position:50% 35%"></div>
-      <div class="body"><h3>Skiers &amp; riders. <em>You know your edges.</em></h3>
-      <p>Gondola Phase 2 to 3,980 m, coaching that sharpens your technique, and guided backcountry with avalanche kit for advanced riders.</p>
-      <div class="fit"><span>Best pass</span><i class="tag">Alpine</i><i class="tag l">or Comfort</i></div></div>
-    </div>
-    <div class="card lglass">
-      <div class="ph"><img src="assets/img/card/b09-hero.jpg" alt="" style="object-position:50% 40%"></div>
-      <div class="body"><h3>Non-skiers. <em>Here for the après.</em></h3>
-      <p>Bonfire nights, live sets and the main stage, with snowmobile, ATV and ice skating to add. Partners who don’t ski still get the whole festival feeling.</p>
-      <div class="fit"><span>Best pass</span><i class="tag">Après</i><i class="tag l">+ add-ons</i></div></div>
-    </div>
-    <div class="card lglass">
-      <div class="ph"><img src="assets/img/card/s-friends.jpg" alt="" style="object-position:50% 35%"></div>
-      <div class="body"><h3>Solo, couples &amp; crews. <em>Come alone, leave with a crew.</em></h3>
-      <p>Solo guests join a group on Day 1 and share with a same-gender roommate (or book a private room). Coming as a group? Ask about group rates for 6 or more.</p>
-      <div class="fit"><span>Best pass</span><i class="tag l">Any pass</i></div></div>
-    </div>
+  <nav class="toc" aria-label="Contents">
+    
+    <a href="#highlight"><span class="n">01</span><span class="k">Highlights</span><span class="t">SOULSKI <em>highlights</em></span><span class="p">03 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    
+    <a href="#week-1"><span class="n">02</span><span class="k">Day-wise plan</span><span class="t">7 days, one line.</span><span class="p">04 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    
+    <a href="#week-1" class="sub"><span class="n"></span><span class="k"></span><span class="t">Week 1 · 1<sup class="ord">st</sup>–7<sup class="ord">th</sup> February</span><span class="p">04 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    
+    <a href="#week-2" class="sub"><span class="n"></span><span class="k"></span><span class="t">Week 2 · 5<sup class="ord">th</sup>–11<sup class="ord">th</sup> February</span><span class="p">05 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    
+    <a href="#packages"><span class="n">03</span><span class="k">Pricing</span><span class="t">Festival Pass</span><span class="p">06 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    
+    <a href="#accommodation"><span class="n">04</span><span class="k">Accommodation</span><span class="t">Accommodation</span><span class="p">07 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    
+    <a href="#activities"><span class="n">05</span><span class="k">Add-ons</span><span class="t">Add what moves you.</span><span class="p">08 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    
+    <a href="#how"><span class="n">06</span><span class="k">Booking process</span><span class="t">Three steps, no stress.</span><span class="p">09 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    
+    <a href="#inclusions"><span class="n">07</span><span class="k">Inclusions &amp; exclusions</span><span class="t">Inclusions &amp; exclusions.</span><span class="p">09 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    
+    <a href="#terms"><span class="n">08</span><span class="k">Terms &amp; conditions</span><span class="t">Terms &amp; conditions.</span><span class="p">10 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    
+    <a href="#reserve"><span class="n">09</span><span class="k">Reserve</span><span class="t">Places for <em>SOULSKI, 2027</em> are limited</span><span class="p">12 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    
+  </nav>
+  <div class="marq">
+    <div class="idx" style="margin:0"><span>What you can do at SOULSKI</span><i></i></div>
+    <ul class="mq"><li><img src="assets/img/photos/s-powder-40.jpg" data-w="40" alt=""><span>Skiing / Snowboarding Lessons</span></li><li><img src="assets/img/photos/b06-hero-40.jpg" data-w="40" alt=""><span>Backcountry Skiing</span></li><li><img src="assets/img/photos/a-snowmobile-40.jpg" data-w="40" alt=""><span>Snowmobile Ride</span></li><li><img src="assets/img/photos/a-atv-40.jpg" data-w="40" alt=""><span>ATV Ride</span></li><li><img src="assets/img/photos/a-skating-40.jpg" data-w="40" alt=""><span>Ice Skating</span></li><li><img src="assets/img/photos/s-apres-40.jpg" data-w="40" alt=""><span>Après Ski</span></li><li><img src="assets/img/photos/s-yoga-40.jpg" data-w="40" alt=""><span>Wellness</span></li><li><img src="assets/img/photos/a-wazwan-40.jpg" data-w="40" alt=""><span>Local Culture &amp; Food</span></li></ul>
   </div>
-  <div class="gtk">
-    <div><small>Age</small><p>Après Pass is 18+. Ski coaching from 8+, snowmobile 12+, ATV 16+. Under-18s travel with a guardian.</p></div>
-    <div><small>Fitness</small><p>No test needed. If you can walk 30 minutes in snow, you’ll be fine. Rest days are built in.</p></div>
-    <div><small>Altitude</small><p>The village is at 2,650 m. Day 1 is gentle on purpose; drink water and tell your host if you feel unwell.</p></div>
-    <div><small>Level</small><p>Groups are split by level on Day 2, from never-ever to off-piste, so nobody waits and nobody is rushed.</p></div>
-  </div>
-  <div class="foot"><span>soulski.in</span><span class="nx">Next: the day-wise plan →</span><span>03</span></div>
+  <div class="foot"><span>SOULSKI · Himalayan Ski Festival</span><span>02</span></div>
 </section>
 
-<!-- =========================================================== 03 WEEK ONE -->
-<section class="page paperbg">
-  <div class="run"><b>SOULSKI · Festival Pass Guide 2027</b><span>03 — Day-wise plan · Week one</span></div>
-  <div class="top wk-head">
-    <div><div class="eyebrow"><span class="n">03</span>Day-wise plan · Week one</div><h2 class="h2">Week one, <em>1 – 7 Feb</em></h2>
-      <div class="legend"><span><em class="tag s" style="font-style:normal">Après</em> open to every pass</span><span><em class="tag g" style="font-style:normal">Add-on</em> paid extra</span><span>Everything else is in the Comfort &amp; Alpine passes</span></div></div>
-    <div class="route lglass"><small>Day 1 · your route up</small>
-      <div class="line"><div class="st"><i></i><b>Srinagar</b><span>SXR · 12:00</span></div><div class="st"><i></i><b>Tangmarg</b><span>Chains on · 13:15</span></div><div class="st"><i></i><b>Gulmarg</b><span>Check-in · 14:30</span></div></div></div>
+<!-- ======================================================= highlights -->
+<section class="page deep" id="highlight">
+  <div class="run"><img class="lg" src="assets/img/brand/logo-cream.png" alt="Social Ski Club"><a href="#contents"><i></i>Contents</a></div>
+  <div class="top">
+    <div class="idx"><span>What your week holds</span><i></i></div>
+    <h2 class="h-xl">SOULSKI <em>highlights</em></h2>
   </div>
-  <div class="days">
-    <div class="day"><div class="dn"><span class="tag">Day 01</span><small>Mon<br>1 Feb</small></div><div class="th"><img src="assets/img/thumb/s-4x4.jpg" alt=""></div>
-      <div><h4>Airport to slope</h4><p>Your host meets you at Srinagar. A private 4×4 climbs to Gulmarg, gear is fitted, and the festival opens by the fire.</p></div>
-      <div class="sch"><div><b>12:00</b>Pick-up at Srinagar airport (SXR)</div><div><b>13:15</b>Tangmarg: snow chains on, kahwa stop</div><div><b>14:30</b>Check-in at your stay</div><div><b>16:30</b>Gear fitting &amp; festival accreditation</div><div><b>19:30</b>Opening night: Kashmiri folk &amp; bonfire<em class="ap">Après</em></div></div></div>
-    <div class="day"><div class="dn"><span class="tag">Day 02</span><small>Tue<br>2 Feb</small></div><div class="th"><img src="assets/img/thumb/b02-hero.jpg" alt=""></div>
-      <div><h4>First tracks</h4><p>Groups split by level. Beginners start on Kongdori’s gentle slopes; confident riders get a guided tour of the mountain.</p></div>
-      <div class="sch"><div><b>07:00</b>Sunrise snow yoga</div><div><b>08:30</b>Mountain safety briefing</div><div><b>09:30</b>Coaching by level, groups of six</div><div><b>13:00</b>Lunch on the mountain</div><div><b>19:00</b>Après: bonfire &amp; acoustic set<em class="ap">Après</em></div></div></div>
-    <div class="day"><div class="dn"><span class="tag">Day 03</span><small>Wed<br>3 Feb</small></div><div class="th"><img src="assets/img/thumb/s-gondola.jpg" alt=""></div>
-      <div><h4>Above <em>3,980 m</em></h4><p>Gondola Phase 2 to Apharwat for long runs, or ride it just for the view. Blue hour on the ice rink.</p></div>
-      <div class="sch"><div><b>09:00</b>Gondola Phase 2 to Apharwat</div><div><b>10:00</b>Guided sessions by level</div><div><b>17:00</b>Sound healing</div><div><b>17:30</b>Ice skating under lights<em class="ad">Add-on</em></div><div><b>19:00</b>Après: DJ sundowner<em class="ap">Après</em></div></div></div>
-    <div class="day"><div class="dn"><span class="tag">Day 04</span><small>Thu<br>4 Feb</small></div><div class="th"><img src="assets/img/thumb/a-wazwan.jpg" alt=""></div>
-      <div><h4>Backcountry &amp; Wazwan</h4><p>Guided bowls for advanced riders, ATV trails for everyone else, and the Wazwan feast at night.</p></div>
-      <div class="sch"><div><b>08:30</b>Guided backcountry (advanced, with kit)</div><div><b>09:30</b>Coaching for all other groups</div><div><b>12:00</b>ATV snow trail<em class="ad">Add-on</em></div><div><b>16:00</b>Kashmiri storytelling &amp; kahwa</div><div><b>20:00</b>Wazwan dinner night</div></div></div>
-    <div class="day hi"><div class="dn"><span class="tag">Day 05</span><small>Fri<br>5 Feb</small></div><div class="th"><img src="assets/img/thumb/b03-hero.jpg" alt=""></div>
-      <div><h4>Festival day</h4><p>The SOULSKI fun slalom for every level in the morning, then the biggest night of the week on the main stage.</p></div>
-      <div class="sch"><div><b>10:00</b>SOULSKI fun slalom (all levels)</div><div><b>13:00</b>Long lunch &amp; prize giving</div><div><b>14:30</b>Snowmobile ride<em class="ad">Add-on</em></div><div><b>17:30</b>Ice skating under lights<em class="ad">Add-on</em></div><div><b>19:00</b>Main-stage après party<em class="ap">Après</em></div></div></div>
-    <div class="day"><div class="dn"><span class="tag">Day 06</span><small>Sat<br>6 Feb</small></div><div class="th"><img src="assets/img/thumb/s-bonfire.jpg" alt=""></div>
-      <div><h4>Slow day &amp; <em>farewell fire</em></h4><p>Recover with yoga and a sound bath, ski if your legs still want to, then the closing night around the fire.</p></div>
-      <div class="sch"><div><b>07:00</b>Sunrise snow yoga</div><div><b>10:00</b>Free skiing with your group</div><div><b>15:00</b>Spa &amp; massage<em class="ad">Add-on</em></div><div><b>17:00</b>Sound healing</div><div><b>19:30</b>Closing night &amp; farewell fire<em class="ap">Après</em></div></div></div>
-    <div class="day"><div class="dn"><span class="tag">Day 07</span><small>Sun<br>7 Feb</small></div><div class="th"><img src="assets/img/thumb/s-aerial.jpg" alt=""></div>
-      <div><h4>Departures</h4><p>One last breakfast, a group photo, and the 4×4 back down to Srinagar. Staying on for week two? Just unpack.</p></div>
-      <div class="sch"><div><b>08:00</b>Breakfast</div><div><b>09:00</b>Last runs (optional)</div><div><b>11:00</b>Gear return &amp; check-out</div><div><b>11:30</b>Group photo</div><div><b>12:00</b>4×4 transfer to Srinagar airport</div></div></div>
+  <div class="shl">
+    
+    <article>
+      <div class="ph"><img src="assets/img/photos/s-powder-340.jpg" data-w="340" alt=""><span class="no">01</span>
+        <div class="cap"><h3>Adventure</h3><span>4 experiences</span></div></div>
+      <div class="bd">
+        <p>Beginner and intermediate skiers and snowboarders learn one-on-one with our professional instructors. Pros head out for guided Phase 2 or backcountry runs. Take the adrenaline further with our additional snow experiences.</p>
+        <ul class="its"><li><img src="assets/img/photos/b02-hero-34.jpg" data-w="34" alt=""><span>Skiing &amp; Snowboarding</span></li><li><img src="assets/img/photos/a-skating-34.jpg" data-w="34" alt=""><span>Ice Skating</span></li><li><img src="assets/img/photos/a-snowmobile-34.jpg" data-w="34" alt=""><span>Snowmobile Rides</span></li><li><img src="assets/img/photos/a-atv-34.jpg" data-w="34" alt=""><span>ATV Rides</span></li></ul>
+        <div class="lv"><small>Choose your level</small><span>Beginner</span><span>Intermediate</span><span>Expert</span></div>
+      </div>
+    </article>
+    
+    <article>
+      <div class="ph"><img src="assets/img/photos/s-yoga-340.jpg" data-w="340" alt=""><span class="no">02</span>
+        <div class="cap"><h3>Wellness</h3><span>3 experiences</span></div></div>
+      <div class="bd">
+        <p>Slow down, recharge and reconnect with yourself through mindful experiences surrounded by the Himalayan snow.</p>
+        <ul class="its"><li><img src="assets/img/photos/s-yoga-34.jpg" data-w="34" alt=""><span>Snow Yoga</span></li><li><img src="assets/img/photos/a-sound-34.jpg" data-w="34" alt=""><span>Sound Meditation</span></li><li><img src="assets/img/photos/a-spa-34.jpg" data-w="34" alt=""><span>Spa &amp; Massage</span></li></ul>
+        
+      </div>
+    </article>
+    
+    <article>
+      <div class="ph"><img src="assets/img/photos/a-wazwan-340.jpg" data-w="340" alt=""><span class="no">03</span>
+        <div class="cap"><h3>Culture</h3><span>2 experiences</span></div></div>
+      <div class="bd">
+        <p>Experience the soul of Kashmir through its music, traditions and unforgettable flavours.</p>
+        <ul class="its"><li><img src="assets/img/photos/b10-hands-34.jpg" data-w="34" alt=""><span>Kashmiri Folk Music &amp; Dance</span></li><li><img src="assets/img/photos/a-wazwan-34.jpg" data-w="34" alt=""><span>Traditional Kashmiri Wazwan Dinner</span></li></ul>
+        
+      </div>
+    </article>
+    
+    <article>
+      <div class="ph"><img src="assets/img/photos/s-apres-340.jpg" data-w="340" alt=""><span class="no">04</span>
+        <div class="cap"><h3>Après Ski</h3><span>4 experiences</span></div></div>
+      <div class="bd">
+        <p>The mountain fun doesn’t end when the lifts stop. Come together for evenings filled with music, laughter, games and unforgettable moments with your SoulSki community.</p>
+        <ul class="its"><li><img src="assets/img/photos/s-bonfire-34.jpg" data-w="34" alt=""><span>Bonfire Nights</span></li><li><img src="assets/img/photos/s-friends-34.jpg" data-w="34" alt=""><span>Community Games</span></li><li><img src="assets/img/photos/b09-lodge-34.jpg" data-w="34" alt=""><span>Post Dinner Après</span></li><li><img src="assets/img/photos/b03-hero-34.jpg" data-w="34" alt=""><span>The Grand Après Ski Party</span></li></ul>
+        
+      </div>
+    </article>
+    
   </div>
-  <div class="foot"><span>soulski.in</span><span class="nx">Next: week two →</span><span>04</span></div>
+  <div class="foot"><span>SOULSKI highlights</span><span>03</span></div>
 </section>
 
-<!-- =========================================================== 03 WEEK TWO -->
-<section class="page stone">
-  <div class="run"><b>SOULSKI · Festival Pass Guide 2027</b><span>03 — Day-wise plan · Week two</span></div>
-  <div class="top wk-head">
-    <div><div class="eyebrow"><span class="n">03</span>Day-wise plan · Week two</div><h2 class="h2">Week two, <em>8 – 14 Feb</em></h2>
-      <div class="legend"><span><em class="tag s" style="font-style:normal">Après</em> open to every pass</span><span><em class="tag g" style="font-style:normal">Add-on</em> paid extra</span><span>Everything else is in the Comfort &amp; Alpine passes</span></div></div>
-    <div class="route lglass"><small>What’s different in week two</small>
-      <p style="font:400 9.2px/1.45 var(--sans);color:var(--mute);margin-top:8px">Deeper mid-winter snow, a night-ride on the slopes, and a Valentine’s-eve farewell on Sat 13 Feb.</p></div>
+<!-- ======================================================= day-wise plan, one page per week -->
+
+<section class="page " id="week-1">
+  <div class="run"><img class="lg" src="assets/img/brand/logo-dark.png" alt="Social Ski Club"><a href="#contents"><i></i>Contents</a></div>
+  <div class="top split">
+    <div><h2 class="h-xl">7 days, one line.</h2></div>
+    <p>Two weeks to choose from.</p>
   </div>
-  <div class="days">
-    <div class="day"><div class="dn"><span class="tag">Day 01</span><small>Mon<br>8 Feb</small></div><div class="th"><img src="assets/img/thumb/b10-hero.jpg" alt="" style="object-position:50% 60%"></div>
-      <div><h4>Arrive &amp; settle in</h4><p>Pick-up at Srinagar, the drive up through Tangmarg, gear fitting and a warm welcome by the fire.</p></div>
-      <div class="sch"><div><b>12:00</b>Pick-up at Srinagar airport (SXR)</div><div><b>13:15</b>Tangmarg: snow chains on, kahwa stop</div><div><b>14:30</b>Check-in at your stay</div><div><b>16:30</b>Gear fitting &amp; festival accreditation</div><div><b>19:30</b>Opening night: santoor &amp; bonfire<em class="ap">Après</em></div></div></div>
-    <div class="day"><div class="dn"><span class="tag">Day 02</span><small>Tue<br>9 Feb</small></div><div class="th"><img src="assets/img/thumb/s-portrait.jpg" alt="" style="object-position:50% 30%"></div>
-      <div><h4>First tracks</h4><p>Level groups, a safety briefing and your first runs. Advanced riders get a guided orientation of the bowls.</p></div>
-      <div class="sch"><div><b>07:00</b>Sunrise snow yoga</div><div><b>08:30</b>Mountain safety briefing</div><div><b>09:30</b>Coaching by level, groups of six</div><div><b>13:00</b>Lunch on the mountain</div><div><b>19:00</b>Après: live acoustic set<em class="ap">Après</em></div></div></div>
-    <div class="day"><div class="dn"><span class="tag">Day 03</span><small>Wed<br>10 Feb</small></div><div class="th"><img src="assets/img/thumb/b04-hero.jpg" alt=""></div>
-      <div><h4>Apharwat day</h4><p>Gondola Phase 2 to 3,980 m for the long runs and the view, then sound healing as the sun drops.</p></div>
-      <div class="sch"><div><b>09:00</b>Gondola Phase 2 to Apharwat</div><div><b>10:00</b>Guided sessions by level</div><div><b>14:30</b>Snowmobile ride<em class="ad">Add-on</em></div><div><b>17:00</b>Sound healing</div><div><b>19:00</b>Après: DJ sundowner<em class="ap">Après</em></div></div></div>
-    <div class="day"><div class="dn"><span class="tag">Day 04</span><small>Thu<br>11 Feb</small></div><div class="th"><img src="assets/img/thumb/b06-hero.jpg" alt=""></div>
-      <div><h4>Backcountry &amp; Wazwan</h4><p>Avalanche workshop and guided backcountry for advanced riders; forest ATV trails, then the feast.</p></div>
-      <div class="sch"><div><b>08:30</b>Avalanche-safety workshop</div><div><b>09:30</b>Guided backcountry / coaching</div><div><b>12:00</b>ATV snow trail<em class="ad">Add-on</em></div><div><b>16:00</b>Kashmiri storytelling &amp; kahwa</div><div><b>20:00</b>Wazwan dinner night</div></div></div>
-    <div class="day hi"><div class="dn"><span class="tag">Day 05</span><small>Fri<br>12 Feb</small></div><div class="th"><img src="assets/img/thumb/b07-night.jpg" alt=""></div>
-      <div><h4>Festival day &amp; <em>night ride</em></h4><p>The fun slalom in the morning, a torch-lit run at dusk, then the main stage for the biggest night.</p></div>
-      <div class="sch"><div><b>10:00</b>SOULSKI fun slalom (all levels)</div><div><b>13:00</b>Long lunch &amp; prize giving</div><div><b>17:30</b>Ice skating under lights<em class="ad">Add-on</em></div><div><b>18:00</b>Torch-lit night run (intermediate+)</div><div><b>19:30</b>Main-stage après party<em class="ap">Après</em></div></div></div>
-    <div class="day"><div class="dn"><span class="tag">Day 06</span><small>Sat<br>13 Feb</small></div><div class="th"><img src="assets/img/thumb/b09-lodge.jpg" alt="" style="object-position:50% 40%"></div>
-      <div><h4>Slow day &amp; <em>Valentine’s eve</em></h4><p>Yoga, a massage and free skiing, then the farewell fire with a Valentine’s-eve twist.</p></div>
-      <div class="sch"><div><b>07:00</b>Sunrise snow yoga</div><div><b>10:00</b>Free skiing with your group</div><div><b>15:00</b>Spa &amp; massage<em class="ad">Add-on</em></div><div><b>17:00</b>Sound healing</div><div><b>19:30</b>Closing night &amp; farewell fire<em class="ap">Après</em></div></div></div>
-    <div class="day"><div class="dn"><span class="tag">Day 07</span><small>Sun<br>14 Feb</small></div><div class="th"><img src="assets/img/thumb/s-houseboat.jpg" alt=""></div>
-      <div><h4>Departures</h4><p>Breakfast, last runs if you want them, then back to Srinagar. Add a Dal Lake houseboat night to end slowly.</p></div>
-      <div class="sch"><div><b>08:00</b>Breakfast</div><div><b>09:00</b>Last runs (optional)</div><div><b>11:00</b>Gear return &amp; check-out</div><div><b>11:30</b>Group photo</div><div><b>12:00</b>4×4 transfer to Srinagar airport</div></div></div>
+  <nav class="wksw" aria-label="Weeks"><a href="#week-1" class="on">Week 1<b>1<sup class="ord">st</sup>–7<sup class="ord">th</sup> February</b></a><a href="#week-2">Week 2<b>5<sup class="ord">th</sup>–11<sup class="ord">th</sup> February</b></a></nav>
+  <div class="tl">
+    <div class="col l"><article class="day">
+  <div>
+    <small>Day 1 · 1<sup class="ord">st</sup> February</small>
+    <h3>The Snow Arrival</h3>
+    <ul><li><span>4x4 transfers from Srinagar to Gulmarg &amp; hotel check-in</span></li><li><span>Festival registration, pass &amp; wristband collection</span></li><li><span>Ski/Snowboard equipment fitting</span></li><li><span>Ice-breaking session &amp; Community introduction</span></li></ul>
   </div>
-  <div class="foot"><span>soulski.in</span><span class="nx">Next: where you’ll stay →</span><span>05</span></div>
+  <div class="ph"><img src="assets/img/photos/day-arrival-100.jpg" data-w="100" alt="Day 1: The Snow Arrival"></div>
+</article>
+<article class="day">
+  <div>
+    <small>Day 3 · 3<sup class="ord">rd</sup> February</small>
+    <h3>The Wellness Edit</h3>
+    <ul><li><span>Snow Yoga</span></li><li><span>Skiing &amp; Snowboarding lessons</span></li><li><span>Guided Intermediate &amp; Pro sessions</span></li><li><span>Spa &amp; Recovery Session</span></li></ul>
+  </div>
+  <div class="ph"><img src="assets/img/photos/day-wellness-100.jpg" data-w="100" alt="Day 3: The Wellness Edit"></div>
+</article>
+<article class="day">
+  <div>
+    <small>Day 5 · 5<sup class="ord">th</sup> February</small>
+    <h3>The Mountain Tribe</h3>
+    <ul><li><span>Snow Yoga</span></li><li><span>Skiing &amp; Snowboarding lessons</span></li><li><span>Guided Intermediate &amp; Pro sessions</span></li><li><span>Après Ski Night</span></li></ul>
+  </div>
+  <div class="ph"><img src="assets/img/photos/day-mountain-tribe-100.jpg" data-w="100" alt="Day 5: The Mountain Tribe"></div>
+</article>
+<article class="day">
+  <div>
+    <small>Day 7 · 7<sup class="ord">th</sup> February</small>
+    <h3>Until We Meet Again</h3>
+    <ul><li><span>Hotel checkout</span></li><li><span>4x4 transfers to Srinagar Airport</span></li></ul>
+  </div>
+  <div class="ph"><img src="assets/img/photos/day-farewell-100.jpg" data-w="100" alt="Day 7: Until We Meet Again"></div>
+</article>
+</div>
+    <div class="col r"><article class="day">
+  <div>
+    <small>Day 2 · 2<sup class="ord">nd</sup> February</small>
+    <h3>First Tracks</h3>
+    <ul><li><span>Skiing &amp; Snowboarding lessons</span></li><li><span>Guided Intermediate &amp; Pro sessions</span></li><li><span>Bonfire &amp; Après Ski</span></li></ul>
+  </div>
+  <div class="ph"><img src="assets/img/photos/day-first-tracks-100.jpg" data-w="100" alt="Day 2: First Tracks"></div>
+</article>
+<article class="day">
+  <div>
+    <small>Day 4 · 4<sup class="ord">th</sup> February</small>
+    <h3>Kashmiri Après Ski</h3>
+    <ul><li><span>Sound Meditation / Yoga</span></li><li><span>Skiing &amp; Snowboarding lessons</span></li><li><span>Guided Intermediate &amp; Pro sessions</span></li><li><span>Kashmiri Folk Live Music/ Dance</span></li><li><span>Traditional Kashmiri Wazwan Dinner</span></li></ul>
+  </div>
+  <div class="ph"><img src="assets/img/photos/day-kashmiri-apres-100.jpg" data-w="100" alt="Day 4: Kashmiri Après Ski"></div>
+</article>
+<article class="day">
+  <div>
+    <small>Day 6 · 6<sup class="ord">th</sup> February</small>
+    <h3>The Grand Après Ski</h3>
+    <ul><li><span>Community Games</span></li><li><span>The most awaited Après Ski Party</span></li></ul>
+  </div>
+  <div class="ph"><img src="assets/img/photos/day-grand-apres-100.jpg" data-w="100" alt="Day 6: The Grand Après Ski"></div>
+</article>
+</div>
+  </div>
+  <div class="foot"><span>Week 1 · 1<sup class="ord">st</sup>–7<sup class="ord">th</sup> February</span><span>04</span></div>
 </section>
 
-<!-- =========================================================== 04 STAY -->
-<section class="page dark stay">
-  <div class="run"><b>SOULSKI · Festival Pass Guide 2027</b><span>04 — Where you’ll stay</span></div>
-  <div class="top headrow">
-    <div><div class="eyebrow"><span class="n">04</span>Where you’ll stay</div><h2 class="h2">Where you’ll <em>stay</em></h2></div>
-    <p class="lead">Six nights in Gulmarg, a short walk from the gondola. Included in the Comfort Pass, twin sharing, with breakfast and dinner every day.</p>
+<section class="page stone" id="week-2">
+  <div class="run"><img class="lg" src="assets/img/brand/logo-dark.png" alt="Social Ski Club"><a href="#contents"><i></i>Contents</a></div>
+  <div class="top split">
+    <div><h2 class="h-xl">7 days, one line.</h2></div>
+    <p>Two weeks to choose from.</p>
   </div>
-  <div class="feat">
-    <div class="ph"><img src="assets/img/card/s-chalet.jpg" alt=""><span class="tag ptag" style="background:var(--paper);color:var(--pine)">5-min walk to the gondola</span></div>
-    <div class="txt">
-      <div class="kind">Main base · Chalet</div>
-      <h3 style="margin-top:9px">The Pine <em>Chalet</em></h3>
-      <p>A wooden chalet with a shared fireplace lounge, a boot-drying room and kahwa on tap. It’s where the group gathers before and after the mountain.</p>
-      <div class="rt"><span class="pill">Twin room · 2 guests</span><span class="pill">Triple room · 3 guests</span><span class="pill">Private double · supplement</span></div>
-      <ul class="am"><li>Central heating</li><li>Boot-drying room</li><li>Fireplace lounge</li><li>Breakfast &amp; dinner</li><li>Hot water 24/7</li><li>Wi-Fi in common areas</li></ul>
-    </div>
+  <nav class="wksw" aria-label="Weeks"><a href="#week-1">Week 1<b>1<sup class="ord">st</sup>–7<sup class="ord">th</sup> February</b></a><a href="#week-2" class="on">Week 2<b>5<sup class="ord">th</sup>–11<sup class="ord">th</sup> February</b></a></nav>
+  <div class="tl">
+    <div class="col l"><article class="day">
+  <div>
+    <small>Day 1 · 5<sup class="ord">th</sup> February</small>
+    <h3>The Snow Arrival</h3>
+    <ul><li><span>4x4 transfers from Srinagar to Gulmarg &amp; hotel check-in</span></li><li><span>Festival registration, pass &amp; wristband collection</span></li><li><span>Ski/Snowboard equipment fitting</span></li></ul>
   </div>
-  <div class="two">
-    <div class="mini glass">
-      <div class="ph"><img src="assets/img/card/b05-hero.jpg" alt=""><span class="tag ptag" style="background:var(--paper);color:var(--pine)">10-min walk to the gondola</span></div>
-      <div class="b"><div class="kind">Partner hotel</div><h3 style="margin-top:7px">The Summit <em>Rooms</em></h3><p>Heated rooms with valley views and a restaurant, for guests who prefer a hotel, or when the chalet is full.</p></div>
-    </div>
-    <div class="mini glass">
-      <div class="ph"><img src="assets/img/card/s-houseboat.jpg" alt=""><span class="tag ptag" style="background:var(--gold);color:var(--pine)">Optional · Srinagar</span></div>
-      <div class="b"><div class="kind">Extra night</div><h3 style="margin-top:7px">Dal Lake <em>Houseboat</em></h3><p>A carved-walnut houseboat with a sunrise shikara ride. Add a night before or after the festival.</p></div>
-    </div>
+  <div class="ph"><img src="assets/img/photos/day-arrival-100.jpg" data-w="100" alt="Day 1: The Snow Arrival"></div>
+</article>
+<article class="day">
+  <div>
+    <small>Day 3 · 7<sup class="ord">th</sup> February</small>
+    <h3>First Tracks</h3>
+    <ul><li><span>Snow Yoga/ Sound Meditation</span></li><li><span>Skiing &amp; Snowboarding lessons</span></li><li><span>Guided Intermediate &amp; Pro sessions</span></li></ul>
   </div>
-  <div class="rooms glass">
-    <h4><small>Rooms · 6 nights</small>Choose your room</h4>
-    <table>
-      <tr><td>Twin room, shared (Pine Chalet or Summit Rooms)</td><td class="inc">Included in Comfort</td></tr>
-      <tr><td>Triple room, shared with two friends</td><td>− ₹5,000 pp</td></tr>
-      <tr><td>Private double, room to yourself</td><td>+ ₹35,000</td></tr>
-      <tr><td>Valley-view upgrade at The Summit Rooms</td><td>+ ₹12,000 pp</td></tr>
-      <tr><td>Dal Lake houseboat night, breakfast &amp; shikara</td><td>₹8,500 / room</td></tr>
-    </table>
+  <div class="ph"><img src="assets/img/photos/day-first-tracks-100.jpg" data-w="100" alt="Day 3: First Tracks"></div>
+</article>
+<article class="day">
+  <div>
+    <small>Day 5 · 9<sup class="ord">th</sup> February</small>
+    <h3>The Mountain Tribe</h3>
+    <ul><li><span>Snow Yoga</span></li><li><span>Skiing &amp; Snowboarding lessons</span></li><li><span>Guided Intermediate &amp; Pro sessions</span></li><li><span>Après Ski Night</span></li></ul>
   </div>
-  <div class="foot"><span>soulski.in</span><span class="nx">Next: passes &amp; pricing →</span><span>06</span></div>
+  <div class="ph"><img src="assets/img/photos/day-mountain-tribe-100.jpg" data-w="100" alt="Day 5: The Mountain Tribe"></div>
+</article>
+<article class="day">
+  <div>
+    <small>Day 7 · 11<sup class="ord">th</sup> February</small>
+    <h3>Until We Meet Again</h3>
+    <ul><li><span>Hotel checkout</span></li><li><span>4x4 transfers to Srinagar Airport</span></li></ul>
+  </div>
+  <div class="ph"><img src="assets/img/photos/day-farewell-100.jpg" data-w="100" alt="Day 7: Until We Meet Again"></div>
+</article>
+</div>
+    <div class="col r"><article class="day">
+  <div>
+    <small>Day 2 · 6<sup class="ord">th</sup> February</small>
+    <h3>The Grand Après Ski</h3>
+    <ul><li><span>Snow Yoga</span></li><li><span>Community Games</span></li><li><span>Begin your festival with an Après Ski Party</span></li></ul>
+  </div>
+  <div class="ph"><img src="assets/img/photos/day-grand-apres-100.jpg" data-w="100" alt="Day 2: The Grand Après Ski"></div>
+</article>
+<article class="day">
+  <div>
+    <small>Day 4 · 8<sup class="ord">th</sup> February</small>
+    <h3>The Wellness Edit</h3>
+    <ul><li><span>Snow Yoga</span></li><li><span>Skiing &amp; Snowboarding lessons</span></li><li><span>Guided Intermediate &amp; Pro sessions</span></li><li><span>Spa &amp; Recovery Session</span></li><li><span>Bonfire and Après Ski</span></li></ul>
+  </div>
+  <div class="ph"><img src="assets/img/photos/day-wellness-100.jpg" data-w="100" alt="Day 4: The Wellness Edit"></div>
+</article>
+<article class="day">
+  <div>
+    <small>Day 6 · 10<sup class="ord">th</sup> February</small>
+    <h3>Kashmiri Après Ski</h3>
+    <ul><li><span>Skiing &amp; Snowboarding lessons</span></li><li><span>Guided Intermediate &amp; Pro sessions</span></li><li><span>Kashmiri Folk Live Music/ Dance</span></li><li><span>Traditional Kashmiri Wazwan Dinner</span></li></ul>
+  </div>
+  <div class="ph"><img src="assets/img/photos/day-kashmiri-apres-100.jpg" data-w="100" alt="Day 6: Kashmiri Après Ski"></div>
+</article>
+</div>
+  </div>
+  <div class="foot"><span>Week 2 · 5<sup class="ord">th</sup>–11<sup class="ord">th</sup> February</span><span>05</span></div>
 </section>
 
-<!-- =========================================================== 05 PRICING -->
-<section class="page deep">
-  <div class="run"><b>SOULSKI · Festival Pass Guide 2027</b><span>05 — Passes &amp; pricing</span></div>
-  <div class="top headrow">
-    <div><div class="eyebrow"><span class="n">05</span>Passes &amp; pricing</div><h2 class="h2">Choose your <em>pass</em></h2></div>
-    <p class="lead">Three passes, one festival. Same prices for both weeks. No hidden extras: what you see is what you pay.</p>
+
+<!-- ======================================================= Festival Pass -->
+<section class="page deep" id="packages">
+  <div class="run"><img class="lg" src="assets/img/brand/logo-cream.png" alt="Social Ski Club"><a href="#contents"><i></i>Contents</a></div>
+  <div class="top split">
+    <div><h2 class="h-xl">Festival Pass</h2></div>
+    <p>Reserve with a deposit and pay the balance 30 days before the festival. Extra activities are optional add-ons.</p>
   </div>
-  <div class="passes">
-    <div class="pass hero"><span class="badge">Most chosen · all-inclusive</span>
-      <small class="k">Pass 01</small><h3>Comfort Pass</h3><p class="tl">Land, and everything is handled.</p>
-      <div class="price"><b>₹1,25,000</b><span>per person · twin sharing · 6 nights</span></div>
-      <ul><li>6 nights’ stay, breakfast &amp; dinner</li><li>Private 4×4 airport transfers</li><li>6-day gondola &amp; lift pass</li><li>Gear: skis/board, boots, poles, helmet</li><li>Daily coaching, groups of six</li><li>Lunch on the mountain, daily</li><li>Yoga, sound healing &amp; Wazwan night</li><li>Every après night &amp; the main stage</li></ul>
-      <div class="dep"><span>Deposit to reserve</span><b>₹30,000</b></div>
-      <div class="best"><b>Best for</b>First-timers, solo travellers and anyone who wants zero planning.</div>
-    </div>
-    <div class="pass glass">
-      <small class="k">Pass 02</small><h3>Alpine Pass</h3><p class="tl">The whole festival, your own stay.</p>
-      <div class="price"><b>₹65,000</b><span>per person · 6 days on the mountain</span></div>
-      <ul><li>6-day gondola &amp; lift pass</li><li>Gear: skis/board, boots, poles, helmet</li><li>Daily coaching, groups of six</li><li>Lunch on the mountain, daily</li><li>Yoga, sound healing &amp; Wazwan night</li><li>Every après night &amp; the main stage</li><li class="no">Stay, breakfast &amp; dinner</li><li class="no">Airport transfers (add ₹6,000)</li></ul>
-      <div class="dep"><span>Deposit to reserve</span><b>₹15,000</b></div>
-      <div class="best"><b>Best for</b>Skiers and riders who already have a place to stay in Gulmarg.</div>
-    </div>
-    <div class="pass glass">
-      <small class="k">Pass 03</small><h3>Après Pass</h3><p class="tl">The nights, without the slopes.</p>
-      <div class="price"><b>₹18,000</b><span>per person · 6 nights of après · 18+</span></div>
-      <ul><li>Opening night by the fire</li><li>Après party every evening</li><li>Main-stage festival night</li><li>Closing night &amp; farewell fire</li><li>SOULSKI welcome kit</li><li class="no">Gondola, gear &amp; coaching</li><li class="no">Stay, meals &amp; transfers</li><li class="no">Daytime programme</li></ul>
-      <div class="dep"><span>Deposit to reserve</span><b>₹5,000</b></div>
-      <div class="best"><b>Best for</b>Non-skiing partners, friends in Gulmarg and après lovers.</div>
-    </div>
-  </div>
-  <div class="ex-h"><h4>What it <em>costs you</em></h4><span>Worked examples · per booking</span></div>
-  <div class="ex">
-    <div class="glass"><small>Coming as two</small><b>₹2,50,000</b><span>2 Comfort Passes, sharing one twin room.</span></div>
-    <div class="glass"><small>Room to yourself</small><b>₹1,60,000</b><span>1 Comfort Pass + private double supplement.</span></div>
-    <div class="glass"><small>Skier + partner</small><b>₹83,000</b><span>1 Alpine + 1 Après Pass, your own stay.</span></div>
-    <div class="glass"><small>Crew of six</small><b>₹7,12,500</b><span>6 Comfort Passes with 5% group rate: ₹1,18,750 each.</span></div>
-  </div>
-  <div class="fine">
-    <div><b>Price lock</b>The price you reserve at is the price you pay. Prices in INR, inclusive of GST.</div>
-    <div><b>Both weeks</b>Same price for week one (1–7 Feb) and week two (8–14 Feb). Doing both? Ask for the two-week rate.</div>
-    <div><b>Groups</b>6 or more on one booking get 5% off. Children under 8 can’t join coaching; ask us about family plans.</div>
-  </div>
-  <div class="foot"><span>soulski.in</span><span class="nx">Next: add-ons →</span><span>07</span></div>
+  
+  <article class="pkc">
+    <h3>Festival Pass</h3><p class="tg">Festival Experience · Accommodation not included</p>
+    
+
+<div class="price"><b>₹63,500</b><span>per person</span></div>
+
+    <p class="dep">Reserve with ₹30,000 per person</p>
+    <ul><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>4 days of Skiing / Snowboarding</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>Personal instructor for beginners and Intermediate Skiers / Snowboarders</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>Equipment: Helmet, Goggles, Snowboard/Ski, Ski poles, Gloves, Boots</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>4x4 Vehicle Airport transfers</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>Daily transfer from Hotel to ski slope/ Gondola and back</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>1-time complimentary Gondola pass for Phase 1</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>Kashmiri Wazwan Dinner</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>Kashmiri Live Folk Music / Dance</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>Après Ski Party</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>Bonfire</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>Yoga and Sound Meditation Sessions</span></li></ul>
+    <p class="pnote"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><b>Please note:</b> Experiences like Snow Yoga, Bonfire and Après-Ski take place at SOULSKI’s partner accommodation. Guests staying outside our partner accommodation will need to arrange their own transfers to and from the venue.</span></p>
+    <a class="btn dk" href="https://wa.me/919752995289">Choose Festival Pass</a>
+  </article>
+  
+  <div class="pass-ph"><img src="assets/img/photos/day-first-tracks-706.jpg" data-w="706" alt=""></div>
+  <div class="foot"><span>Festival Pass</span><span>06</span></div>
 </section>
 
-<!-- =========================================================== 06 ADD-ONS -->
-<section class="page stone">
-  <div class="run"><b>SOULSKI · Festival Pass Guide 2027</b><span>06 — Add-ons</span></div>
-  <div class="top headrow">
-    <div><div class="eyebrow"><span class="n">06</span>Add-ons</div><h2 class="h2">Make it <em>yours</em></h2></div>
-    <p class="lead">Add these when you book, or later from your account while places last. Priced per person, weather permitting, refunded if we cancel.</p>
-  </div>
-  <div class="xday">
-    <div class="ph"><img src="assets/img/card/s-powder.jpg" alt="" style="object-position:35% 50%"><span class="tag ptag" style="background:var(--paper);color:var(--pine)">Extra ski day</span></div>
-    <div class="xopt lglass"><small>Extra ski day · without stay</small><h3>One more <em>day on snow</em></h3>
-      <div class="pr">₹9,500<span>per person / day</span></div>
-      <ul><li>Gondola &amp; lift pass for the day</li><li>Gear: skis/board, boots, poles, helmet</li><li>Coaching with your level group</li><li>Lunch on the mountain</li></ul>
-      <p class="nt">Arrive a day early or stay a day on. For Alpine guests, and Comfort guests with their own extra night.</p></div>
-    <div class="xopt dk"><small>Extra ski day · with stay</small><h3>Ski day <em>+ a night</em></h3>
-      <div class="pr">₹17,500<span>per person / day · twin share</span></div>
-      <ul><li>Everything in the ski day</li><li>One more night at The Pine Chalet</li><li>Breakfast &amp; dinner</li><li>Airport transfer moved to your new date</li></ul>
-      <p class="nt">Private room: + ₹6,000 per night. Bridging week one into week two? Ask for the two-week rate.</p></div>
-  </div>
-  <div class="acts">
-    <div class="act lglass"><div class="ph"><img src="assets/img/card/a-skating.jpg" alt=""></div>
-      <div class="b"><h3>Ice Skating</h3><div class="pr"><b>₹1,500</b><span>per person</span></div>
-      <p>Skate under string lights at blue hour, with a coach for first-timers and kahwa rinkside.</p>
-      <dl><dt>Duration</dt><dd>1.5 hours, skates included</dd><dt>When</dt><dd>Day 3 &amp; Day 5 · 17:30</dd><dt>Who</dt><dd>All levels · age 6+</dd></dl></div></div>
-    <div class="act lglass"><div class="ph"><img src="assets/img/card/a-snowmobile.jpg" alt=""></div>
-      <div class="b"><h3>Snowmobile Ride</h3><div class="pr"><b>₹4,500</b><span>per rider</span></div>
-      <p>Fast laps across the open meadows with a licensed guide, and a photo stop at the viewpoint.</p>
-      <dl><dt>Duration</dt><dd>45 minutes, driver or pillion</dd><dt>When</dt><dd>Daily · 11:00–16:00</dd><dt>Who</dt><dd>No experience · age 12+</dd></dl></div></div>
-    <div class="act lglass"><div class="ph"><img src="assets/img/card/a-atv.jpg" alt=""></div>
-      <div class="b"><h3>ATV Snow Trail</h3><div class="pr"><b>₹3,800</b><span>per rider</span></div>
-      <p>Quad bikes through the snowy deodar forest, with a practice loop first and guides front and back.</p>
-      <dl><dt>Duration</dt><dd>1 hour, helmet included</dd><dt>When</dt><dd>Daily · 12:00–16:00</dd><dt>Who</dt><dd>Beginner friendly · age 16+</dd></dl></div></div>
-  </div>
-  <div class="also">
-    <h4>Also on <em>request</em></h4>
-    <ul><li><b>Spa &amp; massage</b>60 min · ₹4,500</li><li><b>Houseboat night</b>Dal Lake · ₹8,500 / room</li><li><b>Airport transfer</b>Alpine Pass · ₹6,000 return</li><li><b>Your own photographer</b>Half day · on request</li></ul>
-  </div>
-  <div class="tips">
-    <div><small>When to add</small><b>Early is best</b><p>Snowmobile and ATV slots are limited each day. Add them when you book to get your pick of times.</p></div>
-    <div><small>Who can add</small><b>Any pass</b><p>All four add-ons are open to Comfort, Alpine and Après guests. Extra ski days need gear sizing on arrival.</p></div>
-    <div><small>Weather</small><b>Never lost</b><p>If we cancel for weather, your add-on moves to another day or is refunded in full.</p></div>
-    <div><small>Safety</small><b>Kit included</b><p>Helmets and gloves come with every ride. Licensed operators lead, with a guide front and back.</p></div>
-  </div>
-  <div class="foot"><span>soulski.in</span><span class="nx">Next: booking process →</span><span>08</span></div>
-</section>
-
-<!-- =========================================================== 07 BOOKING -->
-<section class="page">
-  <div class="run"><b>SOULSKI · Festival Pass Guide 2027</b><span>07 — Booking process</span></div>
-  <div class="top headrow">
-    <div><div class="eyebrow"><span class="n">07</span>Booking process</div><h2 class="h2">How booking <em>works</em></h2></div>
-    <p class="lead">Five steps from “I’m in” to the pick-up at Srinagar. A real person confirms every booking, usually within 24 hours.</p>
-  </div>
-  <div class="steps">
-    <div class="step"><i></i><small>Step 01</small><h4>Pick your week &amp; pass</h4><p>Week one or week two, then Comfort, Alpine or Après. Add rooms and add-ons.</p><span class="pill when">Today</span></div>
-    <div class="step"><i></i><small>Step 02</small><h4>Send your request</h4><p>Book at soulski.in/book or on WhatsApp. Sign in with a code sent to your email; no password.</p><span class="pill when">2 minutes</span></div>
-    <div class="step"><i></i><small>Step 03</small><h4>We confirm</h4><p>We check rooms and places and send your booking summary with payment details.</p><span class="pill when">Within 24 hrs</span></div>
-    <div class="step"><i></i><small>Step 04</small><h4>Pay the deposit</h4><p>Your place is held once the deposit is in. The balance is due 30 days before your week.</p><span class="pill when">Within 3 days</span></div>
-    <div class="step"><i></i><small>Step 05</small><h4>Get ready</h4><p>Your trip pack, the packing list, your host’s number and the WhatsApp group for your week.</p><span class="pill when">2 weeks before</span></div>
-  </div>
-  <div class="bk2">
-    <div class="pay lglass"><h4>Deposits &amp; <em>due dates</em></h4>
-      <table>
-        <tr><th>Pass</th><th>Deposit</th><th>Balance, week one</th><th>Balance, week two</th></tr>
-        <tr><td><b>Comfort</b></td><td class="mono">₹30,000</td><td class="mono">by 1 Jan 2027</td><td class="mono">by 8 Jan 2027</td></tr>
-        <tr><td><b>Alpine</b></td><td class="mono">₹15,000</td><td class="mono">by 1 Jan 2027</td><td class="mono">by 8 Jan 2027</td></tr>
-        <tr><td><b>Après</b></td><td class="mono">₹5,000</td><td class="mono">by 1 Jan 2027</td><td class="mono">by 8 Jan 2027</td></tr>
-      </table>
-      <div class="meth"><span class="pill">UPI</span><span class="pill">Bank transfer (NEFT/IMPS)</span><span class="pill">Credit &amp; debit cards</span><span class="pill">GST invoice on request</span></div>
-    </div>
-    <div class="status"><h4>Track it in <em>your account</em></h4><p>Every booking has a live status at soulski.in/account. You get an email at each step.</p>
-      <div class="track"><div><i></i><b>Requested</b><span>you send it</span></div><div><i></i><b>Confirmed</b><span>we reply &lt; 24 h</span></div><div><i></i><b>Deposit paid</b><span>place held</span></div><div><i></i><b>Paid in full</b><span>30 days before</span></div></div>
+<!-- ======================================================= accommodation -->
+<section class="page" id="accommodation">
+  <div class="run"><img class="lg" src="assets/img/brand/logo-dark.png" alt="Social Ski Club"><a href="#contents"><i></i>Contents</a></div>
+  <div class="top"><h2 class="h-xl">Accommodation</h2></div>
+  
+  <header class="stay-hd">
+    <div><span class="n">01 · Resort · Gulmarg</span><h2>Grand Mumtaz Resorts Gulmarg</h2></div>
+    <span class="dist2"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Gulmarg · booked separately, at extra cost · 6 Nights</span>
+  </header>
+  <div class="stay-bd">
+    <div class="ph"><img src="assets/img/stay/grand-mumtaz-exterior-1-340.jpg" data-w="340" alt="Grand Mumtaz Resorts Gulmarg"></div>
+    <div class="stay-tx">
+      <div class="lead"><p>Grand Mumtaz Resorts Gulmarg is our partner accommodation for the SoulSki festival. It is located approximately 850 metres from the Gulmarg Gondola and 800 metres from the slopes where you’ll be training every day. Guests get 6 Nights of accommodation with Breakfast and Dinner meals every day. All Wellness activities and Après Ski nights will happen at our partner accommodation only.</p></div>
+      <div class="speclist">
+        <div><h4>Room Category</h4><ul><li>Premium Room · Single or Twin sharing</li><li>Premium Executive Room (with bathtub) · Single or Twin sharing</li></ul></div>
+        <div><h4>With your room</h4><ul><li>Breakfast and dinner daily</li><li>Kashmiri Wazwan dinner night</li></ul></div>
+      </div>
     </div>
   </div>
-  <div class="reach lglass">
-    <img class="qr" src="assets/qr-book.svg" alt="QR code to soulski.in/book">
-    <div><small>Scan to reserve</small><b>soulski.in/book</b><p>Pick your week, your pass and your add-ons, and see your total live before you send.</p></div>
-    <div><small>Prefer to talk?</small><b>+91 90000 00000</b><p>WhatsApp or call. hello@soulski.in. A member of the team replies, before and during the trip.</p></div>
-  </div>
-  <div class="qa">
-    <div><b>Can I come alone?</b><p>Yes. Solo guests join a group on Day 1 and share with a same-gender guest, or book a private room.</p></div>
-    <div><b>Can I add things later?</b><p>Yes. Add rooms and add-ons from your account at any time while places last.</p></div>
-    <div><b>Can I switch weeks?</b><p>Once, free, up to 30 days before your week, if the other week has places.</p></div>
-    <div><b>What if it’s sold out?</b><p>Join the waitlist. Places freed by cancellations go out in waitlist order.</p></div>
-  </div>
-  <div class="foot"><span>soulski.in</span><span class="nx">Next: inclusions &amp; exclusions →</span><span>09</span></div>
+  
+  
+  
+  <div class="sgal-h"><h3>Premium Room</h3></div>
+  <div class="rgal"><figure style="--w:1080"><img src="assets/img/stay/rooms/premium-0-bedroom-240.jpg" data-w="240" alt="Premium Room"></figure><figure style="--w:1280"><img src="assets/img/stay/rooms/premium-2-wardrobe-240.jpg" data-w="240" alt="Premium Room"></figure><figure style="--w:1080"><img src="assets/img/stay/rooms/premium-1-bathroom-240.jpg" data-w="240" alt="Premium Room"></figure></div>
+  
+  <div class="sgal-h"><h3>Premium Executive Room</h3><span>Bigger in size and Bathtub</span></div>
+  <div class="rgal"><figure style="--w:1080"><img src="assets/img/stay/rooms/executive-1-bedroom-240.jpg" data-w="240" alt="Premium Executive Room"></figure><figure style="--w:1080"><img src="assets/img/stay/rooms/executive-2-bedroom-240.jpg" data-w="240" alt="Premium Executive Room"></figure><figure style="--w:1080"><img src="assets/img/stay/rooms/executive-4-bathtub-240.jpg" data-w="240" alt="Premium Executive Room"></figure></div>
+  
+  
+  
+  <div class="foot"><span>Accommodation</span><span>07</span></div>
 </section>
 
-<!-- =========================================================== 08 INCLUSIONS -->
-<section class="page">
-  <div class="run"><b>SOULSKI · Festival Pass Guide 2027</b><span>08 — Inclusions &amp; exclusions</span></div>
-  <div class="top headrow">
-    <div><div class="eyebrow"><span class="n">08</span>Inclusions &amp; exclusions</div><h2 class="h2">What’s in, <em>what’s not</em></h2></div>
-    <p class="lead">Every line of every pass, side by side. If it isn’t ticked here, it isn’t included; there are no extras added later.</p>
+<!-- ======================================================= add-ons -->
+<section class="page addon" id="activities">
+  <div class="run"><img class="lg" src="assets/img/brand/logo-cream.png" alt="Social Ski Club"><a href="#contents"><i></i>Contents</a></div>
+  <div class="top split">
+    <div><h2 class="h-xl">Add what moves you.</h2></div>
+    <p>Every add-on is optional and priced on its own, so your week is exactly as wild or as calm as you want it.</p>
   </div>
-  <table class="mx">
-    <thead><tr><th></th><th class="hi"><b>Comfort</b><span>₹1,25,000</span></th><th><b>Alpine</b><span>₹65,000</span></th><th><b>Après</b><span>₹18,000</span></th></tr></thead>
-    <tbody>
-      <tr class="grp"><td>On the mountain</td><td class="hi"></td><td></td><td></td></tr>
-      <tr><td>6-day gondola &amp; lift pass<small>Phase 1 and Phase 2, up to 3,980 m</small></td><td class="hi"><span class="t"><svg viewBox="0 0 12 12"><path d="M2.6 6.3l2.1 2.1 4.6-4.8" fill="none" stroke="#F2F3EE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="t"><svg viewBox="0 0 12 12"><path d="M2.6 6.3l2.1 2.1 4.6-4.8" fill="none" stroke="#F2F3EE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><i class="d"></i></td></tr>
-      <tr><td>Ski or snowboard gear<small>Skis/board, boots, poles and helmet, fitted on Day 1</small></td><td class="hi"><span class="t"><svg viewBox="0 0 12 12"><path d="M2.6 6.3l2.1 2.1 4.6-4.8" fill="none" stroke="#F2F3EE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="t"><svg viewBox="0 0 12 12"><path d="M2.6 6.3l2.1 2.1 4.6-4.8" fill="none" stroke="#F2F3EE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><i class="d"></i></td></tr>
-      <tr><td>Daily coaching by certified instructors<small>Groups of six or fewer, split by level</small></td><td class="hi"><span class="t"><svg viewBox="0 0 12 12"><path d="M2.6 6.3l2.1 2.1 4.6-4.8" fill="none" stroke="#F2F3EE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="t"><svg viewBox="0 0 12 12"><path d="M2.6 6.3l2.1 2.1 4.6-4.8" fill="none" stroke="#F2F3EE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><i class="d"></i></td></tr>
-      <tr><td>Safety briefing, slope orientation &amp; guided backcountry<small>Backcountry for advanced riders, with transceiver, probe and shovel</small></td><td class="hi"><span class="t"><svg viewBox="0 0 12 12"><path d="M2.6 6.3l2.1 2.1 4.6-4.8" fill="none" stroke="#F2F3EE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="t"><svg viewBox="0 0 12 12"><path d="M2.6 6.3l2.1 2.1 4.6-4.8" fill="none" stroke="#F2F3EE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><i class="d"></i></td></tr>
-      <tr><td>Lunch on the mountain, every ski day</td><td class="hi"><span class="t"><svg viewBox="0 0 12 12"><path d="M2.6 6.3l2.1 2.1 4.6-4.8" fill="none" stroke="#F2F3EE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="t"><svg viewBox="0 0 12 12"><path d="M2.6 6.3l2.1 2.1 4.6-4.8" fill="none" stroke="#F2F3EE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><i class="d"></i></td></tr>
-      <tr class="grp"><td>Festival, wellness &amp; culture</td><td class="hi"></td><td></td><td></td></tr>
-      <tr><td>Opening night, closing night &amp; farewell fire</td><td class="hi"><span class="t"><svg viewBox="0 0 12 12"><path d="M2.6 6.3l2.1 2.1 4.6-4.8" fill="none" stroke="#F2F3EE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="t"><svg viewBox="0 0 12 12"><path d="M2.6 6.3l2.1 2.1 4.6-4.8" fill="none" stroke="#F2F3EE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="t"><svg viewBox="0 0 12 12"><path d="M2.6 6.3l2.1 2.1 4.6-4.8" fill="none" stroke="#F2F3EE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td></tr>
-      <tr><td>Après party every evening &amp; the main-stage night<small>Entry only; drinks at the bar are paid</small></td><td class="hi"><span class="t"><svg viewBox="0 0 12 12"><path d="M2.6 6.3l2.1 2.1 4.6-4.8" fill="none" stroke="#F2F3EE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="t"><svg viewBox="0 0 12 12"><path d="M2.6 6.3l2.1 2.1 4.6-4.8" fill="none" stroke="#F2F3EE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="t"><svg viewBox="0 0 12 12"><path d="M2.6 6.3l2.1 2.1 4.6-4.8" fill="none" stroke="#F2F3EE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td></tr>
-      <tr><td>Snow yoga &amp; sound healing sessions</td><td class="hi"><span class="t"><svg viewBox="0 0 12 12"><path d="M2.6 6.3l2.1 2.1 4.6-4.8" fill="none" stroke="#F2F3EE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="t"><svg viewBox="0 0 12 12"><path d="M2.6 6.3l2.1 2.1 4.6-4.8" fill="none" stroke="#F2F3EE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><i class="d"></i></td></tr>
-      <tr><td>Wazwan dinner night &amp; Kashmiri storytelling</td><td class="hi"><span class="t"><svg viewBox="0 0 12 12"><path d="M2.6 6.3l2.1 2.1 4.6-4.8" fill="none" stroke="#F2F3EE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="t"><svg viewBox="0 0 12 12"><path d="M2.6 6.3l2.1 2.1 4.6-4.8" fill="none" stroke="#F2F3EE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="o">Add-on</span></td></tr>
-      <tr><td>SOULSKI welcome kit &amp; festival photo gallery</td><td class="hi"><span class="t"><svg viewBox="0 0 12 12"><path d="M2.6 6.3l2.1 2.1 4.6-4.8" fill="none" stroke="#F2F3EE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="t"><svg viewBox="0 0 12 12"><path d="M2.6 6.3l2.1 2.1 4.6-4.8" fill="none" stroke="#F2F3EE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="t"><svg viewBox="0 0 12 12"><path d="M2.6 6.3l2.1 2.1 4.6-4.8" fill="none" stroke="#F2F3EE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td></tr>
-      <tr class="grp"><td>Stay, travel &amp; support</td><td class="hi"></td><td></td><td></td></tr>
-      <tr><td>6 nights in Gulmarg, twin sharing<small>The Pine Chalet or The Summit Rooms</small></td><td class="hi"><span class="t"><svg viewBox="0 0 12 12"><path d="M2.6 6.3l2.1 2.1 4.6-4.8" fill="none" stroke="#F2F3EE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><i class="d"></i></td><td><i class="d"></i></td></tr>
-      <tr><td>Breakfast &amp; dinner, every day</td><td class="hi"><span class="t"><svg viewBox="0 0 12 12"><path d="M2.6 6.3l2.1 2.1 4.6-4.8" fill="none" stroke="#F2F3EE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><i class="d"></i></td><td><i class="d"></i></td></tr>
-      <tr><td>Private 4×4 transfers, Srinagar airport to Gulmarg and back</td><td class="hi"><span class="t"><svg viewBox="0 0 12 12"><path d="M2.6 6.3l2.1 2.1 4.6-4.8" fill="none" stroke="#F2F3EE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="o">Add-on</span></td><td><i class="d"></i></td></tr>
-      <tr><td>A dedicated SOULSKI host &amp; your week’s WhatsApp group</td><td class="hi"><span class="t"><svg viewBox="0 0 12 12"><path d="M2.6 6.3l2.1 2.1 4.6-4.8" fill="none" stroke="#F2F3EE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="t"><svg viewBox="0 0 12 12"><path d="M2.6 6.3l2.1 2.1 4.6-4.8" fill="none" stroke="#F2F3EE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><span class="t"><svg viewBox="0 0 12 12"><path d="M2.6 6.3l2.1 2.1 4.6-4.8" fill="none" stroke="#F2F3EE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td></tr>
-    </tbody>
-  </table>
-  <div class="notinc">
-    <h4>Not included in <em>any pass</em></h4>
-    <ul><li>Flights to and from Srinagar</li><li>Travel insurance (required, with winter sports)</li><li>Snowmobile, ATV, ice skating &amp; spa (add-ons)</li><li>Extra ski days and extra nights</li><li>Private room supplement</li><li>Drinks at the bar, snacks and personal shopping</li><li>Tips for drivers, guides and staff</li><li>Anything not listed as included above</li></ul>
+  
+  <p class="agrp"><span>Snow experiences</span><i></i></p>
+  <div class="arows">
+    
+    <a class="arow" href="https://wa.me/919752995289">
+      <span class="n">01</span>
+      <span class="thumb"><img src="assets/img/photos/a-snowmobile-60.jpg" data-w="60" alt=""></span>
+      <h3>Snowmobile Ride</h3>
+      <span class="names">Fast laps across the open meadows with a guide.</span>
+      <span class="from">per rider<b>₹2,500</b></span>
+    </a>
+    
+    <a class="arow" href="https://wa.me/919752995289">
+      <span class="n">02</span>
+      <span class="thumb"><img src="assets/img/photos/a-atv-60.jpg" data-w="60" alt=""></span>
+      <h3>ATV Snow Trail</h3>
+      <span class="names">Quad bikes through the snowy deodar forest.</span>
+      <span class="from">per rider<b>₹2,500</b></span>
+    </a>
+    
+    <a class="arow" href="https://wa.me/919752995289">
+      <span class="n">03</span>
+      <span class="thumb"><img src="assets/img/photos/a-skating-60.jpg" data-w="60" alt=""></span>
+      <h3>Ice Skating</h3>
+      <span class="names">Skate under string lights at blue hour.</span>
+      <span class="from">per person<b>₹1,500</b></span>
+    </a>
+    
   </div>
-  <div class="foot"><span>soulski.in</span><span class="nx">Next: terms &amp; conditions →</span><span>10</span></div>
+  
+  <p class="agrp"><span>Extend your week</span><i></i></p>
+  <div class="arows">
+    
+    <a class="arow" href="https://wa.me/919752995289">
+      <span class="n">01</span>
+      <span class="thumb"><img src="assets/img/photos/s-powder-60.jpg" data-w="60" alt=""></span>
+      <h3>Extra Ski / Snowboard Day</h3>
+      <span class="names">One more day on the slopes, with equipment and an instructor.</span>
+      <span class="from">per person, per day<b>₹4,500</b></span>
+    </a>
+    
+    <a class="arow" href="https://wa.me/919752995289">
+      <span class="n">02</span>
+      <span class="thumb"><img src="assets/img/stay/rooms/premium-2-wardrobe-60.jpg" data-w="60" alt=""></span>
+      <h3>Extra Night · Premium Room</h3>
+      <span class="names">One more night at Grand Mumtaz Resorts Gulmarg, in a Premium Room. Only with accommodation booked.</span>
+      <span class="from">per room, per night<b>₹14,000</b></span>
+    </a>
+    
+    <a class="arow" href="https://wa.me/919752995289">
+      <span class="n">03</span>
+      <span class="thumb"><img src="assets/img/stay/rooms/executive-1-bedroom-60.jpg" data-w="60" alt=""></span>
+      <h3>Extra Night · Premium Executive Room</h3>
+      <span class="names">One more night at Grand Mumtaz Resorts Gulmarg, in a Premium Executive Room. Only with accommodation booked.</span>
+      <span class="from">per room, per night<b>₹16,500</b></span>
+    </a>
+    
+  </div>
+  
+  <div class="foot"><span>Add-ons</span><span>08</span></div>
 </section>
 
-<!-- =========================================================== 09 TERMS -->
-<section class="page">
-  <div class="run"><b>SOULSKI · Festival Pass Guide 2027</b><span>09 — Terms &amp; conditions</span></div>
-  <div class="top headrow">
-    <div><div class="eyebrow"><span class="n">09</span>Terms &amp; conditions</div><h2 class="h2">The fine print, <em>in plain words</em></h2></div>
-    <p class="lead">The short version of what you agree to when you book. The full terms are at soulski.in/legal/terms.</p>
+<!-- ======================================================= booking process + inclusions -->
+<section class="page" style="padding:0">
+  <div class="band b1" id="how">
+    <div class="run" style="left:var(--px);right:var(--px)"><img class="lg" src="assets/img/brand/logo-dark.png" alt="Social Ski Club"><a href="#contents"><i></i>Contents</a></div>
+    <div class="top split">
+      <div><h2 class="h-xl" style="font-size:52px">Three steps, no stress.</h2></div>
+      <p>Nothing is charged when you send a booking. We confirm availability first.</p>
+    </div>
+    <ol class="hsteps">
+      <li><span class="dot">1</span><b>Build your week</b><p>Pick your pass, select the number of guests, and any activities you want.</p></li>
+      <li><span class="dot">2</span><b>Sign in with your email</b><p>We send a 6-digit code. No password to remember.</p></li>
+      <li><span class="dot">3</span><b>Pay and pack</b><p>Pay booking amount now.</p><p>Remaining balance due 30 days before the festival.</p></li>
+    </ol>
   </div>
-  <div class="refund">
-    <div><small>45+ days before your week</small><b>Full refund</b><span>minus the deposit</span></div>
-    <div><small>15 – 44 days before</small><b>50% refund</b><span>of the total paid</span></div>
-    <div><small>Under 15 days</small><b>No refund</b><span>but you can transfer your place</span></div>
+  <div class="band b2" id="inclusions">
+    <div class="split">
+      <div><h2 class="h-xl">Inclusions &amp; exclusions.</h2></div>
+      <p>Exactly what the pass covers, and what it doesn't. Please read these carefully before you book.</p>
+    </div>
+    
+    <div class="tabs"><span>Festival Pass</span></div>
+    <div class="incx">
+      <div class="col yes"><h3>Included <small>₹63,500 pp</small></h3><ul><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>4 days of Skiing / Snowboarding</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>Personal instructor for beginners and Intermediate Skiers / Snowboarders</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>Equipment: Helmet, Goggles, Snowboard/Ski, Ski poles, Gloves, Boots</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>4x4 Vehicle Airport transfers</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>Daily transfer from Hotel to ski slope/ Gondola and back</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>1-time complimentary Gondola pass for Phase 1</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>Kashmiri Wazwan Dinner</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>Kashmiri Live Folk Music / Dance</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>Après Ski Party</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>Bonfire</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg><span>Yoga and Sound Meditation Sessions</span></li></ul></div>
+      <div class="col no"><h3>Not included</h3><ul><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Accommodation and meals (not included in the Festival Pass and have to be booked separately, either through us or on your own)</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Transfers to SOULSKI&#x27;s partner accommodation for Snow Yoga and Après Ski</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Instructor pass for Gondola / Chair Car / Phase 2</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Instructor fee for Pro Skiers / Snowboarders for Phase 2 / Backcountry</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Lunch</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Extra activities: Snowmobile, ATV, Ice Skating, Sightseeing, Hiking etc.</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Spa &amp; Massage</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Anything not mentioned in the inclusions</span></li></ul></div>
+    </div>
+    
   </div>
+  <div class="foot dkf" style="left:var(--px);right:var(--px)"><span>Booking process · Inclusions &amp; exclusions</span><span>09</span></div>
+</section>
+
+<!-- ======================================================= terms (two pages) -->
+
+<section class="page" id="terms">
+  <div class="run"><img class="lg" src="assets/img/brand/logo-dark.png" alt="Social Ski Club"><a href="#contents"><i></i>Contents</a></div>
+  
+  <div class="top split">
+    <div><h2 class="h-xl">Terms &amp; conditions.</h2></div>
+    <p>The essentials of booking with us.</p>
+  </div>
+  
   <div class="terms">
-    <div class="term"><h4><i>01</i>Booking &amp; confirmation</h4><p>A booking is a request until we confirm it by email and receive your deposit. Places are held in the order deposits arrive. Each guest must give their full name as on their photo ID.</p></div>
-    <div class="term"><h4><i>02</i>Payments</h4><p>Deposits are due within 3 days of confirmation. The balance is due 30 days before your week starts (1 Jan 2027 for week one, 8 Jan 2027 for week two). Unpaid balances may release your place. Prices are in INR and include GST.</p></div>
-    <div class="term"><h4><i>03</i>If you cancel</h4><p>Tell us in writing (email or WhatsApp). Refunds follow the table above and are paid within 14 working days to the original payment method.</p></div>
-    <div class="term"><h4><i>04</i>Changes &amp; transfers</h4><ul><li><b>→</b>Name change: free, up to 7 days before your week.</li><li><b>→</b>Switch weeks: free once, up to 30 days before, if places allow.</li><li><b>→</b>Upgrade your pass any time; downgrades follow the cancellation rules.</li></ul></div>
-    <div class="term"><h4><i>05</i>If we cancel or change</h4><p>If SOULSKI is cancelled by us, you get a full refund including the deposit. We may change the programme, timings, artists or stay (to one of equal standard) for weather, safety or reasons outside our control.</p></div>
-    <div class="term"><h4><i>06</i>Weather &amp; the mountain</h4><p>Skiing, the gondola and activities depend on snow, weather and the gondola operator. If they close, sessions move to lower slopes or indoor activities. Paid add-ons we cancel are refunded or moved; passes are not refunded for weather days.</p></div>
-    <div class="term"><h4><i>07</i>Safety &amp; health</h4><p>Follow your instructors and guides at all times. Helmets are mandatory on snow. Backcountry is for advanced riders only and runs only when conditions allow. Tell us about any medical condition when you book. Skiing has risks; you take part at your own risk.</p></div>
-    <div class="term"><h4><i>08</i>Travel insurance</h4><p>Insurance that covers winter sports, medical evacuation and trip cancellation is required for every guest. We may ask to see your policy on Day 1.</p></div>
-    <div class="term"><h4><i>09</i>Age &amp; conduct</h4><p>Après events are 18+ with photo ID. Under-18s must travel with a guardian. We may remove anyone who puts others at risk, without a refund. Respect local customs; Gulmarg is a family destination.</p></div>
-    <div class="term"><h4><i>10</i>Photos &amp; privacy</h4><p>Our photographers film the festival. Tell your host if you’d rather not appear. We use your details only to run your trip and never sell them.</p></div>
-    <div class="term"><h4><i>11</i>Our responsibility</h4><p>We choose partners for stays, transfers and activities with care. We are not liable for flight delays, lost belongings, or events outside our control such as road closures, snowfall or government advisories.</p></div>
-    <div class="term"><h4><i>12</i>Governing law</h4><p>These terms are governed by the laws of India. Any dispute is first settled by talking to us; failing that, the courts of Srinagar, Jammu &amp; Kashmir, have jurisdiction.</p></div>
+    
+    <div class="tsec">
+      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><span><span class="tn">1.</span> About These Terms</span></h3>
+      
+      <div class="tb"><p>These Terms &amp; Conditions (&quot;Terms&quot;) apply to every booking, ticket and pass for the Soul Ski Himalayan Ski Festival (the &quot;Festival&quot;), held at Gulmarg, Jammu &amp; Kashmir, India, from 1–7 February and 5–11 February 2027. The Festival is organised by SocialSkiClub (&quot;we&quot;, &quot;us&quot;). By booking, paying for, or attending the Festival, you (&quot;Guest&quot;) accept these Terms and our Privacy Policy. If you book for others, you confirm you have their authority to accept these Terms on their behalf and you will share them with each member of your group.</p></div>
+      
+    </div>
+    
+    <div class="tsec">
+      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><span><span class="tn">2.</span> What Your Ticket Includes</span></h3>
+      
+      <div class="tb"><p>Please read the above <a class="lnk" href="#inclusions">inclusions/exclusions</a>.</p></div>
+      
+    </div>
+    
+    <div class="tsec">
+      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><span><span class="tn">3.</span> Booking, Pricing &amp; Payment</span></h3>
+      
+      <div class="tb"><ul><li>A booking is confirmed only when we receive full payment, or an advance of INR 30,000 per person with the remaining payment made no later than 30 days before the festival begins.</li><li>Missed payments may lead to cancellation of the booking and forfeiture of amounts paid.</li><li>You must check your booking details (names as per photo ID, dates, pass) at the time of purchase.</li><li>Foreign cards and international payments may attract bank charges, which are your responsibility.</li></ul></div>
+      
+    </div>
+    
+    <div class="tsec">
+      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><span><span class="tn">4.</span> Changes, Transfers &amp; Cancellations by You</span></h3>
+      
+      <div class="tb"><p>Cancellations must be sent in writing to soulski@socialskiclub.com with your booking reference. Refunds are calculated on the date we receive your request:</p><ul><li>45 days or more before the festival begins: 100% refund</li><li>30 to 44 days before the festival begins: 50% refund</li><li>Fewer than 30 days before the festival begins: no refund</li></ul></div>
+      
+    </div>
+    
+    <div class="tsec">
+      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><span><span class="tn">5.</span> Changes or Cancellation by Us</span></h3>
+      
+      <div class="tb"><p>We may adjust the programme, timings, activities, artists, instructors or venues because of weather, snow conditions, safety, permits, or circumstances beyond our control. This alone does not entitle you to a refund. If we cancel the whole Festival, we will offer you a choice of (a) transfer to new dates, or (b) credit toward a future Soul Ski event. If we cancel before the Festival starts for reasons within our control, you receive a full refund.</p></div>
+      
+    </div>
+    
+    <div class="tsec">
+      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><span><span class="tn">6.</span> Health, Fitness &amp; Altitude</span></h3>
+      
+      <div class="tb"><p>Skiing, snowboarding and mountain activities carry real risk, including serious injury or death. Gulmarg sits at roughly 2,650 metres, and the upper gondola stage goes much higher, so altitude sickness, cold-related illness and dehydration are possible. By booking, you confirm that you:</p><ul><li>are medically fit to take part, and have disclosed any relevant condition (heart, respiratory, pregnancy, recent surgery, epilepsy, etc.) to us before your booking is confirmed;</li><li>will provide accurate height, weight, shoe size and skill level for equipment fitting;</li><li>will follow instructions from instructors, guides, ski patrol and safety staff at all times, and accept that we or they may stop you from taking part in any activity if we believe it is unsafe for you or others;</li><li>will carry valid travel and medical insurance that covers snow sports, high-altitude activity, evacuation and medical treatment. We strongly recommend it.</li></ul></div>
+      
+    </div>
+    
+    <div class="tsec">
+      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><span><span class="tn">7.</span> Adventure Activities &amp; Waivers</span></h3>
+      
+      <div class="tb"><p>Activities such as skiing, snowboarding, ATV rides, snowmobiling, gondola rides and trekking are run by us or by third-party operators. You may be asked to sign a separate waiver or indemnity form before taking part, and you must do so to participate. Minimum age, weight, ability and equipment rules apply to each activity. Helmets are mandatory for skiing and snowboarding. Off-piste skiing outside marked areas is not part of the Festival, is done entirely at your own risk, and may result in removal from the programme.</p></div>
+      
+    </div>
+    
+    <div class="tsec">
+      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><span><span class="tn">8.</span> Eligibility &amp; Children</span></h3>
+      
+      <div class="tb"><p>The Festival is open to adults aged 18 and above. Children under 18 may attend with a guardian at an extra charge. Valid government photo ID confirming age and identity must be shown at check-in. Foreign nationals must carry a valid passport and visa, and are responsible for any permits or registration required for travel in Jammu &amp; Kashmir.</p></div>
+      
+    </div>
+    
   </div>
-  <div class="foot"><span>soulski.in/legal</span><span class="nx">Next: things to carry →</span><span>11</span></div>
+  <div class="foot"><span>Terms &amp; conditions</span><span>10</span></div>
 </section>
 
-<!-- =========================================================== 10 CARRY -->
-<section class="page stone">
-  <div class="run"><b>SOULSKI · Festival Pass Guide 2027</b><span>10 — Things to carry</span></div>
-  <div class="top headrow">
-    <div><div class="eyebrow"><span class="n">10</span>Things to carry</div><h2 class="h2">Pack it, <em>tick it</em></h2></div>
-    <p class="lead">February in Gulmarg runs from about −10 °C at night to around 5 °C on a sunny afternoon. Print this page and tick as you pack.</p>
+<section class="page">
+  <div class="run"><img class="lg" src="assets/img/brand/logo-dark.png" alt="Social Ski Club"><a href="#contents"><i></i>Contents</a></div>
+  <div style="height:62px"></div>
+  <div class="terms">
+    
+    <div class="tsec">
+      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><span><span class="tn">9.</span> Accommodation</span></h3>
+      
+      <div class="tb"><p>Accommodation is not included in the Festival Pass. It is booked separately, at extra cost, and only by Festival Pass guests. Accommodation is provided by partner hotels in Gulmarg and nearby, subject to availability. Maximum 2 adults per room; extra beds may be available at extra cost. We may substitute comparable or better accommodation where needed. Hotels may ask for ID and a security deposit and may charge you directly for damage, which is between you and the hotel. Any special requirements must be raised before booking.</p></div>
+      
+    </div>
+    
+    <div class="tsec">
+      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><span><span class="tn">10.</span> Third-Party Services</span></h3>
+      
+      <div class="tb"><p>We arrange lifts, lessons, transfers, food and activities through partner hotels, operators and suppliers. Where these are independently run, they are governed by their own terms and safety rules and we act as your agent in booking them. We will use reasonable care in choosing partners, but we are not responsible for a third party&#x27;s acts or omissions except where the law says we are.</p></div>
+      
+    </div>
+    
+    <div class="tsec">
+      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><span><span class="tn">11.</span> Conduct, Safety &amp; Prohibited Items</span></h3>
+      
+      <div class="tb"><p>Entry is subject to reasonable security checks, and wristbands/tickets must be worn or shown with photo ID. The following are not allowed: illegal drugs, weapons, fireworks, glass containers, unauthorised drones and professional recording equipment (drone use in Jammu &amp; Kashmir needs government permission). Alcohol, where served, is available only to adults and only at licensed or permitted venues and in line with local law.</p><p>We operate a zero-tolerance policy for harassment, discrimination, violence, drug use and dangerous behaviour. Guests may be removed from the Festival and accommodation without refund, and matters may be reported to local authorities. Please also respect local culture, dress sensibly in non-venue public areas and treat the environment with care: no littering, no damage to the mountains.</p></div>
+      
+    </div>
+    
+    <div class="tsec">
+      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><span><span class="tn">12.</span> Equipment &amp; Personal Belongings</span></h3>
+      
+      <div class="tb"><p>Rented gear remains our (or the supplier&#x27;s) property. You are responsible for loss or damage beyond normal wear and may be charged replacement cost. You are responsible for your own belongings and valuables at all times, including on slopes, in gondolas and at venues.</p></div>
+      
+    </div>
+    
+    <div class="tsec">
+      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><span><span class="tn">13.</span> Photography, Video &amp; Media</span></h3>
+      
+      <div class="tb"><p>By attending, you agree that we and our media partners may photograph, film and record you as part of the audience and use that content for promotion and marketing in any media, worldwide, without payment. Your own photos and videos are for personal, non-commercial use only; commercial use, influencer or brand shoots need our prior written consent.</p></div>
+      
+    </div>
+    
+    <div class="tsec">
+      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><span><span class="tn">14.</span> Liability</span></h3>
+      
+      <div class="tb"><p>To the fullest extent permitted by law, SocialSkiClub is not liable for loss, injury, damage or expense connected with the Festival except where caused by our negligence or breach of duty. Our total liability to you will not exceed the amount you paid us for your booking, except where the law requires otherwise. Guests are responsible for their own actions and for the actions of anyone in their group.</p></div>
+      
+    </div>
+    
+    <div class="tsec">
+      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><span><span class="tn">15.</span> Force Majeure</span></h3>
+      
+      <div class="tb"><p>We are not liable for failure or delay caused by events outside our reasonable control, including extreme weather, heavy snowfall, avalanche risk, landslides, natural disaster, epidemic, Khelo India delays or amendment in the accommodation, government or administrative orders, shutdowns, security situations, road or airport closures, power or utility failure, and third-party operator closures.</p></div>
+      
+    </div>
+    
+    <div class="tsec">
+      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><span><span class="tn">16.</span> Data Privacy</span></h3>
+      
+      <div class="tb"><p>We collect and use your personal information, including emergency contacts and any medical or dietary information you give us for safety, in line with our Privacy Policy and the Digital Personal Data Protection Act, 2023. By booking, you consent to relevant details being shared with hotels, activity operators, insurers, medical responders and authorities where reasonably needed to run the Festival safely and meet legal requirements. You can ask to access, correct or delete your data by writing to soulski@socialskiclub.com.</p></div>
+      
+    </div>
+    
+    <div class="tsec">
+      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><span><span class="tn">17.</span> Complaints &amp; Disputes</span></h3>
+      
+      <div class="tb"><p>If something goes wrong during the Festival, tell our team on site immediately so we can fix it there and then. Other complaints should be sent to soulski@socialskiclub.com within 7 days of the end of the Festival. We will respond within 4 working days. Disputes that cannot be resolved informally will be referred to arbitration under the Arbitration and Conciliation Act, 1996, seated in Bhopal, Madhya Pradesh. These Terms are governed by the laws of India, and courts/tribunals in Bhopal have jurisdiction, subject to any rights you have under the Consumer Protection Act, 2019.</p></div>
+      
+    </div>
+    
   </div>
-  <div class="layers">
-    <img src="assets/img/card/s-gear.jpg" alt="">
-    <div class="lay"><div><small>Layer 01 · base</small><b>Thermals</b><span>Wicks sweat. Merino or synthetic, never cotton.</span></div><div><small>Layer 02 · mid</small><b>Fleece</b><span>Traps heat. Take it off at lunch, on again at four.</span></div><div><small>Layer 03 · shell</small><b>Waterproof</b><span>Blocks wind and snow. Rent it in Gulmarg if you like.</span></div></div>
-  </div>
-  <div class="carry">
-    <div class="box lglass"><h4>Documents <small>Must</small></h4><ul>
-      <li><div>Government photo ID<span>Aadhaar, passport or driving licence</span></div></li>
-      <li><div>Passport &amp; visa<span>International guests only</span></div></li>
-      <li><div>Flight tickets</div></li>
-      <li><div>Travel insurance policy<span>With winter sports cover</span></div></li>
-      <li><div>Booking confirmation<span>On your phone is fine</span></div></li></ul></div>
-    <div class="box lglass"><h4>On the slopes <small>Layers</small></h4><ul>
-      <li><div>Thermal base layers ×2</div></li>
-      <li><div>Fleece or mid-layer</div></li>
-      <li><div>Waterproof ski jacket &amp; pants<span>Can be rented in Gulmarg</span></div></li>
-      <li><div>Ski socks ×3<span>Wool or synthetic, not cotton</span></div></li>
-      <li><div>Waterproof gloves + liners</div></li>
-      <li><div>Beanie &amp; neck warmer</div></li></ul></div>
-    <div class="box lglass"><h4>Eyes &amp; skin <small>Altitude sun</small></h4><ul>
-      <li><div>Ski goggles<span>We have spares, but your own fit best</span></div></li>
-      <li><div>UV400 sunglasses</div></li>
-      <li><div>Sunscreen SPF 50</div></li>
-      <li><div>Lip balm with SPF</div></li>
-      <li><div>Heavy moisturiser</div></li></ul></div>
-    <div class="box lglass"><h4>Evenings &amp; après <small>Warm</small></h4><ul>
-      <li><div>Snow boots with grip<span>For walking in the village</span></div></li>
-      <li><div>Down or puffer jacket</div></li>
-      <li><div>Warm, comfy indoor wear</div></li>
-      <li><div>Something festive<span>For the main-stage night</span></div></li></ul></div>
-    <div class="box lglass"><h4>Health &amp; tech <small>Small things</small></h4><ul>
-      <li><div>Personal medicines<span>Plus a note of doses</span></div></li>
-      <li><div>Hand warmers</div></li>
-      <li><div>Reusable water bottle</div></li>
-      <li><div>Power bank<span>Cold drains batteries fast</span></div></li>
-      <li><div>Small backpack for the day</div></li></ul></div>
-    <div class="box dk"><h4>We provide <small>Leave at home</small></h4><ul>
-      <li><div>Skis or snowboard</div></li>
-      <li><div>Ski boots &amp; poles</div></li>
-      <li><div>Helmet</div></li>
-      <li><div>Avalanche kit for backcountry</div></li>
-      <li><div>Kahwa, all week</div></li></ul>
-      <p style="font:400 8.3px/1.4 var(--sans);color:var(--dmute);margin-top:10px">Gear is included in the Comfort and Alpine passes.</p></div>
-  </div>
-  <div class="tips">
-    <div><small>Phone</small><b>Postpaid SIM</b><p>Prepaid SIMs from outside J&amp;K usually don’t work here. Bring a postpaid number.</p></div>
-    <div><small>Money</small><b>Carry cash</b><p>Gulmarg has few ATMs. Keep some cash for tips and small shops; UPI works in most places.</p></div>
-    <div><small>Luggage</small><b>Soft bags</b><p>A soft duffel fits the 4×4s better than hard cases. Aim for one bag plus a daypack.</p></div>
-    <div><small>Arrival</small><b>Land by noon</b><p>Book flights landing in Srinagar by 12:00 on Day 1 and leaving after 15:00 on Day 7.</p></div>
-  </div>
-  <div class="foot"><span>soulski.in</span><span class="nx">Last page: reserve your place →</span><span>12</span></div>
+  <div class="foot"><span>Terms &amp; conditions</span><span>11</span></div>
 </section>
 
-<!-- =========================================================== BACK -->
-<section class="page back">
-  <div class="bg"><img src="assets/img/full/s-bonfire.jpg" alt=""></div>
-  <img class="lg" src="../static/img/logo-white.png" alt="SOULSKI Himalayan Ski Festival">
-  <h2 class="h2">Places for <em>SOULSKI 2027</em></h2>
-  <p class="lead">60 places a week, two weeks this February. Reserve with a deposit; we confirm within 24 hours.</p>
-  <span class="cta">Reserve at soulski.in/book →</span>
-  <div class="facts"><div class="glass"><b>1–7 Feb</b><span>Week one · 60 places</span></div><div class="glass"><b>8–14 Feb</b><span>Week two · 60 places</span></div><div class="glass"><b>From ₹18,000</b><span>Three passes · price lock</span></div></div>
-  <div class="contact glass">
-    <img class="qr" src="assets/qr-book.svg" alt="QR code to soulski.in/book">
-    <div><small>WhatsApp &amp; call</small><b>+91 90000 00000</b><span>A real person replies, before and during your trip.</span></div>
-    <div><small>Email</small><b>hello@soulski.in</b><span>Bookings, groups and questions.</span></div>
-    <div><small>Find us</small><b>Social Ski Club</b><span>Gulmarg Road, Tangmarg, Jammu &amp; Kashmir 193402</span></div>
+
+<!-- ======================================================= reserve + reach us (no countdown) -->
+<section class="page reserve" id="reserve">
+  <div class="run"><img class="lg" src="assets/img/brand/logo-cream.png" alt="Social Ski Club"><a href="#contents"><i></i>Contents</a></div>
+  <div class="top">
+    <span class="eyebrow">Last call · Reserve</span>
+    <h2>Places for <em>SOULSKI, 2027</em> are limited</h2>
+    <p class="l">Each batch is capped at 25 guests.</p>
+    <div class="go"><a class="btn" href="https://wa.me/919752995289">Reserve your place <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="ph"><img src="assets/img/photos/day-grand-apres-706.jpg" data-w="706" alt=""></div>
   </div>
-  <p class="small">SOULSKI Season 01 · by Social Ski Club · GSTIN to be added · Photos are concept images. Programme, prices and partners may change; your booking confirmation is final.</p>
+  <div class="ft">
+    <div>
+      <img class="logo" src="assets/img/brand/logo-cream.png" alt="Social Ski Club">
+      <p class="about">SoulSki by SocialSki Club. 1<sup class="ord">st</sup>–7<sup class="ord">th</sup> & 5<sup class="ord">th</sup>–11<sup class="ord">th</sup> February 2027, Gulmarg, Kashmir.</p>
+    </div>
+    <div><h5>Reach us</h5><ul>
+      <li>WhatsApp <a href="https://wa.me/919752995289">+91 97529 95289</a></li>
+      <li><a href="mailto:soulski@socialskiclub.com">soulski@socialskiclub.com</a></li>
+      <li><a href="https://www.instagram.com/socialskiclub_?dmpr=bmVtbWF4b3BmeWQz">Instagram</a></li>
+      <li><a href="https://youtube.com/">YouTube</a></li>
+    </ul></div>
+  </div>
+  <div class="legal"><span>© 2027 Social Ski Club</span></div>
 </section>
 
 </body>
