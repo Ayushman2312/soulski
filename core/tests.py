@@ -460,6 +460,16 @@ class SiteTests(TestCase):
         self.assertTrue(ChatLog.objects.filter(intent="fallback").exists())
 
     @override_settings(GEMINI_API_KEY="", OPENAI_API_KEY="")
+    def test_chatbot_says_what_it_can_do(self):
+        """"What can you do for me?" lists what Barfi helps with (it used to ask "which sounds most like you?")."""
+        for q in ("what you can do for me?", "What can you do?", "how can you help me", "help"):
+            r = self._chat(q)
+            self.assertEqual(r["intent"], "help", q)
+            self.assertIn("Festival Pass", json.dumps(r["blocks"]))
+            self.assertIn("list", [b["type"] for b in r["blocks"]])
+        self.assertEqual(self._chat("which pass suits me?")["intent"], "recommend")
+
+    @override_settings(GEMINI_API_KEY="", OPENAI_API_KEY="")
     def test_chatbot_pass_inclusions_only(self):
         """"List the inclusions" gets just the inclusions as a list, not the whole pass card with the exclusions."""
         p = Package.objects.first()

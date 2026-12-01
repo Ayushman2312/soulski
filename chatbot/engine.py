@@ -71,7 +71,13 @@ INTENT_WORDS = {
                  "arent included", "is not included", "are not included", "pay extra", "extra cost", "extra costs"],
     "packing": ["pack", "packing", "carry", "things to carry", "what to bring", "what should i bring", "what do i bring",
                 "what to wear", "what should i wear", "clothes", "clothing", "luggage", "checklist", "what to take"],
-    "recommend": ["recommend", "suggest", "which one", "which should", "best for", "what should i", "for me", "suits", "right for"],
+    "recommend": ["recommend", "suggest", "which one", "which should", "best for me", "suits me", "suit me", "right for me",
+                  "should i choose", "should i pick", "should i book"],
+    # "what can you do for me?": what Barfi can help with (not the "which pass suits you" question)
+    "help": ["what can you do", "what you can do", "what can u do", "what u can do", "how can you help", "how you can help",
+             "how can u help", "how can you assist", "what do you do", "what do you know", "what can i ask", "what all can you",
+             "what can you tell", "what can you help", "who are you", "what are you", "your features", "what are your services",
+             "kya kar sakte", "kya bata sakte"],
 }
 PROFILE_WORDS = {
     "nonskier": ["non skier", "dont ski", "don't ski", "not skiing", "no skiing", "cant ski and dont want", "partner", "just party", "only party"],
@@ -110,7 +116,7 @@ FOLLOW_START = ("and ", "what about", "how about", "also ", "so ", "but ", "then
 REFER = {"it", "that", "this", "those", "these", "them", "they", "both", "same", "above", "previous", "earlier", "there", "one"}
 # Signs of a price question about a particular group or room: the AI works out the total from the site's prices.
 # Rule answers that are exact when the message is short: used directly even when the AI is on.
-SURE_INTENTS = {"welcome", "thanks", "day", "includes", "excludes", "itinerary", "packing", "book", "human", "dates",
+SURE_INTENTS = {"welcome", "thanks", "help", "day", "includes", "excludes", "itinerary", "packing", "book", "human", "dates",
                 "location", "activity", "activities", "package", "packages", "stay", "price"}
 QUOTE = {"total", "altogether", "overall", "couple", "we", "us", "our", "both", "twin", "single", "solo", "sharing",
          "people", "persons", "guests", "pax", "adults", "friends", "family", "group"}
@@ -612,6 +618,28 @@ class Barfi:
         return self._reply("human", [{"type": "text", "text": "A real person from the team will help you:"}, {"type": "list", "items": items},
                                      {"type": "links", "items": [{"label": "Send us a message", "url": reverse("core:contact")}]}], matched="contact")
 
+    def answer_help(self):
+        """What Barfi can help with, built from the site's data so it never promises something the site doesn't have."""
+        p = self.packages[0] if self.packages else None
+        addons = ", ".join(a.name for a in self.addons[:3])
+        stay = self.stays[0].name if self.stays else "our partner accommodation"
+        items = []
+        if p:
+            items.append(f"**The {p.name}**: what's included, what's not, and the price ({inr(p.price_now)} per person)")
+        items.append(f"**Accommodation** at {stay}: rooms, per-night prices and the Pass + Accommodation prices"
+                     + (" with the Pre-sale offer" if self._presale_line() else ""))
+        if addons:
+            items.append(f"**Activities and add-ons** like {addons}, with prices")
+        items.append(f"**The festival week**: dates ({self._when()}) and what happens each day" if self.fest else "**The festival week**: what happens each day")
+        items.append("**Booking and payment**: how to book, the deposit and when the balance is due")
+        items.append("**Travel and packing**: getting to Gulmarg, the weather and what to bring")
+        items.append("**Your group's total**: prices for 2 or more guests")
+        return self._reply("help", [
+            {"type": "text", "text": f"I'm **Barfi**, the {self.fest.name if self.fest else 'SOULSKI'} snow buddy. I can help you with:"},
+            {"type": "list", "items": items},
+            {"type": "text", "text": "Ask me in your own words, or tap a question below. For anything else, I'll put you in touch with our team."},
+        ], ["What's in the Festival Pass?", "How much is accommodation?", "What happens on day 1?", "How do I book?"], "help")
+
     def answer_recommend(self, profile):
         pk = {p.slug: p for p in self.packages}
         acts = {a.slug: a for a in self.activities}
@@ -747,8 +775,10 @@ class Barfi:
         if words & {"total", "altogether", "overall"} or len([w for w in content if w not in self.vocab and not w.isdigit()]) >= 2:
             return False  # a total, or words the rules don't know (Hinglish, details): they only caught part of it
         if reply["intent"] in SURE_INTENTS and len(content) <= 6:
-            return True  # e.g. "what happens on day 3", "list the inclusions"
-        return len(content) <= 3  # e.g. "snowmobile price", "accommodation", "dates"
+            return True  # e.g. "what happens on day 3", "list the inclusions", "what can you do for me"
+        # e.g. "snowmobile price", "accommodation", "dates". A message of only common words ("is that ok for us?")
+        # gave the rules nothing real to match on, so it goes to the AI.
+        return 0 < len(content) <= 3
 
     def fallback(self, text):
         best, _ = self._faq(text)
@@ -802,6 +832,9 @@ class Barfi:
 
         # "list the inclusions" / "what's in the pass?" / "what's not included?": only that part of the pass, as a list
         # (not the whole pass card with the description, the exclusions and the note)
+        if not (pkgs or acts) and (text in {"help", "help me", "menu", "options"} or self._any(text, INTENT_WORDS["help"])):
+            return self.answer_help()
+
         aspect = self._pass_aspect(text, words)
         if aspect and not acts and self.packages:
             return self.answer_pass_part(pkgs[0] if pkgs else self.packages[0], aspect, fmt)
