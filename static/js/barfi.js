@@ -86,13 +86,30 @@
   addEventListener("keydown", (e) => { if (e.key === "Escape" && !chat.classList.contains("off")) open(false); });
   say.addEventListener("click", (e) => { if (e.target.id === "sayx") { say.classList.add("off"); stop = true; return; } open(true); });
 
+  /* the speech bubble never covers anything marked data-keep-clear, e.g. the Book Now pre-sale tag (client, 1 Dec 2026).
+     The bubble keeps its place in the layout while hidden, so Barfi's box is where it would show. */
+  const bot = $("#bot") || buddy.parentElement;
+  const blocked = () => {
+    const b = bot.getBoundingClientRect();
+    return [...document.querySelectorAll("[data-keep-clear]")].some((el) => {
+      const r = el.getBoundingClientRect();
+      return r.width > 0 && r.right > b.left && r.left < b.right && r.bottom > b.top && r.top < b.bottom;
+    });
+  };
+  const keepClear = () => { if (!say.classList.contains("off") && blocked()) say.classList.add("off"); };
+  addEventListener("scroll", keepClear, { passive: true });
+  addEventListener("resize", keepClear);
+
   /* the speech bubble pops up with a new line every few seconds */
   const lines = ["Hi! I'm Barfi ❄ Ask me anything.", "Never skied? Tap me, I'll explain 🎿", "What's in the Festival Pass? 📋", "Snowmobile, ATV or spa? I know the prices ✨", "What happens on day 1? Ask me!"];
   let li = 0, stop = false;
   const cycle = () => {
     if (stop || !chat.classList.contains("off")) return;
     say.classList.add("off");
-    setTimeout(() => { $("#sayt").textContent = lines[li++ % lines.length]; say.classList.remove("off"); setTimeout(() => say.classList.add("off"), 4200); }, 350);
+    setTimeout(() => {
+      if (blocked()) return;  // something that must stay visible is under Barfi right now: skip this line
+      $("#sayt").textContent = lines[li++ % lines.length]; say.classList.remove("off"); setTimeout(() => say.classList.add("off"), 4200);
+    }, 350);
   };
   setTimeout(cycle, 2200); setInterval(cycle, 8000);
 })();

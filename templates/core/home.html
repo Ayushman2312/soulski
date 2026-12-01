@@ -78,7 +78,7 @@
 </section>
 
 <!-- 3 · Films: the client's four videos (VIDEOS in core/views.py), 1 Dec 2026. Portrait cards: a muted loop plays while a card
-     is on screen; tap a card to watch the full film with sound. Desktop: four side by side. Phones: a swipeable row that moves on slowly. -->
+     is on screen; tap a card to watch the full film with sound. Desktop: four side by side. Phones: a swipeable row that glides slowly and endlessly as a marquee (site.js). -->
 <section class="sec stone vids" id="films" aria-labelledby="vids-h">
   <div class="wrap">
     <div class="split"><div><div class="idx"><span>Real moments</span><i></i></div><h2 class="h-xl" id="vids-h">In the <em>moment</em></h2></div>
@@ -90,7 +90,7 @@
           <video muted loop playsinline preload="none" poster="{% static v.poster %}" data-src="{% static v.card %}" aria-hidden="true" tabindex="-1"></video>
           <span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
         </button>
-        <p class="vid-cap"><b>{{ v.title }}</b><span>{{ v.kicker }}</span></p>
+        <p class="vid-cap"><b>{{ v.title }}</b></p>
       </li>
       {% endfor %}
     </ul>

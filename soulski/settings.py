@@ -174,7 +174,9 @@ INDEXNOW_KEY = env("INDEXNOW_KEY", "")  # 8-128 letters/digits; served at /<key>
 # source. Get a key at https://aistudio.google.com/apikey. Empty: Barfi works without AI, as before.
 GEMINI_API_KEY = env("GEMINI_API_KEY", "") or env("GOOGLE_API_KEY", "")
 GEMINI_MODEL = env("GEMINI_MODEL", "gemini-flash-latest")
-GEMINI_TIMEOUT = int(env("GEMINI_TIMEOUT", "12"))  # seconds to wait before giving the normal reply instead
+# Tried when the main model is busy (503) or out of quota (429). Leave empty for no backup.
+GEMINI_FALLBACK_MODEL = env("GEMINI_FALLBACK_MODEL", "gemini-flash-lite-latest")
+GEMINI_TIMEOUT = int(env("GEMINI_TIMEOUT", "15"))  # total seconds (all tries) before giving the normal reply instead
 
 # ---------- Celery (background emails) ----------
 # Production: Redis on the same server. With no broker set, tasks run immediately (local preview, tests).

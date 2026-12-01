@@ -537,10 +537,18 @@
   if (fimg && !fimg.complete) fimg.addEventListener("load", fitFounder);
 
   /* Films (client, 1 Dec 2026): each card's muted loop loads and plays only while the card is on screen; a tap opens the full
-     film with sound. Phones: the row moves on to the next film every 6 s while it is in view, and waits after a swipe or tap.
+     film with sound. Phones: the row glides slowly and endlessly sideways like a marquee (a copy of the cards follows the
+     originals so it loops without a gap); it pauses while touched and carries on 2.5 s after a swipe.
      Reduced motion: covers only, nothing plays or moves by itself. */
   const vrow = $("[data-vids]");
   if (vrow) {
+    const orig = $$(".vid-card", vrow), marquee = "IntersectionObserver" in window && !RM && orig.length > 1;
+    if (marquee) orig.forEach((li) => {   // the copies are shown on phones only (CSS) and hidden from screen readers
+      const c = li.cloneNode(true);
+      c.classList.add("is-clone"); c.setAttribute("aria-hidden", "true");
+      $(".vid-open", c).tabIndex = -1;
+      vrow.appendChild(c);
+    });
     const cards = $$(".vid-open", vrow), lb = $("#vid-lb"), lv = lb && $("video", lb);
     const play = (v) => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
     if ("IntersectionObserver" in window && !RM) {
@@ -549,18 +557,32 @@
         if (e.isIntersecting) { if (!v.getAttribute("src")) v.src = v.dataset.src; play(v); } else v.pause();
       }), { threshold: 0.5 });
       cards.forEach((c) => vio.observe(c));
-      let inView = false, wait = 0;
-      new IntersectionObserver((es) => { inView = es[0].isIntersecting; }, { threshold: 0.6 }).observe(vrow);
-      ["pointerdown", "touchstart", "wheel"].forEach((t) => vrow.addEventListener(t, () => { wait = Date.now() + 9000; }, { passive: true }));
-      const phone = matchMedia("(max-width: 760px)");
-      setInterval(() => {
-        if (!phone.matches || !inView || document.hidden || Date.now() < wait || (lb && lb.open)) return;
-        const items = $$(".vid-card", vrow), x0 = items[0].offsetLeft, x = vrow.scrollLeft;
-        const i = items.reduce((best, it, n) => (Math.abs(it.offsetLeft - x0 - x) < Math.abs(items[best].offsetLeft - x0 - x) ? n : best), 0);
-        const atEnd = x + vrow.clientWidth >= vrow.scrollWidth - 4;
-        const next = atEnd || i + 1 >= items.length ? 0 : i + 1;
-        vrow.scrollTo({ left: items[next].offsetLeft - x0, behavior: "smooth" });
-      }, 6000);
+    }
+    if (marquee) {
+      const SPEED = 24;   // pixels per second: a slow glide
+      const phone = matchMedia("(max-width: 760px)"), items = $$(".vid-card", vrow);
+      let inView = false, touching = false, wait = 0, pos = 0, last = 0, span = 0;
+      const measure = () => { span = items[orig.length].offsetLeft - items[0].offsetLeft; };   // one full set of cards
+      new IntersectionObserver((es) => { inView = es[0].isIntersecting; }, { threshold: 0.3 }).observe(vrow);
+      ["pointerdown", "touchstart"].forEach((t) => vrow.addEventListener(t, () => { touching = true; }, { passive: true }));
+      ["pointerup", "pointercancel", "touchend", "touchcancel"].forEach((t) => vrow.addEventListener(t, () => {
+        touching = false; wait = Date.now() + 2500;
+      }, { passive: true }));
+      vrow.addEventListener("wheel", () => { wait = Date.now() + 2500; }, { passive: true });
+      const tick = (t) => {
+        requestAnimationFrame(tick);
+        const dt = Math.min((t - last) / 1000, 0.05); last = t;
+        const on = phone.matches;
+        vrow.classList.toggle("marquee", on);   // no snapping while it glides
+        if (!on || !inView || touching || document.hidden || Date.now() < wait || (lb && lb.open)) { pos = vrow.scrollLeft; return; }
+        if (!span) measure();
+        if (Math.abs(vrow.scrollLeft - pos) > 2) pos = vrow.scrollLeft;   // the guest moved it: carry on from there
+        pos += SPEED * dt;
+        if (span && pos >= span) pos -= span;   // the copies look identical, so jumping back one set is invisible
+        vrow.scrollLeft = pos;
+      };
+      addEventListener("resize", () => { span = 0; });
+      requestAnimationFrame(tick);
     }
     const stop = () => { if (!lv) return; lv.pause(); lv.removeAttribute("src"); lv.load(); };
     cards.forEach((c) => c.addEventListener("click", () => {

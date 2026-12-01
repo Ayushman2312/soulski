@@ -1,7 +1,7 @@
 {% load soulski %}{% comment %}Book Now, accommodation step (client, 1 Dec 2026), two boxes:
   1 · Accommodation: each room category's rate, per room, per night. Nothing else.
-  2 · Festival Pass + Accommodation: the final cost per person for the festival's nights, single or twin sharing
-      (the pass price plus the room), with the pre-sale price for booking both while it runs (Package.stay_discount_now).
+  2 · Festival Pass + Accommodation: the final cost per person for the festival's nights, twin sharing or single
+      (twin sharing column first, client 1 Dec 2026; the pass price plus the room), with the pre-sale price for booking both while it runs (Package.stay_discount_now).
 rooms = rooms_with_prices(), combo = pass_with_rooms(pass). Shown on Book Now only.{% endcomment %}
 {% if rooms.0.rate %}
 <div class="rcost">
@@ -21,14 +21,14 @@ rooms = rooms_with_prices(), combo = pass_with_rooms(pass). Shown on Book Now on
     <table>
       <thead>
         <tr><th scope="col" rowspan="2">Category</th><th scope="colgroup" colspan="2" class="rc-grp">Room sharing</th></tr>
-        <tr><th scope="col">Single</th><th scope="col">Twin sharing</th></tr>
+        <tr><th scope="col">Twin sharing</th><th scope="col">Single</th></tr>
       </thead>
       <tbody>
         {% for r in combo.rows %}
         <tr>
           <th scope="row">{{ r.name }}{% if r.note %}<small>{{ r.note }}</small>{% endif %}</th>
-          <td>{% if combo.off %}<s>{{ r.single|inr }}</s>{% endif %}<b>{{ r.single_now|inr }}</b></td>
           <td>{% if combo.off %}<s>{{ r.twin|inr }}</s>{% endif %}<b>{{ r.twin_now|inr }}</b></td>
+          <td>{% if combo.off %}<s>{{ r.single|inr }}</s>{% endif %}<b>{{ r.single_now|inr }}</b></td>
         </tr>
         {% endfor %}
       </tbody>

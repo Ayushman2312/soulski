@@ -6,14 +6,18 @@ Choices from other steps ride along as hidden inputs, only so the live summary (
 the server reads them from the session draft, never from these hidden fields.{% endcomment %}
 {% block bodyclass %}has-cart{% endblock %}
 {% block content %}
-<section class="ihero short">
+<section class="ihero short{% if combo.off %} has-presale{% endif %}">
   {% include "partials/mark.html" %}
+  {# desktop: the goggles logo with the pre-sale tag right below it, as one unit, so the two never overlap (client, 1 Dec 2026) #}
+  {% if combo.off %}<div class="bk-side"><img class="bk-mark" src="{% static 'img/brand/goggle-cream.png' %}" alt="" aria-hidden="true" width="513" height="264" decoding="async">{% include "bookings/_presale_tag.html" %}</div>{% endif %}
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'core:home' %}">Home</a><span>/</span><span>Book</span></nav>
     {# client wording (27 Nov 2026) #}
     <div class="idx"><span>Booking</span><i></i></div>
     <h1>Costings and <em>Booking Process</em></h1>
     <p class="lede">Choose your festival pass with or without accommodation, select your group size, and add any extra activities to customise your SoulSki experience.</p>
+    {# smaller screens: the same tag under the intro. Only while the pre-sale runs (Package.stay_discount_now) #}
+    {% if combo.off %}<div class="presale-at">{% include "bookings/_presale_tag.html" %}</div>{% endif %}
   </div>
 </section>
 

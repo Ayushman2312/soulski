@@ -302,6 +302,8 @@ class SiteTests(TestCase):
         self.assertIn("₹5,000 off each Festival Pass booked with accommodation", combo)
         self.assertIn("<s>₹1,05,500</s><b>₹1,00,500</b>", combo)  # Premium twin sharing
         self.assertIn("<s>₹1,62,500</s><b>₹1,57,500</b>", combo)  # Executive single
+        # the pre-sale tag in the Book Now hero (client, 1 Dec 2026)
+        self.assertContains(self.client.get(reverse("bookings:builder")), '<span class="pt-k">Pre-sale</span>', html=False)
         # with a room: the discount is fixed on the booking and taken off the total, for every pass
         self.client.force_login(User.objects.create_user("pre@x.co"))
         self._book(guests="2", week="2", room="premium", occupancy="shared")
@@ -317,6 +319,7 @@ class SiteTests(TestCase):
         fest.early_bird_ends = timezone.localdate()
         fest.save()
         self.assertEqual(pkg.stay_discount_now, 0)
+        self.assertNotContains(self.client.get(reverse("bookings:builder")), "presale-tag")
         self.client.force_login(User.objects.create_user("late@x.co"))
         self._book(week="2", room="premium", occupancy="shared")
         self.assertEqual(Booking.objects.order_by("-created_at").first().total, 63500 + 42000)
@@ -455,3 +458,25 @@ class SiteTests(TestCase):
             self.assertEqual(self._chat("compare the packages")["intent"], "packages")  # rules still answer first
         with mock.patch("chatbot.gemini.ask", return_value=None):  # Gemini down: the normal reply
             self.assertEqual(self._chat("qwerty zxcv")["intent"], "fallback")
+
+    @override_settings(GEMINI_API_KEY="test-key", GEMINI_MODEL="main", GEMINI_FALLBACK_MODEL="backup", GEMINI_TIMEOUT=30)
+    def test_gemini_retries_busy_errors(self):
+        from unittest import mock
+
+        from chatbot import gemini
+
+        ok = {"candidates": [{"content": {"parts": [{"text": "Hello"}]}}]}
+        busy = (None, 503, "The model is overloaded")
+        with mock.patch("chatbot.gemini.time.sleep"):
+            # 503 twice on the main model, then the backup model answers
+            with mock.patch("chatbot.gemini._post", side_effect=[busy, busy, (ok, 200, "")]) as post:
+                self.assertEqual(gemini.ask("hi", "DATA"), "Hello")
+                self.assertEqual([c.args[0] for c in post.call_args_list], ["main", "main", "backup"])
+            # a 503 that clears on the retry
+            with mock.patch("chatbot.gemini._post", side_effect=[busy, (ok, 200, "")]) as post:
+                self.assertEqual(gemini.ask("hi", "DATA"), "Hello")
+                self.assertEqual(post.call_count, 2)
+            # a bad key is not retried
+            with mock.patch("chatbot.gemini._post", return_value=(None, 400, "API key not valid")) as post:
+                self.assertIsNone(gemini.ask("hi", "DATA"))
+                self.assertEqual(post.call_count, 1)

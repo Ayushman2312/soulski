@@ -42,12 +42,12 @@ HIGHLIGHTS = [
 
 # The client's four films (1 Dec 2026), shown as portrait cards after the highlights. Files in static/video/:
 # <slug>-card.mp4 (540x960, muted loop in the card), <slug>.mp4 (1080x1920 with sound, opened on tap), <slug>.jpg (cover).
-# Titles describe what each film shows; the small line is the client's own name for it.
+# Titles describe what each film shows (no small label under them: client, 1 Dec 2026).
 VIDEOS = [
-    {"slug": "soulski-film", "title": "The SoulSki film", "kicker": "Cinematic promo"},
-    {"slug": "in-the-moment-1", "title": "Up on the ridge", "kicker": "In the moment · 01"},
-    {"slug": "in-the-moment-2", "title": "Snow to sundown", "kicker": "In the moment · 02"},
-    {"slug": "in-the-moment-3", "title": "Fire and snow", "kicker": "In the moment · 03"},
+    {"slug": "soulski-film", "title": "The SoulSki film"},
+    {"slug": "in-the-moment-1", "title": "Up on the ridge"},
+    {"slug": "in-the-moment-2", "title": "Snow to sundown"},
+    {"slug": "in-the-moment-3", "title": "Fire and snow"},
 ]
 
 # The scrolling strip under the cover: the client's list, in their order (26 Nov 2026). Title and photo only.
