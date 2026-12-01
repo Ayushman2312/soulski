@@ -124,17 +124,9 @@
   <div class="wrap">
     <div class="split"><div>{# section label, hidden: <div class="idx"><span>03</span><i></i><span>Activities · paid add-ons</span></div> #}<h2 class="h-xl">Add what moves you.</h2></div>
       <p>Every add-on is optional and priced on its own, so your week is exactly as wild or as calm as you want it.</p></div>
-    {# every add-on as its own row (client, 28 Nov 2026); snow experiences only.
-       Extend your week (extra ski days / extra nights) is handled on request (client, 1 Dec 2026): a note to contact replaces the priced list #}
+    {# every add-on as its own row (client, 28 Nov 2026). Extra ski / snowboard days and extra nights can't be booked
+       any more (client, 1 Dec 2026): guests contact the team instead, so that group is one line pointing to Contact #}
     {% for g in addons %}
-    {% if g.label == "Extend your week" %}
-    <p class="agrp"><span>{{ g.label }}</span><i></i></p>
-    <div class="arows one">
-      <div class="arow arow-note">
-        <span><h3>Want to stay longer?</h3><span class="names">Extra ski or snowboard days and extra nights can be arranged on request. <a class="lnk" href="{% url 'core:contact' %}">Contact us</a> and we’ll set it up for you.</span></span>
-      </div>
-    </div>
-    {% else %}
     <p class="agrp"><span>{{ g.label }}</span><i></i></p>
     <div class="arows one">
       {% for a in g.items %}
@@ -142,14 +134,15 @@
         <span class="n">{{ forloop.counter|stringformat:"02d" }}</span>
         <span class="thumb"><img src="{% static a.image %}" alt="" loading="lazy"></span>
         <span><h3>{{ a.name }}</h3><span class="mfrom">{{ a.price_per_person|inr }} {{ a.price_unit }}</span></span>
-        <span class="names">{{ a.summary }}{% if a.room %} Only with accommodation booked.{% endif %}</span>
+        <span class="names">{{ a.summary }}</span>
         <span class="from">{{ a.price_unit }}<b>{{ a.price_per_person|inr }}</b></span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
       {% endfor %}
     </div>
-    {% endif %}
     {% endfor %}
+    <p class="agrp"><span>Extend your week</span><i></i></p>
+    <p class="extend-note">If you want any kind of extra ski or snowboard day or an extra night in a room, please <a href="{% url 'core:contact' %}">contact us</a> directly.</p>
     <div class="peek" aria-hidden="true"><img alt=""></div>
   </div>
 </section>

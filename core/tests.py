@@ -12,6 +12,7 @@ from django.urls import reverse
 
 from accounts.models import EmailOTP, User
 from bookings.models import Booking
+from bookings.views import DRAFT
 from catalog.models import Activity, Festival, LegalPage, Package
 from chatbot.models import ChatLog
 
@@ -63,7 +64,7 @@ class SiteTests(TestCase):
         self.assertEqual(self.client.get("/highlights/no-such/").status_code, 404)
         self.assertContains(self.client.get("/sitemap.xml"), "/highlights/apres-ski/")
 
-    def test_accommodation_page_has_no_prices_and_home_lists_every_addon(self):
+    def test_accommodation_page_prices_and_home_lists_every_addon(self):
         stay = self.client.get(reverse("catalog:stay"))
         self.assertEqual(reverse("catalog:stay"), "/accommodation/")
         self.assertRedirects(self.client.get("/stay/"), "/accommodation/", status_code=301)
@@ -77,16 +78,18 @@ class SiteTests(TestCase):
             self.assertEqual(r.status_code, 200, url)
             text = re.sub(r"<(script|style)[^>]*>.*?</>|<[^>]+>", " ", r.content.decode(), flags=re.S)
             self.assertNotRegex(text, r"(?i)stay", url)
-        # no room prices, cost table or priced FAQ (the site-wide menu card still shows the Festival Pass price)
-        for price in ("₹14,000", "₹7,000", "₹16,500", "₹8,250", "Rs.", "rcost"):
+        # each room shows its per-night price (client, 1 Dec 2026), but no cost table or priced FAQ
+        self.assertContains(stay, "₹14,000</b> per room / night", html=False)
+        self.assertContains(stay, "₹16,500</b> per room / night", html=False)
+        for price in ("₹7,000", "₹8,250", "Rs.", "rcost"):
             self.assertNotContains(stay, price)
         home = self.client.get("/")
         for a in Activity.objects.filter(is_active=True, is_addon=True):
             self.assertContains(home, f"?add={a.slug}")
-        # the extra ski / snowboard day and the extra hotel nights sit together, in that order
-        html = home.content.decode()
-        pos = [html.index(f"?add={s}") for s in ("ski-snowboard", "extra-night-premium", "extra-night-executive")]
-        self.assertEqual(pos, sorted(pos))
+        # extra ski / snowboard days and extra nights are not sold (client, 1 Dec 2026): one line points to Contact
+        for slug in ("ski-snowboard", "extra-night-premium", "extra-night-executive"):
+            self.assertNotContains(home, f"?add={slug}")
+        self.assertContains(home, f'please <a href="{reverse("core:contact")}">contact us</a> directly', html=False)
 
     def test_client_changes_28_nov(self):
         book = self.client.get(reverse("bookings:builder"))
@@ -277,22 +280,22 @@ class SiteTests(TestCase):
             self.assertNotContains(self.client.get(url), 'class="rcost"')
         self.assertNotContains(self.client.get(reverse("catalog:stay")), "Add extra nights")
 
-    def test_extra_hotel_nights_follow_the_room_rate(self):
+    def test_extra_days_and_nights_are_not_bookable(self):
+        """Client, 1 Dec 2026: no extra ski / snowboard days or extra nights on a pass. Guests contact the team."""
         self.client.force_login(User.objects.create_user("n@x.co"))
-        # sharing a Premium Room (₹14,000 a night): each guest pays ₹7,000 per extra night
-        self._book(guests="2", week="2", room="premium", occupancy="shared", **{"act_extra-night-premium": "3", "act_snow-yoga": "2"})
-        b = Booking.objects.get()
-        night = Activity.objects.get(slug="extra-night-premium")
-        self.assertEqual((night.price_per_person, night.price_unit), (14000, "per room, per night"))
-        line = b.lines.get()  # snow yoga is not sold as an add-on, so only the hotel nights are booked
-        self.assertEqual((line.activity, line.people, line.nights, line.unit_price), (night, 2, 3, 7000))
-        self.assertEqual(b.activities_total, 7000 * 2 * 3)
-        # solo in a Premium Executive Room: the full ₹16,500 per extra night
-        self._book(week="2", room="executive", occupancy="solo", **{"act_extra-night-executive": "2"})
-        self.assertEqual(Booking.objects.order_by("-created_at").first().lines.get().unit_price, 16500)
-        # without accommodation, extra nights can't be added
-        self._book(week="2", **{"act_extra-night-premium": "2", "act_snowmobile": "1"})
-        self.assertEqual([ln.activity.slug for ln in Booking.objects.order_by("-created_at").first().lines.all()], ["snowmobile"])
+        gone = ("ski-snowboard", "extra-night-premium", "extra-night-executive")
+        self._book(guests="2", week="2", room="premium", occupancy="shared",
+                   **{f"act_{g}": "2" for g in gone}, **{"act_snowmobile": "1"})
+        self.assertEqual([ln.activity.slug for ln in Booking.objects.get().lines.all()], ["snowmobile"])
+        # an old "add" link no longer puts one in the booking
+        self.client.get(reverse("bookings:builder") + "?add=extra-night-premium")
+        self.assertNotIn("extra-night-premium", self.client.session.get(DRAFT, {}).get("acts", {}))
+        self.client.post(reverse("bookings:builder"), {"package": "freeride", "guests": "1", "week": "1"})
+        extras = self.client.get(reverse("bookings:extras"))
+        self.assertEqual(extras.status_code, 200)
+        for g in gone:
+            self.assertNotContains(extras, f'data-slug="{g}"')
+        self.assertContains(extras, f'please <a href="{reverse("core:contact")}">contact us</a> directly', html=False)
 
     def _book(self, **data):
         """Walk the three Book Now pages (signed in): passes and week, accommodation and add-ons, guest details."""

@@ -54,12 +54,11 @@ MARQUEE = [
 
 
 def home_addons():
-    """Every paid add-on for the home "Add what moves you." list (client, 28 Nov 2026): the snow experiences first,
-    then the extra ski / snowboard day and the extra hotel nights together, each as its own row."""
-    acts = list(Activity.objects.filter(is_active=True, is_addon=True).select_related("room"))
-    extend = [a for a in acts if a.slug == "ski-snowboard" or a.room_id]
-    snow = [a for a in acts if a not in extend]
-    return [g for g in ({"label": "Snow experiences", "items": snow}, {"label": "Extend your week", "items": extend}) if g["items"]]
+    """Every paid add-on for the home "Add what moves you." list, each as its own row (client, 28 Nov 2026).
+    Extra ski / snowboard days and extra nights are no longer sold (client, 1 Dec 2026): the template shows a line
+    pointing to Contact instead, and those activities are inactive in data/soulski.json."""
+    acts = list(Activity.objects.filter(is_active=True, is_addon=True))
+    return [{"label": "Snow experiences", "items": acts}] if acts else []
 
 
 def home(request):

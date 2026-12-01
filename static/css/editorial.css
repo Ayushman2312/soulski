@@ -210,11 +210,9 @@ svg.fb .arm.off{stroke:var(--leaf);opacity:.5}
 .arow:hover h3,.arow:focus-visible h3{color:var(--gold);transform:translateX(14px)}
 .arow:hover svg{transform:rotate(-45deg)}
 .arow .mfrom{display:none}
-/* Extend your week: a note pointing to contact in place of the priced rows (client, 1 Dec 2026) */
-.arow.arow-note{display:block;padding:clamp(18px,2.4vw,30px) 0}
-.arow.arow-note h3{font:400 clamp(30px,4.4vw,52px)/.95 var(--serif);letter-spacing:-.03em;margin:0 0 12px;color:var(--paper)}
-.arow.arow-note .names{display:block;max-width:56ch;font-size:15px;line-height:1.6;color:var(--mint)}
-.arow.arow-note .lnk{color:var(--gold)}
+/* Extend your week: extra ski days / nights are arranged via Contact, one line in place of the rows (client, 1 Dec 2026) */
+.addon-sheet .extend-note{margin:clamp(16px,2vw,24px) 0 0;max-width:62ch;font:400 clamp(19px,1.9vw,25px)/1.45 var(--serif);color:var(--paper)}
+.addon-sheet .extend-note a{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
 .peek{position:fixed;left:0;top:0;width:290px;aspect-ratio:4/5;border-radius:18px;overflow:hidden;pointer-events:none;z-index:40;opacity:0;scale:.86;translate:-50% -50%;transition:opacity .3s,scale .35s;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
 .peek.on{opacity:1;scale:1}
 .peek img{width:100%;height:100%;object-fit:cover}

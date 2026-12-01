@@ -83,6 +83,7 @@
       "aliases": "extra day, extra ski day, ski day, ski, skiing, snowboard, snowboarding, lesson, lessons, instructor, coaching, ski school, gear rental",
       "included_in": "",
       "is_addon": true,
+      "is_active": false,
       "per_night": false,
       "room": null
     },
@@ -274,6 +275,7 @@
       "price_per_person": 14000,
       "image": "img/stay/rooms/premium-2-wardrobe.webp",
       "aliases": "extra night, hotel night, stay longer, extend, premium room, hotel per night",
+      "is_active": false,
       "room": "premium"
     },
     {
@@ -295,6 +297,7 @@
       "price_per_person": 16500,
       "image": "img/stay/rooms/executive-1-bedroom.webp",
       "aliases": "executive room, premium executive, extra night executive, upgrade room",
+      "is_active": false,
       "room": "executive"
     }
   ],
@@ -517,7 +520,7 @@
       "order": 1,
       "question": "Are activities included in the passes?",
       "keywords": "activities included, add on, addon, extra, paid, cost extra",
-      "answer": "The Festival Pass includes skiing or snowboarding with a personal instructor, yoga and sound meditation, the Wazwan dinner, the après ski party and the bonfire. Paid add-ons are Ice Skating, ATV, Snowmobile, an Extra Ski / Snowboard Day and extra hotel nights (if you've booked accommodation). You can add them while booking, or later from your account, as long as places are left.",
+      "answer": "The Festival Pass includes skiing or snowboarding with a personal instructor, yoga and sound meditation, the Wazwan dinner, the après ski party and the bonfire. Paid add-ons are Ice Skating, ATV and Snowmobile. For an extra ski or snowboard day or an extra night, please contact us directly. You can add the activities while booking, or later from your account, as long as places are left.",
       "placement": "pages",
       "home_order": 0
     },
@@ -616,7 +619,7 @@
       "order": 51,
       "question": "How many days will I learn skiing or snowboarding?",
       "keywords": "days, how long, lessons, learn, training, instructor, ski days",
-      "answer": "The Festival Pass includes 4 days of skiing or snowboarding with a personal instructor and all the equipment. Want more time on the snow? Add an Extra Ski / Snowboard Day for ₹4,500 and hotel night at 7000 per person.",
+      "answer": "The Festival Pass includes 4 days of skiing or snowboarding with a personal instructor and all the equipment. Want more time on the snow? For an extra ski or snowboard day or an extra night, please contact us directly.",
       "placement": "both",
       "home_order": 1
     },
@@ -661,7 +664,7 @@
       "order": 56,
       "question": "Can I extend my festival week or add more ski days?",
       "keywords": "extend, extension, more days, extra day, stay longer, extra night",
-      "answer": "Yes. If you want to keep training, add Extra Ski / Snowboard Days (₹4,500 a day, covering equipment and the instructor's fee). If you've booked accommodation, you can also add extra hotel nights: Premium Room ₹14,000 or Premium Executive Room ₹16,500 per room, per night. Twin sharing, each guest pays half (₹7,000 or ₹8,250 per person, per night); in a single room you pay the full rate. Please let us know at least 2 days before your extension date. Any extra transfers are charged separately.",
+      "answer": "Yes. If you want any kind of extra ski or snowboard day or an extra night in a room, please contact us directly and we will arrange it. Any extra transfers are charged separately.",
       "placement": "both",
       "home_order": 6
     },

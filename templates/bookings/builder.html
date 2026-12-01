@@ -117,7 +117,7 @@ the server reads them from the session draft, never from these hidden fields.{% 
 
         <div class="bstep">
           <div class="sh"><i>2</i><h2>Add activities</h2></div>
-          <p style="margin:-6px 0 18px;color:var(--mute)">Optional extras, priced on their own. Set how many people want each one (for extra ski days, one per person per day). For extra hotel nights (only if you book accommodation), set the number of nights. Anything your pass already includes is marked “Included”.</p>
+          <p style="margin:-6px 0 18px;color:var(--mute)">Optional extras, priced on their own. Set how many people want each one. Anything your pass already includes is marked “Included”.</p>
           <div class="alist">
             {% for g in groups %}
               <p class="agh">{{ g.label }}</p>
@@ -130,6 +130,8 @@ the server reads them from the session draft, never from these hidden fields.{% 
               {% endfor %}
             {% endfor %}
           </div>
+          {# extra ski / snowboard days and extra nights are arranged by the team, not booked here (client, 1 Dec 2026) #}
+          <p class="extend-note">If you want any kind of extra ski or snowboard day or an extra night in a room, please <a href="{% url 'core:contact' %}">contact us</a> directly.</p>
         </div>
 
         <div class="bstep">

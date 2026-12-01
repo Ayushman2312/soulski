@@ -333,6 +333,8 @@ h1 em,h2 em,h3 em{font-style:italic;color:var(--sage)}
 .pkc .inc-h,.pfull .inc-h{font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dmute);margin:0 0 13px}
 .pkc.pop .inc-h,.pfull.pop .inc-h{color:var(--mute)}
 .pkc ul{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:11px}
+.bstep .extend-note{margin:18px 0 0;padding:14px 18px;border-radius:14px;border:1px solid var(--line-l);background:rgba(255,255,255,.6);font-size:15px;line-height:1.55}
+.bstep .extend-note a{font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:3px}
 .pkc li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.45}
 .pkc li .ico{width:18px;height:18px;color:var(--sage);margin-top:2px}
 .pkc.pop li .ico{color:var(--moss)}

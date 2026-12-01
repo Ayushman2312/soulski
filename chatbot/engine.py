@@ -501,7 +501,7 @@ class Barfi:
         elif profile == "beginner":
             p, extra, why = pick("freeride"), ["ski-snowboard", "ice-skating", "snowmobile"], "Four days of skiing with a personal instructor and full gear take you from zero to linking turns. Accommodation isn't included: you can book a room at Grand Mumtaz Resorts separately."
         elif profile == "advanced":
-            p, extra, why = pick("freeride"), ["ski-snowboard", "snowmobile", "atv"], "Four days with a personal instructor and a Phase 1 gondola ride; add Extra Ski / Snowboard Days for more time up high."
+            p, extra, why = pick("freeride"), ["ski-snowboard", "snowmobile", "atv"], "Four days with a personal instructor and a Phase 1 gondola ride. Want more time up high? Contact us directly for an extra ski or snowboard day."
         elif profile == "own_stay":
             p, extra, why = pick("freeride"), ["ski-snowboard", "snowmobile"], "You already have a bed, so book the Festival Pass without accommodation: the whole festival, no accommodation needed."
         else:
