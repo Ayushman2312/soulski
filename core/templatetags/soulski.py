@@ -125,11 +125,11 @@ def cat_icon(cat):
 # Desktop photo -> phone photo. The Adventure cover has no wide ATV shot, so phones show the wide snowmobile photo.
 PHONE_PHOTOS = {
     "img/photos/c-atv-tall.webp": "img/photos/c-snowmobile-wide.webp",
-    "img/photos/c-yoga-tall.webp": "img/photos/c-yoga-wide.webp",
+    "img/photos/c-snowyoga-tall.webp": "img/photos/c-snowyoga-wide.webp",
     "img/photos/c-sufi-tall.webp": "img/photos/c-sufi-wide.webp",
     "img/photos/c-apres-tall.webp": "img/photos/c-apres-wide.webp",
     "img/photos/c-skiing-sq.webp": "img/photos/c-skiing-wide.webp",
-    "img/photos/c-yoga-sq.webp": "img/photos/c-yoga-wide.webp",
+    "img/photos/c-snowyoga-sq.webp": "img/photos/c-snowyoga-wide.webp",
     "img/photos/c-apres-sq.webp": "img/photos/c-apres-wide-2.webp",
 }
 

@@ -27,9 +27,9 @@ HIGHLIGHTS = [
      "items": [{"label": "Skiing & Snowboarding", "icon": "mountain", "image": "img/photos/c-skiing-wide.webp",
                 "levels": ["Beginner", "Intermediate", "Expert"]}, {"label": "Ice Skating", "icon": "skate", "image": "img/photos/c-skating-wide.webp"},
                {"label": "Snowmobile Rides", "icon": "snow", "image": "img/photos/c-snowmobile-wide.webp"}, {"label": "ATV Rides", "icon": "car", "image": "img/photos/c-atv-wide.webp"}]},
-    {"slug": "wellness", "title": "Wellness", "image": "img/photos/c-yoga-tall.webp",
+    {"slug": "wellness", "title": "Wellness", "image": "img/photos/c-snowyoga-tall.webp",
      "line": "Slow down, recharge and reconnect with yourself through mindful experiences surrounded by the Himalayan snow.",
-     "items": [{"label": "Snow Yoga", "icon": "spa", "image": "img/photos/c-yoga-wide.webp"}, {"label": "Sound Meditation", "icon": "music", "image": "img/photos/a-sound.jpg"},
+     "items": [{"label": "Snow Yoga", "icon": "spa", "image": "img/photos/c-snowyoga-wide.webp"}, {"label": "Sound Meditation", "icon": "music", "image": "img/photos/c-yoga-wide.webp"},
                {"label": "Spa & Massage", "icon": "sparkle", "image": "img/photos/a-spa.jpg"}]},
     {"slug": "culture", "title": "Culture", "image": "img/photos/c-sufi-tall.webp",
      "line": "Experience the soul of Kashmir through its music, traditions and unforgettable flavours.",
@@ -61,7 +61,7 @@ MARQUEE = [
     ("ATV Ride", "img/photos/c-atv-sq.webp"),
     ("Ice Skating", "img/photos/c-skating-sq.webp"),
     ("Après Ski", "img/photos/c-apres-sq.webp"),
-    ("Wellness", "img/photos/c-yoga-sq.webp"),
+    ("Wellness", "img/photos/c-snowyoga-sq.webp"),
     ("Local Culture & Food", "img/photos/c-wazwan-sq.webp"),
 ]
 
