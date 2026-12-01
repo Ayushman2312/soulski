@@ -460,6 +460,22 @@ class SiteTests(TestCase):
         self.assertTrue(ChatLog.objects.filter(intent="fallback").exists())
 
     @override_settings(GEMINI_API_KEY="", OPENAI_API_KEY="")
+    def test_chatbot_pass_inclusions_only(self):
+        """"List the inclusions" gets just the inclusions as a list, not the whole pass card with the exclusions."""
+        p = Package.objects.first()
+        for q in ("Please list the inclusions in the festival pass", "What's in the Festival Pass?", "what is included"):
+            r = self._chat(q)
+            self.assertEqual(r["intent"], "includes", q)
+            self.assertEqual([b["type"] for b in r["blocks"]], ["text", "list"], q)
+            self.assertEqual(r["blocks"][1]["items"], p.includes_list())
+            self.assertNotIn("Not included", json.dumps(r))
+        r = self._chat("what's not included?")
+        self.assertEqual(r["intent"], "excludes")
+        self.assertEqual(r["blocks"][1]["items"], p.excludes_list())
+        self.assertNotEqual(self._chat("is lunch included?")["intent"], "includes")  # a yes/no question about one thing
+        self.assertEqual(self._chat("what's included with the room")["intent"], "stay")
+
+    @override_settings(GEMINI_API_KEY="", OPENAI_API_KEY="")
     def test_chatbot_accommodation_and_price_wording(self):
         """Barfi's own room and price replies use the site's numbers and words (client, 1 Dec 2026)."""
         from datetime import timedelta
@@ -515,6 +531,36 @@ class SiteTests(TestCase):
             self.assertEqual(ask.call_args.args[2], [])
         with mock.patch("chatbot.ai.ask", return_value=(None, None)):  # AI down: the normal reply
             self.assertEqual(self._chat("qwerty zxcv")["intent"], "fallback")
+
+    @override_settings(OPENAI_API_KEY="test-key", GEMINI_API_KEY="", AI_DAILY_LIMIT=0)
+    def test_chatbot_ai_reads_free_typed_questions(self):
+        """With the AI on, the rules answer only what they surely understood; real questions go to the AI."""
+        from unittest import mock
+
+        answer = ("Yes, she can join: the Festival Pass includes yoga, the Wazwan dinner and the Après Ski Party.\n"
+                  "LINKS: book, accommodation", "openai:test")
+        with mock.patch("chatbot.ai.ask", return_value=answer) as ask:
+            for q in ("what happens on day 3", "list the inclusions in the festival pass", "snowmobile price", "hi"):
+                self.assertNotEqual(self._chat(q)["intent"], "ai", q)  # certain: the rules' exact answer, no AI call
+            ask.assert_not_called()
+            r = self._chat("My wife doesn't ski, can she still come along and what would she do all week?")
+            self.assertEqual(r["intent"], "ai")
+            self.assertEqual([b["type"] for b in r["blocks"]], ["text", "links"])  # the LINKS line becomes buttons
+            self.assertNotIn("LINKS", r["blocks"][0]["text"])
+            self.assertEqual([i["label"] for i in r["blocks"][1]["items"]], ["Start my booking", "See the accommodation"])
+            self.assertEqual(self._chat("price for 2 people")["intent"], "ai")  # a group total
+            n = ask.call_count
+            self.assertNotEqual(self._chat(r["suggestions"][0])["intent"], "ai")  # a chip, word for word: rules
+            self.assertEqual(ask.call_count, n)
+
+    @override_settings(OPENAI_API_KEY="test-key", GEMINI_API_KEY="", AI_DAILY_LIMIT=2)
+    def test_chatbot_ai_daily_limit(self):
+        from unittest import mock
+
+        ChatLog.objects.bulk_create([ChatLog(message="q", intent="ai") for _ in range(2)])
+        with mock.patch("chatbot.ai.ask", return_value=("Hello", "openai:test")) as ask:
+            self.assertEqual(self._chat("qwerty zxcv")["intent"], "fallback")  # limit reached: rules only
+            ask.assert_not_called()
 
     @override_settings(OPENAI_API_KEY="o-key", GEMINI_API_KEY="g-key", AI_PROVIDERS="openai,gemini", AI_TIMEOUT=30)
     def test_ai_checks_prices_and_wording(self):

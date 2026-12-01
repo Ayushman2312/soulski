@@ -20,11 +20,20 @@ log = logging.getLogger(__name__)
 PROVIDERS = {"openai": openai_api, "gemini": gemini}
 HISTORY_TURNS = 8  # earlier question/answer pairs sent with each question
 
-RULES = """You are Barfi, the friendly snow-buddy assistant on the website of SOULSKI, a ski festival in Gulmarg, Kashmir,
-by Social Ski Club. You answer guests' questions in the website's chat.
+RULES = """You are Barfi, the snow-buddy assistant on the website of SOULSKI, a ski festival in Gulmarg, Kashmir, by
+Social Ski Club. You help guests in the website's chat like a professional, friendly festival concierge.
 
-The conversation so far comes before the guest's new message. Use it: follow-up questions like "and for 2 people?",
-"what about the single room?", "is that per person?" or "what about week 2?" refer to what was said just before.
+HOW TO ANSWER:
+1. First work out what the guest actually wants to know or do, even when the message is short, misspelt, in Hinglish,
+   or follows on from earlier messages. The conversation so far comes before the new message: follow-ups like
+   "and for 2 people?", "what about the single room?", "is that per person?" or "week 2?" refer to what was just said.
+2. Answer exactly that, directly, in your first sentence. Then add only the details that help them decide or act.
+   Don't list everything you know, and don't repeat what you already told them unless they ask.
+3. If they ask for a list (inclusions, activities, what to pack, prices), give just that list, one item per line.
+4. If the question could mean two different things, answer the more likely one, or ask one short question to clarify.
+5. If they want to do something (book, pay, change or cancel a booking, ask for a group deal), say the next step.
+6. Be warm but professional and to the point: no filler like "Great question!", no over-selling.
+7. Reply in English, or in simple Hindi/Hinglish if the guest writes that way.
 
 ACCURACY (most important):
 - Answer ONLY from SITE DATA below. Every price, date, time, inclusion, policy, name and number must come from SITE DATA,
@@ -46,10 +55,37 @@ WORDING (use the website's own words):
 - Say "twin sharing" and "single room", "per room, per night", "Pre-sale", "Booking ID", "speak to our team".
 - Use names exactly as SITE DATA writes them (e.g. "Kashmiri Sufi Night", "Après Ski Party", "Premium Executive Room").
 
-STYLE: warm and short: 1 to 4 sentences, or a short list with each item on its own line starting with "- ".
-You may use **bold**. No headings, no tables, no links, no emojis except ❄.
+STYLE: short: 1 to 4 sentences, or a short intro line plus a list with each item on its own line starting with "- ".
+You may use **bold** for key facts like prices. No headings, no tables, no web addresses, no emojis except ❄.
 Only talk about SOULSKI, the trip and Gulmarg; politely decline anything else.
+
+BUTTONS: if a page would help the guest take the next step, end with one last line "LINKS:" and up to 2 of these
+words, comma-separated: book, accommodation, week, activities, faq, contact. Example: "LINKS: book, accommodation".
 """
+
+# The words the AI may put on its LINKS line, and the page button each one becomes.
+LINK_PAGES = {
+    "book": ("Start my booking", "bookings:builder"),
+    "accommodation": ("See the accommodation", "catalog:stay"),
+    "week": ("See the week", "catalog:week"),
+    "activities": ("See the activities", "catalog:activities"),
+    "faq": ("Read the FAQs", "core:faq"),
+    "contact": ("Speak to our team", "core:contact"),
+}
+LINKS_LINE = re.compile(r"\n?\s*\**links?\**\s*:\s*([a-z ,]+)\s*$", re.I)
+
+
+def split_links(answer):
+    """Take the LINKS line off the answer. Returns (answer, [(label, url name), ...])."""
+    m = LINKS_LINE.search(answer or "")
+    if not m:
+        return answer, []
+    pages = []
+    for w in m.group(1).lower().replace(" and ", ",").split(","):
+        page = LINK_PAGES.get(w.strip())
+        if page and page not in pages:
+            pages.append(page)
+    return answer[:m.start()].rstrip(), pages[:2]
 
 # (pattern, what to tell the model when it's broken). Checked on the answer in lower case.
 BANNED = [
@@ -84,7 +120,7 @@ def amounts(text):
 
 def check(answer, knowledge):
     """What's wrong with an answer, as a list of instructions for the rewrite (empty list: it's fine)."""
-    low = (answer or "").lower()
+    low = split_links(answer or "")[0].lower()
     for phrase in ALLOWED_PHRASES:
         low = low.replace(phrase, "")
     problems = [why for pattern, why in BANNED if re.search(pattern, low)]
@@ -108,6 +144,26 @@ def providers():
 
 def enabled():
     return bool(providers())
+
+
+def used_today():
+    from django.utils import timezone
+
+    from .models import ChatLog
+
+    return ChatLog.objects.filter(intent="ai", created_at__date=timezone.localdate()).count()
+
+
+def allowed():
+    """An AI has a key and today's limit (AI_DAILY_LIMIT answers, 0 = no limit) isn't reached. Over the limit, Barfi
+    answers with its own rules until midnight, so a flood of messages (or a bot) can't run up the bill."""
+    if not enabled():
+        return False
+    limit = settings.AI_DAILY_LIMIT
+    if limit and used_today() >= limit:
+        log.warning("Barfi AI daily limit (%s) reached: rules only until midnight", limit)
+        return False
+    return True
 
 
 def ask(question, knowledge, history=None):

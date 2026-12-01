@@ -174,6 +174,7 @@ INDEXNOW_KEY = env("INDEXNOW_KEY", "")  # 8-128 letters/digits; served at /<key>
 # to an AI (chatbot/ai.py) with the site's data as the only source and the chat so far. Empty keys: no AI, as before.
 AI_PROVIDERS = env("AI_PROVIDERS", "openai,gemini")  # order to try them in; only those with a key are used
 AI_TIMEOUT = int(env("AI_TIMEOUT", "25"))  # total seconds (all providers and tries) before the normal reply instead
+AI_DAILY_LIMIT = int(env("AI_DAILY_LIMIT", "150"))  # AI answers per day (all guests); then rules only till midnight. 0 = no limit
 # OpenAI: key from https://platform.openai.com/api-keys
 OPENAI_API_KEY = env("OPENAI_API_KEY", "")
 OPENAI_MODEL = env("OPENAI_MODEL", "gpt-5.4-mini")

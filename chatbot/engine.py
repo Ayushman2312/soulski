@@ -50,7 +50,8 @@ FMT_TABLE = {"table", "compare", "comparison", "vs", "versus", "difference", "di
 FMT_LIST = {"list", "bullet", "bullets", "points", "all"}
 FMT_SHORT = {"short", "brief", "quick", "quickly", "tldr", "summary", "summarise", "summarize", "oneline"}
 FMT_LONG = {"detail", "details", "detailed", "explain", "elaborate", "everything", "full", "more"}
-PRICE = {"price", "prices", "cost", "costs", "how much", "fee", "fees", "rate", "rates", "charge", "budget", "cheap", "cheapest", "expensive", "inr", "rupees", "rs"}
+PRICE = {"price", "prices", "cost", "costs", "how much", "fee", "fees", "rate", "rates", "charge", "budget", "cheap", "cheapest", "expensive", "inr", "rupees", "rs",
+         "kitna", "kitne", "kitni", "lagega", "lagenge", "paisa", "paise", "charges", "kharcha", "kharch"}
 
 INTENT_WORDS = {
     "greet": ["hi", "hello", "hey", "hii", "salaam", "salam", "namaste", "good morning", "good evening", "yo", "hola"],
@@ -63,6 +64,11 @@ INTENT_WORDS = {
     "stay": ["stay", "hotel", "hotels", "room", "rooms", "accommodation", "chalet", "sleep", "where will i stay", "lodging"],
     "dates": ["when", "date", "dates", "february", "start", "starts", "how long", "duration of festival", "countdown"],
     "location": ["where", "location", "gulmarg", "kashmir", "altitude", "height", "how high", "airport", "reach", "get there"],
+    "includes": ["include", "includes", "included", "including", "inclusion", "inclusions", "whats in", "what is in",
+                 "whats inside", "comes with", "come with", "covered", "covers", "what do i get", "what will i get", "what you get"],
+    "excludes": ["not included", "not include", "dont include", "doesnt include", "does not include", "do not include",
+                 "exclude", "excludes", "excluded", "exclusion", "exclusions", "not covered", "isnt included",
+                 "arent included", "is not included", "are not included", "pay extra", "extra cost", "extra costs"],
     "packing": ["pack", "packing", "carry", "things to carry", "what to bring", "what should i bring", "what do i bring",
                 "what to wear", "what should i wear", "clothes", "clothing", "luggage", "checklist", "what to take"],
     "recommend": ["recommend", "suggest", "which one", "which should", "best for", "what should i", "for me", "suits", "right for"],
@@ -103,6 +109,9 @@ FOLLOW_START = ("and ", "what about", "how about", "also ", "so ", "but ", "then
                 "for us", "for my", "for two", "for 2", "ok and", "okay and", "cool and")
 REFER = {"it", "that", "this", "those", "these", "them", "they", "both", "same", "above", "previous", "earlier", "there", "one"}
 # Signs of a price question about a particular group or room: the AI works out the total from the site's prices.
+# Rule answers that are exact when the message is short: used directly even when the AI is on.
+SURE_INTENTS = {"welcome", "thanks", "day", "includes", "excludes", "itinerary", "packing", "book", "human", "dates",
+                "location", "activity", "activities", "package", "packages", "stay", "price"}
 QUOTE = {"total", "altogether", "overall", "couple", "we", "us", "our", "both", "twin", "single", "solo", "sharing",
          "people", "persons", "guests", "pax", "adults", "friends", "family", "group"}
 
@@ -364,6 +373,37 @@ class Barfi:
             {"type": "text", "text": f"Ask me about the Festival Pass, activities, the {f.days if f else 7}-day plan, accommodation or booking. "
                                      f"Say **compare**, **list** or **short** and I'll answer that way." + (f" The festival runs {when}." if when else "")},
         ], ["What's in the Festival Pass?", "Show all activities", "How much does it cost?", "How do I book?"])
+
+    def _pass_aspect(self, text, words):
+        """"excludes" or "includes" when the guest asks for that list, else None. A yes/no question about one thing
+        ("is lunch included?") is left to the FAQs / AI, which can answer it directly."""
+        if text.split()[:1] and text.split()[0] in {"is", "are", "does", "do", "can", "will", "would"}:
+            return None
+        if self._any(text, INTENT_WORDS["stay"] + INTENT_WORDS["itinerary"] + ["meal", "meals", "breakfast", "dinner", "lunch"]):
+            return None  # "what's included with the room / in the itinerary": not the pass list
+        if self._any(text, INTENT_WORDS["excludes"]):
+            return "excludes"
+        if self._any(text, INTENT_WORDS["includes"]):
+            return "includes"
+        return None
+
+    def answer_pass_part(self, p, aspect, fmt):
+        ctx = {"package": p.slug, "activity": None}
+        if aspect == "excludes":
+            items = p.excludes_list()
+            if not items:
+                return self._reply("excludes", [{"type": "text", "text": f"Everything listed in the **{p.name}** inclusions is covered."}],
+                                   [f"What's in the {p.name}?", "How much is accommodation?"], p.slug, ctx)
+            blocks = [{"type": "text", "text": f"**Not included** in the {p.name}:"}, {"type": "list", "items": items}]
+            if p.note:
+                blocks.append({"type": "text", "text": "**Please note:** " + p.note})
+            return self._reply("excludes", blocks, [f"What's in the {p.name}?", "How much is accommodation?", "Show activities to add"], p.slug, ctx)
+        items = p.includes_list()
+        if fmt == "short":
+            blocks = [{"type": "text", "text": f"**{p.name}** ({inr(p.price_now)} per person) includes: " + "; ".join(items) + "."}]
+        else:
+            blocks = [{"type": "text", "text": f"The **{p.name}** ({inr(p.price_now)} per person) includes:"}, {"type": "list", "items": items}]
+        return self._reply("includes", blocks, ["What's not included?", "How much is accommodation?", "Show activities to add", "How do I book?"], p.slug, ctx)
 
     def answer_packages(self, pkgs, fmt, text):
         if fmt == "table" or (len(pkgs) != 1 and fmt in ("auto", "long")):
@@ -682,25 +722,35 @@ class Barfi:
         answer, source = ai.ask(raw, self.knowledge(), self.ctx.get("history") or [])
         if not answer:
             return None
-        return self._reply("ai", text_blocks(answer),
+        answer, pages = ai.split_links(answer)
+        blocks = text_blocks(answer)
+        links = [{"label": label, "url": reverse(name)} for label, name in pages]
+        if links:
+            blocks.append({"type": "links", "items": links})
+        return self._reply("ai", blocks,
                            ["What's in the Festival Pass?", "How much is accommodation?", "How do I book?", "Speak to our team"],
                            source or "ai")
 
-    def _needs_ai(self, text, words):
-        """True when the rules (one message at a time) would likely miss the point: a follow-up to the earlier chat,
-        a price question about a group or a room type, or a long question that mixes several things."""
-        if not ai.enabled():
+    def _rules_sure(self, raw, text, words, reply):
+        """True when Barfi's own rules certainly understood the message, so their (instant, exact) answer is used.
+        Everything else is read by the AI, which understands what the guest means, follow-ups included."""
+        if reply["intent"] == "fallback":
             return False
+        n = norm(raw)
+        if n in {norm(c) for c in self.ctx.get("chips") or []} or any(n == norm(f.question) for f in self.faqs):
+            return True  # a suggestion chip or an FAQ question, word for word
         if self.ctx.get("history") and (text.startswith(FOLLOW_START) or words & REFER):
-            return True
-        if self._any(text, PRICE) and (words & QUOTE or re.search(r"\b\d+\s*(of us|people|persons|guests|pax|adults)\b", text)):
-            return True
-        return len(words) >= 14
+            return False  # leans on the earlier chat: the rules can't see that
+        if self._any(text, PRICE) and (words & QUOTE or re.search(r"\b\d+\b", text)):
+            return False  # a price for a group or a room type: the AI works out the exact total
+        content = [w for w in words if w not in STOP]
+        if words & {"total", "altogether", "overall"} or len([w for w in content if w not in self.vocab and not w.isdigit()]) >= 2:
+            return False  # a total, or words the rules don't know (Hinglish, details): they only caught part of it
+        if reply["intent"] in SURE_INTENTS and len(content) <= 6:
+            return True  # e.g. "what happens on day 3", "list the inclusions"
+        return len(content) <= 3  # e.g. "snowmobile price", "accommodation", "dates"
 
-    def fallback(self, text, raw="", tried_ai=False):
-        answer = self.ask_ai(raw) if raw and not tried_ai else None
-        if answer:
-            return answer
+    def fallback(self, text):
         best, _ = self._faq(text)
         sugg = [best.question] if best else []
         return self._reply("fallback", [
@@ -718,22 +768,20 @@ class Barfi:
             reply = self.welcome()
             reply["ctx"] = {"history": [], "package": None, "activity": None}
             return reply
-        reply = self._route(raw)
+        text = self._fix(norm(raw))
+        words = set(text.split())
+        reply = self._route(text)
+        if ai.allowed() and not self._rules_sure(raw, text, words, reply):
+            reply = self.ask_ai(raw) or reply  # AI down or over its daily limit: the rules' answer
         history = list(self.ctx.get("history") or [])
         history.append({"q": raw, "a": blocks_text(reply["blocks"])[:1500]})
-        reply["ctx"] = {**(reply.get("ctx") or {}), "history": history[-ai.HISTORY_TURNS:]}
+        reply["ctx"] = {**(reply.get("ctx") or {}), "history": history[-ai.HISTORY_TURNS:], "chips": reply["suggestions"]}
         return reply
 
-    def _route(self, raw):
-        text = self._fix(norm(raw))
+    def _route(self, text):
+        """Barfi's own rules: the best structured answer they can find for one message (no AI)."""
         fmt = self._format(text)
         words = set(text.split())
-
-        tried_ai = self._needs_ai(text, words)
-        if tried_ai:
-            answer = self.ask_ai(raw)
-            if answer:
-                return answer
 
         day, wk = self._day(text), self._week(text)
         if day:
@@ -751,6 +799,12 @@ class Barfi:
         if "apres" in words and not self._any(text, ["only", "package", "pass", "plan"]) and not acts:
             acts = [a for a in self.activities if a.slug == "apres-ski-party"]
             pkgs = [p for p in pkgs if p.slug != "apres-only"]
+
+        # "list the inclusions" / "what's in the pass?" / "what's not included?": only that part of the pass, as a list
+        # (not the whole pass card with the description, the exclusions and the note)
+        aspect = self._pass_aspect(text, words)
+        if aspect and not acts and self.packages:
+            return self.answer_pass_part(pkgs[0] if pkgs else self.packages[0], aspect, fmt)
 
         faq, fscore = self._faq(text)
         strong_faq = fscore >= 6
@@ -820,4 +874,4 @@ class Barfi:
             return self.answer_location()
         if faq and fscore >= 2:
             return self.answer_faq(faq)
-        return self.fallback(text, raw, tried_ai)
+        return self.fallback(text)
