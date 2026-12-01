@@ -97,30 +97,41 @@ the server reads them from the session draft, never from these hidden fields.{% 
         <div class="bnav end"><button class="btn dk" type="submit">Continue to accommodation &amp; add-ons <span class="arrow"></span></button></div>
 
         {% elif step == 2 %}
-        {# Accommodation: only with a pass that allows it (the Festival Pass). site.js shows/hides it and prices it. #}
+        {% comment %}Accommodation (client, 1 Dec 2026): one choice, "No accommodation" or a room with its sharing, each option
+           carrying its own prices (per night and for the festival's nights). The radio "acc" is "<room slug>:<shared|solo>",
+           or "" for none; the server splits it into room and occupancy (_apply_step2). Only with a pass that allows
+           accommodation (the Festival Pass): site.js hides it otherwise and prices the choice in the summary.{% endcomment %}
         <fieldset class="bstep" id="staystep" style="margin:0">
           <legend class="sr">Accommodation</legend>
-          <div class="sh"><i>1</i><h2>Book accommodation?</h2></div>
-          <p style="margin:-6px 0 18px;color:var(--mute)">Accommodation is not included in the Festival Pass. You can book it separately here, at an extra cost: six nights at Grand Mumtaz Resorts Gulmarg with breakfast and dinner. Or arrange your own accommodation.</p>
-          {% include "catalog/_room_costs.html" with rooms=room_costs %}
-          <div class="popts n{{ rooms|length|add:1 }}">
-            <label class="popt"><input type="radio" name="room" value=""{% if not draft.room %} checked{% endif %}><b>No accommodation</b><span>I'll arrange my own accommodation</span></label>
+          <div class="sh"><h2>Your accommodation</h2></div>
+          <p class="acc-lede">Accommodation is not included in the Festival Pass. Add it here for {{ nights }} nights at Grand Mumtaz Resorts Gulmarg with breakfast and dinner, or arrange your own.</p>
+          <p class="acc-how">{% icon 'info' %}<span><b>Twin sharing</b> means 2 guests share one room, so each pays half the room rate. A <b>single room</b> is yours alone, at the full room rate.</span></p>
+          <div class="accs">
+            <label class="aco aco-none"><input type="radio" name="acc" value=""{% if not draft.room %} checked{% endif %}>
+              <span class="aco-t"><b>No accommodation</b><small>I'll arrange my own</small></span><span class="aco-p"><b>₹0</b></span></label>
             {% for x in rooms %}
-            <label class="popt"><input type="radio" name="room" value="{{ x.r.slug }}"{% if draft.room == x.r.slug %} checked{% endif %}>
-              <b>{{ x.r.name }}</b>{% if x.r.note %}<span>{{ x.r.note }}</span>{% endif %}<span>{{ nights }} nights · breakfast and dinner</span></label>
+            <div class="acr">
+              <p class="acr-h"><span class="acr-n">{{ x.r.name }}</span><span class="acr-rate"><b>{{ x.r.price_per_night|inr }}</b> per room, per night</span></p>
+              {% if x.r.note %}<p class="acr-note">{{ x.r.note }}</p>{% endif %}
+              <div class="acr-opts">
+                <label class="aco"><input type="radio" name="acc" value="{{ x.r.slug }}:shared"{% if draft.room == x.r.slug and draft.occupancy != "solo" %} checked{% endif %}>
+                  <span class="aco-t"><b>Twin sharing</b><small>{{ x.shared_night|inr }} per person, per night</small></span>
+                  <span class="aco-p"><b>{{ x.shared|inr }}</b><small>per person · {{ nights }} nights</small></span></label>
+                <label class="aco"><input type="radio" name="acc" value="{{ x.r.slug }}:solo"{% if draft.room == x.r.slug and draft.occupancy == "solo" %} checked{% endif %}>
+                  <span class="aco-t"><b>Single room</b><small>{{ x.r.price_per_night|inr }} per night</small></span>
+                  <span class="aco-p"><b>{{ x.solo|inr }}</b><small>per person · {{ nights }} nights</small></span></label>
+              </div>
+            </div>
             {% endfor %}
           </div>
-          <div id="occstep" style="margin-top:16px">
-            <p class="agh">Sharing or single?</p>
-            <div class="popts n2">
-              <label class="popt"><input type="radio" name="occupancy" value="shared"{% if draft.occupancy != "solo" %} checked{% endif %}><b>Twin sharing</b><span>2 guests share the room and each pays half the room rate</span><strong data-occ="shared">–</strong><span>per person · {{ nights }} nights</span></label>
-              <label class="popt"><input type="radio" name="occupancy" value="solo"{% if draft.occupancy == "solo" %} checked{% endif %}><b>Single room</b><span>The room is yours alone, at the full room rate</span><strong data-occ="solo">–</strong><span>per person · {{ nights }} nights</span></label>
-            </div>
-          </div>
+          {% if combo.off %}<p class="acc-offer">{% icon 'check' %}<span><b>Pre-sale:</b> {{ combo.off|inr }} off each {{ combo.pass.name }} when you add accommodation before {{ festival.early_bird_ends|fdate }}.</span></p>{% endif %}
+          <p class="acc-conf" id="accconf" aria-live="polite" hidden></p>
+          {% if festival.phone %}<a class="acc-call" href="tel:{{ festival.phone|cut:' '|cut:'-' }}">{% icon 'phone' %}<span>Click here to contact us for any queries</span></a>
+          {% else %}<a class="acc-call" href="{% url 'core:contact' %}">{% icon 'phone' %}<span>Click here to contact us for any queries</span></a>{% endif %}
         </fieldset>
 
         <div class="bstep">
-          <div class="sh"><i>2</i><h2>Add activities</h2></div>
+          <div class="sh"><h2>Add activities</h2></div>
           <p style="margin:-6px 0 18px;color:var(--mute)">Optional extras, priced on their own. Set how many people want each one. Anything your pass already includes is marked “Included”.</p>
           <div class="alist">
             {% for g in groups %}
@@ -139,7 +150,7 @@ the server reads them from the session draft, never from these hidden fields.{% 
         </div>
 
         <div class="bstep">
-          <div class="sh"><i>3</i><h2>Anything we should know?</h2></div>
+          <div class="sh"><h2>Anything we should know?</h2></div>
           <div class="field"><label for="notes">Notes <span class="help">(optional)</span></label><textarea id="notes" name="notes" rows="4" placeholder="Room preference, arrival flight, anything else…">{{ draft.notes }}</textarea></div>
         </div>
         <div class="bnav"><a class="btn gl" href="{% url 'bookings:builder' %}#steps"><span aria-hidden="true">←</span> Back</a><button class="btn dk" type="submit">Continue to your details <span class="arrow"></span></button></div>

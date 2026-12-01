@@ -128,23 +128,20 @@ class SiteTests(TestCase):
         self.assertContains(page, "₹63,500")
         self.assertNotContains(page, "Après Pass")
         self.client.post(book, {"package": "freeride", "guests": "1", "week": "1"})
-        # step 2 (client, 1 Dec 2026): first the two room rates, per room, per night, and nothing else
+        # step 2 (client, 1 Dec 2026): one accommodation choice, each option carrying its own prices
         extras = self.client.get(reverse("bookings:extras"))
         html = extras.content.decode()
-        rates = html.split('class="rcost"')[1]
-        self.assertIn("₹14,000</b> per room, per night", rates)
-        self.assertIn("₹16,500</b> per room, per night", rates)
-        for gone in ("₹7,000", "₹8,250", "<table"):
-            self.assertNotIn(gone, rates)
-        # then Festival Pass + Accommodation: the ₹63,500 pass plus 6 nights, per person, single and twin sharing
-        combo = html.split('class="rcost"')[2]
-        self.assertIn("Festival Pass + Accommodation", combo)
-        table = combo.split("<table>")[1].split("</table>")[0]
-        for price in ("₹1,47,500", "₹1,05,500", "₹1,62,500", "₹1,13,000"):  # Premium single / twin, Executive single / twin
-            self.assertIn(price, table)
-        self.assertNotIn("<s>", table)  # no pre-sale price once it has ended
-        self.assertNotIn("Pre-sale", combo)
-        self.assertNotIn("Solo", table)
+        self.assertIn('name="acc" value="" checked', html)  # no accommodation until the guest picks it
+        for slug, rate, twin_night, twin, single in (("premium", "₹14,000", "₹7,000", "₹42,000", "₹84,000"),
+                                                     ("executive", "₹16,500", "₹8,250", "₹49,500", "₹99,000")):
+            room = html.split(f'name="acc" value="{slug}:shared"')[0].rsplit('class="acr"', 1)[1] + html.split(f'name="acc" value="{slug}:shared"')[1].split('class="acr"')[0]
+            self.assertIn(f"{rate}</b> per room, per night", room)
+            self.assertIn(f"{twin_night} per person, per night", room)
+            self.assertIn(f"<b>{twin}</b><small>per person · 6 nights", room)
+            self.assertIn(f"<b>{single}</b><small>per person · 6 nights", room)
+            self.assertIn(f'value="{slug}:solo"', room)
+        for gone in ("<table", "rcost", "Sharing or single?", "while booking", "Pre-sale"):
+            self.assertNotIn(gone, html.split('id="staystep"')[1].split("</fieldset>")[0])
         # add-ons show their price but not their duration
         for a in Activity.objects.filter(is_active=True, is_addon=True).exclude(duration=""):
             self.assertNotContains(extras, f"· {a.duration}<")
@@ -164,11 +161,11 @@ class SiteTests(TestCase):
         self.assertIn('name="guests" id="guests" value="1"', page)
         self.assertIn('id="cartn">1<', page)
         # step 2 choices are kept the same way
-        self.client.post(reverse("bookings:save"), {"step": "2", "room": "premium", "occupancy": "solo", "act_snowmobile": "1"})
+        self.client.post(reverse("bookings:save"), {"step": "2", "acc": "premium:solo", "act_snowmobile": "1"})
         # (a browser's refresh sends the same Referer the page first had: here, step 1)
         page = self.client.get(reverse("bookings:extras"), HTTP_REFERER="http://testserver" + reverse("bookings:builder")).content.decode()
-        self.assertIn('name="room" value="premium" checked', page)
-        self.assertIn('name="occupancy" value="solo" checked', page)
+        self.assertIn('name="acc" value="premium:solo" checked', page)
+        self.assertNotIn('value="premium:shared" checked', page)
 
     def test_404(self):
         self.assertEqual(self.client.get("/no-such-page/").status_code, 404)
@@ -299,10 +296,9 @@ class SiteTests(TestCase):
         fest.save()
         self.assertEqual(pkg.stay_discount_now, 5000)
         self.client.post(reverse("bookings:builder"), {"package": "freeride", "guests": "1", "week": "1"})
-        combo = self.client.get(reverse("bookings:extras")).content.decode().split('class="rcost"')[2]
-        self.assertIn("₹5,000 off each Festival Pass booked with accommodation", combo)
-        self.assertIn("<s>₹1,05,500</s><b>₹1,00,500</b>", combo)  # Premium twin sharing
-        self.assertIn("<s>₹1,62,500</s><b>₹1,57,500</b>", combo)  # Executive single
+        step2 = self.client.get(reverse("bookings:extras")).content.decode()
+        self.assertIn("₹5,000 off each Festival Pass when you add accommodation", step2)
+        self.assertIn("<b>₹42,000</b><small>per person · 6 nights", step2)  # room prices stay as they are
         # the pre-sale tag in the Book Now hero (client, 1 Dec 2026)
         self.assertContains(self.client.get(reverse("bookings:builder")), '<span class="pt-k">Pre-sale</span>', html=False)
         # with a room: the discount is fixed on the booking and taken off the total, for every pass
@@ -363,7 +359,7 @@ class SiteTests(TestCase):
     def test_accommodation_only_when_the_guest_adds_it(self):
         """Client, 1 Dec 2026: accommodation never shows as added until the guest picks it on step 2."""
         self.client.post(reverse("bookings:builder"), {"package": "freeride", "guests": "1", "week": "1"})
-        self.assertContains(self.client.get(reverse("bookings:extras")), 'name="room" value="" checked')  # starts with none
+        self.assertContains(self.client.get(reverse("bookings:extras")), 'name="acc" value="" checked')  # starts with none
         self.client.post(reverse("bookings:extras"), {"room": "premium", "occupancy": "solo"})
         inside = {"HTTP_REFERER": "http://testserver" + reverse("bookings:extras")}
         self.client.get(reverse("bookings:builder"), **inside)  # Back to step 1 keeps the room
@@ -373,7 +369,7 @@ class SiteTests(TestCase):
             self.client.post(reverse("bookings:extras"), {"room": "premium", "occupancy": "solo"})
             page = self.client.get(reverse("bookings:extras"), **ref)
             self.assertEqual(self.client.session[DRAFT]["room"], "")
-            self.assertContains(page, 'name="room" value="" checked')
+            self.assertContains(page, 'name="acc" value="" checked')
         self.client.get(reverse("bookings:builder") + "?package=freeride&room=premium")  # a link can't add a room
         self.assertEqual(self.client.session[DRAFT]["room"], "")
 

@@ -267,15 +267,14 @@
       const ws = $("#weekstep"), wk = val("week");
       const needsWeek = !!(pkg && DATA.packages[pkg] && DATA.packages[pkg].batch);
       if (ws) ws.hidden = !needsWeek;
-      /* accommodation: only for a pass that allows it (the Festival Pass); twin sharing = half the room rate each, solo = the whole rate */
-      const ss = $("#staystep"), os = $("#occstep"), canStay = !!(pkg && DATA.packages[pkg] && DATA.packages[pkg].stay);
-      const roomSlug = canStay ? val("room") : "";
-      const room = DATA.rooms[roomSlug], occ = val("occupancy") || "shared";
+      /* accommodation: only for a pass that allows it (the Festival Pass); twin sharing = half the room rate each, solo = the whole rate.
+         On step 2 it is one radio, "acc" = "<room>:<shared|solo>" or "" for none; the other steps carry room and occupancy as hidden fields. */
+      const ss = $("#staystep"), canStay = !!(pkg && DATA.packages[pkg] && DATA.packages[pkg].stay);
+      const onAcc = !!bf.querySelector('input[name="acc"]');
+      const [accRoom, accOcc] = onAcc ? val("acc").split(":") : [val("room"), val("occupancy")];
+      const roomSlug = canStay ? accRoom || "" : "";
+      const room = DATA.rooms[roomSlug], occ = accOcc === "solo" ? "solo" : "shared";
       if (ss) ss.hidden = !canStay;
-      if (os) os.hidden = !room;
-      if (room) $$("[data-occ]", bf).forEach((el) => {
-        el.textContent = inr((el.dataset.occ === "solo" ? room.rate : room.rate / 2) * DATA.nights);
-      });
       if (pkg && DATA.packages[pkg]) {
         const p = DATA.packages[pkg]; total += p.price * g; deposit += (room ? p.stayDeposit : p.deposit) * g;
         const when = needsWeek ? (wk ? ` · Week ${wk}` : " · choose your week") : "";
@@ -289,6 +288,17 @@
         if (off) {
           total -= off * g;
           rows.push(`<tr class="disc"><td>Pre-sale discount<small>${inr(off)} off × ${g} pass${g > 1 ? "es" : ""} booked with accommodation</small></td><td>−${inr(off * g)}</td></tr>`);
+        }
+      }
+      /* step 2: one line confirming the accommodation chosen, for the whole group */
+      const conf = $("#accconf");
+      if (conf) {
+        conf.hidden = !room;
+        if (room) {
+          const off = (DATA.packages[pkg] && DATA.packages[pkg].stayOff) || 0;
+          conf.innerHTML = `<b>${room.name}, ${occ === "solo" ? "single room" : "twin sharing"}</b> for ${g} guest${g > 1 ? "s" : ""}: `
+            + `<b>${inr((occ === "solo" ? room.rate : room.rate / 2) * DATA.nights * g)}</b> for ${DATA.nights} nights`
+            + (off ? ` · ${inr(off * g)} pre-sale discount on your pass${g > 1 ? "es" : ""}` : "");
         }
       }
       Object.keys(DATA.activities).forEach((slug) => {

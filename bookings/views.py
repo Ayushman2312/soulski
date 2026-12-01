@@ -20,7 +20,7 @@ from django.views.decorators.http import require_POST
 from django.urls import reverse
 
 from catalog.models import Activity, Festival, Package, RoomType
-from catalog.views import pass_with_rooms, rooms_with_prices
+from catalog.views import pass_with_rooms
 from core.tasks import queue, send_booking_confirmation, send_team_booking_alert
 
 from .forms import guest_formset
@@ -133,7 +133,7 @@ def _context(request, step, draft, **extra):
         "step": step, "draft": draft, "packages": packages, "pkg": pkg, "groups": groups, "data_json": json.dumps(data),
         "rooms": [{"r": r, "shared": r.per_guest(RoomType.SHARED, nights), "solo": r.per_guest(RoomType.SOLO, nights),
                    "shared_night": r.night_rate(RoomType.SHARED)} for r in rooms],
-        "room_costs": rooms_with_prices(), "nights": nights,
+        "nights": nights,
         # the pass guests add a room to: the one picked in step 1, else the first that allows accommodation
         "combo": pass_with_rooms(pkg if pkg and pkg.stay_optional else next((p for p in packages if p.stay_optional), None)),
         "batches": fest.batches() if fest else [],
@@ -154,9 +154,11 @@ def _apply_step1(d, data, packages):
 def _apply_step2(d, data):
     """Accommodation, sharing, add-ons and notes, from step 2's form."""
     pkg = Package.objects.filter(slug=d["package"]).first()
-    room = data.get("room") or ""
+    if "acc" in data:  # the step 2 page sends one choice, "<room slug>:<shared|solo>" or "" for none
+        room, _, occ = (data.get("acc") or "").partition(":")
+    else:
+        room, occ = data.get("room") or "", data.get("occupancy")
     d["room"] = room if (pkg and pkg.stay_optional and RoomType.objects.filter(slug=room).exists()) else ""
-    occ = data.get("occupancy")
     d["occupancy"] = occ if occ in (RoomType.SHARED, RoomType.SOLO) else RoomType.SHARED
     d["acts"] = {a.slug: _int(data.get(f"act_{a.slug}"), 0, 0)
                  for a in Activity.objects.filter(is_active=True, is_addon=True) if _int(data.get(f"act_{a.slug}"), 0, 0)}

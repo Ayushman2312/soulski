@@ -1,11 +1,8 @@
 {% load static soulski %}{% comment %}Room categories (ROOMS in catalog/views.py): the client's photos under the client's own labels.
 Never cropped: each frame takes its photo's own proportions (--w/--h), so a row shares one height and every photo shows in full.
-Prices are not shown under the photos (client, 27 Nov 2026): they sit in one cost table below the rooms,
-per person per night, single or twin sharing (RoomType rates in admin).{% endcomment %}
+Each room shows its rate per room, per night (client, 1 Dec 2026); twin sharing and single prices are on Book Now, step 2.{% endcomment %}
 {% for r in rooms %}
 <div class="sgal-h"><h3>{{ r.name }}</h3>
   <div class="sgal-meta">{% if r.rate %}<span class="rnight"><b>{{ r.rate|inr }}</b> per room / night</span>{% endif %}{% if r.note %}<span class="rnote">{{ r.note }}</span>{% endif %}</div></div>
 <div class="rgal" aria-label="Photos of the {{ r.name }}">{% for row in r.rows %}<div class="rgal-row">{% for src, w, h in row %}<figure style="--w:{{ w }};--h:{{ h }}"><img src="{% static src %}" alt="{{ r.name }}, photo" width="{{ w }}" height="{{ h }}" loading="lazy"></figure>{% endfor %}</div>{% endfor %}</div>
 {% endfor %}
-
-{% if not hide_costs %}{% include "catalog/_room_costs.html" %}{% endif %}{# the room cost table shows on Book Now only, not on the home or Accommodation page (28 Nov 2026) #}
