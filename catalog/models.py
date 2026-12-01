@@ -23,7 +23,7 @@ class Festival(models.Model):
     start_date = models.DateField()
     end_date = models.DateField()
     batch_size = models.PositiveSmallIntegerField(default=25, help_text="Guests per batch (week). Places left are counted from bookings")
-    early_bird_ends = models.DateField(null=True, blank=True, help_text="Early-bird prices apply to bookings made before this date (IST)")
+    early_bird_ends = models.DateField(null=True, blank=True, help_text="Last day of the pre-sale / early-bird offer: it applies to bookings made on or before this date (IST)")
     early_bird_percent = models.PositiveSmallIntegerField(default=30, help_text="Early-bird discount, in percent")
     village_altitude_m = models.PositiveIntegerField(default=2650)
     top_altitude_m = models.PositiveIntegerField(default=3980)
@@ -56,7 +56,7 @@ class Festival(models.Model):
         return self.nights + 1
 
     def early_bird_active(self):
-        return bool(self.early_bird_ends) and timezone.localdate() < self.early_bird_ends
+        return bool(self.early_bird_ends) and timezone.localdate() <= self.early_bird_ends  # inclusive: "Book by 20th December" (client, 1 Dec 2026)
 
     def batches(self):
         """One entry per week: dates, size and places left (non-cancelled bookings on a pass that needs a week)."""

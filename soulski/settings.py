@@ -169,14 +169,23 @@ GOOGLE_SITE_VERIFICATION = env("GOOGLE_SITE_VERIFICATION", "")  # Search Console
 BING_SITE_VERIFICATION = env("BING_SITE_VERIFICATION", "")  # Bing Webmaster Tools msvalidate.01 content value
 INDEXNOW_KEY = env("INDEXNOW_KEY", "")  # 8-128 letters/digits; served at /<key>.txt for Bing/Yandex IndexNow
 
-# ---------- Barfi chatbot: Google Gemini (optional) ----------
-# Barfi answers from its own rules first. Questions it can't answer go to Gemini, with the site's data as the only
-# source. Get a key at https://aistudio.google.com/apikey. Empty: Barfi works without AI, as before.
+# ---------- Barfi chatbot AI (optional) ----------
+# Barfi answers from its own rules first. Follow-ups, group/room price questions and questions the rules can't answer go
+# to an AI (chatbot/ai.py) with the site's data as the only source and the chat so far. Empty keys: no AI, as before.
+AI_PROVIDERS = env("AI_PROVIDERS", "openai,gemini")  # order to try them in; only those with a key are used
+AI_TIMEOUT = int(env("AI_TIMEOUT", "25"))  # total seconds (all providers and tries) before the normal reply instead
+# OpenAI: key from https://platform.openai.com/api-keys
+OPENAI_API_KEY = env("OPENAI_API_KEY", "")
+OPENAI_MODEL = env("OPENAI_MODEL", "gpt-5.4-mini")
+OPENAI_FALLBACK_MODEL = env("OPENAI_FALLBACK_MODEL", "")
+OPENAI_REASONING_EFFORT = env("OPENAI_REASONING_EFFORT", "low")  # dropped automatically for models that don't take it
+OPENAI_MAX_TOKENS = int(env("OPENAI_MAX_TOKENS", "2000"))  # includes the model's thinking; answers themselves are short
+# Google Gemini: key from https://aistudio.google.com/apikey
 GEMINI_API_KEY = env("GEMINI_API_KEY", "") or env("GOOGLE_API_KEY", "")
-GEMINI_MODEL = env("GEMINI_MODEL", "gemini-flash-latest")
+GEMINI_MODEL = env("GEMINI_MODEL", "gemini-flash-lite-latest")
 # Tried when the main model is busy (503) or out of quota (429). Leave empty for no backup.
-GEMINI_FALLBACK_MODEL = env("GEMINI_FALLBACK_MODEL", "gemini-flash-lite-latest")
-GEMINI_TIMEOUT = int(env("GEMINI_TIMEOUT", "15"))  # total seconds (all tries) before giving the normal reply instead
+GEMINI_FALLBACK_MODEL = env("GEMINI_FALLBACK_MODEL", "gemini-flash-latest")
+GEMINI_TIMEOUT = int(env("GEMINI_TIMEOUT", "15"))  # used by gemini_check only
 
 # ---------- Celery (background emails) ----------
 # Production: Redis on the same server. With no broker set, tasks run immediately (local preview, tests).

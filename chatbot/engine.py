@@ -2,8 +2,9 @@
 
 It answers only from the site's own data (Festival, Package, Activity, Stay,
 ItineraryDay, FAQ) so answers always match the website. Questions the rules can't
-answer go to Google Gemini (chatbot/gemini.py) when GEMINI_API_KEY is set, with the
-same site data as its only source.
+answer, follow-ups that lean on earlier messages ("and for 2 people?") and questions that mix
+several things go to the AI (chatbot/ai.py: OpenAI, then Gemini as backup) with the same site data as its only
+source and the chat so far. Every turn is kept in the session (ctx["history"]) so the AI remembers the chat.
 
 Replies are a list of typed blocks the widget renders:
     text   {"text": "..."}                        (**bold** allowed)
@@ -26,7 +27,10 @@ from django.templatetags.static import static
 from django.urls import reverse
 
 from catalog.models import FAQ, Activity, Festival, ItineraryDay, Package, PackingGroup, RoomType, Stay
+from catalog.views import pass_with_rooms, rooms_with_prices
 from core.dates import nice, span, spans
+
+from . import ai
 
 STOP = set("""a an the i im i'm me my we our you your is are am was be been do does did can could would should will
 to of in on at for with and or but if so it its this that these those there here what whats which who whom how
@@ -89,6 +93,61 @@ def norm(text):
 
 def has_phrase(text, phrase):
     return re.search(rf"(?<![a-z0-9]){re.escape(phrase)}(?![a-z0-9])", text) is not None
+
+
+EXTEND_NOTE = "If you want any kind of extra ski or snowboard day or an extra night in a room, please contact us directly."
+
+# Signs that a message leans on the earlier chat, so the rules (which read one message at a time) would miss it.
+FOLLOW_START = ("and ", "what about", "how about", "also ", "so ", "but ", "then ", "same ", "what if", "if i ", "if we ",
+                "is that", "is this", "is it ", "does that", "does it", "does this", "are they", "are those", "for both",
+                "for us", "for my", "for two", "for 2", "ok and", "okay and", "cool and")
+REFER = {"it", "that", "this", "those", "these", "them", "they", "both", "same", "above", "previous", "earlier", "there", "one"}
+# Signs of a price question about a particular group or room: the AI works out the total from the site's prices.
+QUOTE = {"total", "altogether", "overall", "couple", "we", "us", "our", "both", "twin", "single", "solo", "sharing",
+         "people", "persons", "guests", "pax", "adults", "friends", "family", "group"}
+
+
+def blocks_text(blocks):
+    """A reply's blocks as plain text, kept in the chat history so the AI knows what Barfi already said."""
+    out = []
+    for b in blocks or []:
+        t = b.get("type")
+        if t == "text":
+            out.append(b["text"])
+        elif t == "list":
+            out += [f"- {i}" for i in b["items"]]
+        elif t == "steps":
+            out += [f"- {i['title']}: {i['text']}".rstrip(": ") for i in b["items"]]
+        elif t == "table":
+            out.append(" | ".join(b["columns"]).strip(" |"))
+            out += [" | ".join(str(c) for c in r) for r in b["rows"]]
+        elif t == "cards":
+            out += [" · ".join(x for x in (c.get("title"), c.get("price"), c.get("subtitle")) if x) for c in b["items"]]
+        elif t == "links":
+            out += [f"(link: {i['label']})" for i in b["items"]]
+    return "\n".join(out)
+
+
+def text_blocks(answer):
+    """The AI's plain-text answer as widget blocks: paragraphs become text, "- " lines become a list."""
+    blocks = []
+    bullet = re.compile(r"^\s*(?:[-*•]|\d+[.)])\s+")
+    for para in re.split(r"\n\s*\n", answer.strip()):
+        lines = [ln.rstrip() for ln in para.splitlines() if ln.strip()]
+        text, items = [], []
+        for ln in lines:
+            ln = re.sub(r"^#+\s*", "", ln)  # no headings
+            if bullet.match(ln):
+                items.append(bullet.sub("", ln))
+            elif items:
+                items[-1] += " " + ln.strip()
+            else:
+                text.append(ln.strip())
+        if text:
+            blocks.append({"type": "text", "text": " ".join(text)})
+        if items:
+            blocks.append({"type": "list", "items": items})
+    return blocks
 
 
 class Barfi:
@@ -430,22 +489,46 @@ class Barfi:
         blocks.append({"type": "links", "items": [{"label": "Open the packing checklist", "url": reverse("core:faq") + "#pack"}]})
         return self._reply("packing", blocks, ["What happens on day 1?", "What's the weather like?", "What's in the Festival Pass?"], "packing")
 
+    def _rooms(self):
+        return [r for r in rooms_with_prices() if r["rate"]]
+
+    def _combo(self):
+        """Festival Pass + Accommodation prices per person (the Book Now box), and the pre-sale discount."""
+        pkg = next((p for p in self.packages if p.stay_optional), None)
+        return pass_with_rooms(pkg, self._rooms()) if pkg else {"pass": None, "off": 0, "rows": []}
+
+    def _presale_line(self):
+        combo = self._combo()
+        if not (combo["off"] and self.fest and self.fest.early_bird_ends):
+            return ""
+        return (f"**Pre-sale:** {inr(combo['off'])} off each {combo['pass'].name} booked with accommodation. "
+                f"Book by {nice(self.fest.early_bird_ends)}.")
+
     def answer_stay(self, fmt):
-        if fmt in ("table",):
-            blocks = [{"type": "table", "columns": ["Accommodation", "Type", "Distance", "Rooms"], "rows": [[s.name, s.kind, s.distance, ", ".join(s.room_list())] for s in self.stays]}]
-        elif fmt in ("list", "short"):
-            blocks = [{"type": "list", "items": [f"**{s.name}** ({s.kind}) · {s.distance}" for s in self.stays]}]
+        rooms = self._rooms()
+        n = rooms[0]["nights"] if rooms else (self.fest.nights if self.fest else 6)
+        if fmt in ("list", "short"):
+            blocks = [{"type": "list", "items": [f"**{r['name']}** · {inr(r['rate'])} per room, per night" for r in rooms]}]
         else:
-            n = self.fest.nights if self.fest else 6
-            rooms = "; ".join(f"**{r.name}** {inr(r.per_guest(RoomType.SHARED, n))} twin sharing or {inr(r.per_guest(RoomType.SOLO, n))} solo"
-                              for r in RoomType.objects.all())
-            blocks = [{"type": "text", "text": f"Accommodation is **not included** in the Festival Pass. **Festival Pass** guests can book it separately, at an extra cost: "
-                                               f"{n} nights at Grand Mumtaz Resorts Gulmarg with breakfast and dinner, per person: {rooms}."},
-                      {"type": "cards", "items": [{"title": s.name, "subtitle": s.summary, "badge": s.kind, "price": s.nights, "image": static(s.image),
-                                                   "meta": [s.distance] + s.amenity_list()[:3], "url": reverse("catalog:stay"), "cta": "See the accommodation"} for s in self.stays]}]
-        nights = [a for a in self.addons if a.per_night]
-        if nights:
-            blocks.append({"type": "text", "text": "Staying longer? Extra nights: " + "; ".join(f"**{a.name.split('·')[-1].strip()}** {self._price(a)}" for a in nights) + "."})
+            blocks = [{"type": "text", "text": "Accommodation is **not included** in the Festival Pass. You can book a room at "
+                                               + (self.stays[0].name if self.stays else "our partner accommodation")
+                                               + " separately, at extra cost, with breakfast and dinner."},
+                      {"type": "table", "columns": ["Room", "Per room, per night", f"Twin sharing, per person, {n} nights", f"Single room, {n} nights"],
+                       "rows": [[r["name"], inr(r["rate"]), inr(r["shared"]), inr(r["solo"])] for r in rooms]}]
+            combo = self._combo()
+            if combo["rows"]:
+                now = "_now" if combo["off"] else ""
+                blocks.append({"type": "text", "text": f"**{combo['pass'].name} + Accommodation**, per person for {n} nights"
+                                                       + (" (with the Pre-sale discount):" if combo["off"] else ":")})
+                blocks.append({"type": "table", "columns": ["Room", "Twin sharing", "Single room"],
+                               "rows": [[r["name"], inr(r["twin" + now]), inr(r["single" + now])] for r in combo["rows"]]})
+            if fmt != "table" and not combo["rows"]:
+                blocks.append({"type": "cards", "items": [{"title": s.name, "subtitle": s.summary, "badge": s.kind, "price": s.nights, "image": static(s.image),
+                                                           "meta": [s.distance] + s.amenity_list()[:3], "url": reverse("catalog:stay"), "cta": "See the accommodation"} for s in self.stays]})
+            blocks.append({"type": "links", "items": [{"label": "See the accommodation", "url": reverse("catalog:stay")}]})
+        if self._presale_line():
+            blocks.append({"type": "text", "text": self._presale_line()})
+        blocks.append({"type": "text", "text": EXTEND_NOTE})
         return self._reply("stay", blocks, ["Can I get a private room?", "What's in the Festival Pass?", "How do I get to Gulmarg?"], "stay")
 
     def answer_book(self):
@@ -523,8 +606,11 @@ class Barfi:
         return self._reply("price", [
             {"type": "text", "text": "Prices are per person. Pick a pass, then add the extras you want."},
             {"type": "table", "columns": ["Festival pass", "Price", "Deposit"], "rows": [[p.name, inr(p.price_now), inr(p.deposit_per_person) + (f" ({inr(p.stay_deposit_per_person)} with a room)" if p.has_stay_deposit else "")] for p in self.packages]},
-            {"type": "text", "text": f"Add-ons range from **{inr(lo)}** to **{inr(hi)}**, and extra hotel nights are priced per person, per night. Ask \"compare activity prices\" for the full list."},
-        ], ["Compare activity prices", "What's in the Festival Pass?", "How does payment work?"], "price")
+            {"type": "text", "text": "Accommodation is booked separately, at extra cost: "
+                                     + "; ".join(f"**{r['name']}** {inr(r['rate'])} per room, per night" for r in self._rooms()) + "."},
+            *([{"type": "text", "text": self._presale_line()}] if self._presale_line() else []),
+            {"type": "text", "text": f"Add-ons range from **{inr(lo)}** to **{inr(hi)}**. Ask \"compare activity prices\" for the full list."},
+        ], ["Compare activity prices", "How much is accommodation?", "How does payment work?"], "price")
 
     def answer_faq(self, f):
         blocks = [{"type": "text", "text": f.answer}]
@@ -532,30 +618,54 @@ class Barfi:
         return self._reply("faq", blocks, [x.question for x in related] or None, f.question[:200])
 
     def knowledge(self):
-        """The site's data as plain text, for Gemini to answer from."""
-        out = []
+        """The site's data as plain text, for the AI to answer from. Every price here is computed by the same code the
+        website uses, so the AI's answers match the pages (and chatbot/ai.py rejects any amount that isn't in here)."""
+        out = [f"TODAY: {nice(date.today(), weekday=True, year=True)}."]
         f = self.fest
         if f:
             out.append(f"FESTIVAL: {f.name} {f.edition} ({f.tagline}) by {f.organiser}, {f.location}. "
                        f"Dates: {self._when()} ({len(f.batches()) or 1} separate weeks to choose from), each {f.days} days / {f.nights} nights. "
-                       f"Only {f.batch_size} guests per week. Never promise a confirmation time (no '24 hours') and never quote places left. "
+                       f"Only {f.batch_size} guests per week. "
                        f"Nearest airport {f.airport}, then {f.transfer_time} by road. Village {f.village_altitude_m} m, "
                        f"gondola top {f.top_altitude_m} m. Balance due {f.balance_due_days} days before the festival. "
-                       f"Contact: " + ", ".join(x for x in (f.whatsapp and f"WhatsApp {f.whatsapp}", f.phone and f"phone {f.phone}",
-                                                           f.email and f"email {f.email}") if x))
+                       f"Speak to our team: " + ", ".join(x for x in (f.whatsapp and f"WhatsApp {f.whatsapp}", f.phone and f"phone {f.phone}",
+                                                                     f.email and f"email {f.email}") if x))
         for p in self.packages:
-            out.append(f"PASS {p.name}: {self._pkg_price(p)} per person; deposit {inr(p.deposit_per_person)} per person"
+            out.append(f"PASS {p.name}: {inr(p.price_now)} per person (without accommodation); deposit {inr(p.deposit_per_person)} per person"
                        + (f" ({inr(p.stay_deposit_per_person)} with accommodation)" if p.has_stay_deposit else "")
                        + f". {p.tagline}. {p.description} Includes: {'; '.join(p.includes_list())}."
                        + (f" Not included: {'; '.join(p.excludes_list())}." if p.excludes_list() else "")
-                       + (f" Note: {p.note}" if p.note else ""))
+                       + (f" Please note: {p.note}" if p.note else ""))
+        rooms = self._rooms()
+        if rooms:
+            n = rooms[0]["nights"]
+            stay_name = self.stays[0].name if self.stays else "the partner accommodation"
+            out.append(f"ACCOMMODATION PRICES at {stay_name} (booked separately from the pass, at extra cost; breakfast and dinner included). "
+                       f"Rooms are priced per room, per night. Twin sharing = 2 guests share a room and each pays half; single room = one guest pays the whole room.")
+            for r in rooms:
+                out.append(f"ROOM {r['name']}" + (f" ({r['note']})" if r.get("note") else "")
+                           + f": {inr(r['rate'])} per room, per night. Twin sharing: {inr(r['twin_night'])} per person, per night = {inr(r['shared'])} per person for {n} nights. "
+                           f"Single room: {inr(r['rate'])} per night = {inr(r['solo'])} for {n} nights.")
+            combo = self._combo()
+            if combo["rows"]:
+                name = combo["pass"].name
+                out.append(f"PASS + ACCOMMODATION ({name} plus a room for {n} nights, per person):")
+                for r in combo["rows"]:
+                    if combo["off"]:
+                        out.append(f"- {r['name']}, twin sharing: {inr(r['twin_now'])} per person with the Pre-sale discount (normally {inr(r['twin'])}). "
+                                   f"Single room: {inr(r['single_now'])} with the Pre-sale discount (normally {inr(r['single'])}).")
+                    else:
+                        out.append(f"- {r['name']}: twin sharing {inr(r['twin'])} per person; single room {inr(r['single'])}.")
+                if combo["off"] and f and f.early_bird_ends:
+                    out.append(f"PRE-SALE: {inr(combo['off'])} off each {name} booked together with accommodation (single room or twin sharing), "
+                               f"for bookings made on or before {nice(f.early_bird_ends, year=True)} (\"Book by {nice(f.early_bird_ends)}\"). "
+                               f"There is no discount on the pass without accommodation.")
+                else:
+                    out.append("PRE-SALE: there is no pre-sale discount running now.")
+        out.append(f"EXTRAS NOT SOLD ONLINE: {EXTEND_NOTE}")
         for a in self.activities:
             out.append(f"ACTIVITY {a.name} ({a.get_category_display()}): {self._price(a)}; {a.duration}; level {a.level}; "
                        f"when {a.when}" + (f"; age {a.min_age}+" if a.min_age else "") + f". {a.summary}")
-        n = f.nights if f else 6
-        for r in RoomType.objects.all():
-            out.append(f"ROOM {r.name}: {inr(r.per_guest(RoomType.SHARED, n))} per person twin sharing, "
-                       f"{inr(r.per_guest(RoomType.SOLO, n))} solo, for {n} nights (accommodation is booked separately from the pass).")
         for s in self.stays:
             out.append(f"ACCOMMODATION {s.name} ({s.kind}), {s.distance}: {s.summary} Amenities: {', '.join(s.amenity_list())}.")
         for wk, days in sorted(self.weeks.items()):
@@ -568,24 +678,29 @@ class Barfi:
             out.append(f"FAQ Q: {q.question} A: {q.answer}")
         return "\n".join(out)
 
-    def ask_gemini(self, raw):
-        from . import gemini
-
-        if not gemini.enabled():
-            return None
-        history = self.ctx.get("ai_history") or []
-        answer = gemini.ask(raw, self.knowledge(), history)
+    def ask_ai(self, raw):
+        answer, source = ai.ask(raw, self.knowledge(), self.ctx.get("history") or [])
         if not answer:
             return None
-        history = (history + [{"q": raw[:500], "a": answer[:1500]}])[-3:]
-        return self._reply("ai", [{"type": "text", "text": p.strip()} for p in answer.split("\n\n") if p.strip()],
-                           ["What's in the Festival Pass?", "Show all activities", "How do I book?", "Talk to a person"],
-                           "gemini", {"ai_history": history})
+        return self._reply("ai", text_blocks(answer),
+                           ["What's in the Festival Pass?", "How much is accommodation?", "How do I book?", "Speak to our team"],
+                           source or "ai")
 
-    def fallback(self, text, raw=""):
-        ai = self.ask_gemini(raw) if raw else None
-        if ai:
-            return ai
+    def _needs_ai(self, text, words):
+        """True when the rules (one message at a time) would likely miss the point: a follow-up to the earlier chat,
+        a price question about a group or a room type, or a long question that mixes several things."""
+        if not ai.enabled():
+            return False
+        if self.ctx.get("history") and (text.startswith(FOLLOW_START) or words & REFER):
+            return True
+        if self._any(text, PRICE) and (words & QUOTE or re.search(r"\b\d+\s*(of us|people|persons|guests|pax|adults)\b", text)):
+            return True
+        return len(words) >= 14
+
+    def fallback(self, text, raw="", tried_ai=False):
+        answer = self.ask_ai(raw) if raw and not tried_ai else None
+        if answer:
+            return answer
         best, _ = self._faq(text)
         sugg = [best.question] if best else []
         return self._reply("fallback", [
@@ -596,12 +711,29 @@ class Barfi:
 
     # ---------------- router ----------------
     def respond(self, message):
+        """Answer one message and add the exchange to the chat history (ctx["history"]). An empty message (the chat
+        opened fresh or restarted) clears the history."""
         raw = (message or "").strip()[:500]
         if not raw:
-            return self.welcome()
+            reply = self.welcome()
+            reply["ctx"] = {"history": [], "package": None, "activity": None}
+            return reply
+        reply = self._route(raw)
+        history = list(self.ctx.get("history") or [])
+        history.append({"q": raw, "a": blocks_text(reply["blocks"])[:1500]})
+        reply["ctx"] = {**(reply.get("ctx") or {}), "history": history[-ai.HISTORY_TURNS:]}
+        return reply
+
+    def _route(self, raw):
         text = self._fix(norm(raw))
         fmt = self._format(text)
         words = set(text.split())
+
+        tried_ai = self._needs_ai(text, words)
+        if tried_ai:
+            answer = self.ask_ai(raw)
+            if answer:
+                return answer
 
         day, wk = self._day(text), self._week(text)
         if day:
@@ -631,6 +763,10 @@ class Barfi:
 
         if strong_faq and not (pkgs or acts):
             return self.answer_faq(faq)
+
+        # "how much is the pass with a twin room?": the room / Pass + Accommodation prices, not just the pass card
+        if self._any(text, PRICE) and self._any(text, ["room", "rooms", "accommodation", "twin", "sharing", "single", "solo", "premium", "executive"]) and not acts:
+            return self.answer_stay(fmt if fmt != "short" else "auto")
 
         cat = self._category(text)
         if acts and not pkgs:
@@ -684,4 +820,4 @@ class Barfi:
             return self.answer_location()
         if faq and fscore >= 2:
             return self.answer_faq(faq)
-        return self.fallback(text, raw)
+        return self.fallback(text, raw, tried_ai)

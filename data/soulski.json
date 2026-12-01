@@ -23,7 +23,7 @@
     "is_sample": true,
     "balance_due_days": 30,
     "batch_size": 25,
-    "early_bird_ends": "2026-12-15",
+    "early_bird_ends": "2026-12-20",
     "early_bird_percent": 30
   },
   "packages": [

@@ -287,7 +287,7 @@ class SiteTests(TestCase):
         self.assertNotContains(self.client.get(reverse("catalog:stay")), "Add extra nights")
 
     def test_presale_discount_for_pass_and_accommodation(self):
-        """Client, 1 Dec 2026: before 15 December, ₹5,000 off each Festival Pass booked with accommodation."""
+        """Client, 1 Dec 2026: up to and including 20 December (moved from 15 Dec), ₹5,000 off each Festival Pass booked with accommodation."""
         from datetime import timedelta
 
         from django.utils import timezone
@@ -313,7 +313,10 @@ class SiteTests(TestCase):
         self._book(week="2")
         self.assertEqual(Booking.objects.order_by("-created_at").first().total, 63500)
         # after the pre-sale date: regular prices, and earlier bookings keep their discount
-        fest.early_bird_ends = timezone.localdate()
+        fest.early_bird_ends = timezone.localdate()  # the last day itself still counts ("Book by 20th December")
+        fest.save()
+        self.assertEqual(pkg.stay_discount_now, 5000)
+        fest.early_bird_ends = timezone.localdate() - timedelta(days=1)  # the last day was yesterday
         fest.save()
         self.assertEqual(pkg.stay_discount_now, 0)
         self.assertNotContains(self.client.get(reverse("bookings:builder")), "presale-tag")
@@ -405,7 +408,7 @@ class SiteTests(TestCase):
         self.client.force_login(User.objects.create_user("eb@x.co"))
         self._book(week="1")
         self.assertEqual(Booking.objects.get().package_unit_price, pkg.price_now)
-        fest.early_bird_ends = timezone.localdate()  # the offer has ended today
+        fest.early_bird_ends = timezone.localdate() - timedelta(days=1)  # the offer's last day was yesterday
         fest.save()
         self.assertFalse(pkg.on_offer)
         self.assertEqual(pkg.price_now, pkg.price_per_person)
@@ -442,7 +445,7 @@ class SiteTests(TestCase):
         self.assertEqual(r.status_code, 200)
         return r.json()
 
-    @override_settings(GEMINI_API_KEY="")
+    @override_settings(GEMINI_API_KEY="", OPENAI_API_KEY="")
     def test_chatbot_structured_answers(self):
         self.assertEqual(self._chat("")["intent"], "welcome")
         self.assertIn("table", [b["type"] for b in self._chat("compare the packages")["blocks"]])
@@ -456,41 +459,154 @@ class SiteTests(TestCase):
         self.assertEqual(self._chat("qwerty zxcv")["intent"], "fallback")
         self.assertTrue(ChatLog.objects.filter(intent="fallback").exists())
 
-    @override_settings(GEMINI_API_KEY="test-key")
-    def test_chatbot_gemini_fallback(self):
+    @override_settings(GEMINI_API_KEY="", OPENAI_API_KEY="")
+    def test_chatbot_accommodation_and_price_wording(self):
+        """Barfi's own room and price replies use the site's numbers and words (client, 1 Dec 2026)."""
+        from datetime import timedelta
+
+        from django.utils import timezone
+
+        from chatbot.engine import Barfi, blocks_text
+
+        bot = Barfi()
+        for reply in (bot.answer_stay("auto"), bot.answer_price("auto")):
+            text = blocks_text(reply["blocks"])
+            self.assertIn("per room, per night", text.lower())
+            self.assertNotRegex(text.lower(), r"\bstay(s|ing)?\b|\bhotel|\bpackage")
+            self.assertNotIn("Pre-sale", text)  # the pre-sale is over in the test data
+        stay = blocks_text(bot.answer_stay("auto")["blocks"])
+        self.assertIn("contact us directly", stay)  # extra nights aren't sold online
+        k = bot.knowledge()
+        self.assertIn("PASS + ACCOMMODATION", k)
+        self.assertIn("EXTRAS NOT SOLD ONLINE", k)
+        self.assertIn("no pre-sale discount running now", k)
+
+        Festival.objects.update(early_bird_ends=timezone.localdate() + timedelta(days=5))  # pre-sale on
+        bot = Barfi()
+        self.assertIn("**Pre-sale:** ₹5,000 off each Festival Pass booked with accommodation", blocks_text(bot.answer_stay("auto")["blocks"]))
+        k = bot.knowledge()
+        self.assertIn("₹1,00,500 per person with the Pre-sale discount (normally ₹1,05,500)", k)  # Premium Room, twin sharing
+        self.assertIn("PRE-SALE: ₹5,000 off", k)
+        # without the AI, a pass + room price question still gets the exact Book Now prices
+        r = self._chat("How much is the Festival Pass with a Premium Room on twin sharing?")
+        self.assertEqual(r["intent"], "stay")
+        self.assertIn("₹1,00,500", json.dumps(r, ensure_ascii=False))
+
+    @override_settings(OPENAI_API_KEY="test-key", GEMINI_API_KEY="")
+    def test_chatbot_ai_remembers_the_chat(self):
         from unittest import mock
 
-        with mock.patch("chatbot.gemini.ask", return_value="Yes, **Gulmarg** has snow in February.") as ask:
-            r = self._chat("qwerty zxcv")
+        with mock.patch("chatbot.ai.ask", return_value=("For **2 people** that's ₹2,11,000.", "openai:test")) as ask:
+            first = self._chat("compare the packages")  # the rules answer this one
+            self.assertEqual(first["intent"], "packages")
+            ask.assert_not_called()
+            r = self._chat("and for 2 people?")  # a follow-up: goes to the AI with the chat so far
             self.assertEqual(r["intent"], "ai")
-            self.assertIn("Gulmarg", r["blocks"][0]["text"])
             question, knowledge, history = ask.call_args.args
-            self.assertEqual(question, "qwerty zxcv")
-            self.assertIn("PASS ", knowledge)  # Gemini gets the site's data
-            self._chat("asdf ghjk")  # the earlier exchange is passed as history
-            self.assertEqual(ask.call_args.args[2][0]["q"], "qwerty zxcv")
-            self.assertEqual(self._chat("compare the packages")["intent"], "packages")  # rules still answer first
-        with mock.patch("chatbot.gemini.ask", return_value=None):  # Gemini down: the normal reply
+            self.assertEqual(question, "and for 2 people?")
+            self.assertIn("PASS ", knowledge)
+            self.assertEqual(history[0]["q"], "compare the packages")
+            self.assertIn("Festival Pass", history[0]["a"])  # Barfi's own earlier answer is remembered too
+            self._chat("what about week 2?")
+            self.assertEqual([t["q"] for t in ask.call_args.args[2]], ["compare the packages", "and for 2 people?"])
+            self.assertTrue(ChatLog.objects.filter(intent="ai", matched="openai:test").exists())
+            self._chat("")  # chat restarted: history cleared
+            self._chat("qwerty zxcv")  # unknown: the AI, with no history
+            self.assertEqual(ask.call_args.args[2], [])
+        with mock.patch("chatbot.ai.ask", return_value=(None, None)):  # AI down: the normal reply
             self.assertEqual(self._chat("qwerty zxcv")["intent"], "fallback")
 
-    @override_settings(GEMINI_API_KEY="test-key", GEMINI_MODEL="main", GEMINI_FALLBACK_MODEL="backup", GEMINI_TIMEOUT=30)
+    @override_settings(OPENAI_API_KEY="o-key", GEMINI_API_KEY="g-key", AI_PROVIDERS="openai,gemini", AI_TIMEOUT=30)
+    def test_ai_checks_prices_and_wording(self):
+        from unittest import mock
+
+        from chatbot import ai
+        from chatbot.engine import Barfi, text_blocks
+
+        k = Barfi().knowledge()
+        self.assertEqual(ai.check("The Festival Pass is ₹63,500 per person.", k), [])
+        self.assertEqual(ai.check("For 2 guests: ₹1,27,000 (₹63,500 each).", k), [])  # per person x guests is fine
+        self.assertTrue(ai.check("The Festival Pass is ₹59,999.", k))  # not a site price
+        for bad in ("Enjoy your stay!", "Our ski package", "the partner hotel", "We confirm within 24 hours.", "Only 3 places left"):
+            self.assertTrue(ai.check(bad, k), bad)
+        self.assertEqual(ai.check("Daily transfer from Hotel to ski slope/ Gondola and back.", k), [])  # site wording
+
+        good, bad = ("The Festival Pass is **₹63,500** per person.", "m"), ("Your stay is ₹12,345.", "m")
+        with mock.patch("chatbot.openai_api.chat", side_effect=[bad, good]) as oa, mock.patch("chatbot.gemini.chat") as gm:
+            self.assertEqual(ai.ask("price?", k)[0], good[0])  # rewritten once by the same AI
+            self.assertEqual(oa.call_count, 2)
+            self.assertIn("Problems:", oa.call_args.args[2])
+            gm.assert_not_called()
+        with mock.patch("chatbot.openai_api.chat", return_value=bad), mock.patch("chatbot.gemini.chat", return_value=("Ok ❄ ₹63,500.", "g")):
+            self.assertEqual(ai.ask("price?", k), ("Ok ❄ ₹63,500.", "gemini:g"))  # OpenAI kept failing: Gemini answers
+        with mock.patch("chatbot.openai_api.chat", return_value=bad), mock.patch("chatbot.gemini.chat", return_value=bad):
+            self.assertEqual(ai.ask("price?", k), (None, None))  # nothing passed: Barfi's normal reply
+
+        blocks = text_blocks("Here you go:\n- **Snowmobile** ₹2,500\n- ATV ₹2,500\n\nAnything else?")
+        self.assertEqual([b["type"] for b in blocks], ["text", "list", "text"])
+        self.assertEqual(blocks[1]["items"][0], "**Snowmobile** ₹2,500")
+
+    @override_settings(OPENAI_API_KEY="o-key", OPENAI_MODEL="mini", OPENAI_FALLBACK_MODEL="nano", OPENAI_REASONING_EFFORT="low", OPENAI_MAX_TOKENS=500)
+    def test_openai_client(self):
+        import time
+        from unittest import mock
+
+        from chatbot import openai_api
+
+        ok = {"choices": [{"message": {"content": "Hello"}, "finish_reason": "stop"}]}
+        far = time.monotonic() + 30
+        with mock.patch("chatbot.openai_api.time.sleep"):
+            # sends the system prompt, the earlier turns and the question
+            with mock.patch("chatbot.openai_api._post", return_value=(ok, 200, "")) as post:
+                self.assertEqual(openai_api.chat("SYS", [{"q": "q1", "a": "a1"}], "q2", far), ("Hello", "mini"))
+                body = post.call_args.args[1]
+                self.assertEqual([m["role"] for m in body["messages"]], ["system", "user", "assistant", "user"])
+                self.assertEqual((body["model"], body["reasoning_effort"], body["max_completion_tokens"]), ("mini", "low", 500))
+            # a model that doesn't take reasoning_effort: asked again without it
+            unsupported = (None, 400, "Unsupported parameter: 'reasoning_effort' is not supported with this model.")
+            with mock.patch("chatbot.openai_api._post", side_effect=[unsupported, (ok, 200, "")]) as post:
+                self.assertEqual(openai_api.chat("SYS", [], "q", far)[0], "Hello")
+                self.assertNotIn("reasoning_effort", post.call_args.args[1])
+            # busy twice: the backup model answers
+            busy = (None, 503, "overloaded")
+            with mock.patch("chatbot.openai_api._post", side_effect=[busy, busy, (ok, 200, "")]):
+                self.assertEqual(openai_api.chat("SYS", [], "q", far), ("Hello", "nano"))
+            # bad key or no credit: stop at once
+            for err in ((None, 401, "Incorrect API key"), (None, 429, '{"error": {"code": "insufficient_quota"}}')):
+                with mock.patch("chatbot.openai_api._post", return_value=err) as post:
+                    self.assertEqual(openai_api.chat("SYS", [], "q", far), (None, None))
+                    self.assertEqual(post.call_count, 1)
+
+    @override_settings(GEMINI_API_KEY="test-key", GEMINI_MODEL="main", GEMINI_FALLBACK_MODEL="backup")
     def test_gemini_retries_busy_errors(self):
+        import time
         from unittest import mock
 
         from chatbot import gemini
 
+        def ask():
+            return gemini.chat("SYS", [], "hi", time.monotonic() + 30)[0]
+
         ok = {"candidates": [{"content": {"parts": [{"text": "Hello"}]}}]}
-        busy = (None, 503, "The model is overloaded")
+        busy = (None, 503, "This model is currently experiencing high demand")
+        hiccup = (None, 500, "Internal error")
+        gemini._busy_until.clear()
+        self.addCleanup(gemini._busy_until.clear)
         with mock.patch("chatbot.gemini.time.sleep"):
-            # 503 twice on the main model, then the backup model answers
-            with mock.patch("chatbot.gemini._post", side_effect=[busy, busy, (ok, 200, "")]) as post:
-                self.assertEqual(gemini.ask("hi", "DATA"), "Hello")
-                self.assertEqual([c.args[0] for c in post.call_args_list], ["main", "main", "backup"])
-            # a 503 that clears on the retry
+            # 503 on the main model: no retry, straight to the backup model
             with mock.patch("chatbot.gemini._post", side_effect=[busy, (ok, 200, "")]) as post:
-                self.assertEqual(gemini.ask("hi", "DATA"), "Hello")
-                self.assertEqual(post.call_count, 2)
+                self.assertEqual(ask(), "Hello")
+                self.assertEqual([c.args[0] for c in post.call_args_list], ["main", "backup"])
+            # the busy main model is now tried last, so the next question goes to the backup first
+            with mock.patch("chatbot.gemini._post", return_value=(ok, 200, "")) as post:
+                self.assertEqual(ask(), "Hello")
+                self.assertEqual([c.args[0] for c in post.call_args_list], ["backup"])
+            gemini._busy_until.clear()
+            # a 500 that clears on the retry
+            with mock.patch("chatbot.gemini._post", side_effect=[hiccup, (ok, 200, "")]) as post:
+                self.assertEqual(ask(), "Hello")
+                self.assertEqual([c.args[0] for c in post.call_args_list], ["main", "main"])
             # a bad key is not retried
             with mock.patch("chatbot.gemini._post", return_value=(None, 400, "API key not valid")) as post:
-                self.assertIsNone(gemini.ask("hi", "DATA"))
+                self.assertIsNone(ask())
                 self.assertEqual(post.call_count, 1)

@@ -9,7 +9,6 @@ Brand naming: the company is Social Ski Club; the festival it runs is SOULSKI. T
 (site, social cards, Google's knowledge panel) is the Social Ski Club logo.
 """
 import re
-from datetime import timedelta
 
 from django.conf import settings
 from django.templatetags.static import static
@@ -211,8 +210,8 @@ def offers(request, f):
              "availability": "https://schema.org/InStock" if (f.places_left > 0 or not p.needs_batch) else "https://schema.org/SoldOut",
              "category": "primary"}
         if p.on_offer and f.fest.early_bird_ends:
-            # the offer runs for bookings made *before* early_bird_ends, so its last day is the day before
-            o["priceValidUntil"] = (f.fest.early_bird_ends - timedelta(days=1)).isoformat()
+            # early_bird_ends is the offer's last day (inclusive)
+            o["priceValidUntil"] = f.fest.early_bird_ends.isoformat()
         out.append(o)
     return out
 

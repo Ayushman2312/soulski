@@ -124,7 +124,7 @@ the server reads them from the session draft, never from these hidden fields.{% 
             </div>
             {% endfor %}
           </div>
-          {% if combo.off %}<p class="acc-offer">{% icon 'check' %}<span><b>Pre-sale:</b> {{ combo.off|inr }} off each {{ combo.pass.name }} when you add accommodation before {{ festival.early_bird_ends|fdate }}.</span></p>{% endif %}
+          {% if combo.off %}<p class="acc-offer">{% icon 'check' %}<span><b>Pre-sale:</b> {{ combo.off|inr }} off each {{ combo.pass.name }} when you add accommodation by {{ festival.early_bird_ends|fdate }}.</span></p>{% endif %}
           <p class="acc-conf" id="accconf" aria-live="polite" hidden></p>
           {% if festival.phone %}<a class="acc-call" href="tel:{{ festival.phone|cut:' '|cut:'-' }}">{% icon 'phone' %}<span>Click here to contact us for any queries</span></a>
           {% else %}<a class="acc-call" href="{% url 'core:contact' %}">{% icon 'phone' %}<span>Click here to contact us for any queries</span></a>{% endif %}

@@ -374,7 +374,7 @@ sup{font-size:.6em;line-height:0;vertical-align:.6em;letter-spacing:0}
     <div>
       <div class="price">
                 {% if p.accommodation_price %}<p class="pbreak">Festival pass {{ p.festival_price|inr }} + Accommodation cost {{ p.accommodation_price|inr }}</p>{% endif %}
-        {% if p.on_offer %}<b class="was"><s>{{ p.price_per_person|inr }}</s></b><b>{{ p.price_now|inr }}</b><span>{{ p.offer_label }} · Book before {{ festival.early_bird_ends|fdate }}</span>
+        {% if p.on_offer %}<b class="was"><s>{{ p.price_per_person|inr }}</s></b><b>{{ p.price_now|inr }}</b><span>{{ p.offer_label }} · Book by {{ festival.early_bird_ends|fdate }}</span>
         {% else %}<b>{{ p.price_now|inr }}</b><span>per person</span>{% endif %}
       </div>
       <p class="dep">Reserve with {{ p.deposit_per_person|inr }} per person{% if p.has_stay_deposit %} · {{ p.stay_deposit_per_person|inr }} with accommodation{% endif %}</p>

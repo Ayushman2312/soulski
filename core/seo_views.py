@@ -63,7 +63,7 @@ def llms_txt(request):
     for p in Package.objects.all():
         price = inr(p.price_per_person)
         if p.on_offer:
-            price = f"{inr(p.price_now)} {p.offer_kind.lower()} price for bookings made before {fest.early_bird_ends:%d %B %Y}, regular {inr(p.price_per_person)}"
+            price = f"{inr(p.price_now)} {p.offer_kind.lower()} price for bookings made by {fest.early_bird_ends:%d %B %Y}, regular {inr(p.price_per_person)}"
         if p.accommodation_price:
             price += f" (festival pass {inr(p.festival_price)} + accommodation {inr(p.accommodation_price)})"
         out.append(f"- **{p.name}**: {price}. {p.tagline}. Includes: {'; '.join(p.all_includes())}.")

@@ -1,9 +1,4 @@
-"""Optional Google Gemini help for Barfi.
-
-Barfi's own rules answer first. Only when they can't (the "fallback" case) and a
-GEMINI_API_KEY is set, the question goes to Gemini together with the site's own
-data, so Gemini answers from the same facts the website shows. With no key, or if
-Google is slow or down (after a retry and the backup model), Barfi gives its normal "not sure" reply instead.
+"""Google Gemini answers for Barfi (the backup to OpenAI, see chatbot/ai.py for the order and the rules).
 
 Uses the Gemini REST API directly (no extra package to install).
 """
@@ -19,22 +14,14 @@ log = logging.getLogger(__name__)
 
 URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 
-RULES = """You are Barfi, the friendly snow-buddy assistant on the website of SOULSKI, a ski festival in Gulmarg,
-Kashmir, by Social Ski Club. Answer the guest's question using ONLY the facts in SITE DATA below.
-Rules:
-- If the answer is not in SITE DATA, say you're not sure and suggest contacting the team. Never invent prices, dates,
-  policies, names or availability.
-- Prices are in Indian rupees, written like ₹1,05,500. Prices are per person unless SITE DATA says otherwise.
-- Say "pass" or "Festival Pass", never "package". Say "accommodation", never the word "stay".
-- Keep it short and warm: 1 to 4 sentences, or a short list. You may use **bold**. No headings, no tables, no links.
-- Only talk about SOULSKI, the trip and Gulmarg. Politely decline anything unrelated.
-"""
-
-
-# Google answers 503 ("the model is overloaded") when its servers are busy, and 429 when a quota is used up.
-# Both usually clear within seconds, so those are retried, then the backup model is tried.
-RETRY_CODES = {429, 500, 502, 503, 504}
+# 429 (quota) and 5xx hiccups usually clear within seconds, so those get one retry on the same model.
+# 503 ("this model is experiencing high demand") is different: Google takes several seconds to send it and the model
+# stays busy for minutes, so a 503 goes straight to the backup model and the busy model is skipped for BUSY_SECONDS.
+RETRY_CODES = {429, 500, 502, 504}
+BUSY = 503
 RETRY_PAUSE = 1.0  # seconds between tries
+BUSY_SECONDS = 120
+_busy_until = {}  # model name -> time.monotonic() when it may be tried first again (per gunicorn worker)
 
 
 def enabled():
@@ -42,12 +29,14 @@ def enabled():
 
 
 def models():
-    """The main model first, then the backup model (if one is set and it's different)."""
+    """The main model first, then the backup model (if one is set and it's different).
+    A model that recently answered 503 moves to the back of the line."""
     out = [settings.GEMINI_MODEL]
     backup = getattr(settings, "GEMINI_FALLBACK_MODEL", "")
     if backup and backup not in out:
         out.append(backup)
-    return out
+    now = time.monotonic()
+    return sorted(out, key=lambda m: _busy_until.get(m, 0) > now)  # stable: keeps order otherwise
 
 
 def _post(model, body, timeout):
@@ -97,6 +86,9 @@ def generate(body, deadline=None):
             log.warning("Gemini %s error %s: %s", model, status, err[:300])
             if status in (400, 401, 403):
                 return None, tries  # bad key, billing or request: another try won't help
+            if status == BUSY:
+                _busy_until[model] = time.monotonic() + BUSY_SECONDS
+                break  # overloaded model: go straight to the backup model
             if status not in RETRY_CODES:
                 break  # e.g. 404 model not found, network trouble: go to the backup model
             if attempt == 0 and deadline - time.monotonic() > RETRY_PAUSE + 1:
@@ -104,19 +96,17 @@ def generate(body, deadline=None):
     return None, tries
 
 
-def ask(question, knowledge, history=None):
-    """Return Gemini's answer as plain text, or None if it isn't available."""
-    if not enabled():
-        return None
+def chat(system, turns, question, deadline):
+    """system: the rules + site data. turns: earlier [{"q", "a"}] of this chat. Returns (text, model)."""
     contents = []
-    for turn in (history or [])[-6:]:
-        contents.append({"role": "user", "parts": [{"text": turn["q"]}]})
-        contents.append({"role": "model", "parts": [{"text": turn["a"]}]})
+    for t in turns:
+        contents.append({"role": "user", "parts": [{"text": t["q"]}]})
+        contents.append({"role": "model", "parts": [{"text": t["a"]}]})
     contents.append({"role": "user", "parts": [{"text": question}]})
     body = {
-        "systemInstruction": {"parts": [{"text": RULES + "\nSITE DATA:\n" + knowledge}]},
+        "systemInstruction": {"parts": [{"text": system}]},
         "contents": contents,
-        "generationConfig": {"temperature": 0.3, "maxOutputTokens": 600},
+        "generationConfig": {"temperature": 0.2, "maxOutputTokens": 1500},
     }
-    text, _ = generate(body)
-    return text
+    text, tries = generate(body, deadline)
+    return text, (tries[-1][0] if text and tries else None)
