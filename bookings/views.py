@@ -5,10 +5,12 @@
   3 · /book/guests/   sign in with an email code, then one details form per pass, then Pay now
       → /book/pay/…   the private payment page (UPI QR or bank transfer + screenshot), see pay_views.py
 
-The choices live in the session as a draft, so Back, refresh and the sign-in detour keep them."""
+The choices live in the session as a draft, so Back, refresh and the sign-in detour keep them. Accommodation is the one
+exception (client, 1 Dec 2026): it is only ever there because the guest picked it in this visit, so arriving at Book Now
+from anywhere else starts with "No accommodation" again (see _fresh_visit)."""
 import json
 import logging
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlparse
 
 from django.contrib import messages
 from django.db import transaction
@@ -55,6 +57,18 @@ def _draft(request):
 def _save(request, d):
     request.session[DRAFT] = d
     request.session.modified = True
+
+
+def _fresh_visit(request, d):
+    """Arriving at Book Now from outside it (another page, a link, a bookmark, days later): drop any room left in the
+    session's draft, so accommodation never shows as added until the guest adds it. Moving between the Book Now pages
+    (Back, the step tracker, a refresh of one) keeps it."""
+    ref = urlparse(request.META.get("HTTP_REFERER") or "")
+    inside = ref.netloc == request.get_host() and ref.path.startswith(reverse("bookings:builder"))
+    if not inside and d["room"]:
+        d["room"], d["occupancy"] = "", RoomType.SHARED
+        _clean_acts(d)
+    return d
 
 
 def _clean_acts(d):
@@ -180,7 +194,8 @@ def builder(request):
             return _to_step("bookings:builder")
         return _to_step("bookings:extras")
 
-    # links from around the site can preselect things: ?package= ?guests= ?w= ?room= ?occupancy= ?add=
+    _fresh_visit(request, d)
+    # links from around the site can preselect things: ?package= ?guests= ?w= ?add= (never a room: the guest picks it)
     q = request.GET
     if q.get("package") and any(p.slug == q["package"] for p in packages):
         d["package"] = q["package"]
@@ -188,16 +203,10 @@ def builder(request):
         d["guests"] = _int(q["guests"], d["guests"], 1)
     if q.get("w"):
         d["week"] = _int(q["w"], 0, 0, 99) or d["week"]
-    if q.get("room") and RoomType.objects.filter(slug=q["room"]).exists():
-        d["room"] = q["room"]
-    if q.get("occupancy") in (RoomType.SHARED, RoomType.SOLO):
-        d["occupancy"] = q["occupancy"]
     if q.get("add"):
         added = Activity.objects.filter(slug=q["add"], is_active=True, is_addon=True).select_related("room").first()
-        if added:
+        if added and not added.room_id:  # an extra night needs a room the guest hasn't picked: not from a link
             d["acts"][added.slug] = 1 if added.per_night else d["guests"]
-            if added.room_id:  # an extra night needs accommodation: start with that room
-                d["room"] = d["room"] or added.room.slug
     if not d["package"] and packages:
         d["package"] = _default_pass(packages).slug
     _save(request, d)
@@ -212,6 +221,7 @@ def extras(request):
     if request.method == "POST":
         _save(request, _apply_step2(d, request.POST))
         return _to_step("bookings:guests")
+    _save(request, _fresh_visit(request, d))
     return render(request, "bookings/builder.html", _context(request, 2, d))
 
 

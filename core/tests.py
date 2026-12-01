@@ -165,7 +165,8 @@ class SiteTests(TestCase):
         self.assertIn('id="cartn">1<', page)
         # step 2 choices are kept the same way
         self.client.post(reverse("bookings:save"), {"step": "2", "room": "premium", "occupancy": "solo", "act_snowmobile": "1"})
-        page = self.client.get(reverse("bookings:extras")).content.decode()
+        # (a browser's refresh sends the same Referer the page first had: here, step 1)
+        page = self.client.get(reverse("bookings:extras"), HTTP_REFERER="http://testserver" + reverse("bookings:builder")).content.decode()
         self.assertIn('name="room" value="premium" checked', page)
         self.assertIn('name="occupancy" value="solo" checked', page)
 
@@ -358,6 +359,23 @@ class SiteTests(TestCase):
         for g in gone:
             self.assertNotContains(extras, f'data-slug="{g}"')
         self.assertContains(extras, f'please <a href="{reverse("core:contact")}">contact us</a> directly', html=False)
+
+    def test_accommodation_only_when_the_guest_adds_it(self):
+        """Client, 1 Dec 2026: accommodation never shows as added until the guest picks it on step 2."""
+        self.client.post(reverse("bookings:builder"), {"package": "freeride", "guests": "1", "week": "1"})
+        self.assertContains(self.client.get(reverse("bookings:extras")), 'name="room" value="" checked')  # starts with none
+        self.client.post(reverse("bookings:extras"), {"room": "premium", "occupancy": "solo"})
+        inside = {"HTTP_REFERER": "http://testserver" + reverse("bookings:extras")}
+        self.client.get(reverse("bookings:builder"), **inside)  # Back to step 1 keeps the room
+        self.assertEqual(self.client.session[DRAFT]["room"], "premium")
+        # coming back to Book Now from elsewhere (another page, days later) starts with no accommodation again
+        for ref in ({"HTTP_REFERER": "http://testserver/"}, {}):
+            self.client.post(reverse("bookings:extras"), {"room": "premium", "occupancy": "solo"})
+            page = self.client.get(reverse("bookings:extras"), **ref)
+            self.assertEqual(self.client.session[DRAFT]["room"], "")
+            self.assertContains(page, 'name="room" value="" checked')
+        self.client.get(reverse("bookings:builder") + "?package=freeride&room=premium")  # a link can't add a room
+        self.assertEqual(self.client.session[DRAFT]["room"], "")
 
     def _book(self, **data):
         """Walk the three Book Now pages (signed in): passes and week, accommodation and add-ons, guest details."""
