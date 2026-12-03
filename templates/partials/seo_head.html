@@ -2,7 +2,7 @@
 <title>{{ seo.title }}</title>
 <meta name="description" content="{{ seo.description }}">
 <link rel="canonical" href="{{ seo.canonical }}">
-{% if seo.noindex %}<meta name="robots" content="noindex, follow">{% else %}<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">{% endif %}
+{% if seo.private %}<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex"><meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet"><meta name="referrer" content="same-origin">{% elif seo.noindex %}<meta name="robots" content="noindex, follow">{% else %}<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">{% endif %}
 <meta name="author" content="Social Ski Club">
 <meta name="application-name" content="{{ festival.name|default:'SOULSKI' }}">
 <meta name="apple-mobile-web-app-title" content="{{ festival.name|default:'SOULSKI' }}">

@@ -28,8 +28,11 @@ def png(size=(320, 640), colour=(36, 69, 58)):
     return SimpleUploadedFile("shot.png", out.getvalue(), content_type="image/png")
 
 
+BROWSER = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36"
+
+
 @override_settings(EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend", SECURE_SSL_REDIRECT=False,
-                   PRIVATE_MEDIA_ROOT=TMP, TEAM_EMAIL="team@x.co")
+                   PRIVATE_MEDIA_ROOT=TMP, TEAM_EMAIL="team@x.co", PRIVATE_LINKS_BLOCK_EMPTY_UA=False)
 class PaymentTests(TestCase):
     @classmethod
     def setUpTestData(cls):
@@ -324,11 +327,21 @@ class PaymentTests(TestCase):
         self.assertIn("Balance for your passes", m.alternatives[0][0])
         path = re.search(r"https?://[^/\s]+(/book/pay/link/[^\s\"]+/)", m.body).group(1)
 
-        # signed out: sign in first; someone else: 404
-        self.assertEqual(Client().get(path).status_code, 302)
+        # signed out: sign in first, then straight back to the link
+        r = Client().get(path)
+        self.assertEqual(r.status_code, 302)
+        self.assertIn("/account/login/?next=/book/pay/link/", r["Location"])
+        # signed in with another account: no 404, but "sign in with the email it was sent to" (masked), never the page
         intruder = Client()
         intruder.force_login(User.objects.create_user("intruder@x.co"))
-        self.assertEqual(intruder.get(path).status_code, 404)
+        r = intruder.get(path)
+        self.assertEqual(r.status_code, 403)
+        self.assertContains(r, "gu***@x.co", status_code=403)
+        self.assertNotContains(r, "upi://", status_code=403)
+        self.assertNotContains(r, "guest@x.co", status_code=403)
+        r = intruder.post(path)  # the button: sign out, sign in with the right email, back to the link
+        self.assertIn("/account/login/?next=/book/pay/link/", r["Location"])
+        self.assertNotIn("_auth_user_id", intruder.session)
         # the guest lands on their private payment page with the requested amount chosen
         r = self.client.get(path, follow=True)
         self.assertEqual(r.status_code, 200)
@@ -356,6 +369,51 @@ class PaymentTests(TestCase):
             r = self.client.get(path, follow=True)
             self.assertContains(r, "This payment link has expired")
         self.assertEqual(self.client.get(reverse("bookings:pay_link", args=["forged"])).status_code, 404)
+
+    # ---------------------------------------------------------------- bots never reach payment links (3 Dec 2026)
+    def test_bots_and_crawlers_never_reach_payment_links(self):
+        url = self._pay_url()
+        link = PaymentLink.objects.create(booking=self.b, amount=5000, sent_to="guest@x.co", expires_at=self.b.created_at.replace(year=2099))
+        from .payments import link_token
+
+        paths = [url, url + "qr/?amount=5000", reverse("bookings:pay_link", args=[link_token(link)]),
+                 reverse("bookings:pay_start", args=[self.b.ref]), reverse("bookings:review", args=["x"])]
+        bots = ["Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+                "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36 (compatible; Google-InspectionTool/1.0;)",
+                "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GPTBot/1.2; +https://openai.com/gptbot)",
+                "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ClaudeBot/1.0; +claudebot@anthropic.com)",
+                "Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)",
+                "Mozilla/5.0 (compatible; PerplexityBot/1.0)", "CCBot/2.0 (https://commoncrawl.org/faq/)",
+                "WhatsApp/2.23.20.0", "facebookexternalhit/1.1", "Slackbot-LinkExpanding 1.0", "curl/8.4.0",
+                "python-requests/2.31.0", "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/120.0 Safari/537.36"]
+        for ua in bots:
+            for path in paths:
+                r = self.client.get(path, HTTP_USER_AGENT=ua)
+                self.assertEqual((r.status_code, r.content), (404, b""), f"{ua} reached {path}")
+                self.assertIn("noindex", r["X-Robots-Tag"])
+        with override_settings(PRIVATE_LINKS_BLOCK_EMPTY_UA=True):
+            self.assertEqual(self.client.get(url).status_code, 404)  # no browser User-Agent at all
+        # a real phone browser gets the page, which is never indexed, cached or given a canonical with the token
+        r = self.client.get(url, HTTP_USER_AGENT=BROWSER)
+        self.assertEqual(r.status_code, 200)
+        self.assertIn("noindex", r["X-Robots-Tag"])
+        self.assertIn("no-store", r["Cache-Control"])
+        token = url.rstrip("/").rsplit("/", 1)[1]
+        page = r.content.decode()
+        self.assertNotIn(f'canonical" href="http://testserver{url}', page)
+        self.assertNotIn(f'og:url" content="http://testserver{url}', page)
+        self.assertEqual(page.count(token), page.count(f"{token}/qr/"))  # only the page's own QR address, nowhere in the metadata
+        self.assertIn('content="noindex, nofollow', page)
+        # 404s and redirects on these paths say noindex too
+        r = self.client.get(reverse("bookings:pay", args=["forged"]), HTTP_USER_AGENT=BROWSER)
+        self.assertEqual(r.status_code, 404)
+        self.assertIn("noindex", r["X-Robots-Tag"])
+        r = Client().get(reverse("bookings:pay_link", args=[link_token(link)]), HTTP_USER_AGENT=BROWSER)
+        self.assertEqual(r.status_code, 302)
+        self.assertIn("noindex", r["X-Robots-Tag"])
+        robots = self.client.get("/robots.txt").content.decode()
+        self.assertIn("Disallow: /book/pay/", robots)
+        self.assertIn("Disallow: /book/review/", robots)
 
     def test_booking_again_updates_the_unpaid_booking_instead_of_a_new_lead(self):
         from catalog.models import Package

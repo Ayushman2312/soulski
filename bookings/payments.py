@@ -149,17 +149,23 @@ def link_token(link):
 
 
 def link_from_token(request, token):
-    """The PaymentLink for a link from the guest's email; 404 if forged, someone else's, or for another booking.
-    Expiry and use are checked by the caller (PaymentLink.is_open), so the guest gets a friendly message."""
+    """The PaymentLink for a link from the guest's email; 404 if forged or for another booking. Who may use it (only
+    the booking's owner, signed in), expiry and use are checked by the caller, so the guest gets a clear message."""
     guard(request)
     try:
         data = signing.loads(token, salt=LINK_SALT)
     except signing.BadSignature:
         bad_link(request)
-    link = PaymentLink.objects.filter(pk=data.get("l"), booking_id=data.get("b")).select_related("booking").first()
-    if not link or link.booking.user_id != request.user.pk:
+    link = PaymentLink.objects.filter(pk=data.get("l"), booking_id=data.get("b")).select_related("booking__user").first()
+    if not link:
         bad_link(request)
     return link
+
+
+def mask_email(email):
+    """as****@gmail.com: enough for the guest to recognise their address, not enough to give it away."""
+    name, _, domain = (email or "").partition("@")
+    return f"{name[:2]}{'*' * max(3, len(name) - 2)}@{domain}" if domain else "your email address"
 
 
 class CannotSend(ValueError):

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load static soulski %}
+{% comment %}A payment link from the team's email, opened while signed in with another account (3 Dec 2026). The link
+only works for the booking's own account, so instead of a 404 the guest is asked to sign in with the right email.{% endcomment %}
+{% block head %}<meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="same-origin"><link rel="stylesheet" href="{% static 'css/pay.css' %}">{% endblock %}
+{% block bodyclass %}paypage{% endblock %}
+{% block content %}
+<section class="ihero short">
+  {% include "partials/mark.html" %}
+  <div class="wrap">
+    <div class="idx"><span class="pay-secure">{% icon 'lock' %}Secure payment</span><i></i><span>Payment link</span></div>
+    <h1>Sign in with the <em>right email</em></h1>
+    <p class="lede">This payment link is private to the account it was sent to.</p>
+  </div>
+</section>
+<section class="sec light pay-sec">
+  <div class="wrap" style="max-width:720px">
+    <div class="pstate">
+      <span class="pstate-ic wait">{% icon 'mail' %}</span>
+      <div class="idx"><span>Payment link</span><i></i><span>Another account</span></div>
+      <h2>This link was sent to <em>{{ masked }}</em></h2>
+      <p>You're signed in as <b>{{ user.email }}</b>. To pay, sign in with the email address the link was sent to. We'll bring you straight back to your payment page.</p>
+      <div class="pstate-row">
+        <form method="post">{% csrf_token %}<button class="btn dk" type="submit">{% icon 'lock' %} Sign in with that email <span class="arrow"></span></button></form>
+        <a class="btn gl" href="{% url 'core:contact' %}">Contact us</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

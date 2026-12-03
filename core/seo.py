@@ -317,14 +317,17 @@ def page_meta(context):
     view = match.view_name if match else ""
     f = Facts(context.get("festival"))
     base, ids = origin(request), _ids(origin(request))
-    canonical = base + request.path
+    from .private_links import is_private
+
+    private = is_private(request.path)
+    canonical = base + ("/book/" if private else request.path)  # never the private token (3 Dec 2026)
     title, desc, crumb = _pages(f, context).get(view, (None, None, None))
     not_found = not match or context.get("response_status") == 404 or view == ""
     if not_found:
         title, desc = f"Page not found · {f.name}", ""
     title = title or f"{f.festival} · {BRAND}"
     desc = desc or _pages(f, context)["core:home"][1]
-    noindex = not_found or (view.startswith(NOINDEX_PREFIXES) and view != "bookings:builder")
+    noindex = private or not_found or (view.startswith(NOINDEX_PREFIXES) and view != "bookings:builder")
 
     page_type = {"core:about": "AboutPage", "core:contact": "ContactPage", "core:faq": "FAQPage"}.get(view, "WebPage")
     page_id = canonical + "#webpage"
@@ -333,6 +336,8 @@ def page_meta(context):
                "primaryImageOfPage": {"@type": "ImageObject", "url": absolute(request, static(OG_IMAGE[0])),
                                       "width": OG_IMAGE[1], "height": OG_IMAGE[2]}}
     graph = [organization(request, f, ids), website(request, f, ids)]
+    if private:
+        return {**_result(request, title, desc, canonical, True, graph, view), "private": True}
     if noindex:
         return _result(request, title, desc, canonical, True, graph + [webpage], view)
 

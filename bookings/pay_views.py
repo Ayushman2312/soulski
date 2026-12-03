@@ -4,6 +4,8 @@ import time
 from core.templatetags.soulski import inr
 from django.conf import settings
 from django.contrib import messages
+from django.contrib.auth import logout
+from django.contrib.auth.views import redirect_to_login
 from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib.auth.decorators import login_required
 from django.http import Http404, JsonResponse
@@ -29,13 +31,25 @@ def pay_start(request, ref):
     return redirect("bookings:pay", token=payments.pay_token(request, booking))
 
 
-@login_required
-@require_GET
+@payments.private_page
+@require_http_methods(["GET", "POST"])
 def pay_link(request, token):
     """A payment link the team emailed from the admin: opens a fresh private payment page with its amount chosen.
-    The guest signs in first (login_required) and must own the booking; anyone else gets a 404."""
+    Only the booking's owner can use it: signed out, they sign in first and come straight back; signed in with
+    another account, they're asked to sign in with the email the link was sent to (no 404, 3 Dec 2026)."""
     link = payments.link_from_token(request, token)
     booking = link.booking
+    here = request.path
+    if not request.user.is_authenticated:
+        return redirect_to_login(here)
+    if booking.user_id != request.user.pk:
+        if request.method == "POST":  # "Sign in with the right email": sign out, sign in, back to this link
+            logout(request)
+            return redirect_to_login(here)
+        return render(request, "bookings/pay_link_account.html", {"masked": payments.mask_email(link.sent_to or booking.user.email)},
+                      status=403)
+    if request.method == "POST":
+        return redirect(here)
     if not booking.can_pay:
         _nothing_due(request, booking)
         return redirect("accounts:booking", ref=booking.ref)
