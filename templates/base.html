@@ -84,12 +84,12 @@
         {% if festival.whatsapp %}<li>WhatsApp <a class="tel" href="https://wa.me/{{ festival.whatsapp|cut:' '|cut:'+'|cut:'-' }}" target="_blank" rel="noopener">{{ festival.whatsapp }}</a></li>{% endif %}
         {% if festival.email %}<li>{{ festival.email }}</li>{% endif %}
         {% if festival.instagram %}<li><a href="{{ festival.instagram }}" target="_blank" rel="noopener">Instagram</a></li>{% endif %}
-        {% if festival.youtube %}<li><a href="{{ festival.youtube }}" target="_blank" rel="noopener">YouTube</a></li>{% endif %}
       </ul></div>
     </div>
     <div class="legal">
-      <span>© {{ festival.start_date|date:"Y" }} {{ festival.company_name|default:festival.organiser }}{% if festival.gst_number %} · GST {{ festival.gst_number }}{% endif %}</span>
+      <span>© 2026 {{ festival.company_name|default:festival.organiser }}{% if festival.gst_number %} · GST {{ festival.gst_number }}{% endif %}</span>
       <span><a href="{% url 'core:legal' 'terms' %}">Terms</a> · <a href="{% url 'core:legal' 'privacy' %}">Privacy</a> · <a href="{% url 'core:legal' 'cancellation' %}">Cancellation</a></span>
+      <p class="ai-note">The images used on this website are a combination of real photographs and AI-generated visuals for illustrative purposes.</p>{# client, 3 Dec 2026 #}
     </div>
   </div>
 </footer>

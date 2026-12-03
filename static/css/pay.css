@@ -185,3 +185,30 @@ html:not(.js) .paid-cta{display:none}
   .paysum-due{flex-wrap:wrap}
   .paysum .idx i{flex-basis:28px}
 }
+
+/* ---------- how much to pay (3 Dec 2026): deposit by default, full balance, emailed link amount or a custom amount ---------- */
+.pamt{border:0;margin:0 0 30px;padding:0;min-width:0;display:grid;gap:16px}
+.pamt-opts{display:grid;gap:10px}
+.pamt-opt{position:relative;display:block;cursor:pointer}
+.pamt-opt input{position:absolute;opacity:0;width:1px;height:1px}
+.pamt-box{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 18px 16px 52px;border:1px solid var(--line-l);background:#fff;transition:border-color .2s,background .2s,box-shadow .2s;position:relative}
+.pamt-box::before{content:"";position:absolute;left:18px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;border:1.5px solid #A9B8AE;background:#fff;transition:border-color .2s,box-shadow .2s}
+.pamt-opt:hover .pamt-box{border-color:#A9B8AE}
+.pamt-opt input:checked+.pamt-box{border-color:var(--moss);background:#F4F8F5;box-shadow:inset 0 0 0 1px var(--moss)}
+.pamt-opt input:checked+.pamt-box::before{border-color:var(--moss);box-shadow:inset 0 0 0 5px var(--moss)}
+.pamt-opt input:focus-visible+.pamt-box{outline:2px solid var(--gold);outline-offset:2px}
+.pamt-l{display:grid;gap:3px;font-weight:600;font-size:15.5px;color:var(--ink);min-width:0}
+.pamt-l small{font-weight:400;font-size:13px;color:var(--mute);line-height:1.4}
+.pamt-box>b{font-family:var(--serif,Georgia,serif);font-weight:500;font-size:clamp(18px,2.2vw,22px);white-space:nowrap;color:var(--ink)}
+.pamt-box>b.pamt-c{font-family:inherit;font-size:13px;font-weight:600;color:var(--mute)}
+.pamt-custom{animation:payin .3s ease both}
+.js .pamt-custom[data-collapsed]{display:none}
+.pamt-custom input{font-size:18px;font-weight:600;letter-spacing:.01em}
+.pamt-upi{margin:0;padding:14px 16px;background:#FBF4E2;border:1px solid rgba(138,106,31,.25);color:var(--ink)}
+.pamt-upi .ico{color:#8A6A1F}
+.ptabs [role=tab][aria-disabled=true]{opacity:.42;cursor:not-allowed}
+.ptabs [role=tab][aria-disabled=true]::after{display:none}
+.qr-wait{margin:0;padding:40px 16px;text-align:center;font-size:14px;color:var(--dmute,#9DB5AA);border:1px dashed rgba(220,233,226,.3)}
+.qr-svg{display:block}.qr-svg svg{display:block;width:100%;height:auto}
+.upi-app[aria-disabled=true]{pointer-events:none;opacity:.5}
+@media (max-width:520px){.pamt-box{padding:14px 14px 14px 46px}.pamt-box::before{left:14px}}

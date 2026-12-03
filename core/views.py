@@ -18,7 +18,8 @@ log = logging.getLogger(__name__)
 # The home page shows one card per highlight; each card opens its own page (/highlights/<slug>/) with a hero
 # and a detail section. Each item is {label, icon, image} (+ optional selectable levels); icons come from the {% icon %} set
 # in core/templatetags/soulski.py.
-# Photos are the client's set of 1 Dec 2026 (c-*.webp): card covers are 3:4 crops (phones get a wide version, see
+# Photos are the client's set of 1 Dec 2026 (c-*.webp); 3 Dec 2026 replaced the après (bonfire cover, grand après party,
+# post-dinner lounge), snowmobile, ATV, sound meditation and spa photos with the client's own shots: card covers are 3:4 crops (phones get a wide version, see
 # PHONE_PHOTOS in core/templatetags/soulski.py); item photos are wide crops for the 16:10 item cards.
 HIGHLIGHTS = [
     {"slug": "adventure", "title": "Adventure", "image": "img/photos/c-atv-tall.webp", "cta": "Add to my booking", "book": True,
@@ -26,7 +27,7 @@ HIGHLIGHTS = [
              "Pros head out for guided Phase 2 or backcountry runs. Take the adrenaline further with our additional snow experiences.",
      "items": [{"label": "Skiing & Snowboarding", "icon": "mountain", "image": "img/photos/c-skiing-wide.webp",
                 "levels": ["Beginner", "Intermediate", "Expert"]}, {"label": "Ice Skating", "icon": "skate", "image": "img/photos/c-skating-wide.webp"},
-               {"label": "Snowmobile Rides", "icon": "snow", "image": "img/photos/c-snowmobile-wide.webp"}, {"label": "ATV Rides", "icon": "car", "image": "img/photos/c-atv-wide.webp"}]},
+               {"label": "Snowmobile Rides", "icon": "snow", "image": "img/photos/c-snowmobile-wide.webp"}]},
     {"slug": "wellness", "title": "Wellness", "image": "img/photos/c-snowyoga-tall.webp",
      "line": "Slow down, recharge and reconnect with yourself through mindful experiences surrounded by the Himalayan snow.",
      "items": [{"label": "Snow Yoga", "icon": "spa", "image": "img/photos/c-snowyoga-wide.webp"}, {"label": "Sound Meditation", "icon": "music", "image": "img/photos/c-yoga-wide.webp"},
@@ -38,8 +39,7 @@ HIGHLIGHTS = [
     {"slug": "apres-ski", "title": "Après Ski", "image": "img/photos/c-apres-tall.webp",
      "line": "The mountain fun doesn’t end when the lifts stop. Come together for evenings filled with music, laughter, games "
              "and unforgettable moments with your SoulSki community.",
-     "items": [{"label": "Bonfire Nights", "icon": "sparkle", "image": "img/photos/s-bonfire.jpg"}, {"label": "Community Games", "icon": "group", "image": "img/photos/s-friends.jpg"},
-               {"label": "Post Dinner Après", "icon": "users", "image": "img/photos/b09-lodge.jpg"}, {"label": "The Grand Après Ski Party", "icon": "music", "image": "img/photos/c-apres-wide.webp"}]},
+     "items": [{"label": "Post Dinner Après", "icon": "users", "image": "img/photos/c-postdinner-wide.webp"}, {"label": "The Grand Après Ski Party", "icon": "music", "image": "img/photos/c-apres-wide.webp"}]},
 ]
 
 # The client's four films (1 Dec 2026), shown as portrait cards after the highlights. Files in static/video/:

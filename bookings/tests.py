@@ -15,7 +15,7 @@ from django.urls import reverse
 
 from accounts.models import User
 
-from .models import Booking, BookingGuest, Payment, SalesTeamEmail
+from .models import Booking, BookingGuest, Payment, PaymentLink, SalesTeamEmail
 
 TMP = tempfile.mkdtemp(prefix="soulski-private-")
 
@@ -75,8 +75,10 @@ class PaymentTests(TestCase):
         self.assertContains(r, "<svg", html=False)  # the QR code
         self.assertContains(r, "upi://pay?pa=tripntonic@axisbank", html=False)
         self.assertContains(r, "am=20000.00", html=False)  # the deposit, 2 × ₹10,000
-        self.assertNotContains(r, "am=100000.00", html=False)  # never the full amount (client, 29 Nov 2026)
-        self.assertNotContains(r, "Full amount")
+        self.assertContains(r, 'value="deposit" data-amount="₹20,000" data-value="20000" checked', html=False)  # chosen by default
+        self.assertContains(r, "am=100000.00", html=False)  # the full amount too (3 Dec 2026), at the UPI limit
+        self.assertContains(r, "Full amount")
+        self.assertContains(r, 'value="custom"', html=False)  # and a custom amount
         self.assertNotContains(r, 'qr-c tl', html=False)  # no corner brackets on the QR
         self.assertContains(r, 'id="tab-bank"', html=False)
         self.assertIn("no-store", r["Cache-Control"])
@@ -112,7 +114,13 @@ class PaymentTests(TestCase):
         r = self.client.post(url, {"plan": "deposit", "method": "upi", "proof": fake})
         self.assertContains(r, "isn&#x27;t a readable image")
         self.assertEqual(Payment.objects.count(), 0)
-        r = self._upload(url, plan="full")  # only the deposit can be paid here
+        r = self._upload(url, plan="custom", custom_amount="500")  # below the smallest custom amount
+        self.assertContains(r, "Enter an amount between ₹1,000 and ₹1,00,000")
+        r = self._upload(url, plan="custom", custom_amount="100001")  # more than the balance
+        self.assertContains(r, "Enter an amount between")
+        r = self._upload(url, plan="custom")  # no amount
+        self.assertContains(r, "Enter the amount you are paying")
+        r = self._upload(url, plan="request")  # no payment link was opened
         self.assertEqual(Payment.objects.count(), 0)
         r = self._upload(url, reference="<script>")
         self.assertContains(r, "Use only letters and numbers")
@@ -177,11 +185,13 @@ class PaymentTests(TestCase):
         self.assertIn("successfully verified by our team", guest[0].body)
         self.assertIn("cid:ssc-logo", guest[0].alternatives[0][0])
 
-        # only the deposit is taken online: no new payment link once it's verified, the booking says the place is secured
+        # the balance can still be paid online (3 Dec 2026): the full balance is now the default
+        self.assertContains(self.client.get(booking_page), "Your place is secured. The balance of")
         r = self.client.get(reverse("bookings:pay_start", args=[self.b.ref]), follow=True)
-        self.assertEqual(r.redirect_chain[-1][0], reverse("accounts:booking", args=[self.b.ref]))
-        self.assertContains(r, "received and verified: your place is secured")
-        self.assertNotContains(r, "upi://pay", html=False)
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, 'value="full" data-amount="₹80,000" data-value="80000" checked', html=False)
+        self.assertContains(r, "am=80000.00", html=False)
+        self.assertNotContains(r, 'value="deposit"', html=False)
         self.assertEqual(Payment.objects.count(), 1)
 
         # a removed reviewer's links stop working; a forged one never did
@@ -229,7 +239,7 @@ class PaymentTests(TestCase):
         booking_page = reverse("accounts:booking", args=[self.b.ref])
         url = self._pay_url()
         r = self.client.get(url)
-        self.assertContains(r, 'data-seconds="900"', html=False)  # 15 minutes
+        self.assertRegex(r.content.decode(), r'data-seconds="(899|900)"')  # 15 minutes (a second may tick by)
         self.assertContains(r, 'id="pay-timer"', html=False)
         with override_settings(PAYMENT_LINK_MINUTES=0):  # time's up
             r = self.client.get(url, follow=True)
@@ -245,6 +255,107 @@ class PaymentTests(TestCase):
         self.assertNotEqual(fresh, url)
         self.assertEqual(self.client.get(fresh).status_code, 200)
         self.assertEqual(Booking.objects.count(), 1)
+
+    # ---------------------------------------------------------------- amounts (3 Dec 2026)
+    def test_custom_amount(self):
+        url = self._pay_url()
+        self._upload(url, plan="custom", custom_amount="25000")
+        p = Payment.objects.get()
+        self.assertEqual((p.amount, p.plan, p.method), (25000, "custom", "upi"))
+
+    def test_qr_for_a_custom_amount(self):
+        url = self._pay_url()
+        qr = url + "qr/"
+        d = self.client.get(qr, {"amount": "5000"}).json()
+        self.assertTrue(d["ok"] and d["upi"])
+        self.assertIn("am=5000.00", d["uri"])
+        self.assertIn("<svg", d["qr"])
+        self.assertEqual(self.client.get(qr, {"amount": "999999"}).status_code, 400)
+        self.assertEqual(self.client.get(qr, {"amount": "abc"}).status_code, 400)
+        intruder = Client()
+        intruder.force_login(User.objects.create_user("nosy@x.co"))
+        self.assertEqual(intruder.get(qr, {"amount": "5000"}).status_code, 404)
+
+    def test_above_the_upi_limit_only_bank_transfer(self):
+        self.b.package_unit_price = 150000  # 2 × ₹1,50,000: the full amount is over ₹1,00,000
+        self.b.save()
+        url = self._pay_url()
+        r = self.client.get(url)
+        self.assertContains(r, "am=20000.00", html=False)  # the deposit can still go by UPI
+        self.assertNotContains(r, "am=300000.00", html=False)  # never a UPI QR above the limit
+        self.assertContains(r, "UPI payments are limited to ₹1,00,000")
+        d = self.client.get(url + "qr/", {"amount": "150000"}).json()
+        self.assertEqual((d["ok"], d["upi"]), (True, False))
+        self._upload(url, plan="full", method="upi")  # whatever the browser says, it can only be a bank transfer
+        p = Payment.objects.get()
+        self.assertEqual((p.amount, p.plan, p.method), (300000, "full", "bank"))
+
+    # ---------------------------------------------------------------- Send payment link from the admin (3 Dec 2026)
+    def _send_link(self, client, amount, note="Balance for your passes"):
+        with self.captureOnCommitCallbacks(execute=True):
+            return client.post(reverse("admin:bookings_booking_send_link", args=[self.b.pk]), {"amount": amount, "note": note})
+
+    def test_send_payment_link_from_the_admin(self):
+        boss = Client()
+        boss.force_login(User.objects.create_superuser("boss@x.co", "pw-123456"))
+        # the button is on every booking row and on the booking page, with the popup
+        r = boss.get(reverse("admin:bookings_booking_changelist"))
+        self.assertContains(r, "Send payment link")
+        self.assertContains(r, 'id="ssk-pl"', html=False)
+        self.assertContains(r, f'data-ref="{self.b.ref}"', html=False)
+        r = boss.get(reverse("admin:bookings_booking_change", args=[self.b.pk]))
+        self.assertContains(r, "Send payment link")
+        self.assertContains(boss.get(reverse("admin:bookings_crmbooking_changelist")), 'id="ssk-pl"', html=False)
+        # bad amounts are refused; guests can't use it
+        self.assertEqual(self._send_link(boss, "100001").status_code, 400)
+        self.assertEqual(self._send_link(boss, "abc").status_code, 400)
+        self.assertEqual(self._send_link(self.client, "5000").status_code, 302)  # not staff: admin sign-in
+        self.assertEqual(PaymentLink.objects.count(), 0)
+
+        mail.outbox.clear()
+        r = self._send_link(boss, "45,000")
+        self.assertTrue(r.json()["ok"])
+        link = PaymentLink.objects.get()
+        self.assertEqual((link.amount, link.sent_to, link.sent_by, link.note), (45000, "guest@x.co", "boss@x.co", "Balance for your passes"))
+        m = mail.outbox[-1]
+        self.assertEqual(m.to, ["guest@x.co"])
+        self.assertIn("₹45,000", m.subject)
+        self.assertIn("cid:ssc-logo", m.alternatives[0][0])
+        self.assertIn("Balance for your passes", m.alternatives[0][0])
+        path = re.search(r"https?://[^/\s]+(/book/pay/link/[^\s\"]+/)", m.body).group(1)
+
+        # signed out: sign in first; someone else: 404
+        self.assertEqual(Client().get(path).status_code, 302)
+        intruder = Client()
+        intruder.force_login(User.objects.create_user("intruder@x.co"))
+        self.assertEqual(intruder.get(path).status_code, 404)
+        # the guest lands on their private payment page with the requested amount chosen
+        r = self.client.get(path, follow=True)
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, "Payment requested by our team: ₹45,000")
+        self.assertContains(r, 'value="request" data-amount="₹45,000" data-value="45000" checked', html=False)
+        self.assertContains(r, "am=45000.00", html=False)
+        self.assertContains(r, 'value="full"', html=False)
+        pay_url = r.redirect_chain[-1][0]
+        self._upload(pay_url, plan="request")
+        p = Payment.objects.get()
+        self.assertEqual((p.amount, p.plan, p.link_id), (45000, "request", link.pk))
+        self.assertEqual(link.state, "Awaiting verification")
+        # a second link can't be sent while that payment waits for verification
+        self.assertContains(self._send_link(boss, "1000"), "awaiting verification", status_code=400)
+        # the used link sends the guest to their booking
+        self.client.get(path)
+        p.status = Payment.REJECTED
+        p.save()
+        self.b.payment_status = Booking.PAY_REJECTED
+        self.b.save()
+        self.assertEqual(self.client.get(path).status_code, 302)
+        self.assertIn("/book/pay/", self.client.get(path)["Location"])  # rejected: the link works again
+        with override_settings(PAYMENT_REQUEST_DAYS=0):
+            PaymentLink.objects.update(expires_at=link.created_at)
+            r = self.client.get(path, follow=True)
+            self.assertContains(r, "This payment link has expired")
+        self.assertEqual(self.client.get(reverse("bookings:pay_link", args=["forged"])).status_code, 404)
 
     def test_booking_again_updates_the_unpaid_booking_instead_of_a_new_lead(self):
         from catalog.models import Package

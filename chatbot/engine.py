@@ -597,14 +597,25 @@ class Barfi:
             txt += f" That's **{left} days** from today."
         return self._reply("dates", [{"type": "text", "text": txt}], ["What happens on day 1?", "What's in the Festival Pass?", "How do I book?"], "dates")
 
-    def answer_location(self):
+    TRAVEL_WORDS = ["airport", "fly", "flight", "flights", "reach", "get there", "get to", "getting there", "getting to",
+                    "travel", "transfer", "transfers", "how to go", "how do i go", "nearest", "srinagar", "pick up", "pickup"]
+
+    def answer_location(self, text=""):
+        """Where the festival is. Travel questions ("nearest airport", "how do I get to Gulmarg?") get the client's own
+        travel answer (the travel FAQ). The village altitude is never shown (client, 3 Dec 2026)."""
         f = self.fest
-        return self._reply("location", [{"type": "list", "items": [
-            f"**Where:** {f.location}",
-            f"**Nearest airport:** {f.airport}, then {f.transfer_time} by road",
-            f"**Village altitude:** {f.village_altitude_m:,} m",
-            f"**Top of the gondola:** {f.top_altitude_m:,} m",
-        ]}], ["How do I get to Gulmarg?", "Do prepaid SIM cards work in Kashmir?", "What is the weather like?"], "location")
+        if self._any(text, self.TRAVEL_WORDS):
+            travel = next((x for x in self.faqs if x.category == "travel" and "get to gulmarg" in norm(x.question)), None)
+            if travel:
+                return self.answer_faq(travel)
+            return self._reply("location", [{"type": "text", "text": f"Fly into {f.airport}. {f.location.split(',')[0]} is {f.transfer_time} from the airport by road, "
+                                                                      "and the Festival Pass includes 4x4 transfers from the airport."}],
+                               ["Do prepaid SIM cards work in Kashmir?", "What is the weather like?"], "location")
+        items = [f"**Where:** {f.location}", f"**Nearest airport:** {f.airport}, then {f.transfer_time} by road",
+                 "**Airport transfers:** 4x4 transfers from the airport are included in the Festival Pass"]
+        if self._any(text, ["altitude", "height", "how high", "elevation"]):
+            items.append(f"**Top of the gondola:** {f.top_altitude_m:,} m")
+        return self._reply("location", [{"type": "list", "items": items}], ["How do I get to Gulmarg?", "Do prepaid SIM cards work in Kashmir?", "What is the weather like?"], "location")
 
     def answer_human(self):
         f = self.fest
@@ -615,7 +626,7 @@ class Barfi:
             items.append(f"**Phone:** {f.phone}")
         if f.email:
             items.append(f"**Email:** {f.email}")
-        return self._reply("human", [{"type": "text", "text": "A real person from the team will help you:"}, {"type": "list", "items": items},
+        return self._reply("human", [{"type": "text", "text": "Speak to our team:"}, {"type": "list", "items": items},
                                      {"type": "links", "items": [{"label": "Send us a message", "url": reverse("core:contact")}]}], matched="contact")
 
     def answer_help(self):
@@ -694,8 +705,8 @@ class Barfi:
             out.append(f"FESTIVAL: {f.name} {f.edition} ({f.tagline}) by {f.organiser}, {f.location}. "
                        f"Dates: {self._when()} ({len(f.batches()) or 1} separate weeks to choose from), each {f.days} days / {f.nights} nights. "
                        f"Only {f.batch_size} guests per week. "
-                       f"Nearest airport {f.airport}, then {f.transfer_time} by road. Village {f.village_altitude_m} m, "
-                       f"gondola top {f.top_altitude_m} m. Balance due {f.balance_due_days} days before the festival. "
+                       f"Nearest airport {f.airport}, then {f.transfer_time} by road (4x4 airport transfers are included in the Festival Pass). "
+                       f"Never mention the altitude of Gulmarg village. Never say 'a real person'. Balance due {f.balance_due_days} days before the festival. "
                        f"Speak to our team: " + ", ".join(x for x in (f.whatsapp and f"WhatsApp {f.whatsapp}", f.phone and f"phone {f.phone}",
                                                                      f.email and f"email {f.email}") if x))
         for p in self.packages:
@@ -785,7 +796,7 @@ class Barfi:
         sugg = [best.question] if best else []
         return self._reply("fallback", [
             {"type": "text", "text": "I'm not sure I understood that. I can answer questions about the Festival Pass, activities, the 7-day plan, accommodation, travel, prices and booking."},
-            {"type": "text", "text": "Or message the team and a real person will reply."},
+            {"type": "text", "text": "Or speak to our team directly."},
             {"type": "links", "items": [{"label": "Contact the team", "url": reverse("core:contact")}]},
         ], sugg + ["What's in the Festival Pass?", "Show all activities", "How do I book?"])
 
@@ -904,7 +915,7 @@ class Barfi:
         if self._any(text, INTENT_WORDS["dates"]):
             return self.answer_dates()
         if self._any(text, INTENT_WORDS["location"]):
-            return self.answer_location()
+            return self.answer_location(text)
         if faq and fscore >= 2:
             return self.answer_faq(faq)
         return self.fallback(text)

@@ -1,4 +1,4 @@
-/* Payment page (29 Nov 2026): method tabs, deposit / full amount switch, copy buttons,
+/* Payment page (29 Nov 2026, amounts 3 Dec 2026): method tabs, deposit / full / custom amount switch, copy buttons,
    "I've paid" reveals the upload, screenshot preview with size and type checks. Works without JS too (all shown). */
 (() => {
   const form = document.getElementById("payform");
@@ -6,9 +6,12 @@
   const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const MAX_MB = 8, TYPES = ["image/jpeg", "image/png", "image/webp"];
 
-  /* ---- tabs: UPI QR (default) | Bank transfer ---- */
+  /* ---- tabs: UPI QR (default) | Bank transfer. UPI is switched off above the UPI limit (₹1,00,000) ---- */
   const tabs = $$('[role="tab"]', form), method = $("#pay-method");
+  const upiTab = tabs.find((t) => t.dataset.method === "upi"), bankTab = tabs.find((t) => t.dataset.method === "bank");
+  const off = (t) => t.getAttribute("aria-disabled") === "true";
   const show = (tab, focus) => {
+    if (!tab || off(tab)) return;
     tabs.forEach((t) => {
       const on = t === tab, panel = document.getElementById(t.getAttribute("aria-controls"));
       t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1;
@@ -29,15 +32,76 @@
   const start = tabs.find((t) => t.dataset.method === method.value) || tabs[0];
   if (start) show(start);
 
-  /* ---- deposit / full amount: swap the QR, the app link and every amount on the page ---- */
-  const plans = $$('input[name="plan"]', form);
-  const setPlan = () => {
-    const cur = plans.find((p) => p.checked || p.type === "hidden");
-    if (!cur) return;
-    $$("[data-plan]").forEach((el) => el.classList.toggle("on", el.dataset.plan === cur.value));
-    $$("[data-amount]:not(input)").forEach((el) => { el.textContent = cur.dataset.amount; });
+  /* ---- how much: deposit (default) / full balance / emailed amount / custom. Swaps the QR, the app link and
+     every amount on the page; a custom amount gets its QR from the server (same private link). ---- */
+  const box = $("#pamt"), plans = $$('input[name="plan"]', form);
+  const UPI_MAX = +(box ? box.dataset.upiMax : 100000), MIN = +(box ? box.dataset.min : 1), MAX = +(box ? box.dataset.max : 0);
+  const customWrap = $("#pamt-custom"), customIn = $("#id_custom_amount"), customErr = $("#pamt-err");
+  const upiNote = $("#pamt-upi"), qrCustom = $("#qr-custom"), qrWait = $("#qr-wait"), appCustom = $("#upi-custom");
+  const inr = (n) => "₹" + Number(n).toLocaleString("en-IN");
+  let autoBank = false, qrTimer = 0, qrFor = 0, qrSeq = 0;
+
+  const customValue = () => {
+    const raw = ((customIn && customIn.value) || "").trim();
+    if (!raw) return { v: 0, err: "" };
+    const v = Math.floor(Number(raw));
+    if (!Number.isFinite(v) || v <= 0) return { v: 0, err: "Enter the amount in rupees." };
+    if (v < MIN || v > MAX) return { v: 0, err: "Enter an amount between " + inr(MIN) + " and " + inr(MAX) + "." };
+    return { v: v, err: "" };
   };
-  plans.forEach((p) => p.addEventListener("change", setPlan));
+  const setUpi = (allowed) => {
+    if (!upiTab) return;
+    upiTab.setAttribute("aria-disabled", allowed ? "false" : "true");
+    if (!allowed && method.value === "upi") { show(bankTab); autoBank = true; }
+    else if (allowed && autoBank) { show(upiTab); autoBank = false; }
+  };
+  const customQrReady = (v) => qrFor === v && !!$(".qr-svg svg", qrCustom);
+  const showCustomQr = (on) => {
+    qrCustom.classList.toggle("on", on); appCustom.classList.toggle("on", on);
+    if (on) appCustom.removeAttribute("aria-disabled"); else appCustom.setAttribute("aria-disabled", "true");
+  };
+  const loadQr = (v) => {
+    const seq = ++qrSeq;
+    clearTimeout(qrTimer);
+    qrTimer = setTimeout(async () => {
+      try {
+        const r = await fetch(box.dataset.qrUrl + "?amount=" + v, { headers: { Accept: "application/json" }, credentials: "same-origin" });
+        const d = await r.json();
+        if (seq !== qrSeq) return;
+        if (!d.ok || !d.upi) return;
+        $(".qr-svg", qrCustom).innerHTML = d.qr;
+        appCustom.href = d.uri; qrFor = v;
+        setPlan();
+      } catch (e) { /* the bank transfer and UPI ID still work */ }
+    }, 350);
+  };
+  const setPlan = () => {
+    const cur = plans.find((p) => p.checked);
+    if (!cur) return;
+    const custom = cur.value === "custom";
+    if (customWrap) customWrap.toggleAttribute("data-collapsed", !custom);
+    let value = +cur.dataset.value || 0, label = cur.dataset.amount;
+    if (custom) {
+      const c = customValue();
+      value = c.v; label = c.v ? inr(c.v) : "";
+      customErr.hidden = !c.err; customErr.textContent = c.err;
+    } else if (customErr) customErr.hidden = true;
+    $$("[data-plan]").forEach((el) => { if (el.dataset.plan !== "custom") el.classList.toggle("on", el.dataset.plan === cur.value); });
+    $$("[data-amount]:not(input)").forEach((el) => { el.textContent = label || "–"; });
+    $$(".paysum-due").forEach((el) => { el.hidden = !value; });
+    const upiOk = !value || value <= UPI_MAX;
+    if (upiNote) upiNote.hidden = upiOk;
+    setUpi(upiOk);
+    if (!qrCustom) return;
+    if (!custom) { showCustomQr(false); qrWait.hidden = true; return; }
+    if (!value) { showCustomQr(false); qrWait.textContent = "Enter your amount above to see the QR code."; qrWait.hidden = false; return; }
+    if (!upiOk) { showCustomQr(false); qrWait.hidden = true; return; }
+    if (customQrReady(value)) { showCustomQr(true); qrWait.hidden = true; return; }
+    showCustomQr(false); qrWait.textContent = "Loading your QR code…"; qrWait.hidden = false;
+    loadQr(value);
+  };
+  plans.forEach((p) => p.addEventListener("change", () => { setPlan(); if (p.value === "custom" && p.checked && customIn) customIn.focus(); }));
+  if (customIn) customIn.addEventListener("input", setPlan);
   setPlan();
 
   /* ---- copy buttons ---- */
@@ -81,6 +145,12 @@
 
   const btn = $("#upload-btn");
   form.addEventListener("submit", (e) => {
+    const cur = plans.find((x) => x.checked);
+    if (cur && cur.value === "custom" && !customValue().v) {
+      e.preventDefault();
+      customErr.hidden = false; customErr.textContent = customValue().err || "Enter the amount you are paying.";
+      customIn.focus(); return;
+    }
     const p = problem(input.files[0]);
     if (p) { e.preventDefault(); err.hidden = false; err.textContent = p; drop.classList.add("invalid"); drop.focus?.(); return; }
     btn.disabled = true; btn.lastChild.textContent = " Uploading…";

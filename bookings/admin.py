@@ -1,14 +1,15 @@
 from django import forms
+from core.templatetags.soulski import inr
 from django.contrib import admin, messages
 from django.db.models import Count
-from django.http import HttpResponse
+from django.http import HttpResponse, JsonResponse
 from django.shortcuts import redirect, render
 from django.urls import path, reverse
 from django.utils import timezone
 from django.utils.html import format_html
 
 from . import crm, payments
-from .models import Booking, BookingActivity, BookingGuest, CRMBooking, Payment, SalesTeamEmail
+from .models import Booking, BookingActivity, BookingGuest, CRMBooking, Payment, PaymentLink, SalesTeamEmail
 
 PAY_COLOURS = {"pending": ("#F1F3EF", "#5F7369"), "submitted": ("#FBF4E2", "#8A6A1F"),
                "approved": ("#E2F2E8", "#2E7D4F"), "rejected": ("#F8E5E1", "#A2412E")}
@@ -47,6 +48,75 @@ class PaymentInline(admin.TabularInline):
         return format_html('<a href="{}" target="_blank" rel="noopener noreferrer"><img src="{}" style="height:70px;border:1px solid #ddd;border-radius:4px" alt="Payment screenshot"></a>', url, url)
 
 
+class PaymentLinkInline(admin.TabularInline):
+    model = PaymentLink
+    extra = 0
+    can_delete = False
+    verbose_name_plural = "payment links sent"
+    fields = ("created_at", "amount", "sent_to", "sent_by", "expires_at", "link_state", "note")
+    readonly_fields = fields
+
+    def has_add_permission(self, request, obj=None):
+        return False
+
+    @admin.display(description="State")
+    def link_state(self, obj):
+        return obj.state if obj.pk else "-"
+
+
+class PayLinkAdminMixin:
+    """Send payment link (3 Dec 2026): a button on every booking row and on the booking page opens a popup in the admin
+    asking how much to request; the guest is then emailed a private link to pay that amount (payments.create_link)."""
+
+    def _link_url_name(self):
+        return "%s_%s_send_link" % (self.model._meta.app_label, self.model._meta.model_name)
+
+    def get_urls(self):
+        return [path("<path:object_id>/send-payment-link/", self.admin_site.admin_view(self.send_link_view),
+                     name=self._link_url_name())] + super().get_urls()
+
+    def send_link_view(self, request, object_id):
+        if request.method != "POST":
+            return JsonResponse({"ok": False, "error": "Use the Send payment link button."}, status=405)
+        booking = Booking.objects.filter(pk=object_id).select_related("user").first()
+        if not booking or not self.has_change_permission(request, booking):
+            return JsonResponse({"ok": False, "error": "You don't have permission to send payment links for this booking."}, status=403)
+        raw = (request.POST.get("amount") or "").replace(",", "").replace("₹", "").strip()
+        try:
+            amount = int(raw)
+        except ValueError:
+            return JsonResponse({"ok": False, "error": "Enter the amount in rupees, e.g. 30000."}, status=400)
+        try:
+            link = payments.create_link(booking, amount, request.POST.get("note", ""), request.user.email or request.user.get_username(),
+                                        payments.site_base(request))
+        except payments.CannotSend as e:
+            return JsonResponse({"ok": False, "error": str(e)}, status=400)
+        self.log_change(request, booking, f"Sent a payment link for {inr(link.amount)} to {link.sent_to}")
+        return JsonResponse({"ok": True, "message": f"Payment link for {inr(link.amount)} emailed to {link.sent_to}.",
+                             "expires": f"{timezone.localtime(link.expires_at):%d %b %Y}"})
+
+    @admin.display(description="Payment link")
+    def pay_link_button(self, obj):
+        return paylink_button(obj, reverse(f"admin:{self._link_url_name()}", args=[obj.pk]))
+
+    def render_change_form(self, request, context, *args, **kwargs):
+        obj = context.get("original")
+        if obj and obj.pk:
+            context["paylink_button"] = paylink_button(obj, reverse(f"admin:{self._link_url_name()}", args=[obj.pk]), big=True)
+        return super().render_change_form(request, context, *args, **kwargs)
+
+
+def paylink_button(b, url, big=False):
+    """The Send payment link button; its data feeds the popup (templates/admin/bookings/_paylink_modal.html)."""
+    if b.status == Booking.CANCELLED or b.balance <= 0:
+        return format_html('<span style="color:#8A9A90;font-size:12px;white-space:nowrap">{}</span>', "Cancelled" if b.status == Booking.CANCELLED else "Paid in full")
+    return format_html(
+        '<button type="button" class="ssk-paylink{}" data-url="{}" data-ref="{}" data-email="{}" data-total="{}" data-paid="{}" '
+        'data-balance="{}" data-deposit="{}" data-review="{}">✉ Send payment link</button>',
+        " big" if big else "", url, b.ref, b.user.email, b.total, b.amount_paid, b.balance, b.deposit_due,
+        "1" if b.payment_status == Booking.PAY_SUBMITTED else "")
+
+
 def _decide(modeladmin, request, queryset, approve):
     base = payments.site_base(request)
     done = 0
@@ -59,17 +129,27 @@ def _decide(modeladmin, request, queryset, approve):
 
 
 @admin.register(Booking)
-class BookingAdmin(admin.ModelAdmin):
-    list_display = ("ref", "user", "package", "week", "room", "occupancy", "guests", "total_display", "payment_pill", "status", "created_at")
+class BookingAdmin(PayLinkAdminMixin, admin.ModelAdmin):
+    change_list_template = "admin/bookings/booking/change_list.html"
+    change_form_template = "admin/bookings/booking/change_form.html"
+    list_display = ("ref", "user", "package", "week", "room", "occupancy", "guests", "total_display", "paid_display", "payment_pill", "status",
+                    "pay_link_button", "created_at")
     list_filter = ("payment_status", "status", "package", "week", "source")
     list_editable = ("status",)
     search_fields = ("ref", "user__email", "user__full_name", "people__name", "people__phone", "people__email")
     readonly_fields = ("ref", "created_at", "updated_at")
-    inlines = [GuestInline, LineInline, PaymentInline]
+    inlines = [GuestInline, LineInline, PaymentInline, PaymentLinkInline]
+
+    def get_queryset(self, request):
+        return super().get_queryset(request).select_related("user", "package", "room").prefetch_related("lines")
 
     @admin.display(description="Total (₹)")
     def total_display(self, obj):
         return f"{obj.total:,}"
+
+    @admin.display(description="Paid (₹)", ordering="amount_paid")
+    def paid_display(self, obj):
+        return f"{obj.amount_paid:,}"
 
     @admin.display(description="Payment", ordering="payment_status")
     def payment_pill(self, obj):
@@ -116,6 +196,30 @@ class PaymentAdmin(admin.ModelAdmin):
         _decide(self, request, queryset, False)
 
 
+@admin.register(PaymentLink)
+class PaymentLinkAdmin(admin.ModelAdmin):
+    """Every payment link sent from a booking's Send payment link button."""
+    list_display = ("booking", "amount_display", "sent_to", "sent_by", "created_at", "expires_at", "link_state")
+    search_fields = ("booking__ref", "sent_to")
+    readonly_fields = ("booking", "amount", "note", "sent_to", "sent_by", "created_at", "expires_at", "link_state")
+    fields = readonly_fields
+    date_hierarchy = "created_at"
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    @admin.display(description="Amount (₹)", ordering="amount")
+    def amount_display(self, obj):
+        return f"{obj.amount:,}"
+
+    @admin.display(description="State")
+    def link_state(self, obj):
+        return obj.state
+
+
 @admin.register(SalesTeamEmail)
 class SalesTeamEmailAdmin(admin.ModelAdmin):
     """Each active address gets its own 'please verify this payment' email with Approve now / Reject buttons."""
@@ -150,16 +254,17 @@ class ImportForm(forms.Form):
 
 
 @admin.register(CRMBooking)
-class CRMAdmin(admin.ModelAdmin):
+class CRMAdmin(PayLinkAdminMixin, admin.ModelAdmin):
     """The CRM: every booking and its guests. Filter by payment status, export to Excel, import from Excel."""
     change_list_template = "admin/bookings/crmbooking/change_list.html"
+    change_form_template = "admin/bookings/booking/change_form.html"
     list_display = ("ref", "lead_name", "account", "phone", "package", "week", "guests", "total_display", "paid_display",
-                    "payment_pill", "status", "source", "created_at")
+                    "payment_pill", "status", "pay_link_button", "source", "created_at")
     list_display_links = ("ref", "lead_name")
     list_filter = (PaymentFilter, "status", "package", "week", "source", ("created_at", admin.DateFieldListFilter))
     search_fields = ("ref", "user__email", "user__full_name", "user__phone", "people__name", "people__phone", "people__email")
     readonly_fields = ("ref", "created_at", "updated_at")
-    inlines = [GuestInline, LineInline, PaymentInline]
+    inlines = [GuestInline, LineInline, PaymentInline, PaymentLinkInline]
     actions = ["export_selected"]
     list_per_page = 50
 

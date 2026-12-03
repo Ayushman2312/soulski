@@ -21,7 +21,7 @@
       <div class="faq">{% for f in g.items %}<details><summary>{{ f.question }}</summary><div class="a">{{ f.answer|linebreaksbr }}</div></details>{% endfor %}</div>
     </section>
     {% endfor %}
-    <div class="askb" id="faqnone" hidden style="margin-top:0"><svg><use href="#barfi"/></svg><div><b>No answer found</b><span>Try another word, ask Barfi, or a real person will reply.</span></div><a class="btn dk sm" href="{% url 'core:contact' %}" style="margin-left:auto">Contact</a></div>
+    <div class="askb" id="faqnone" hidden style="margin-top:0"><svg><use href="#barfi"/></svg><div><b>No answer found</b><span>Try another word, ask Barfi, or speak to our team.</span></div><a class="btn dk sm" href="{% url 'core:contact' %}" style="margin-left:auto">Contact</a></div>
   </div>
 </section>
 {% include "catalog/_packing.html" %}

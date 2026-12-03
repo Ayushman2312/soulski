@@ -1,5 +1,6 @@
 import re
 
+from core.templatetags.soulski import inr
 from django import forms
 
 from .models import BookingGuest, Payment
@@ -58,8 +59,11 @@ def guest_formset(n, *args, **kwargs):
 
 
 class PaymentForm(forms.Form):
-    """The screenshot upload on the payment page. The amount comes from the booking, never from the browser."""
+    """The screenshot upload on the payment page. The amount comes from the booking (deposit, full balance or the
+    amount in an emailed payment link); a custom amount is checked against the booking (see payments.resolve_amount)."""
     plan = forms.ChoiceField(widget=forms.RadioSelect)
+    custom_amount = forms.IntegerField(label="Amount (₹)", required=False, min_value=1,
+                                       widget=forms.NumberInput(attrs={"inputmode": "numeric", "step": "1", "placeholder": "e.g. 50000"}))
     method = forms.ChoiceField(choices=[("upi", "UPI"), ("bank", "Bank transfer")], initial="upi", widget=forms.HiddenInput)
     proof = forms.FileField(label="Payment screenshot", widget=forms.ClearableFileInput(attrs={"accept": "image/jpeg,image/png,image/webp"}))
     reference = forms.CharField(label="UPI transaction ID / UTR", max_length=64, required=False,
@@ -67,11 +71,35 @@ class PaymentForm(forms.Form):
                                                               "inputmode": "text", "spellcheck": "false"}))
     website = forms.CharField(required=False, widget=forms.TextInput(attrs={"tabindex": "-1", "autocomplete": "off"}))  # bots fill this
 
-    def __init__(self, *a, options=(), **kw):
+    def __init__(self, *a, options=(), booking=None, requested=0, **kw):
         super().__init__(*a, **kw)
-        self.fields["plan"].choices = [(p, label) for p, label, _ in options]
-        if options:
-            self.fields["plan"].initial = options[0][0]
+        self.booking, self.requested = booking, requested
+        choices = [(p, label) for p, label, _ in options]
+        if booking is not None and booking.balance > 0:
+            choices.append((Payment.CUSTOM, "Custom amount"))
+        self.fields["plan"].choices = choices
+        if choices:
+            self.fields["plan"].initial = choices[0][0]
+
+    def clean(self):
+        from .payments import resolve_amount
+
+        data = super().clean()
+        plan = data.get("plan")
+        if plan and self.booking is not None:
+            custom = data.get("custom_amount")
+            if plan == Payment.CUSTOM and custom is None and "custom_amount" not in self.errors:
+                self.add_error("custom_amount", "Enter the amount you are paying.")
+                return data
+            amount = resolve_amount(self.booking, plan, custom, self.requested)
+            if amount is None:
+                b = self.booking
+                self.add_error("custom_amount" if plan == Payment.CUSTOM else None,
+                               f"Enter an amount between {inr(b.custom_min)} and {inr(b.balance)}." if plan == Payment.CUSTOM
+                               else "That amount can't be paid here any more. Please refresh the page.")
+            else:
+                data["amount"] = amount
+        return data
 
     def clean_reference(self):
         v = self.cleaned_data["reference"].strip()

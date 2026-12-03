@@ -1,0 +1,116 @@
+{% comment %}Send payment link popup (3 Dec 2026). Any .ssk-paylink button on the page opens it with that booking's numbers
+(data-*). Send posts the amount to PayLinkAdminMixin.send_link_view, which creates the link and emails the guest.{% endcomment %}
+<style>
+  .ssk-paylink{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border:0;border-radius:6px;background:#24453A;color:#F2F3EE;font-weight:600;font-size:12px;line-height:1.2;cursor:pointer;white-space:nowrap}
+  .ssk-paylink:hover{background:#12261F}
+  .ssk-paylink.big{padding:9px 16px;font-size:13px;border-radius:15px}
+  dialog.ssk-pl{width:min(480px,calc(100vw - 32px));padding:0;border:0;border-radius:14px;box-shadow:0 24px 70px rgba(0,0,0,.35);background:var(--body-bg,#fff);color:var(--body-fg,#14221C)}
+  dialog.ssk-pl::backdrop{background:rgba(18,38,31,.55)}
+  .ssk-pl header{padding:20px 24px 16px;background:#12261F;color:#F2F3EE}
+  .ssk-pl header small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#B9D3C6;font-weight:700}
+  .ssk-pl header h2{margin:6px 0 0;padding:0;background:none;color:#F2F3EE;font-size:20px;font-weight:600;text-transform:none;letter-spacing:0}
+  .ssk-pl header p{margin:6px 0 0;color:#B9D3C6;font-size:13px}
+  .ssk-pl .body{padding:20px 24px 8px}
+  .ssk-pl .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 18px}
+  .ssk-pl .nums div{padding:10px 12px;border-radius:8px;background:var(--darkened-bg,#F2F3EE)}
+  .ssk-pl .nums span{display:block;font-size:11px;color:var(--body-quiet-color,#5F7369);text-transform:uppercase;letter-spacing:.08em}
+  .ssk-pl .nums b{display:block;margin-top:3px;font-size:15px}
+  .ssk-pl label{display:block;font-weight:600;font-size:13px;margin:0 0 6px}
+  .ssk-pl .amt{display:flex;align-items:center;border:1px solid var(--border-color,#ccc);border-radius:8px;overflow:hidden;background:var(--body-bg,#fff)}
+  .ssk-pl .amt span{padding:0 12px;font-size:18px;font-weight:600;color:var(--body-quiet-color,#5F7369)}
+  .ssk-pl .amt input{flex:1;min-width:0;border:0;padding:12px 12px 12px 0;font-size:20px;font-weight:600;background:transparent;color:inherit;outline:0}
+  .ssk-pl .amt:focus-within{outline:2px solid #24453A;outline-offset:1px}
+  .ssk-pl .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 16px}
+  .ssk-pl .chips button{padding:5px 10px;border-radius:99px;border:1px solid var(--border-color,#ccc);background:transparent;color:inherit;font-size:12px;cursor:pointer}
+  .ssk-pl .chips button:hover{border-color:#24453A}
+  .ssk-pl textarea{width:100%;box-sizing:border-box;min-height:70px;padding:10px 12px;border:1px solid var(--border-color,#ccc);border-radius:8px;font:inherit;font-size:13px;background:var(--body-bg,#fff);color:inherit;resize:vertical}
+  .ssk-pl .hint{margin:8px 0 0;font-size:12px;color:var(--body-quiet-color,#5F7369);line-height:1.5}
+  .ssk-pl .msg{margin:14px 0 0;padding:10px 12px;border-radius:8px;font-size:13px;line-height:1.5}
+  .ssk-pl .msg.bad{background:#F8E5E1;color:#A2412E}.ssk-pl .msg.ok{background:#E2F2E8;color:#2E7D4F}.ssk-pl .msg.warn{background:#FBF4E2;color:#8A6A1F}
+  .ssk-pl footer{display:flex;justify-content:flex-end;gap:8px;padding:16px 24px 22px}
+  .ssk-pl footer button{padding:10px 18px;border-radius:8px;border:0;font-weight:600;font-size:13px;cursor:pointer}
+  .ssk-pl .go{background:#24453A;color:#F2F3EE}.ssk-pl .go:disabled{opacity:.55;cursor:wait}
+  .ssk-pl .no{background:var(--darkened-bg,#E4E9E1);color:var(--body-fg,#14221C)}
+  .ssk-pl .done-state{display:none;padding:28px 24px 8px;text-align:center}
+  .ssk-pl .done-state b{display:block;font-size:17px;margin:10px 0 6px}
+  .ssk-pl .done-state .tick{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#E2F2E8;color:#2E7D4F;font-size:24px}
+  .ssk-pl.sent .done-state{display:block}.ssk-pl.sent .body,.ssk-pl.sent .go{display:none}
+</style>
+<dialog class="ssk-pl" id="ssk-pl" aria-labelledby="ssk-pl-h">
+  <form method="post" id="ssk-pl-form" novalidate>
+    {% csrf_token %}
+    <header><small>Send payment link</small><h2 id="ssk-pl-h">Booking <span data-f="ref"></span></h2><p>Emailed to <b data-f="email"></b></p></header>
+    <div class="body">
+      <div class="nums"><div><span>Total</span><b data-f="total"></b></div><div><span>Paid</span><b data-f="paid"></b></div><div><span>Balance</span><b data-f="balance"></b></div></div>
+      <label for="ssk-pl-amt">Amount to request</label>
+      <div class="amt"><span>₹</span><input id="ssk-pl-amt" name="amount" type="number" min="1" step="1" inputmode="numeric" required></div>
+      <div class="chips" id="ssk-pl-chips"></div>
+      <label for="ssk-pl-note">Note to the guest <span style="font-weight:400;color:var(--body-quiet-color,#5F7369)">(optional)</span></label>
+      <textarea id="ssk-pl-note" name="note" maxlength="400" placeholder="e.g. Balance for your Festival Passes and accommodation"></textarea>
+      <p class="hint">The guest gets an email with a secure link to their payment page, with this amount chosen. Amounts above ₹1,00,000 are paid by bank transfer. The link works for 7 days.</p>
+      <div class="msg" id="ssk-pl-msg" hidden></div>
+    </div>
+    <div class="done-state"><span class="tick">✓</span><b>Payment link sent</b><p id="ssk-pl-done" style="margin:0;font-size:13px;color:var(--body-quiet-color,#5F7369)"></p></div>
+    <footer><button type="button" class="no" id="ssk-pl-close">Cancel</button><button type="submit" class="go" id="ssk-pl-go">Send link</button></footer>
+  </form>
+</dialog>
+<script>
+(() => {
+  const dlg = document.getElementById("ssk-pl");
+  if (!dlg || dlg.dataset.ready) return;
+  dlg.dataset.ready = "1";
+  const form = document.getElementById("ssk-pl-form"), amt = document.getElementById("ssk-pl-amt"), note = document.getElementById("ssk-pl-note");
+  const msg = document.getElementById("ssk-pl-msg"), go = document.getElementById("ssk-pl-go"), close = document.getElementById("ssk-pl-close");
+  const chips = document.getElementById("ssk-pl-chips"), done = document.getElementById("ssk-pl-done");
+  const inr = (n) => "₹" + Number(n).toLocaleString("en-IN");
+  let cur = null, sent = false;
+  const say = (text, kind) => { msg.hidden = !text; msg.textContent = text || ""; msg.className = "msg " + (kind || "bad"); };
+  const chip = (label, value) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = label + " · " + inr(value);
+    b.addEventListener("click", () => { amt.value = value; amt.focus(); say(""); });
+    chips.appendChild(b);
+  };
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest(".ssk-paylink");
+    if (!btn) return;
+    e.preventDefault();
+    cur = btn.dataset; sent = false;
+    dlg.classList.remove("sent"); go.disabled = false; close.textContent = "Cancel";
+    dlg.querySelectorAll("[data-f]").forEach((el) => {
+      const k = el.dataset.f, v = cur[k];
+      el.textContent = ["total", "paid", "balance"].includes(k) ? inr(v) : v;
+    });
+    chips.innerHTML = "";
+    const bal = +cur.balance, dep = +cur.deposit;
+    if (dep > 0 && dep < bal) chip("Deposit due", dep);
+    chip("Full balance", bal);
+    amt.value = dep > 0 && dep < bal ? dep : bal;
+    amt.max = bal; note.value = "";
+    say(cur.review ? "A payment for this booking is awaiting verification. Approve or reject it before sending a new link." : "", "warn");
+    dlg.showModal();
+    amt.select();
+  });
+  close.addEventListener("click", () => dlg.close());
+  dlg.addEventListener("close", () => { if (sent) location.reload(); });
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const v = Math.floor(Number(amt.value));
+    if (!v || v < 1) return say("Enter the amount to request, in rupees.");
+    if (v > +cur.balance) return say("That's more than the balance of " + inr(cur.balance) + ".");
+    go.disabled = true; go.textContent = "Sending…"; say("");
+    try {
+      const r = await fetch(cur.url, { method: "POST", body: new FormData(form), credentials: "same-origin",
+                                      headers: { "X-Requested-With": "XMLHttpRequest", Accept: "application/json" } });
+      const d = await r.json().catch(() => ({ ok: false, error: "Something went wrong (" + r.status + "). Please try again." }));
+      if (!d.ok) { say(d.error); return; }
+      sent = true; done.textContent = d.message + " The link works until " + d.expires + ".";
+      dlg.classList.add("sent"); close.textContent = "Done";
+    } catch (err) {
+      say("Couldn't reach the server. Check your connection and try again.");
+    } finally {
+      go.disabled = false; go.textContent = "Send link";
+    }
+  });
+})();
+</script>

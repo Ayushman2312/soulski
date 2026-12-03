@@ -297,7 +297,7 @@ sup{font-size:.58em;line-height:0;vertical-align:.62em;letter-spacing:0}
     <div class="tag">{{ festival.tagline }}</div>
     <div class="rule"></div>
     <div class="corner l">{{ festival.edition }}<br>{{ dates }}</div>
-    <div class="corner r">{{ festival.location }}<br>Altitude {{ festival.village_altitude_m|intcomma }} m</div>
+    <div class="corner r">{{ festival.location }}<br>India</div>
   </div>
   <div class="hero">
     <img src="{% static 'img/photos/b01-hero.jpg' %}" data-w="794" alt="Snowy Himalayan peak rising above a sea of clouds at dawn">
@@ -526,7 +526,7 @@ sup{font-size:.58em;line-height:0;vertical-align:.62em;letter-spacing:0}
       {% if festival.youtube %}<li><a href="{{ festival.youtube }}">YouTube</a></li>{% endif %}
     </ul></div>
   </div>
-  <div class="legal"><span>© {{ festival.start_date|date:"Y" }} {{ festival.company_name|default:festival.organiser }}{% if festival.gst_number %} · GST {{ festival.gst_number }}{% endif %}</span></div>{# no sample-content line in the PDF (client, 1 Dec 2026) #}
+  <div class="legal"><span>© {% now "Y" %} {{ festival.company_name|default:festival.organiser }}{% if festival.gst_number %} · GST {{ festival.gst_number }}{% endif %}</span></div>{# no sample-content line in the PDF (client, 1 Dec 2026) #}
 </section>
 {% endwith %}
 </body>

@@ -557,6 +557,7 @@ table.cmp{width:100%;min-width:720px;border-collapse:collapse;color:var(--ink);f
 .foot ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
 .foot a{text-decoration:none}.foot a:hover{color:var(--paper)}
 .foot .legal{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:50px;padding-top:24px;border-top:1px solid var(--glass-line);font-size:13px}
+.foot .legal .ai-note{flex-basis:100%;margin:4px 0 0;font-size:12px;line-height:1.55;opacity:.7}
 @media (max-width:860px){.foot .top{grid-template-columns:1fr 1fr}.foot .top>div:first-child{grid-column:1/-1}}
 
 /* ---------- Barfi chatbot ---------- */

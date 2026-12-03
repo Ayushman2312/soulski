@@ -1,0 +1,7 @@
+{% extends "admin/change_form.html" %}
+{% comment %}Booking page: a Send payment link button next to History (3 Dec 2026), see _paylink_modal.html.{% endcomment %}
+{% block object-tools-items %}
+  {% if paylink_button %}<li style="list-style:none;display:inline-block;vertical-align:middle;margin-right:6px">{{ paylink_button }}</li>{% endif %}
+  {{ block.super }}
+{% endblock %}
+{% block footer %}{{ block.super }}{% include "admin/bookings/_paylink_modal.html" %}{% endblock %}

@@ -149,3 +149,23 @@ def send_payment_rejected(payment_id, base):
     _send(f"About your payment for booking {b.ref}", b.user.email, "payment_rejected",
           {"p": p, "b": b, "user": b.user, "url": base + reverse("bookings:pay_start", args=[b.ref])},
           reply_to=[settings.TEAM_EMAIL])
+
+
+@shared_task(**RETRY)
+def send_payment_link(link_id, base):
+    """To the guest: a payment link the team sent from the admin (Send payment link, 3 Dec 2026)."""
+    from django.urls import reverse
+
+    from bookings.models import PaymentLink
+    from bookings.payments import link_token
+
+    link = PaymentLink.objects.select_related("booking__user", "booking__package", "booking__room").get(pk=link_id)
+    b = link.booking
+    lead = b.lead
+    _send(f"Payment link for your SOULSKI booking {b.ref} · ₹{link.amount:,}", link.sent_to, "payment_link",
+          {"link": link, "b": b, "user": b.user, "name": (lead and lead.name.split()[0]) or b.user.first_name or "there",
+           "pay_url": base + reverse("bookings:pay_link", args=[link_token(link)]),
+           "booking_url": base + reverse("accounts:booking", args=[b.ref]),
+           "after": max(0, b.balance - link.amount), "upi_max": settings.PAYMENT_UPI_MAX,
+           "days": settings.PAYMENT_REQUEST_DAYS},
+          reply_to=[settings.TEAM_EMAIL])

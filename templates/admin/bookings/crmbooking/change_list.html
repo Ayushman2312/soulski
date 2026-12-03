@@ -20,3 +20,4 @@
   </nav>
   {{ block.super }}
 {% endblock %}
+{% block footer %}{{ block.super }}{% include "admin/bookings/_paylink_modal.html" %}{% endblock %}

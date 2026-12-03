@@ -13,7 +13,7 @@
     <text class="im-tag" text-anchor="middle" dominant-baseline="central">{{ festival.tagline|upper }}</text>
   </svg>
   <span class="corner l">{{ festival.edition }}<br>{% if weeks %}{{ weeks|fweeks:"y" }}{% else %}{{ festival.start_date|frange:festival.end_date }} {{ festival.end_date|date:"Y" }}{% endif %}</span>
-  <span class="corner r">{{ festival.location }}<br>Altitude {{ festival.village_altitude_m|intcomma }} m</span>
+  <span class="corner r">{{ festival.location }}<br>India</span>
   <button class="cue" type="button">Scroll or tap to enter<i></i></button>
 </div>
 

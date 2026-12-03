@@ -11,12 +11,19 @@ How it stays private:
     once the recipient is removed from Sales team emails, and only act after a button press (a POST), so email
     link scanners can't approve anything by opening the link
   * repeated bad links from one address are refused for an hour
+  * a payment link the team emails from the admin (PaymentLink, 3 Dec 2026) is signed, works for
+    PAYMENT_REQUEST_DAYS, only for the booking's owner once signed in, and only opens a fresh private page as above
+
+Amounts (3 Dec 2026): the deposit (₹30,000 per Festival Pass) is chosen by default; the guest can also pay the full
+balance or a custom amount. UPI takes at most PAYMENT_UPI_MAX (₹1,00,000) per payment, so larger amounts are paid by
+bank transfer only. The amount always comes from the booking (or the guest's custom amount checked against it here).
 """
 import hashlib
 import io
 import logging
 import secrets
 import time
+from core.templatetags.soulski import inr
 from functools import wraps
 
 from django.conf import settings
@@ -27,11 +34,12 @@ from django.db import transaction
 from django.http import Http404, HttpResponse
 from django.utils import timezone
 
-from .models import Booking, Payment, SalesTeamEmail
+from .models import Booking, Payment, PaymentLink, SalesTeamEmail
 
 log = logging.getLogger(__name__)
 PAY_SALT = "soulski.payment-page.v1"
 REVIEW_SALT = "soulski.payment-review.v1"
+LINK_SALT = "soulski.payment-link.v1"
 IMAGE_FORMATS = {"JPEG", "PNG", "WEBP"}
 MAX_PIXELS = 40_000_000  # a phone screenshot is ~3M; this refuses decompression bombs
 BAD_LINKS_PER_HOUR = 20
@@ -92,13 +100,16 @@ def _session_tag(request):
     return hashlib.sha256(f"{key}:{settings.SECRET_KEY}".encode()).hexdigest()[:16]
 
 
-def pay_token(request, booking):
+def pay_token(request, booking, link=None):
     """A payment link for one visit: it works for PAYMENT_LINK_MINUTES, in this browser session only, and stops
-    working once a screenshot is uploaded with it ("n" = payments sent so far). A new one comes from the account."""
+    working once a screenshot is uploaded with it ("n" = payments sent so far). A new one comes from the account.
+    "l" = the emailed PaymentLink it was opened from, whose amount is then chosen by default."""
     if not request.session.session_key:
         request.session.save()
     data = {"b": booking.pk, "u": request.user.pk, "s": _session_tag(request), "n": booking.payments.count(), "t": int(time.time()),
             "r": secrets.token_hex(4)}  # every Pay now gives a different link
+    if link:
+        data["l"] = link.pk
     return signing.dumps(data, salt=PAY_SALT, compress=True)
 
 
@@ -106,7 +117,7 @@ OK, EXPIRED, USED = "ok", "expired", "used"
 
 
 def booking_from_pay_token(request, token):
-    """(booking, state, expires_at) for a payment link. Only its owner, in the browser session that opened it, gets
+    """(booking, state, expires_at, link) for a payment link. Only its owner, in the browser session that opened it, gets
     past here (anyone else: 404). state is EXPIRED after PAYMENT_LINK_MINUTES and USED once a screenshot was sent
     with it or nothing is due any more: the guest then opens a new link from their account."""
     guard(request)
@@ -124,7 +135,72 @@ def booking_from_pay_token(request, token):
         bad_link(request)
     if state == OK and (data.get("n") != booking.payments.count() or not booking.can_pay):
         state = USED
-    return booking, state, int(data.get("t", 0)) + settings.PAYMENT_LINK_MINUTES * 60
+    link = None
+    if data.get("l"):
+        link = PaymentLink.objects.filter(pk=data["l"], booking=booking).first()
+        if link and not link.is_open:
+            link = None  # expired or already paid: the page falls back to the usual amounts
+    return booking, state, int(data.get("t", 0)) + settings.PAYMENT_LINK_MINUTES * 60, link
+
+
+# ---------------------------------------------------------------- payment links emailed from the admin
+def link_token(link):
+    return signing.dumps({"l": link.pk, "b": link.booking_id}, salt=LINK_SALT, compress=True)
+
+
+def link_from_token(request, token):
+    """The PaymentLink for a link from the guest's email; 404 if forged, someone else's, or for another booking.
+    Expiry and use are checked by the caller (PaymentLink.is_open), so the guest gets a friendly message."""
+    guard(request)
+    try:
+        data = signing.loads(token, salt=LINK_SALT)
+    except signing.BadSignature:
+        bad_link(request)
+    link = PaymentLink.objects.filter(pk=data.get("l"), booking_id=data.get("b")).select_related("booking").first()
+    if not link or link.booking.user_id != request.user.pk:
+        bad_link(request)
+    return link
+
+
+class CannotSend(ValueError):
+    pass
+
+
+def create_link(booking, amount, note, by, base):
+    """Make a PaymentLink for `amount` and email it to the booking's account address. Raises CannotSend."""
+    from datetime import timedelta
+
+    from core.tasks import send_payment_link
+
+    booking = Booking.objects.select_related("user").get(pk=booking.pk)
+    if booking.status == Booking.CANCELLED:
+        raise CannotSend("This booking is cancelled.")
+    if booking.payment_status == Booking.PAY_SUBMITTED:
+        raise CannotSend("A payment for this booking is awaiting verification. Approve or reject it first.")
+    if booking.balance <= 0:
+        raise CannotSend("Nothing is left to pay on this booking.")
+    if not isinstance(amount, int) or amount < 1 or amount > booking.balance:
+        raise CannotSend(f"Enter an amount between ₹1 and the balance of {inr(booking.balance)}.")
+    if not booking.user.email:
+        raise CannotSend("This booking's account has no email address.")
+    with transaction.atomic():
+        link = PaymentLink.objects.create(booking=booking, amount=amount, note=(note or "").strip()[:400], sent_to=booking.user.email,
+                                          sent_by=by or "", expires_at=timezone.now() + timedelta(days=settings.PAYMENT_REQUEST_DAYS))
+        _queue_after_commit(send_payment_link, link.pk, base)
+    return link
+
+
+# ---------------------------------------------------------------- amounts
+def upi_allowed(amount):
+    return 0 < amount <= settings.PAYMENT_UPI_MAX
+
+
+def resolve_amount(booking, plan, custom, requested=0):
+    """The amount for the plan the guest chose, checked against the booking. None if it isn't allowed."""
+    if plan == Payment.CUSTOM:
+        lo, hi = booking.custom_min, booking.balance
+        return custom if isinstance(custom, int) and hi > 0 and lo <= custom <= hi else None
+    return dict((p, a) for p, _, a in booking.pay_options(requested)).get(plan)
 
 
 def review_token(payment, email):
@@ -234,13 +310,16 @@ def _queue_after_commit(task, *args):
 
 
 @transaction.atomic
-def submit(booking, plan, method, reference, image, ip, base):
-    """Record the guest's payment and email it to every sales team address. Returns the Payment."""
+def submit(booking, plan, amount, method, reference, image, ip, base, link=None):
+    """Record the guest's payment and email it to every sales team address. Returns the Payment.
+    The amount was checked by resolve_amount; above the UPI limit it can only have been a bank transfer."""
     from core.tasks import send_payment_for_review
 
     booking = Booking.objects.select_for_update().get(pk=booking.pk)
-    amount = dict((p, a) for p, _, a in booking.pay_options())[plan]
-    payment = Payment(booking=booking, amount=amount, plan=plan, method=method, reference=reference[:64], ip=ip)
+    amount = min(int(amount), booking.balance)
+    if not upi_allowed(amount):
+        method = Payment.BANK
+    payment = Payment(booking=booking, amount=amount, plan=plan, method=method, reference=reference[:64], ip=ip, link=link)
     payment.proof.save("proof.jpg", image, save=False)
     payment.save()
     booking.payment_status = Booking.PAY_SUBMITTED

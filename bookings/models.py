@@ -123,12 +123,31 @@ class Booking(models.Model):
 
     @property
     def can_pay(self):
-        """The guest can open the payment page: nothing under review, deposit still due, not cancelled."""
-        return self.status != self.CANCELLED and self.payment_status != self.PAY_SUBMITTED and self.deposit_due > 0
+        """The guest can open the payment page: nothing under review, something still to pay, not cancelled.
+        Since 3 Dec 2026 the guest can pay the deposit, the full amount or any amount of their choice online."""
+        return self.status != self.CANCELLED and self.payment_status != self.PAY_SUBMITTED and self.balance > 0
 
-    def pay_options(self):
-        """What the guest pays now: [(plan, label, amount)]. Only ever the deposit."""
-        return [(Payment.DEPOSIT, "Deposit", self.deposit_due)] if self.deposit_due > 0 else []
+    @property
+    def custom_min(self):
+        """The smallest custom amount the guest can pay (never more than what is left)."""
+        return min(settings.PAYMENT_MIN_CUSTOM, self.balance)
+
+    def pay_options(self, requested=0):
+        """The fixed amounts the guest can pay now: [(plan, label, amount)], the default first. A custom amount
+        (Payment.CUSTOM, between custom_min and the balance) is always offered as well while something is due.
+          * requested: the amount in a payment link the team emailed from the admin (shown first, as the default)
+          * the deposit still due (₹30,000 per Festival Pass), while it is less than the balance
+          * the full balance"""
+        bal = self.balance
+        if bal <= 0:
+            return []
+        opts = []
+        if requested and 0 < requested < bal:
+            opts.append((Payment.REQUEST, "Requested amount", requested))
+        if 0 < self.deposit_due < bal and self.deposit_due != requested:
+            opts.append((Payment.DEPOSIT, "Deposit", self.deposit_due))
+        opts.append((Payment.FULL, "Full amount" if not self.amount_paid else "Full balance", bal))
+        return opts
 
 
 class PrivateStorage(FileSystemStorage):
@@ -163,8 +182,9 @@ class Payment(models.Model):
     """One payment the guest says they made: the amount, the screenshot and the team's decision."""
     SUBMITTED, APPROVED, REJECTED = "submitted", "approved", "rejected"
     STATUSES = [(SUBMITTED, "Awaiting verification"), (APPROVED, "Approved"), (REJECTED, "Rejected")]
-    DEPOSIT, FULL, BALANCE = "deposit", "full", "balance"
-    PLANS = [(DEPOSIT, "Deposit"), (FULL, "Full amount"), (BALANCE, "Balance")]
+    DEPOSIT, FULL, BALANCE, CUSTOM, REQUEST = "deposit", "full", "balance", "custom", "request"
+    PLANS = [(DEPOSIT, "Deposit"), (FULL, "Full amount"), (BALANCE, "Balance"), (CUSTOM, "Custom amount"),
+             (REQUEST, "Payment link amount")]
     UPI, BANK = "upi", "bank"
     METHODS = [(UPI, "UPI"), (BANK, "Bank transfer")]
     REASONS = [
@@ -188,6 +208,8 @@ class Payment(models.Model):
     reviewed_by = models.CharField(max_length=254, blank=True)
     reason = models.CharField("Rejection reason", max_length=20, choices=REASONS, blank=True)
     note = models.CharField("Note to the guest", max_length=400, blank=True)
+    link = models.ForeignKey("PaymentLink", on_delete=models.SET_NULL, null=True, blank=True, related_name="payments",
+                             help_text="The emailed payment link this was paid from, if any")
 
     class Meta:
         ordering = ["-submitted_at"]
@@ -198,6 +220,50 @@ class Payment(models.Model):
     @property
     def reason_text(self):
         return dict(self.REASONS).get(self.reason, "") if self.reason != "other" else ""
+
+
+class PaymentLink(models.Model):
+    """A payment link the team emails from the admin (Send payment link, 3 Dec 2026): the amount to pay now.
+    The link opens the guest's private payment page with this amount chosen; they can still pick the full balance
+    or another amount. It stays open until a payment made with it is under review or verified, or it expires."""
+    booking = models.ForeignKey(Booking, on_delete=models.CASCADE, related_name="pay_links")
+    amount = models.PositiveIntegerField("Amount (₹)")
+    note = models.CharField("Note to the guest", max_length=400, blank=True)
+    sent_to = models.EmailField()
+    sent_by = models.CharField(max_length=254, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    expires_at = models.DateTimeField()
+
+    class Meta:
+        ordering = ["-created_at"]
+        verbose_name = "payment link"
+
+    def __str__(self):
+        return f"{self.booking.ref} · ₹{self.amount:,} · {self.created_at:%d %b %Y}"
+
+    @property
+    def expired(self):
+        from django.utils import timezone
+
+        return timezone.now() >= self.expires_at
+
+    @property
+    def used(self):
+        return self.payments.filter(status__in=[Payment.SUBMITTED, Payment.APPROVED]).exists()
+
+    @property
+    def is_open(self):
+        return not self.expired and not self.used and self.booking.can_pay
+
+    @property
+    def state(self):
+        if self.payments.filter(status=Payment.APPROVED).exists():
+            return "Paid"
+        if self.payments.filter(status=Payment.SUBMITTED).exists():
+            return "Awaiting verification"
+        if self.expired:
+            return "Expired"
+        return "Open" if self.booking.can_pay else "Closed"
 
 
 class SalesTeamEmail(models.Model):

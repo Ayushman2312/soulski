@@ -122,12 +122,12 @@ def cat_icon(cat):
 
 # The client's photos of 1 Dec 2026 come in several shapes. Where a slot is tall on desktop but wide on phones
 # (home highlight cards, itinerary day photos), the phone gets the wide version of the same scene through <picture>.
-# Desktop photo -> phone photo. The Adventure cover has no wide ATV shot, so phones show the wide snowmobile photo.
+# Desktop photo -> phone photo (3 Dec 2026: the client's ATV and bonfire photos come in wide versions too).
 PHONE_PHOTOS = {
-    "img/photos/c-atv-tall.webp": "img/photos/c-snowmobile-wide.webp",
+    "img/photos/c-atv-tall.webp": "img/photos/c-atv-wide.webp",
     "img/photos/c-snowyoga-tall.webp": "img/photos/c-snowyoga-wide.webp",
     "img/photos/c-sufi-tall.webp": "img/photos/c-sufi-wide.webp",
-    "img/photos/c-apres-tall.webp": "img/photos/c-apres-wide.webp",
+    "img/photos/c-apres-tall.webp": "img/photos/c-bonfire-wide.webp",
     "img/photos/c-skiing-sq.webp": "img/photos/c-skiing-wide.webp",
     "img/photos/c-snowyoga-sq.webp": "img/photos/c-snowyoga-wide.webp",
     "img/photos/c-apres-sq.webp": "img/photos/c-apres-wide-2.webp",

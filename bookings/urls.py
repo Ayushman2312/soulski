@@ -12,7 +12,9 @@ urlpatterns = [
     path("save/", views.autosave, name="save"),       # steps 1-2 saved as they change
     # payment (29 Nov 2026): private, signed links only
     path("pay/start/<str:ref>/", pay_views.pay_start, name="pay_start"),
+    path("pay/link/<str:token>/", pay_views.pay_link, name="pay_link"),  # emailed from the admin (3 Dec 2026)
     path("pay/<str:token>/", pay_views.pay, name="pay"),
+    path("pay/<str:token>/qr/", pay_views.pay_qr, name="pay_qr"),
     path("review/<str:token>/", pay_views.review, name="review"),
     path("review/<str:token>/proof/", pay_views.review_proof, name="review_proof"),
     path("proof/<int:pk>/", pay_views.admin_proof, name="admin_proof"),

@@ -145,6 +145,9 @@ PAYMENT_LINK_MINUTES = int(env("PAYMENT_LINK_MINUTES", "15"))  # a payment link 
 PAYMENT_REVIEW_DAYS = 30       # Approve / Reject links in the sales email work for this long
 PAYMENT_MAX_UPLOAD_MB = 8      # Nginx allows 10M per request
 PAYMENT_UPLOADS_PER_HOUR = 5   # per booking
+PAYMENT_UPI_MAX = int(env("PAYMENT_UPI_MAX", "100000"))   # UPI takes at most ₹1,00,000 per payment: above it, bank transfer only
+PAYMENT_MIN_CUSTOM = int(env("PAYMENT_MIN_CUSTOM", "1000"))  # smallest "custom amount" a guest can pay
+PAYMENT_REQUEST_DAYS = int(env("PAYMENT_REQUEST_DAYS", "7"))  # a payment link emailed from the admin works this long
 
 # ---------- OTP login ----------
 OTP_LENGTH = 6

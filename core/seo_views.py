@@ -51,8 +51,7 @@ def llms_txt(request):
         "## Key facts",
         f"- Festival: {f.festival} ({fest.tagline if fest else 'Himalayan Ski Festival'}), {fest.edition if fest else ''}".rstrip(", "),
         f"- Organiser: {BRAND}",
-        f"- Where: Gulmarg, Jammu and Kashmir, India. Village altitude {fest.village_altitude_m if fest else 2650:,} m; "
-        f"the Gulmarg gondola tops out at {fest.top_altitude_m if fest else 3980:,} m.",
+        f"- Where: Gulmarg, Jammu and Kashmir, India. The Gulmarg gondola tops out at {fest.top_altitude_m if fest else 3980:,} m.",
         f"- When: {f.when}" + (f" ({len(f.batches)} festival weeks)" if len(f.batches) > 1 else ""),
         f"- Group size: {f.size} guests per week",
         f"- Nearest airport: {fest.airport if fest else 'Srinagar (SXR)'}, {fest.transfer_time if fest else 'about 2 hours'} by road to Gulmarg",

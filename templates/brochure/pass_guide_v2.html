@@ -297,7 +297,7 @@ sup{font-size:.6em;line-height:0;vertical-align:.6em;letter-spacing:0}
     <dl>
       <div><dt class="sc">Dates</dt><dd>{{ dates }}</dd></div><i></i>
       <div><dt class="sc">Location</dt><dd>Gulmarg, Kashmir</dd></div><i></i>
-      <div><dt class="sc">Altitude</dt><dd>{{ festival.village_altitude_m|intcomma }} m</dd></div>
+      <div><dt class="sc">Nearest airport</dt><dd>{{ festival.airport }}</dd></div>
     </dl>
     <div class="go"><a class="btn" href="#highlight">Explore Programme {% icon 'arrow' %}</a>{% if book_url %}<a class="btn f" href="{{ book_url }}">Book now</a>{% endif %}</div>
   </div>
@@ -495,7 +495,7 @@ sup{font-size:.6em;line-height:0;vertical-align:.6em;letter-spacing:0}
     {% if festival.youtube %}<div><small class="sc">YouTube</small><a href="{{ festival.youtube }}"><b>YouTube</b></a></div>{% endif %}
   </div>
   <p class="about">SoulSki by SocialSki Club. {{ dates }}, Gulmarg, Kashmir.</p>
-  <p class="copy sc">© {{ festival.start_date|date:"Y" }} {{ festival.company_name|default:festival.organiser }}{% if festival.gst_number %} · GST {{ festival.gst_number }}{% endif %}</p>
+  <p class="copy sc">© {% now "Y" %} {{ festival.company_name|default:festival.organiser }}{% if festival.gst_number %} · GST {{ festival.gst_number }}{% endif %}</p>
 </section>
 {% endwith %}
 </body>
