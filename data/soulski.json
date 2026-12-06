@@ -354,21 +354,21 @@
       "week": 1,
       "number": 4,
       "date": "2027-02-04",
-      "title": "Kashmiri Après Ski",
-      "image": "img/photos/c-sufi-tall.webp",
-      "tags": "",
-      "summary": "",
-      "schedule": "Sound Meditation / Yoga\nSkiing & Snowboarding lessons\nGuided Intermediate & Pro sessions\nKashmiri Sufi Night\nTraditional Kashmiri Wazwan Dinner"
-    },
-    {
-      "week": 1,
-      "number": 5,
-      "date": "2027-02-05",
       "title": "The Mountain Tribe",
       "image": "img/photos/day-mountain-tribe.jpg",
       "tags": "",
       "summary": "",
       "schedule": "Snow Yoga\nSkiing & Snowboarding lessons\nGuided Intermediate & Pro sessions\nAprès Ski Night"
+    },
+    {
+      "week": 1,
+      "number": 5,
+      "date": "2027-02-05",
+      "title": "Kashmiri Après Ski",
+      "image": "img/photos/c-sufi-tall.webp",
+      "tags": "",
+      "summary": "",
+      "schedule": "Sound Meditation / Yoga\nSkiing & Snowboarding lessons\nGuided Intermediate & Pro sessions\nKashmiri Sufi Night\nTraditional Kashmiri Wazwan Dinner"
     },
     {
       "week": 1,
@@ -394,11 +394,11 @@
       "week": 2,
       "number": 1,
       "date": "2027-02-05",
-      "title": "The Snow Arrival",
+      "title": "The Snow Arrival & Kashmiri Après Ski",
       "image": "img/photos/day-arrival.jpg",
       "tags": "",
       "summary": "",
-      "schedule": "4x4 transfers from Srinagar to Gulmarg & hotel check-in\nFestival registration, pass & wristband collection\nSki/Snowboard equipment fitting"
+      "schedule": "4x4 transfers from Srinagar to Gulmarg & hotel check-in\nFestival registration, pass & wristband collection\nSki/Snowboard equipment fitting\nKashmiri Sufi Night\nTraditional Kashmiri Wazwan Dinner"
     },
     {
       "week": 2,
@@ -444,11 +444,11 @@
       "week": 2,
       "number": 6,
       "date": "2027-02-10",
-      "title": "Kashmiri Après Ski",
-      "image": "img/photos/c-sufi-tall.webp",
+      "title": "The Final Runs",
+      "image": "img/photos/c-backcountry-sq.webp",
       "tags": "",
       "summary": "",
-      "schedule": "Skiing & Snowboarding lessons\nGuided Intermediate & Pro sessions\nKashmiri Sufi Night\nTraditional Kashmiri Wazwan Dinner"
+      "schedule": "Skiing & Snowboarding lessons\nGuided Intermediate & Pro sessions"
     },
     {
       "week": 2,
