@@ -27,7 +27,8 @@ HIGHLIGHTS = [
              "Pros head out for guided Phase 2 or backcountry runs. Take the adrenaline further with our additional snow experiences.",
      "items": [{"label": "Skiing & Snowboarding", "icon": "mountain", "image": "img/photos/c-skiing-wide.webp",
                 "levels": ["Beginner", "Intermediate", "Expert"]}, {"label": "Ice Skating", "icon": "skate", "image": "img/photos/c-skating-wide.webp"},
-               {"label": "Snowmobile Rides", "icon": "snow", "image": "img/photos/c-snowmobile-wide.webp"}]},
+               {"label": "Snowmobile Rides", "icon": "snow", "image": "img/photos/c-snowmobile-wide.webp"},
+               {"label": "ATV Ride", "icon": "car", "image": "img/photos/c-atv-wide.webp"}]},  # client, 6 Dec 2026
     {"slug": "wellness", "title": "Wellness", "image": "img/photos/c-snowyoga-tall.webp",
      "line": "Slow down, recharge and reconnect with yourself through mindful experiences surrounded by the Himalayan snow.",
      "items": [{"label": "Snow Yoga", "icon": "spa", "image": "img/photos/c-snowyoga-wide.webp"}, {"label": "Sound Meditation", "icon": "music", "image": "img/photos/c-yoga-wide.webp"},
@@ -36,20 +37,24 @@ HIGHLIGHTS = [
      "line": "Experience the soul of Kashmir through its music, traditions and unforgettable flavours.",
      "items": [{"label": "Kashmiri Sufi Night", "icon": "music", "image": "img/photos/c-sufi-wide.webp"},
                {"label": "Traditional Kashmiri Wazwan Dinner", "icon": "food", "image": "img/photos/c-wazwan-wide.webp"}]},
-    {"slug": "apres-ski", "title": "Après Ski", "image": "img/photos/c-apres-tall.webp",
+    # client, 6 Dec 2026: the card cover is the Grand Après Ski Party photo; items in the order party, bonfire, post dinner
+    {"slug": "apres-ski", "title": "Après Ski", "image": "img/photos/c-apres-party-tall.webp",
      "line": "The mountain fun doesn’t end when the lifts stop. Come together for evenings filled with music, laughter, games "
              "and unforgettable moments with your SoulSki community.",
-     "items": [{"label": "Post Dinner Après", "icon": "users", "image": "img/photos/c-postdinner-wide.webp"}, {"label": "The Grand Après Ski Party", "icon": "music", "image": "img/photos/c-apres-wide.webp"}]},
+     "items": [{"label": "The Grand Après Ski Party", "icon": "music", "image": "img/photos/c-apres-wide.webp"},
+               {"label": "Bonfire", "icon": "fire", "image": "img/photos/c-bonfire-wide.webp"},
+               {"label": "Post Dinner Après", "icon": "users", "image": "img/photos/c-postdinner-wide.webp"}]},
 ]
 
 # The client's four films (1 Dec 2026), shown as portrait cards after the highlights. Files in static/video/:
 # <slug>-card.mp4 (540x960, muted loop in the card), <slug>.mp4 (1080x1920 with sound, opened on tap), <slug>.jpg (cover).
 # Titles describe what each film shows (no small label under them: client, 1 Dec 2026).
+# client, 6 Dec 2026: a tap opens the film's Instagram reel (reels 1-4 in card order) instead of the full-screen player.
 VIDEOS = [
-    {"slug": "soulski-film", "title": "The SoulSki film"},
-    {"slug": "in-the-moment-1", "title": "Up on the ridge"},
-    {"slug": "in-the-moment-2", "title": "Snow to sundown"},
-    {"slug": "in-the-moment-3", "title": "Fire and snow"},
+    {"slug": "soulski-film", "title": "The SoulSki film", "reel": "https://www.instagram.com/reel/DgaRkSvi-4T/"},
+    {"slug": "in-the-moment-1", "title": "Up on the ridge", "reel": "https://www.instagram.com/reel/DgR2TZYIdHa/"},
+    {"slug": "in-the-moment-2", "title": "Snow to sundown", "reel": "https://www.instagram.com/reel/DgUVhuNIv2m/"},
+    {"slug": "in-the-moment-3", "title": "Fire and snow", "reel": "https://www.instagram.com/reel/DgXA77GIw0_/"},
 ]
 
 # The scrolling strip under the cover: the client's list, in their order (26 Nov 2026). Title and photo only.
@@ -86,7 +91,7 @@ def home(request):
         "categories": cats,
         "addons": home_addons(),
         "highlights": HIGHLIGHTS,
-        "videos": [{**v, "card": f"video/{v['slug']}-card.mp4", "full": f"video/{v['slug']}.mp4", "poster": f"video/{v['slug']}.jpg"}
+        "videos": [{**v, "card": f"video/{v['slug']}-card.mp4", "poster": f"video/{v['slug']}.jpg"}
                    for v in VIDEOS],
         "marquee": MARQUEE,
         "days": plan["days"],

@@ -337,7 +337,8 @@ class SiteTests(TestCase):
         self.assertEqual(home.count('class="vid-open"'), 4)
         for v in VIDEOS:
             self.assertIn(v["title"], home)
-            for path in (f"video/{v['slug']}-card.mp4", f"video/{v['slug']}.mp4", f"video/{v['slug']}.jpg"):
+            self.assertIn(f'href="{v["reel"]}" target="_blank"', home)  # each film opens its Instagram reel (client, 6 Dec 2026)
+            for path in (f"video/{v['slug']}-card.mp4", f"video/{v['slug']}.jpg"):
                 self.assertTrue(finders.find(path), path)
                 self.assertIn(path, home)
         self.assertIn('muted loop playsinline preload="none"', home)  # the card loops load only when on screen (site.js)

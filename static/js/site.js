@@ -559,7 +559,7 @@
       $(".vid-open", c).tabIndex = -1;
       vrow.appendChild(c);
     });
-    const cards = $$(".vid-open", vrow), lb = $("#vid-lb"), lv = lb && $("video", lb);
+    const cards = $$(".vid-open", vrow);   // each card links to its Instagram reel (client, 6 Dec 2026)
     const play = (v) => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
     if ("IntersectionObserver" in window && !RM) {
       const vio = new IntersectionObserver((es) => es.forEach((e) => {
@@ -584,7 +584,7 @@
         const dt = Math.min((t - last) / 1000, 0.05); last = t;
         const on = phone.matches;
         vrow.classList.toggle("marquee", on);   // no snapping while it glides
-        if (!on || !inView || touching || document.hidden || Date.now() < wait || (lb && lb.open)) { pos = vrow.scrollLeft; return; }
+        if (!on || !inView || touching || document.hidden || Date.now() < wait) { pos = vrow.scrollLeft; return; }
         if (!span) measure();
         if (Math.abs(vrow.scrollLeft - pos) > 2) pos = vrow.scrollLeft;   // the guest moved it: carry on from there
         pos += SPEED * dt;
@@ -593,17 +593,6 @@
       };
       addEventListener("resize", () => { span = 0; });
       requestAnimationFrame(tick);
-    }
-    const stop = () => { if (!lv) return; lv.pause(); lv.removeAttribute("src"); lv.load(); };
-    cards.forEach((c) => c.addEventListener("click", () => {
-      if (!lb || typeof lb.showModal !== "function") { location.href = c.dataset.full; return; }  // older browsers: the film on its own
-      lv.src = c.dataset.full; lb.setAttribute("aria-label", c.dataset.title);
-      lb.showModal(); lv.muted = false; play(lv);
-    }));
-    if (lb) {
-      $(".vid-x", lb).addEventListener("click", () => lb.close());
-      lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });  // a tap outside the film closes it
-      lb.addEventListener("close", stop);
     }
   }
 })();
