@@ -641,7 +641,7 @@
 .pop-err .popt{border-color:var(--bad)}
 
 /* terms tabs: justified text (28 Nov 2026); hyphenation keeps the word gaps even on narrow screens */
-.tsec .tb p,.tsec .tb li{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+.tsec .tb p,.tsec .tb li,.legal2 .prose p,.legal2 .prose li{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 @media (max-width:620px){.tsec .tb{padding-right:6px;font-size:15px}}
 
 /* booking page: payment panel (29 Nov 2026) */
