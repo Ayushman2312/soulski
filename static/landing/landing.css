@@ -27,9 +27,9 @@ button,input{font:inherit;color:inherit}
 .wrap.narrow{max-width:960px}
 
 h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.025em;line-height:1.02;margin:0;text-wrap:balance}
-h1{font-size:clamp(36px,8vw,72px);font-variation-settings:"opsz" 96}
-h2{font-size:clamp(32px,6vw,56px);font-variation-settings:"opsz" 72}
-h3{font-size:clamp(20px,2.4vw,24px);letter-spacing:-.015em;line-height:1.15}
+h1{font-size:clamp(34px,7.4vw,56px);font-variation-settings:"opsz" 96}
+h2{font-size:clamp(30px,5vw,44px);font-variation-settings:"opsz" 72}
+h3{font-size:clamp(19px,2vw,21px);letter-spacing:-.015em;line-height:1.15}
 h1 em,h2 em{font-style:normal;color:var(--sage)}
 .eyebrow{margin:0 0 12px;font:600 12px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ember-d)}
 
@@ -84,7 +84,7 @@ h1 em,h2 em{font-style:normal;color:var(--sage)}
 .kicker sup,.facts sup,.tabs sup,.wk sup,.side-week sup,.foot sup{font-size:.62em;vertical-align:.45em;line-height:0}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--ember);box-shadow:0 0 0 4px rgba(242,106,59,.25);flex:none}
 .hero h1 em{display:block;color:var(--sage)}
-.hero-lead{max-width:56ch;margin:20px 0 0;color:var(--mint);font-size:clamp(17px,1.6vw,19px);line-height:1.6}
+.hero-lead{max-width:56ch;margin:18px 0 0;color:var(--mint);font-size:clamp(16px,1.3vw,17px);line-height:1.6}
 .facts{display:grid;grid-template-columns:1fr;gap:12px;margin:26px 0 0}
 .facts div{display:grid;grid-template-columns:20px auto;align-items:center;column-gap:10px}
 .facts svg{grid-row:span 2}
@@ -119,10 +119,10 @@ h1 em,h2 em{font-style:normal;color:var(--sage)}
 }
 
 /* ---------- sections ---------- */
-.sec{padding-block:clamp(64px,9vw,120px)}
+.sec{padding-block:clamp(56px,7vw,96px)}
 .sec-head{max-width:720px;margin-bottom:clamp(28px,4vw,48px)}
 .sec-head.center{margin-inline:auto;text-align:center}
-.sec-sub{margin:14px 0 0;color:var(--ink-2);font-size:clamp(16px,1.5vw,18px)}
+.sec-sub{margin:12px 0 0;color:var(--ink-2);font-size:clamp(15px,1.3vw,17px)}
 
 /* video */
 .sec-video{background:var(--white)}
@@ -195,15 +195,18 @@ h1 em,h2 em{font-style:normal;color:var(--sage)}
 .sec-book{background:linear-gradient(180deg,var(--snow),#EAF0E9)}
 .book-grid{display:grid;gap:36px;align-items:start}
 .book-copy h2 em{color:var(--ember-d)}
-.book-lead{margin:16px 0 0;max-width:52ch;color:var(--ink-2);font-size:clamp(16px,1.5vw,18px)}
+.book-lead{margin:14px 0 0;max-width:52ch;color:var(--ink-2);font-size:clamp(15px,1.3vw,17px)}
 .steps{counter-reset:s;margin:28px 0 0;padding:0;list-style:none;display:grid;gap:18px}
 .steps li{counter-increment:s;position:relative;padding-left:52px;min-height:38px}
 .steps li::before{content:counter(s);position:absolute;left:0;top:0;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--pine);color:var(--white);font:700 16px var(--display)}
 .steps b{display:block;font-size:17px}
 .steps span{display:block;color:var(--ink-2);font-size:15px}
-.bform{padding:clamp(20px,3vw,32px);border-radius:24px;background:var(--white);box-shadow:var(--shadow);border:1px solid var(--line)}
+.bform{padding:clamp(20px,2.4vw,28px);border-radius:24px;background:var(--white);box-shadow:var(--shadow);border:1px solid var(--line)}
 .bform fieldset{margin:0 0 22px;padding:0;border:0;min-width:0}
-.bform legend{margin-bottom:4px;padding:0;font-weight:700;font-size:16px}
+.bform legend,.bform .lg{margin:0 0 4px;padding:0;font-weight:700;font-size:16px}
+.bform .fs{margin:0 0 22px}
+.gf .fs-note{margin-bottom:12px}
+@media (min-width:480px){.gf{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:18px}.gf .fs-note{margin-bottom:0}}
 .fs-note{margin:0 0 12px;color:var(--mute);font-size:14px}
 .weeks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .wk{position:relative;display:block;cursor:pointer}
@@ -221,7 +224,9 @@ h1 em,h2 em{font-style:normal;color:var(--sage)}
 .stepper input{width:100%;height:52px;border:0;border-inline:1.5px solid var(--line);background:var(--white);text-align:center;font-weight:700;font-size:18px;-moz-appearance:textfield;appearance:textfield}
 .stepper input::-webkit-inner-spin-button,.stepper input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .sum{margin:0 0 20px;padding:16px;border-radius:14px;background:var(--snow)}
-.sum-h{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.sum-h{display:block;margin:0 0 2px;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.sum-total>span>b{font-weight:600}
+.sum-total small{display:block;color:var(--mute);font-size:13px}
 .sum-total{margin-top:2px}
 .sum-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px}
 .sum-row>b{font:700 22px/1.2 var(--display);white-space:nowrap}
@@ -289,10 +294,10 @@ h1 em,h2 em{font-style:normal;color:var(--sage)}
 }
 
 /* final CTA */
-.cta{position:relative;isolation:isolate;overflow:hidden;padding:clamp(72px,10vw,140px) 0;background:radial-gradient(60% 80% at 50% 0%,rgba(46,88,72,.8),transparent 70%),var(--pine);color:var(--white);text-align:center}
+.cta{position:relative;isolation:isolate;overflow:hidden;padding:clamp(64px,8vw,112px) 0;background:radial-gradient(60% 80% at 50% 0%,rgba(46,88,72,.8),transparent 70%),var(--pine);color:var(--white);text-align:center}
 .cta-in{display:flex;flex-direction:column;align-items:center}
 .cta h2 em{display:block;color:var(--sage)}
-.cta-lead{max-width:56ch;margin:20px 0 32px;color:var(--mint);font-size:clamp(16px,1.6vw,19px)}
+.cta-lead{max-width:56ch;margin:18px 0 28px;color:var(--mint);font-size:clamp(15px,1.3vw,17px)}
 .cta-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;width:100%}
 @media (max-width:480px){.cta-btns .btn{width:100%}}
 
@@ -318,6 +323,7 @@ h1 em,h2 em{font-style:normal;color:var(--sage)}
 @media (min-width:900px){.dock{display:none}}
 @media (max-width:899px){body.has-dock .foot{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}}
 .sum-row>span{white-space:nowrap}
+.sum-total>span{white-space:normal}
 @media (max-width:359px){:root{--gut:14px}.sum-row{font-size:14px}.sum-row>b{font-size:19px}.dock span{display:none}.dock .btn{padding:10px 16px}.stepper{grid-template-columns:46px 60px 46px}}
 
 /* ---------- justified text (client, 10 Dec 2026): every paragraph and long text block ---------- */
@@ -326,3 +332,83 @@ h1 em,h2 em{font-style:normal;color:var(--sage)}
 .sec-head.center .sec-sub,.cta-lead{text-align-last:center}
 /* short bullet items (pass card, day plan, side card) stay left-aligned: justifying one or two words a line leaves gaps */
 @media (max-width:599px){.faq-a{padding:0 16px 16px}.faqs summary{padding:16px}.ask{padding:16px}.inc{padding:20px 16px}.acc{padding:20px 16px}}
+
+/* ---------- desktop fit (10 Dec 2026): hero + the whole pass card, and the whole booking form, on one screen ----------
+   Sized for laptop screens from 1366×657 up (the space left after the browser's own bars). */
+@media (min-width:960px){
+  .hero{display:flex;align-items:center;min-height:calc(100vh - 97px);min-height:calc(100svh - 97px);padding:clamp(28px,4vh,56px) 0 clamp(36px,5vh,64px)}
+  .hero>.wrap{flex:1}
+  .hero-grid{grid-template-columns:minmax(0,1fr) 400px;gap:clamp(40px,5vw,72px)}
+  .kicker{margin-bottom:16px;padding:6px 12px;font-size:12.5px}
+  .hero-lead{margin-top:16px}
+  .facts{margin-top:20px}
+  .facts-more{margin-top:14px}
+  .facts-more li{padding:5px 11px;font-size:13.5px}
+
+  .pass{padding:22px 24px 18px}
+  .pass-flag{margin:-4px 0 10px;padding:4px 11px;font-size:12.5px}
+  .pass-name{font-size:12.5px}
+  .pass-tag{margin-top:3px;font-size:13.5px}
+  .pass-price{margin-top:8px}
+  .pass-price b{font-size:42px}
+  .pass-price span{font-size:14px}
+  .pass-dep{margin-top:6px;font-size:14px}
+  .pass-off{margin-top:4px;font-size:13.5px}
+  .pass-lbl{margin-top:12px;padding-top:12px;font-size:11.5px}
+  .pass-pts{margin:8px 0 16px;gap:6px}
+  .pass-pts li{padding-left:26px;font-size:14px;line-height:1.4}
+  .pass-pts li::before{width:18px;height:18px;top:0}
+  .pass .btn-lg{min-height:50px;padding:13px 24px;font-size:16px}
+  .pass-alt{margin-top:6px;padding:4px;font-size:14px}
+
+  .bform fieldset,.bform .fs{margin-bottom:16px}
+  .bform legend,.bform .lg{font-size:15px}
+  .fs-note{margin-bottom:10px;font-size:13px}
+  .wk-box{padding:10px 14px}
+  .wk-box b{font-size:16px}
+  .wk-box span{font-size:13px}
+  .stepper{grid-template-columns:46px 64px 46px}
+  .stepper button,.stepper input{height:44px}
+  .stepper input{font-size:17px}
+  .sum{margin-bottom:16px;padding:12px 14px}
+  .sum-row{font-size:14px}
+  .sum-row>b{font-size:20px}
+  .sum-dep>b{font-size:16px}
+  .sum-note{margin-top:10px;padding:8px 10px;font-size:13px}
+  .bform .btn-lg{min-height:50px;padding:13px 24px;font-size:16px}
+  .bform-fine{margin-top:8px}
+  .steps{margin-top:22px;gap:14px}
+  .steps b{font-size:16px}
+  .steps span{font-size:14.5px}
+
+  .day{gap:18px;padding:14px 18px 14px 14px}
+  .day img{width:88px;height:88px;border-radius:14px}
+  .days::before{left:57px}
+  .day h3{margin-bottom:8px}
+  .day ul li{font-size:13.5px;padding:4px 11px}
+  .tabs button{min-height:50px}
+  .side-card{padding:22px}
+  .side-week b{font-size:22px}
+  .side-price{margin:14px 0 14px;font-size:30px}
+
+  .inc li{font-size:15px}
+  .faqs summary{padding:16px 20px;font-size:16px}
+  .faq-a{font-size:15px}
+}
+/* short desktop screens (≤ 760px of page height): tighten the hero a little more */
+@media (min-width:960px) and (max-height:760px){
+  h1{font-size:clamp(34px,4.6vw,50px)}
+  .hero{padding:22px 0 30px}
+  .hero-lead{font-size:15.5px;line-height:1.55}
+  .pass{padding:16px 22px 12px}
+  .pass-flag{margin:0 0 8px}
+  .pass-price b{font-size:38px}
+  .pass-lbl{margin-top:10px;padding-top:10px}
+  .pass-pts{margin:6px 0 12px;gap:4px}
+  .pass .btn-lg{min-height:46px;padding:11px 22px}
+  .pass-alt{margin-top:2px}
+  .bform{padding:18px 22px}
+  .bform fieldset,.bform .fs{margin-bottom:12px}
+  .sum{margin-bottom:12px;padding:10px 14px}
+  .sum-dep{margin-top:6px;padding-top:6px}
+}

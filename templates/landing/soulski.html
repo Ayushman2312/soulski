@@ -166,7 +166,7 @@
 </section>
 
 <!-- 4 · BOOKING FORM (hands over to Book Now on the main site): home "Three steps" + Book Now step 1, word for word -->
-<section class="sec sec-book" id="book" aria-labelledby="book-h">
+<section class="sec sec-book" id="booking" aria-labelledby="book-h">
   <div class="wrap book-grid">
     <div class="book-copy">
       <p class="eyebrow">Booking</p>
@@ -179,7 +179,7 @@
       </ol>
     </div>
 
-    <form class="bform" action="{{ book }}" method="get" data-price="{{ pkg.price_now }}" data-deposit="{{ pkg.deposit_per_person }}" data-name="{{ pkg.name }}">
+    <form class="bform" id="book" action="{{ book }}" method="get" data-price="{{ pkg.price_now }}" data-deposit="{{ pkg.deposit_per_person }}" data-name="{{ pkg.name }}">
       <input type="hidden" name="package" value="{{ pkg.slug }}">
       <fieldset>
         <legend>Choose your week</legend>
@@ -194,20 +194,20 @@
         </div>
       </fieldset>
 
-      <fieldset>
-        <legend id="g-l">How many passes?</legend>
-        <p class="fs-note">One pass per person: choose one for every guest in your group.</p>
+      <div class="fs gf" role="group" aria-labelledby="g-l">
+        <div>
+          <p class="lg" id="g-l">How many passes?</p>
+          <p class="fs-note">One pass per person: choose one for every guest in your group.</p>
+        </div>
         <div class="stepper">
           <button type="button" data-step="-1" aria-label="One pass fewer">−</button>
           <input type="number" name="guests" id="guests" value="2" min="1" max="{{ max_guests }}" inputmode="numeric" aria-labelledby="g-l">
           <button type="button" data-step="1" aria-label="One more pass">+</button>
         </div>
-      </fieldset>
+      </div>
 
       <div class="sum" aria-live="polite">
-        <p class="sum-h">Summary</p>
-        <div class="sum-row"><span><b data-out="n">2</b> <span data-out="passes">{{ pkg.name }}es</span></span></div>
-        <div class="sum-row sum-total"><span>Estimated total</span><b data-out="total">{{ pkg.price_now|inr }}</b></div>
+        <div class="sum-row sum-total"><span><span class="sum-h">Summary</span> <b data-out="n">2</b> <span data-out="passes">{{ pkg.name }}es</span><small>Estimated total</small></span><b data-out="total">{{ pkg.price_now|inr }}</b></div>
         <div class="sum-row sum-dep"><span>Reserve with {{ pkg.deposit_per_person|inr }} per person</span><b data-out="deposit">{{ pkg.deposit_per_person|inr }}</b></div>
         {% if presale %}<p class="sum-note">Pre-sale: {{ presale|inr }} off each {{ pkg.name }} when you add accommodation by {{ ends }}.</p>{% endif %}
       </div>
