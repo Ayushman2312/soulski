@@ -162,6 +162,11 @@ def landing(request):
         "meta_title": title, "meta_desc": desc,
         "canonical": landing_origin(request) + "/", "schema": _schema(request, fest, pkg, weeks, faqs, what.answer if what else desc),
         "max_guests": 12,
+        "packages": [pkg] if pkg else [],
+        "urls": {k: site + reverse(n, args=args, urlconf=settings.ROOT_URLCONF) for k, n, args in (
+            ("week", "catalog:week", ()), ("stay", "catalog:stay", ()), ("faq", "core:faq", ()), ("about", "core:about", ()),
+            ("contact", "core:contact", ()), ("terms", "core:legal", ("terms",)), ("privacy", "core:legal", ("privacy",)),
+            ("cancellation", "core:legal", ("cancellation",)))},
     })
 
 
