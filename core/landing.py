@@ -18,15 +18,28 @@ from django.urls import reverse
 from django.views.decorators.cache import cache_control
 from django.views.decorators.http import require_GET
 
-from catalog.models import FAQ, Festival, ItineraryDay, Package
+from catalog.models import FAQ, Festival, ItineraryDay, Package, RoomType, Stay
 from catalog.views import pass_with_rooms
 
-# The explainer film (the client sends it later). Drop the files in static/landing/video/ and fill these in:
-#   src    "landing/video/explainer.mp4" (static path, 16:9, H.264)    or
-#   embed  "https://www.youtube-nocookie.com/embed/<id>"               (YouTube / Vimeo player URL)
-#   poster "landing/video/explainer.jpg" (static path, 16:9 cover)
-# While both src and embed are empty, the section shows a "coming soon" frame instead of a player.
-VIDEO = {"src": "", "embed": "", "poster": "", "title": "SOULSKI in two minutes"}
+# The explainer film: the SOULSKI announcement on YouTube (sent by the user, 10 Dec 2026, youtu.be/lYqaZHxmngk).
+#   src    a self-hosted file instead: "landing/video/explainer.mp4" (static path, 16:9, H.264)
+#   embed  a YouTube / Vimeo player URL (youtube-nocookie.com: no YouTube cookies until the visitor presses play)
+#   poster the 16:9 cover shown before play: a static path, or a full https:// URL
+# The YouTube player only loads when the visitor taps play (static/landing/landing.js), so the page stays light.
+# With src and embed both empty, the section shows a "coming soon" frame instead of a player.
+VIDEO = {
+    "src": "",
+    "embed": "https://www.youtube-nocookie.com/embed/lYqaZHxmngk",
+    "poster": "https://i.ytimg.com/vi_webp/lYqaZHxmngk/maxresdefault.webp",
+    "poster_fallback": "https://i.ytimg.com/vi/lYqaZHxmngk/maxresdefault.jpg",
+    "watch": "https://www.youtube.com/watch?v=lYqaZHxmngk",
+    "title": "SOULSKI · The Himalayan Ski Festival · Announcement",
+}
+
+
+def _asset(path):
+    return path if not path or path.startswith(("http://", "https://")) else static(path)
+
 
 # The questions shown on the landing page, in this order (exact question text from the FAQ table).
 FAQ_QUESTIONS = [
@@ -99,7 +112,14 @@ def _faqs():
     return [by_q[q] for q in FAQ_QUESTIONS if q in by_q]
 
 
-def _schema(request, fest, pkg, weeks, faqs):
+def _site_meta(fest):
+    """The main site's home page title and description (core/seo.py), word for word."""
+    from core.seo import Facts, _pages
+    title, desc, _ = _pages(Facts(fest), {})["core:home"]
+    return title, desc
+
+
+def _schema(request, fest, pkg, weeks, faqs, about):
     """JSON-LD: one Event per festival week (with the pass as its offer) and the FAQ page."""
     origin, book = landing_origin(request), main_site(request) + _book_path()
     events = []
@@ -108,8 +128,7 @@ def _schema(request, fest, pkg, weeks, faqs):
             continue
         events.append({
             "@type": "Event", "name": f"SOULSKI 2027 · Week {w['n']}",
-            "description": "A seven-day Himalayan ski festival in Gulmarg, Kashmir by Social Ski Club: ski or snowboard "
-                           "lessons with a personal instructor, snow yoga, Kashmiri Sufi Night, Wazwan dinner and the Après Ski Party.",
+            "description": about,
             "startDate": w["start"].isoformat(), "endDate": w["end"].isoformat(),
             "eventStatus": "https://schema.org/EventScheduled",
             "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
@@ -131,14 +150,17 @@ def landing(request):
     pkg = Package.objects.filter(is_popular=True).first() or Package.objects.order_by("price_per_person").first()
     weeks, faqs = _weeks(), _faqs()
     rooms = pass_with_rooms(pkg)
-    twin = min((r["twin_now"] for r in rooms["rows"]), default=None)
     site = main_site(request)
     book = site + _book_path()
+    title, desc = _site_meta(fest)
+    what = FAQ.objects.filter(question="What is SOULSKI?").first()  # the site's own one-paragraph description
     return render(request, "landing/soulski.html", {
-        "festival": fest, "pkg": pkg, "weeks": weeks, "faqs": faqs, "video": VIDEO,
-        "presale": rooms["off"], "twin_from": twin, "room_rate_from": min((r["rate"] for r in rooms["rows"]), default=None),
+        "festival": fest, "pkg": pkg, "weeks": weeks, "faqs": faqs,
+        "video": {**VIDEO, "poster": _asset(VIDEO.get("poster")), "poster_fallback": _asset(VIDEO.get("poster_fallback") or VIDEO.get("poster"))},
+        "presale": rooms["off"], "stay": Stay.objects.first(), "room_types": RoomType.objects.all(),
         "site": site, "book": book, "book_pass": f"{book}?package={pkg.slug}" if pkg else book,
-        "canonical": landing_origin(request) + "/", "schema": _schema(request, fest, pkg, weeks, faqs),
+        "meta_title": title, "meta_desc": desc,
+        "canonical": landing_origin(request) + "/", "schema": _schema(request, fest, pkg, weeks, faqs, what.answer if what else desc),
         "max_guests": 12,
     })
 

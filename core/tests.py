@@ -683,9 +683,12 @@ class LandingTests(TestCase):
         r = self.client.get("/", HTTP_HOST=self.HOST)
         self.assertEqual(r.status_code, 200)
         self.assertTemplateUsed(r, "landing/soulski.html")
-        for text in ["Your week, day by day", "What's included", "Questions, answered", "₹63,500",
+        for text in ["The week, day by day", "Inclusions &amp; exclusions.", "Everything you asked", "₹63,500",
+                     "25 really cool people, 7 days and", "It’s time to redefine the ski culture in India.",
+                     "Three steps, <em>no stress.</em>", "Book your room separately.", "Places for SOULSKI, 2027",
                      'action="https://socialskiclub.com/book/"', 'name="package" value="freeride"', 'name="w" value="2"',
-                     "The Final Shred", "Kashmiri Sufi Night", '"@type": "FAQPage"']:
+                     "The Final Shred", "Kashmiri Sufi Night", '"@type": "FAQPage"',
+                     "youtube-nocookie.com/embed/lYqaZHxmngk"]:
             self.assertContains(r, text, html=False)
         self.assertNotContains(r, 'id="barfi"')  # no site chrome on the landing page
         text = re.sub(r"<[^>]+>", " ", re.sub(r"(?s)<(script|style)\b.*?</\1>", " ", r.content.decode()))

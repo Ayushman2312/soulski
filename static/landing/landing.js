@@ -34,7 +34,7 @@
   /* ---- booking form: guest stepper + live total ---- */
   var form = $('.bform');
   if (form) {
-    var g = $('#guests', form), price = +form.dataset.price, dep = +form.dataset.deposit, off = +form.dataset.off || 0;
+    var g = $('#guests', form), price = +form.dataset.price, dep = +form.dataset.deposit;
     var min = +g.min || 1, max = +g.max || 12;
     var clamp = function (v) { v = parseInt(v, 10); return isNaN(v) ? min : Math.max(min, Math.min(max, v)); };
     var paint = function () {
@@ -42,7 +42,7 @@
       $('[data-out=n]', form).textContent = n;
       $('[data-out=total]', form).textContent = inr(n * price);
       $('[data-out=deposit]', form).textContent = inr(n * dep);
-      var o = $('[data-out=off]', form); if (o) o.textContent = inr(n * off);
+      var p = $('[data-out=passes]', form); if (p) p.textContent = form.dataset.name + (n === 1 ? '' : 'es');  // 1 Festival Pass, 2 Festival Passes (as on Book Now)
       $('[data-step="-1"]', form).disabled = n <= min;
       $('[data-step="1"]', form).disabled = n >= max;
     };
@@ -80,11 +80,13 @@
 
   /* ---- video: load the player only when asked (keeps the page fast) ---- */
   var play = $('.film-play');
-  if (play) play.addEventListener('click', function () {
+  if (play) play.addEventListener('click', function (e) {
+    e.preventDefault();  // without JavaScript the link opens the video on YouTube
     var f = d.createElement('iframe');
-    f.src = play.dataset.embed + (play.dataset.embed.indexOf('?') < 0 ? '?' : '&') + 'autoplay=1&rel=0';
+    f.src = play.dataset.embed + (play.dataset.embed.indexOf('?') < 0 ? '?' : '&') + 'autoplay=1&rel=0&playsinline=1&modestbranding=1';
     f.title = play.dataset.title || 'Video';
-    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen; web-share';
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
     f.allowFullscreen = true;
     play.replaceWith(f);
   });
