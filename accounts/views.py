@@ -9,6 +9,7 @@ from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme
+from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_POST
 
 from bookings.models import Booking
@@ -46,6 +47,8 @@ def _send_code(request, email):
     return None
 
 
+# never cached (not even by Back / the back-forward cache): a stale copy would post an out-of-date security token
+@never_cache
 def login_email(request):
     if request.user.is_authenticated:
         return redirect(_safe_next(request, request.GET.get("next")) or "accounts:dashboard")
@@ -66,6 +69,7 @@ def login_email(request):
     return render(request, "accounts/login.html", {"form": form, "next": request.GET.get("next", "")})
 
 
+@never_cache
 def verify(request):
     email = request.session.get(SESSION_EMAIL)
     if not email:

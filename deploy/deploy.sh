@@ -17,6 +17,11 @@ git pull --ff-only
 echo "==> Installing Python packages"
 .venv/bin/pip install --quiet -r requirements.txt
 
+echo "==> MySQL time zone tables (the admin's date filters need them; loaded once)"
+if [[ "$(mysql -N -B -e "SELECT CONVERT_TZ('2000-01-01 00:00:00','UTC','Asia/Kolkata')" 2>/dev/null || true)" == "NULL" ]]; then
+  { mysql_tzinfo_to_sql /usr/share/zoneinfo 2>/dev/null | mysql -u root mysql && echo "    loaded"; } || echo "    could not load them: see DEPLOY.md, step B4"
+fi
+
 echo "==> Database migrations"
 .venv/bin/python manage.py migrate --noinput
 

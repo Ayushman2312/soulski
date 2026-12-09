@@ -1,4 +1,5 @@
 from django import forms
+from core.dbtime import SafeDateHierarchy
 from core.templatetags.soulski import inr
 from django.contrib import admin, messages
 from django.db.models import Count
@@ -157,7 +158,7 @@ class BookingAdmin(PayLinkAdminMixin, admin.ModelAdmin):
 
 
 @admin.register(Payment)
-class PaymentAdmin(admin.ModelAdmin):
+class PaymentAdmin(SafeDateHierarchy, admin.ModelAdmin):
     """Every payment a guest has sent. Decide here too, or from the Approve now / Reject buttons in the email."""
     list_display = ("booking", "guest", "amount_display", "plan", "method", "reference", "status_pill", "submitted_at", "reviewed_by")
     list_filter = ("status", "method", "plan")
@@ -197,7 +198,7 @@ class PaymentAdmin(admin.ModelAdmin):
 
 
 @admin.register(PaymentLink)
-class PaymentLinkAdmin(admin.ModelAdmin):
+class PaymentLinkAdmin(SafeDateHierarchy, admin.ModelAdmin):
     """Every payment link sent from a booking's Send payment link button."""
     list_display = ("booking", "amount_display", "sent_to", "sent_by", "created_at", "expires_at", "link_state")
     search_fields = ("booking__ref", "sent_to")

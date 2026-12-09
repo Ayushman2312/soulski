@@ -11,6 +11,29 @@
   };
   window.inr = inr;
 
+  /* ---------- forms: always send the current security token ----------
+     Signing in or out in another tab, or a second tap after the first one already signed the guest in, gives the
+     browser a new CSRF cookie, and a page opened before that still holds the old token, which Django refuses (that's
+     the "CSRF verification failed" page). Copy the cookie's current value into the form just before it goes: Django
+     accepts it as the token. core/csrf.py catches anything that still gets through. */
+  const csrfCookie = () => decodeURIComponent((document.cookie.match(/(?:^|;\s*)csrftoken=([^;]+)/) || [])[1] || "");
+  const freshToken = (f) => { const c = csrfCookie(); if (c && f && f.querySelectorAll) $$("input[name=csrfmiddlewaretoken]", f).forEach((i) => (i.value = c)); };
+  window.soulskiCsrf = csrfCookie;
+  document.addEventListener("submit", (e) => freshToken(e.target), true);
+  const send = (f) => (f.requestSubmit ? f.requestSubmit() : (freshToken(f), f.submit()));
+
+  /* ---------- sign-in forms: send once ----------
+     On a slow phone a second tap (or the code autofill firing again) used to post the code page twice; the second post
+     carried a token the first had just replaced. One send per page; unlocked again on Back or after a few seconds. */
+  $$(".auth form.form").forEach((form) => {
+    const lock = (on) => { form.dataset.sent = on ? "1" : ""; $$("button[type=submit]", form).forEach((b) => (b.disabled = on)); };
+    form.addEventListener("submit", (e) => {
+      if (form.dataset.sent) { e.preventDefault(); return; }
+      lock(true); setTimeout(() => lock(false), 8000);
+    });
+    addEventListener("pageshow", () => lock(false));
+  });
+
   /* ---------- nav: phone + tablet full-screen menu ---------- */
   const nav = $("#nav"), burger = $(".burger", nav || document), mnav = $("#mnav"), root = document.documentElement;
   if (burger && mnav) {
@@ -210,7 +233,7 @@
   if (otp) {
     const boxes = $$("input", otp), hidden = $("#id_code");
     const sync = () => (hidden.value = boxes.map((b) => b.value).join(""));
-    const done = (f) => { if (hidden.value.length === boxes.length) f.requestSubmit ? f.requestSubmit() : f.submit(); };
+    const done = (f) => { if (hidden.value.length === boxes.length && !f.dataset.sent) send(f); };
     boxes.forEach((b, i) => {
       b.addEventListener("input", () => {
         const d = b.value.replace(/\D/g, "");
@@ -228,7 +251,7 @@
         const d = (e.clipboardData.getData("text") || "").replace(/\D/g, "").slice(0, boxes.length);
         if (!d) return; e.preventDefault(); d.split("").forEach((c, j) => (boxes[j].value = c)); sync();
         (boxes[d.length] || boxes[boxes.length - 1]).focus();
-        if (d.length === boxes.length) b.form.requestSubmit ? b.form.requestSubmit() : b.form.submit();
+        if (d.length === boxes.length) done(b.form);
       });
     });
     boxes[0].focus();

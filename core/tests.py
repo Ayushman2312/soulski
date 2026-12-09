@@ -667,3 +667,133 @@ class SiteTests(TestCase):
             with mock.patch("chatbot.gemini._post", return_value=(None, 400, "API key not valid")) as post:
                 self.assertIsNone(ask())
                 self.assertEqual(post.call_count, 1)
+
+
+@override_settings(SECURE_SSL_REDIRECT=False, SITE_URL="https://socialskiclub.com", LANDING_HOSTS=["soulski.socialskiclub.com"],
+                   ALLOWED_HOSTS=["testserver", "socialskiclub.com", "soulski.socialskiclub.com"])
+class LandingTests(TestCase):
+    """soulski.socialskiclub.com: the landing page only, every booking action handed to Book Now on the main site."""
+    HOST = "soulski.socialskiclub.com"
+
+    @classmethod
+    def setUpTestData(cls):
+        call_command("load_soulski", verbosity=0)
+
+    def test_landing_page(self):
+        r = self.client.get("/", HTTP_HOST=self.HOST)
+        self.assertEqual(r.status_code, 200)
+        self.assertTemplateUsed(r, "landing/soulski.html")
+        for text in ["Your week, day by day", "What's included", "Questions, answered", "₹63,500",
+                     'action="https://socialskiclub.com/book/"', 'name="package" value="freeride"', 'name="w" value="2"',
+                     "The Final Shred", "Kashmiri Sufi Night", '"@type": "FAQPage"']:
+            self.assertContains(r, text, html=False)
+        self.assertNotContains(r, 'id="barfi"')  # no site chrome on the landing page
+        text = re.sub(r"<[^>]+>", " ", re.sub(r"(?s)<(script|style)\b.*?</\1>", " ", r.content.decode()))
+        self.assertNotRegex(text, r"(?i)\bstay|places left|24 hours")
+
+    def test_other_paths_go_to_main_site(self):
+        r = self.client.get("/book/?w=2&guests=3", HTTP_HOST=self.HOST)
+        self.assertEqual(r.status_code, 301)
+        self.assertEqual(r["Location"], "https://socialskiclub.com/book/?w=2&guests=3")
+        self.assertEqual(self.client.get("/robots.txt", HTTP_HOST=self.HOST).status_code, 200)
+
+    def test_main_site_untouched(self):
+        r = self.client.get("/", HTTP_HOST="socialskiclub.com")
+        self.assertTemplateUsed(r, "core/home.html")
+
+
+class CsrfFailureTests(TestCase):
+    """A failed form check never shows Django's bare "CSRF verification failed" page (core/csrf.py, 9 Dec 2026)."""
+
+    @classmethod
+    def setUpTestData(cls):
+        call_command("load_soulski", verbosity=0)
+
+    def setUp(self):
+        from django.test import Client
+        self.c = Client(enforce_csrf_checks=True)
+
+    def _token(self, url):
+        r = self.c.get(url)
+        return re.search(r'name="csrfmiddlewaretoken" value="([^"]+)"', r.content.decode()).group(1)
+
+    def _code(self):
+        return re.search(r"\b(\d{6})\b", mail.outbox[-1].subject).group(1)
+
+    def test_second_tap_on_verify_after_sign_in_carries_on(self):
+        login, verify = reverse("accounts:login"), reverse("accounts:verify")
+        r = self.c.post(login, {"email": "new@guest.co", "csrfmiddlewaretoken": self._token(login)})
+        self.assertRedirects(r, verify)
+        old = self._token(verify)
+        self.assertIn("no-store", self.c.get(verify)["Cache-Control"])  # never restored from cache with an old token
+        code = self._code()
+        r = self.c.post(verify, {"code": code, "csrfmiddlewaretoken": old})
+        self.assertRedirects(r, reverse("accounts:profile"))  # signed in: the CSRF cookie is replaced
+        r = self.c.post(verify, {"code": code, "csrfmiddlewaretoken": old}, HTTP_REFERER="http://testserver" + verify)
+        self.assertRedirects(r, reverse("accounts:profile"))  # the late second tap: no 403, straight on
+
+    def test_out_of_date_token_goes_back_to_the_form(self):
+        login = reverse("accounts:login")
+        self._token(login)  # this browser has a cookie
+        from django.middleware.csrf import _get_new_csrf_string, _mask_cipher_secret
+        stale = _mask_cipher_secret(_get_new_csrf_string())  # a token from an older cookie
+        r = self.c.post(login, {"email": "a@b.co", "csrfmiddlewaretoken": stale}, HTTP_REFERER="http://testserver" + login)
+        self.assertRedirects(r, login, fetch_redirect_response=False)
+        self.assertContains(self.c.get(login), "refreshed it for you")
+        self.assertEqual(len(mail.outbox), 0)  # nothing was sent
+
+    def test_no_cookie_gets_a_friendly_page(self):
+        r = self.c.post(reverse("accounts:login"), {"email": "a@b.co"})
+        self.assertEqual(r.status_code, 403)
+        self.assertContains(r, "try <em>that again</em>", status_code=403)
+        self.assertContains(r, "allow cookies", status_code=403)
+        self.assertNotContains(r, "CSRF verification failed", status_code=403)
+        self.assertIn("csrftoken", r.cookies)  # Try again works straight away
+        self.assertEqual(len(mail.outbox), 0)
+
+    def test_foreign_origin_refused(self):
+        login = reverse("accounts:login")
+        token = self._token(login)
+        r = self.c.post(login, {"email": "a@b.co", "csrfmiddlewaretoken": token}, HTTP_ORIGIN="https://evil.example")
+        self.assertEqual(r.status_code, 403)
+        self.assertContains(r, "try <em>that again</em>", status_code=403)
+        self.assertEqual(len(mail.outbox), 0)
+
+    def test_chat_gets_a_fresh_token_back(self):
+        self._token(reverse("core:home"))
+        r = self.c.post(reverse("chatbot:chat"), json.dumps({"message": "hi"}), content_type="application/json",
+                        HTTP_X_CSRFTOKEN="x" * 64)
+        self.assertEqual(r.status_code, 403)
+        fresh = r.json()["csrf"]
+        r = self.c.post(reverse("chatbot:chat"), json.dumps({"message": "hi"}), content_type="application/json",
+                        HTTP_X_CSRFTOKEN=fresh)
+        self.assertEqual(r.status_code, 200)
+
+
+class TimeZoneTablesTests(TestCase):
+    """MySQL without its time zone tables: the admin hides the date bar instead of crashing (core/dbtime.py)."""
+
+    def test_admin_date_bar_hidden_without_time_zone_tables(self):
+        from unittest import mock
+        self.client.force_login(User.objects.create_superuser("boss@x.co", "pw-123456"))
+        for name in ("admin:bookings_payment_changelist", "admin:bookings_paymentlink_changelist"):
+            r = self.client.get(reverse(name))
+            self.assertEqual(r.context["cl"].date_hierarchy, r.context["cl"].model_admin.date_hierarchy)
+            with mock.patch("core.dbtime.time_zones_ok", return_value=False):
+                r = self.client.get(reverse(name))
+            self.assertEqual(r.status_code, 200)
+            self.assertIsNone(r.context["cl"].date_hierarchy)
+
+    def test_check_warns(self):
+        from unittest import mock
+
+        from core.dbtime import mysql_time_zone_tables
+        self.assertEqual(mysql_time_zone_tables(None, databases=["default"]), [])
+        with mock.patch("core.dbtime.time_zones_ok", return_value=False):
+            self.assertEqual([w.id for w in mysql_time_zone_tables(None, databases=["default"])], ["core.W001"])
+
+    def test_ai_daily_count_without_date_lookup(self):
+        from chatbot import ai
+        ChatLog.objects.create(message="q", intent="ai")
+        ChatLog.objects.create(message="q", intent="faq")
+        self.assertEqual(ai.used_today(), 1)

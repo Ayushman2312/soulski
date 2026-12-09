@@ -6,7 +6,9 @@
   const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const chm = $("#chm"), chq = $("#chq"), chf = $("#chf"), chi = $("#chi"), say = $("#say");
   const endpoint = chat.dataset.endpoint;
-  const token = (chf.querySelector("[name=csrfmiddlewaretoken]") || {}).value || "";
+  let token = (chf.querySelector("[name=csrfmiddlewaretoken]") || {}).value || "";
+  // the cookie's current token (it changes on sign-in / sign-out in another tab), else the one in the page
+  const csrf = () => (window.soulskiCsrf && window.soulskiCsrf()) || token;
   const KEY = "barfi_history_v1";
   let history = [];
   try { history = JSON.parse(sessionStorage.getItem(KEY) || "[]"); } catch (e) { history = []; }
@@ -85,7 +87,12 @@
     chm.appendChild(ty); chm.scrollTop = chm.scrollHeight;
     const started = performance.now();
     try {
-      const res = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json", "X-CSRFToken": token }, body: JSON.stringify({ message }), credentials: "same-origin" });
+      const post = () => fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json", "X-CSRFToken": csrf() }, body: JSON.stringify({ message }), credentials: "same-origin" });
+      let res = await post();
+      if (res.status === 403) {  // out-of-date token: core/csrf.py sends a fresh one, try once more
+        const j = await res.json().catch(() => ({}));
+        if (j.csrf) { token = j.csrf; res = await post(); }
+      }
       if (!res.ok) throw new Error(res.status);
       const data = await res.json();
       const delay = RM ? 0 : Math.max(0, 250 - (performance.now() - started));  // a short typing beat, then the reply

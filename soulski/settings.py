@@ -23,7 +23,14 @@ def env_bool(key, default=False):
 SECRET_KEY = env("DJANGO_SECRET_KEY", "dev-only-change-me")
 DEBUG = env_bool("DJANGO_DEBUG", True)
 ALLOWED_HOSTS = [h.strip() for h in env("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,.devtunnels.ms").split(",") if h.strip()]
+# Landing page subdomain (core/landing.py): requests for these hosts get soulski/urls_landing.py instead of the site.
+# soulski.localhost works locally (browsers send *.localhost to this machine).
+LANDING_HOSTS = [h.strip().lower() for h in env("LANDING_HOSTS", "soulski.socialskiclub.com,soulski.localhost").split(",") if h.strip()]
+LANDING_URL = env("LANDING_URL", "").rstrip("/")  # e.g. https://soulski.socialskiclub.com (canonical link); empty: from the request
+ALLOWED_HOSTS += [h for h in LANDING_HOSTS if h not in ALLOWED_HOSTS]
 CSRF_TRUSTED_ORIGINS = [o.strip() for o in env("DJANGO_CSRF_TRUSTED_ORIGINS", "https://*.devtunnels.ms").split(",") if o.strip()]
+# A failed form check sends the guest back to the form with a note (core/csrf.py), never a bare 403 page.
+CSRF_FAILURE_VIEW = "core.csrf.csrf_failure"
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -43,6 +50,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "core.landing.LandingHostMiddleware",  # soulski.socialskiclub.com: the landing page only (9 Dec 2026)
     "core.private_links.PrivateLinksMiddleware",  # payment links: no bots, no indexing, no caching (3 Dec 2026)
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -172,6 +180,14 @@ SITE_URL = env("SITE_URL", "").rstrip("/")
 GOOGLE_SITE_VERIFICATION = env("GOOGLE_SITE_VERIFICATION", "")  # Search Console "HTML tag" content value
 BING_SITE_VERIFICATION = env("BING_SITE_VERIFICATION", "")  # Bing Webmaster Tools msvalidate.01 content value
 INDEXNOW_KEY = env("INDEXNOW_KEY", "")  # 8-128 letters/digits; served at /<key>.txt for Bing/Yandex IndexNow
+# The site's own public addresses are always trusted for forms, even if DJANGO_CSRF_TRUSTED_ORIGINS misses one
+# (e.g. the www. address): a missing origin there fails every sign-in, so it must never depend on .env alone.
+for _url in (SITE_URL, LANDING_URL):
+    if _url.startswith("https://"):
+        _host = _url.split("://", 1)[1].split("/", 1)[0]
+        for _origin in {f"https://{_host}", f"https://{_host.removeprefix('www.')}", f"https://www.{_host.removeprefix('www.')}"}:
+            if _origin not in CSRF_TRUSTED_ORIGINS:
+                CSRF_TRUSTED_ORIGINS.append(_origin)
 
 # ---------- Barfi chatbot AI (optional) ----------
 # Barfi answers from its own rules first. Follow-ups, group/room price questions and questions the rules can't answer go

@@ -1,0 +1,316 @@
+{% load static soulski %}<!doctype html>
+{% comment %}
+  SOULSKI landing page · soulski.socialskiclub.com (core/landing.py, 9 Dec 2026).
+  Standalone page: its own CSS/JS (static/landing/), no site nav, every CTA goes to Book Now on the main site.
+  Copy rules: "passes" not "packages"; "accommodation", never the other word; no time promises; no places-left counts.
+{% endcomment %}
+{% with wa=festival.whatsapp|cut:' '|cut:'+'|cut:'-' dates=weeks|fweeks:"y" %}
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12261F">
+<title>SOULSKI 2027 · Ski Festival in Gulmarg, Kashmir | Festival Pass {{ pkg.price_now|inr }}</title>
+<meta name="description" content="A 7-day Himalayan ski festival in Gulmarg by Social Ski Club. Four days of skiing or snowboarding with a personal instructor and all the gear, snow yoga, Kashmiri Sufi Night and the Après Ski Party. Beginners welcome.">
+<link rel="canonical" href="{{ canonical }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SOULSKI by Social Ski Club">
+<meta property="og:title" content="SOULSKI 2027 · Himalayan Ski Festival, Gulmarg">
+<meta property="og:description" content="Seven days of snow, soul and Kashmir. Festival Pass {{ pkg.price_now|inr }} per person. Beginners welcome.">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'img/brand/og-social-ski-club.jpg' %}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{% static 'img/brand/favicon.svg' %}" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="{% static 'landing/landing.css' %}">
+<script type="application/ld+json">{{ schema|safe }}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+{% if presale %}
+<a class="promo" href="#book" data-cta="promo">
+  <b>Pre-sale</b>
+  <span class="pl">{{ presale|inr }} off each pass booked with accommodation. Book by {{ festival.early_bird_ends|date:"jS F" }}.</span>
+  <span class="ps">{{ presale|inr }} off with accommodation · till {{ festival.early_bird_ends|date:"j M" }}</span>
+  <u>Claim it <i aria-hidden="true">→</i></u>
+</a>
+{% endif %}
+
+<header class="bar" id="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="#top" aria-label="SOULSKI by Social Ski Club, back to top"><img src="{% static 'img/brand/logo-cream.png' %}" alt="Social Ski Club" width="600" height="136"></a>
+    <nav class="bar-links" aria-label="On this page">
+      <a href="#plan">Day by day</a><a href="#included">What's included</a><a href="#faq">FAQs</a>
+    </nav>
+    <a class="btn btn-ember btn-sm" href="{{ book_pass }}" data-cta="bar">Book now</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 1 · HERO (text) -->
+<section class="hero" id="top">
+  <svg class="hero-ridge" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 220V150l120-58 90 40 140-96 110 70 80-34 150 92 120-120 140 104 90-46 160 80 120-62 120 60v60z"/></svg>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="kicker"><span class="dot" aria-hidden="true"></span>SOULSKI 2027 · Himalayan Ski Festival</p>
+      <h1>Ski the Himalayas. <em>Feel the soul of Kashmir.</em></h1>
+      <p class="hero-lead">A seven-day ski festival in Gulmarg by Social Ski Club. Four days on the snow with a personal instructor and all the gear, then snow yoga, a Kashmiri Sufi Night, Wazwan dinner, bonfires and the Grand Après Ski Party.</p>
+      <ul class="facts" aria-label="Festival facts">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>{{ dates }}</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>{{ festival.location }}</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg><span>{{ festival.batch_size }} guests per week</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><span>Beginners welcome</span></li>
+      </ul>
+    </div>
+
+    <aside class="pass" aria-labelledby="pass-h">
+      {% if presale %}<p class="pass-flag">Pre-sale · {{ presale|inr }} off with accommodation</p>{% endif %}
+      <p class="pass-name" id="pass-h">{{ pkg.name }}</p>
+      <p class="pass-price"><b>{{ pkg.price_now|inr }}</b> <span>per person</span></p>
+      <p class="pass-dep">Reserve with <b>{{ pkg.deposit_per_person|inr }}</b>. Balance due {{ festival.balance_due_days }} days before the festival.</p>
+      <ul class="pass-pts">
+        <li>4 days of skiing or snowboarding</li>
+        <li>Personal instructor and all the gear</li>
+        <li>4x4 airport and daily slope transfers</li>
+        <li>Kashmiri Sufi Night, Wazwan dinner and Après Ski Party</li>
+      </ul>
+      <a class="btn btn-ember btn-block btn-lg" href="#book" data-cta="hero">Choose my week <i aria-hidden="true">→</i></a>
+      <a class="pass-alt" href="#plan">See the 7-day plan</a>
+      <p class="pass-trust"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Book on socialskiclub.com · pay by UPI or bank transfer</p>
+    </aside>
+  </div>
+
+  <div class="wrap">
+    <dl class="stats">
+      <div><dt>Festival days</dt><dd>7</dd></div>
+      <div><dt>Days on the snow</dt><dd>4</dd></div>
+      <div><dt>Guests per week</dt><dd>{{ festival.batch_size }}</dd></div>
+      <div><dt>Weeks to choose from</dt><dd>{{ weeks|length }}</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- 2 · VIDEO EXPLAINER -->
+<section class="sec sec-video" id="film" aria-labelledby="film-h">
+  <div class="wrap narrow">
+    <div class="sec-head center">
+      <p class="eyebrow">Watch first</p>
+      <h2 id="film-h">See what a SOULSKI week feels like</h2>
+    </div>
+    <div class="film{% if not video.src and not video.embed %} film-soon{% endif %}">
+      {% if video.src %}
+        <video controls playsinline preload="none"{% if video.poster %} poster="{% static video.poster %}"{% endif %} title="{{ video.title }}"><source src="{% static video.src %}" type="video/mp4"></video>
+      {% elif video.embed %}
+        <button class="film-play" type="button" data-embed="{{ video.embed }}" data-title="{{ video.title }}" aria-label="Play: {{ video.title }}"{% if video.poster %} style="background-image:url('{% static video.poster %}')"{% endif %}>
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        </button>
+      {% else %}
+        <div class="film-ph" role="img" aria-label="Explainer film coming soon">
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          <p>Explainer film coming soon</p>
+        </div>
+      {% endif %}
+    </div>
+    <p class="film-cta"><a class="btn btn-ghost" href="#book" data-cta="film">I'm in. Choose my week <i aria-hidden="true">→</i></a></p>
+  </div>
+</section>
+
+<!-- 3 · PASS PLAN, DAY BY DAY -->
+<section class="sec sec-plan" id="plan" aria-labelledby="plan-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">The Festival Pass plan</p>
+      <h2 id="plan-h">Your week, day by day</h2>
+      <p class="sec-sub">Two festival weeks, one festival. Pick the dates that suit you: every day is planned for you.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Festival week">
+      {% for w in weeks %}
+      <button type="button" role="tab" id="tab-w{{ w.n }}" aria-controls="panel-w{{ w.n }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" data-week="{{ w.n }}"{% if not forloop.first %} tabindex="-1"{% endif %}>
+        <b>Week {{ w.n }}</b><span>{{ w.start|frange:w.end }}</span>
+      </button>
+      {% endfor %}
+    </div>
+
+    <div class="plan-grid">
+      <div class="plan-days">
+        {% for w in weeks %}
+        <ol class="days{% if forloop.first %} on{% endif %}" role="tabpanel" id="panel-w{{ w.n }}" aria-labelledby="tab-w{{ w.n }}" data-panel="{{ w.n }}">
+          {% for d in w.days %}
+          <li class="day">
+            <img src="{% static d.thumb %}" alt="" width="240" height="240" loading="lazy" decoding="async">
+            <div class="day-txt">
+              <p class="day-when"><b>Day {{ d.number }}</b>{% if d.date %}<span>{{ d.date|date:"D, j M" }}</span>{% endif %}</p>
+              <h3>{{ d.title }}</h3>
+              <ul>{% for s in d.schedule_list %}<li>{% if s.time %}<b>{{ s.time }}</b> {% endif %}{{ s.item }}</li>{% endfor %}</ul>
+            </div>
+          </li>
+          {% endfor %}
+        </ol>
+        {% endfor %}
+      </div>
+
+      <aside class="plan-side">
+        <div class="side-card">
+          <p class="eyebrow">You're looking at</p>
+          {% for w in weeks %}<p class="side-week" data-side="{{ w.n }}"{% if not forloop.first %} hidden{% endif %}><b>Week {{ w.n }}</b> {{ w.start|frange:w.end }} {{ w.end|date:"Y" }}</p>{% endfor %}
+          <p class="side-price">{{ pkg.price_now|inr }} <span>per person</span></p>
+          <a class="btn btn-ember btn-block" href="#book" data-cta="plan" data-pick-week>Book this week <i aria-hidden="true">→</i></a>
+          <ul class="side-ticks">
+            <li>Reserve with {{ pkg.deposit_per_person|inr }}</li>
+            <li>Personal instructor for beginners</li>
+            <li>All ski or snowboard gear included</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · BOOKING FORM (hands over to Book Now on the main site) -->
+<section class="sec sec-book" id="book" aria-labelledby="book-h">
+  <div class="wrap book-grid">
+    <div class="book-copy">
+      <p class="eyebrow">Book in three steps</p>
+      <h2 id="book-h">Pick your week. <em>We'll handle the rest.</em></h2>
+      <ol class="steps">
+        <li><b>Choose your week and guests</b><span>Right here.</span></li>
+        <li><b>Add accommodation and extras</b><span>Optional{% if presale %}: save {{ presale|inr }} per pass when you add accommodation by {{ festival.early_bird_ends|date:"jS F" }}{% endif %}.</span></li>
+        <li><b>Confirm and reserve</b><span>Sign in with a one-time email code, then pay by UPI or bank transfer.</span></li>
+      </ol>
+    </div>
+
+    <form class="bform" action="{{ book }}" method="get" data-price="{{ pkg.price_now }}" data-deposit="{{ pkg.deposit_per_person }}" data-off="{{ presale }}">
+      <input type="hidden" name="package" value="{{ pkg.slug }}">
+      <fieldset>
+        <legend>1. Your festival week</legend>
+        <div class="weeks">
+          {% for w in weeks %}
+          <label class="wk">
+            <input type="radio" name="w" value="{{ w.n }}"{% if forloop.first %} checked{% endif %} required>
+            <span class="wk-box"><b>Week {{ w.n }}</b><span>{{ w.start|frange:w.end }} {{ w.end|date:"Y" }}</span></span>
+          </label>
+          {% endfor %}
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend id="g-l">2. Guests</legend>
+        <div class="stepper">
+          <button type="button" data-step="-1" aria-label="One guest fewer">−</button>
+          <input type="number" name="guests" id="guests" value="2" min="1" max="{{ max_guests }}" inputmode="numeric" aria-labelledby="g-l">
+          <button type="button" data-step="1" aria-label="One more guest">+</button>
+        </div>
+      </fieldset>
+
+      <div class="sum" aria-live="polite">
+        <div class="sum-row"><span>{{ pkg.name }} × <b data-out="n">2</b></span><b data-out="total">{{ pkg.price_now|inr }}</b></div>
+        <div class="sum-row sum-dep"><span>Reserve today with</span><b data-out="deposit">{{ pkg.deposit_per_person|inr }}</b></div>
+        {% if presale %}<p class="sum-note">Add accommodation on the next step and save <b data-out="off">{{ presale|inr }}</b> on your passes.</p>{% endif %}
+      </div>
+
+      <button class="btn btn-ember btn-block btn-lg" type="submit" data-cta="form">Continue to booking <i aria-hidden="true">→</i></button>
+      <p class="bform-fine">Nothing is charged here. You'll review everything before you pay.</p>
+    </form>
+  </div>
+</section>
+
+<!-- 5 · INCLUSIONS / EXCLUSIONS -->
+<section class="sec sec-inc" id="included" aria-labelledby="inc-h">
+  <div class="wrap">
+    <div class="sec-head center">
+      <p class="eyebrow">{{ pkg.name }} · {{ pkg.price_now|inr }} per person</p>
+      <h2 id="inc-h">What's included, and what's not</h2>
+    </div>
+    <div class="inc-grid">
+      <div class="inc inc-yes">
+        <h3><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>Included</h3>
+        <ul>{% for i in pkg.includes_list %}<li>{{ i }}</li>{% endfor %}</ul>
+      </div>
+      <div class="inc inc-no">
+        <h3><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span>Not included</h3>
+        <ul>{% for i in pkg.excludes_list %}<li>{{ i }}</li>{% endfor %}</ul>
+      </div>
+    </div>
+    {% if room_rate_from %}
+    <div class="acc">
+      <div>
+        <p class="eyebrow">Optional · booked with your pass</p>
+        <h3>Want accommodation sorted too?</h3>
+        <p>Six nights at Grand Mumtaz Resorts Gulmarg, our partner accommodation, with breakfast and dinner daily. Rooms from {{ room_rate_from|inr }} per room, per night, twin sharing or single.{% if presale %} Add it by {{ festival.early_bird_ends|date:"jS F" }} and save {{ presale|inr }} on each pass.{% endif %}</p>
+      </div>
+      <a class="btn btn-dark" href="#book" data-cta="accommodation">Add it when you book <i aria-hidden="true">→</i></a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- 6 · FAQs -->
+<section class="sec sec-faq" id="faq" aria-labelledby="faq-h">
+  <div class="wrap faq-grid">
+    <div class="faq-side">
+      <p class="eyebrow">FAQs</p>
+      <h2 id="faq-h">Questions, answered</h2>
+      <div class="ask">
+        <p><b>Still unsure?</b> Speak to our team.</p>
+        {% if wa %}<a class="btn btn-wa btn-block" href="https://wa.me/{{ wa }}?text={{ 'Hi! I have a question about SOULSKI 2027.'|urlencode }}" target="_blank" rel="noopener" data-cta="whatsapp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 1c-1-.5-2.5-2-3-3l1-1-1-2z"/></svg>WhatsApp us</a>{% endif %}
+        <a class="ask-mail" href="mailto:{{ festival.email }}">{{ festival.email }}</a>
+      </div>
+    </div>
+    <div class="faqs">
+      {% for f in faqs %}
+      <details{% if forloop.first %} open{% endif %}>
+        <summary><span>{{ f.question }}</span><i aria-hidden="true"></i></summary>
+        <div class="faq-a">{{ f.answer|linebreaks }}</div>
+      </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 7 · CTA -->
+<section class="cta" id="go" aria-labelledby="cta-h">
+  <svg class="hero-ridge" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 220V150l120-58 90 40 140-96 110 70 80-34 150 92 120-120 140 104 90-46 160 80 120-62 120 60v60z"/></svg>
+  <div class="wrap narrow cta-in">
+    <p class="kicker"><span class="dot" aria-hidden="true"></span><span>{{ dates }}</span></p>
+    <h2 id="cta-h">{{ festival.batch_size }} guests a week. <em>One February you'll never forget.</em></h2>
+    <p class="cta-lead">Festival Pass {{ pkg.price_now|inr }} per person. Reserve with {{ pkg.deposit_per_person|inr }}{% if presale %}, and save {{ presale|inr }} per pass when you add accommodation by {{ festival.early_bird_ends|date:"jS F" }}{% endif %}.</p>
+    <div class="cta-btns">
+      <a class="btn btn-ember btn-lg" href="#book" data-cta="final">Choose my week <i aria-hidden="true">→</i></a>
+      {% if wa %}<a class="btn btn-line btn-lg" href="https://wa.me/{{ wa }}?text={{ 'Hi! I have a question about SOULSKI 2027.'|urlencode }}" target="_blank" rel="noopener" data-cta="whatsapp-final">Speak to our team</a>{% endif %}
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <img src="{% static 'img/brand/logo-cream.png' %}" alt="Social Ski Club" width="600" height="136" loading="lazy">
+    <p>SoulSki by SocialSki Club. {{ dates }}, {{ festival.location }}.</p>
+    <nav aria-label="More">
+      <a href="{{ site }}/">socialskiclub.com</a>
+      <a href="{{ site }}/legal/terms/">Terms</a>
+      <a href="{{ site }}/legal/privacy/">Privacy</a>
+      <a href="{{ site }}/legal/cancellation/">Cancellation</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- phones: Book now remains in reach once the hero is gone -->
+<div class="dock" id="dock" aria-hidden="true">
+  <p><small>{{ pkg.name }}</small><b>{{ pkg.price_now|inr }}</b> <span>/ person</span></p>
+  <a class="btn btn-ember" href="#book" data-cta="dock" tabindex="-1">Book now <i aria-hidden="true">→</i></a>
+</div>
+
+<script src="{% static 'landing/landing.js' %}" defer></script>
+</body>
+</html>
+{% endwith %}

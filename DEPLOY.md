@@ -95,6 +95,13 @@ EXIT;
 
 (`soulski` here is only a MySQL login, not a Linux user.)
 
+Load MySQL's time zone tables, so it can show times in India time (the admin's date filters need this; without it the
+Payments page fails with "Are time zone definitions for your database installed?"). `deploy.sh` also does this if missing:
+
+```bash
+mysql_tzinfo_to_sql /usr/share/zoneinfo | mysql -u root mysql
+```
+
 ### B5. Redis (the email queue)
 
 ```bash
@@ -209,14 +216,19 @@ nginx -t && systemctl reload nginx
 1. **Point the domain at the server.** In your domain's DNS (hPanel → Domains → DNS / Nameservers, or your registrar), set:
    - an **A record** for `@` → `YOUR.SERVER.IP`
    - an **A record** for `www` → `YOUR.SERVER.IP`
+   - an **A record** for `soulski` on socialskiclub.com → `YOUR.SERVER.IP` (the landing page, soulski.socialskiclub.com)
 
    Then wait until `ping your-domain.com` shows the server IP.
 2. **Get the free certificate:**
 
    ```bash
-   certbot --nginx -d your-domain.com -d www.your-domain.com --redirect -m soulski@socialskiclub.com --agree-tos -n
+   certbot --nginx -d your-domain.com -d www.your-domain.com -d soulski.socialskiclub.com --redirect -m soulski@socialskiclub.com --agree-tos -n
    certbot renew --dry-run        # checks automatic renewal
    ```
+
+   The landing page needs nothing else: the same app answers on soulski.socialskiclub.com and shows only the
+   landing page there (`LANDING_HOSTS` in `.env`; any other path on it redirects to the main site). Its explainer
+   video is set in `VIDEO` at the top of `core/landing.py`.
 
 ### B14. Final hardening (once HTTPS works on both addresses)
 
@@ -321,6 +333,8 @@ jobs:
 |---|---|
 | **`cd: /srv/soulski: No such file or directory`** | Step B7 (clone) hasn't been done yet. |
 | **502 Bad Gateway** | Gunicorn isn't running: `journalctl -u soulski-gunicorn -n 50`. Usually a typo in `.env`, or `.env` not readable by www-data (redo the `chown`/`chmod` in B9). |
+| **"CSRF verification failed" / a "Let's try that again" page** | Run `journalctl -u soulski-gunicorn \| grep "CSRF failed"`: each line gives the reason. *Origin checking failed*: add the address shown to `DJANGO_CSRF_TRUSTED_ORIGINS` (`SITE_URL` and its www. form are trusted automatically) and check Nginx sends `X-Forwarded-Proto`. *CSRF cookie not set*: the guest's browser blocks cookies (often an in-app browser). *Token incorrect*: an old page; the guest is sent back to it to try again. |
+| **Admin page: "Are time zone definitions for your database installed?"** | MySQL's time zone tables are missing: `mysql_tzinfo_to_sql /usr/share/zoneinfo \| mysql -u root mysql`, then `systemctl restart soulski-gunicorn soulski-celery`. |
 | **400 Bad Request** | The domain is missing from `DJANGO_ALLOWED_HOSTS` in `.env`. Restart Gunicorn after fixing. |
 | **Pages load but no styling** | Run `.venv/bin/python manage.py collectstatic --noinput` in `/srv/soulski` again. |
 | **Sign-in code never arrives** | `journalctl -u soulski-celery -n 50`. Wrong SMTP password, or Gmail needs an App Password. |

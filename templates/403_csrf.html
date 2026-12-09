@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load static soulski %}
+{% block footer %}{% endblock %}
+{% block content %}
+{# core/csrf.py: shown when a form can't be checked, instead of Django's bare "CSRF verification failed" page #}
+<section class="auth">
+  <div class="art"><img src="{% static 'img/photos/s-chalet.jpg' %}" alt="">
+    <div class="q"><p>“Land, and everything is handled.”</p><span class="eyebrow">{{ festival.name }} · {{ festival.location }}</span></div></div>
+  <div class="pane">
+    <div class="box">
+      <div class="idx"><span>One more step</span><i></i><span>Try again</span></div>
+      <h1>Let's try <em>that again</em></h1>
+      {% if no_cookie %}
+      <p>Your browser didn't send back the small security cookie this site uses to keep your sign-in and bookings safe, so nothing was sent.</p>
+      <p>Please allow cookies for this site and tap Try again. If you opened this link inside another app (Instagram, WhatsApp, Gmail…), open it in Safari or Chrome instead.</p>
+      {% else %}
+      <p>We couldn't confirm that form came from this page, so nothing was sent. Tap Try again and send it once more.</p>
+      {% endif %}
+      <a class="btn dk block" href="{{ retry }}">Try again <span class="arrow"></span></a>
+      <div class="secure">{% icon 'mail' %}<span>Still stuck? <a class="lnk" href="{% url 'core:contact' %}">Speak to our team</a> and we'll help you finish.</span></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

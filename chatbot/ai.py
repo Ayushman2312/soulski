@@ -151,7 +151,10 @@ def used_today():
 
     from .models import ChatLog
 
-    return ChatLog.objects.filter(intent="ai", created_at__date=timezone.localdate()).count()
+    # a range from local midnight, not created_at__date: on MySQL that needs the time zone tables, and without them
+    # it matched nothing, so the daily limit never kicked in
+    midnight = timezone.localtime().replace(hour=0, minute=0, second=0, microsecond=0)
+    return ChatLog.objects.filter(intent="ai", created_at__gte=midnight).count()
 
 
 def allowed():
