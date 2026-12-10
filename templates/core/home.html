@@ -19,7 +19,20 @@
 
 <!-- 1 · Cover -->
 <section class="h2o" aria-label="{{ festival.name }}">
-  <div class="bg"><img src="{% static 'img/photos/b01-hero.jpg' %}" alt="Snowy Himalayan peak rising above a sea of clouds at dawn" fetchpriority="high"></div>
+  <!-- hero film: three 9:16 clips side by side. Desktop shows all three, tablets two, phones one;
+       each screen size gets its own cut (static/video/hero-3up / 2up / 1up; 2up-tall is the two clips trimmed
+       to their centres for portrait tablets, so both stay in frame). The picture is the poster
+       and stays visible until the film plays (and for reduced motion). ui.js picks and swaps the film. -->
+  <div class="bg">
+    <picture>
+      <source media="(max-width:640px)" srcset="{% static 'video/hero-1up.jpg' %}">
+      <source media="(max-width:1199px) and (orientation:portrait)" srcset="{% static 'video/hero-2up-tall.jpg' %}">
+      <source media="(max-width:1199px)" srcset="{% static 'video/hero-2up.jpg' %}">
+      <img src="{% static 'video/hero-3up.jpg' %}" alt="Snow-covered peaks and pine forest above Gulmarg" fetchpriority="high">
+    </picture>
+    <video class="hero-film" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"
+      data-src-1="{% static 'video/hero-1up.mp4' %}" data-src-2="{% static 'video/hero-2up.mp4' %}" data-src-2t="{% static 'video/hero-2up-tall.mp4' %}" data-src-3="{% static 'video/hero-3up.mp4' %}"></video>
+  </div>
   <div class="content"><div class="wrap">
     <div>
       <span class="idx" style="margin:0;color:var(--mint)"><span>{{ festival.name }}</span><i></i><span>Season One</span></span>

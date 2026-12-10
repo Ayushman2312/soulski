@@ -151,7 +151,7 @@
           .to(tag, { opacity: 0, duration: 0.35, ease: "power1.out" }, 0)
           .to([".intro .cue", ".intro .corner"], { opacity: 0, duration: 0.3 }, 0)
           .to(z, { p: 1, duration: 1.8, ease: "expo.in", onUpdate: zoom }, 0.12)
-          .fromTo(".h2o .bg img", { scale: 1.22 }, { scale: 1, duration: 2.3, ease: "power3.out" }, 0.25)
+          .fromTo([".h2o .bg img", ".h2o .bg video"], { scale: 1.22 }, { scale: 1, duration: 2.3, ease: "power3.out" }, 0.25)
           .to(intro, { opacity: 0, duration: 0.5, ease: "power1.inOut" }, 1.55);
       };
       const onWheel = (e) => { if (e.deltaY > 0) go(e); else block(e); };
@@ -163,6 +163,26 @@
       intro.addEventListener("pointerdown", go);
       intro.addEventListener("click", go);
     }
+  }
+
+  /* ================= hero film: 3 clips on desktop, 2 on tablets, 1 on phones ================= */
+  const film = $(".h2o .hero-film");
+  if (film && !RM) {
+    // same breakpoints as the poster <picture> in home.html; portrait tablets get the two clips trimmed to fit
+    const PHONE = matchMedia("(max-width:640px)"), TABLET = matchMedia("(max-width:1199px)"), TALL = matchMedia("(orientation:portrait)");
+    const pick = () => film.getAttribute("data-src-" + (PHONE.matches ? "1" : TABLET.matches ? (TALL.matches ? "2t" : "2") : "3"));
+    const load = () => {
+      const src = pick();
+      if (film.getAttribute("src") === src) return;
+      film.classList.remove("on");
+      film.src = src;
+      film.load();
+      const p = film.play();
+      if (p && p.catch) p.catch(() => {});
+    };
+    film.addEventListener("playing", () => film.classList.add("on"));
+    [PHONE, TABLET, TALL].forEach((m) => m.addEventListener ? m.addEventListener("change", load) : m.addListener(load));
+    load();
   }
 
   /* ================= activities: photo follows the cursor ================= */
