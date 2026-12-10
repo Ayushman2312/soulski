@@ -712,6 +712,26 @@ class LandingTests(TestCase):
         self.assertTemplateUsed(r, "core/home.html")
 
 
+@override_settings(SITE_URL="https://socialskiclub.com",
+                   ALLOWED_HOSTS=["socialskiclub.com", "www.socialskiclub.com", "soulski.socialskiclub.com"])
+class CanonicalHostTests(TestCase):
+    """www.socialskiclub.com redirects to socialskiclub.com in one hop, keeping path and query (11 Dec 2026)."""
+
+    @classmethod
+    def setUpTestData(cls):
+        call_command("load_soulski", verbosity=0)
+
+    def test_www_redirects_to_bare_domain(self):
+        for path in ["/", "/faq/", "/the-week/?w=2", "/stay/"]:
+            r = self.client.get(path, HTTP_HOST="www.socialskiclub.com")
+            self.assertEqual(r.status_code, 301, path)
+            self.assertEqual(r["Location"], "https://socialskiclub.com" + path)
+
+    def test_bare_domain_and_landing_untouched(self):
+        self.assertEqual(self.client.get("/faq/", HTTP_HOST="socialskiclub.com").status_code, 200)
+        self.assertEqual(self.client.get("/", HTTP_HOST="soulski.socialskiclub.com").status_code, 200)
+
+
 class CsrfFailureTests(TestCase):
     """A failed form check never shows Django's bare "CSRF verification failed" page (core/csrf.py, 9 Dec 2026)."""
 

@@ -50,6 +50,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "core.canonical_host.CanonicalHostMiddleware",  # www. -> the bare domain, one 301 (11 Dec 2026)
     "core.landing.LandingHostMiddleware",  # soulski.socialskiclub.com: the landing page only (9 Dec 2026)
     "core.private_links.PrivateLinksMiddleware",  # payment links: no bots, no indexing, no caching (3 Dec 2026)
     "django.contrib.sessions.middleware.SessionMiddleware",
