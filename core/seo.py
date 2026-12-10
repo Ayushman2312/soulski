@@ -19,7 +19,7 @@ from catalog.views import ROOMS
 from core import dates
 
 BRAND = "Social Ski Club"
-BRAND_ALT = ["SocialSki Club", "Social Ski Club India"]
+BRAND_ALT = ["SocialSkiClub", "SocialSki Club", "Social Ski Club India"]
 # Gulmarg village (gondola base), for Place / geo data
 GEO = {"lat": 34.0484, "lng": 74.3805, "locality": "Gulmarg", "region": "Jammu and Kashmir", "postcode": "193403", "country": "IN"}
 OG_IMAGE = ("img/brand/og-social-ski-club.jpg", 1200, 630)
@@ -191,8 +191,10 @@ def organization(request, f, ids):
 
 
 def website(request, f, ids):
-    return {"@type": "WebSite", "@id": ids["site"], "url": origin(request) + "/", "name": f"{f.name} by {BRAND}",
-            "alternateName": [f.name, BRAND, f"{f.name} Gulmarg"], "publisher": {"@id": ids["org"]}, "inLanguage": "en-IN"}
+    # The site name Google shows above each result (client, 11 Dec 2026): the brand alone, the same in og:site_name,
+    # so Google uses "Social Ski Club" instead of falling back to the domain. Page titles still lead with the festival.
+    return {"@type": "WebSite", "@id": ids["site"], "url": origin(request) + "/", "name": BRAND,
+            "alternateName": ["SocialSkiClub", "SocialSki Club", f"{f.name} by {BRAND}"], "publisher": {"@id": ids["org"]}, "inLanguage": "en-IN"}
 
 
 def place(ids):
