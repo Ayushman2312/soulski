@@ -1,5 +1,5 @@
 /* SOULSKI landing page. site.js (loaded first) runs the nav, accordions, countdown and the guest stepper, as on the
-   website. This adds: the week switch, the form's live summary, the inclusions tabs, the video, campaign tags, phone bar. */
+   website. This adds: the hero film, the week switch, the form's live summary, the inclusions tabs, the video, campaign tags, phone bar. */
 (function () {
   var d = document;
   var $ = function (s, el) { return (el || d).querySelector(s); };
@@ -9,6 +9,26 @@
     return '₹' + (head ? head.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + last : last);
   };
   var form = $('#book');
+
+  /* ---- hero film, as on the home page (static/js/ui.js): 3 clips on desktop, 2 on tablets, 1 on phones ---- */
+  var film = $('.h2o .hero-film');
+  if (film && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    // same breakpoints as the poster <picture>; portrait tablets get the two clips trimmed to fit
+    var PHONE = matchMedia('(max-width:640px)'), TABLET = matchMedia('(max-width:1199px)'), TALL = matchMedia('(orientation:portrait)');
+    var pick = function () { return film.getAttribute('data-src-' + (PHONE.matches ? '1' : TABLET.matches ? (TALL.matches ? '2t' : '2') : '3')); };
+    var load = function () {
+      var src = pick();
+      if (film.getAttribute('src') === src) return;
+      film.classList.remove('on');
+      film.src = src;
+      film.load();
+      var p = film.play();
+      if (p && p.catch) p.catch(function () {});
+    };
+    film.addEventListener('playing', function () { film.classList.add('on'); });
+    [PHONE, TABLET, TALL].forEach(function (m) { if (m.addEventListener) m.addEventListener('change', load); else m.addListener(load); });
+    load();
+  }
 
   /* ---- the week switch shows that week's days; the form's week follows, and the other way round ---- */
   var sw = $$('.wksw [data-week]');

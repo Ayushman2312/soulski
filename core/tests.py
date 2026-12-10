@@ -693,7 +693,9 @@ class LandingTests(TestCase):
                      "/static/css/site.css", "/static/css/editorial.css", "/static/css/inner.css", "/static/css/nav.css",
                      "/static/js/site.js", 'class="h2o lp-hero"', 'class="pkc pop lp-pass"', 'class="wksw"', 'class="tl"',
                      'class="hsteps"', 'class="incx"', 'class="wrap fgroups"', 'class="sec moss reserve"',
-                     'href="https://socialskiclub.com/legal/cancellation/"', 'href="https://socialskiclub.com/faq/"']:
+                     'href="https://socialskiclub.com/legal/cancellation/"', 'href="https://socialskiclub.com/faq/"',
+                     # Meta Pixel and the home page's hero film (client, 11 Dec 2026)
+                     "fbq('init', '1159803936755978')", 'class="hero-film"', "/static/video/hero-3up.mp4", "/static/video/hero-1up.jpg"]:
             self.assertContains(r, text, html=False)
         self.assertNotContains(r, 'id="barfi"')  # no site chrome on the landing page
         text = re.sub(r"<[^>]+>", " ", re.sub(r"(?s)<(script|style)\b.*?</\1>", " ", r.content.decode()))
