@@ -90,7 +90,7 @@ src="https://www.facebook.com/tr?id=1159803936755978&ev=PageView&noscript=1"
   </div>
   <div class="content"><div class="wrap">
     <div class="lp-copy">
-      <span class="idx" style="margin:0;color:var(--mint)"><span>{{ festival.name }}</span><i></i><span>Season One</span></span>
+      <span class="idx lp-idx" style="margin:0;color:var(--mint)"><span>{{ festival.name }}</span><i></i><span class="lp-dt">{{ dates }}</span></span>
       <h1><span class="ln">{{ festival.batch_size }} really cool people, {{ festival.days }} days</span> <span class="ln">and <em>the mighty Himalayas</em></span></h1>
       <p class="lede">It’s time to redefine the ski culture in India. A week of skiing, snowboarding, music, wellness and après ski in Gulmarg.</p>
       <div class="row"><a class="btn" href="#book" data-cta="hero">Book now <span class="arrow"></span></a><a class="btn gl" href="#week">The Week</a></div>
@@ -106,7 +106,8 @@ src="https://www.facebook.com/tr?id=1159803936755978&ev=PageView&noscript=1"
       <p class="dep">Reserve with {{ pkg.deposit_per_person|inr }} per person</p>
       {% if presale %}<p class="presale"><span>Pre-sale</span><em>{{ presale|inr }} off each {{ pkg.name }} booked with accommodation · Book by {{ ends }}</em></p>{% endif %}
       <p class="inc-h">Inclusions</p>
-      <ul>{% for i in pkg.all_includes|slice:":4" %}<li>{% icon 'check' %}<span>{{ i }}</span></li>{% endfor %}</ul>
+      <ul>{% for i in pkg.all_includes %}<li>{% icon 'check' %}<span>{{ i }}</span></li>{% endfor %}</ul>
+      {% if pkg.note %}<p class="pnote">{% icon 'pin' %}<span><b>Please note:</b> {{ pkg.note }}</span></p>{% endif %}
       <a class="btn dk block" href="#book" data-cta="pass">Book now <span class="arrow"></span></a>
     </article>
   </div></div>
@@ -115,8 +116,8 @@ src="https://www.facebook.com/tr?id=1159803936755978&ev=PageView&noscript=1"
 <!-- 2 · Video -->
 <section class="sec stone lp-film" id="film" aria-labelledby="film-h">
   <div class="wrap">
-    <div class="split"><div><div class="idx"><span>Real moments</span><i></i></div><h2 class="h-xl" id="film-h">The SoulSki <em>film</em></h2></div>
-      <p>The slopes, the ridges, the fires and the nights, as they happened. <a class="lnk" href="#book" data-cta="film">Start my booking</a></p></div>
+    <div class="split"><div><div class="idx"><span>Founder’s Message</span><i></i></div><h2 class="h-xl" id="film-h">Festival <em>Highlight</em></h2></div>
+      <p>Hear what SoulSki is all about, straight from the founder of Social Ski Club.</p></div>
     <div class="film">
       {% if video.src %}
         <video controls playsinline preload="none"{% if video.poster %} poster="{{ video.poster_fallback }}"{% endif %} title="{{ video.title }}"><source src="{% static video.src %}" type="video/mp4"></video>
@@ -136,14 +137,18 @@ src="https://www.facebook.com/tr?id=1159803936755978&ev=PageView&noscript=1"
 <section class="sec light" id="week" aria-labelledby="week-h">
   <div class="wrap">
     <div class="split"><div><h2 class="h-xl" id="week-h">The week, day by day</h2></div>
-      <p>Exactly what happens each day, from the airport road to the last après. The festival runs in two weeks: pick yours below to see its plan.</p></div>
+      <p>Know what happens each day, from the Srinagar airport to the last après ski. The festival runs in two weeks: pick yours below to see its plan.</p></div>
     {% if weeks|length > 1 %}<nav class="wksw" aria-label="Choose your week">
       {% for w in weeks %}<a href="#week" data-week="{{ w.n }}"{% if forloop.first %} class="on" aria-current="true"{% endif %}>Week {{ w.n }}<b>{{ w.start|frange:w.end }}</b></a>{% endfor %}
     </nav>{% endif %}
     {% for w in weeks %}
     <div class="lp-wk" data-panel="{{ w.n }}"{% if not forloop.first %} hidden{% endif %}>{% include "catalog/_days.html" with days=w.days %}</div>
     {% endfor %}
-    <p class="lp-more"><a class="btn dk" href="#book" data-cta="plan">Book now <span class="arrow"></span></a></p>
+    <div class="lp-more">
+      <div class="lp-more-t">{% for w in weeks %}<p data-more="{{ w.n }}"{% if not forloop.first %} hidden{% endif %}><small>Week {{ w.n }}</small><b>{{ w.start|frange:w.end }} {{ w.end|date:"Y" }}</b></p>{% endfor %}</div>
+      <p class="lp-more-p"><b>{{ pkg.price_now|inr }}</b> <span>per person</span></p>
+      <a class="btn dk" href="#book" data-cta="plan">Book now <span class="arrow"></span></a>
+    </div>
   </div>
 </section>
 

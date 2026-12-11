@@ -669,6 +669,7 @@ table.cmp{width:100%;min-width:720px;border-collapse:collapse;color:var(--ink);f
 @media (max-width:760px){.pk.n2,.popts.n2{grid-template-columns:minmax(0,1fr)}}
 .pnote{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;align-items:start;margin:0 0 16px;padding:12px 14px;border-radius:12px;background:rgba(214,190,138,.14);font-size:13.5px;line-height:1.5}
 .pnote .ico{width:18px;height:18px;margin-top:1px;color:var(--gold)}
+.pnote span{text-align:justify;text-justify:inter-word;-webkit-hyphens:auto;hyphens:auto}   /* client, 11 Dec 2026 */
 .popt .pn{font-size:12.5px;line-height:1.45;color:var(--mute)}
 /* accommodation photo gallery: 4 to 6 photos */
 .sgal{display:grid;gap:clamp(8px,1vw,14px);grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:clamp(140px,17vw,250px);margin:0 0 clamp(36px,4vw,56px)}

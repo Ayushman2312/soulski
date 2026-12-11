@@ -40,6 +40,7 @@
       if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
     });
     $$('.lp-wk[data-panel]').forEach(function (p) { p.hidden = p.dataset.panel !== n; });
+    $$('[data-more]').forEach(function (p) { p.hidden = p.dataset.more !== n; });
     var r = form && $('input[name=w][value="' + n + '"]', form); if (r) r.checked = true;
   }
   sw.forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); showWeek(a.dataset.week); }); });

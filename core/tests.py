@@ -695,10 +695,21 @@ class LandingTests(TestCase):
                      'class="hsteps"', 'class="incx"', 'class="wrap fgroups"', 'class="sec moss reserve"',
                      'href="https://socialskiclub.com/legal/cancellation/"', 'href="https://socialskiclub.com/faq/"',
                      # Meta Pixel and the home page's hero film (client, 11 Dec 2026)
-                     "fbq('init', '1159803936755978')", 'class="hero-film"', "/static/video/hero-3up.mp4", "/static/video/hero-1up.jpg"]:
+                     "fbq('init', '1159803936755978')", 'class="hero-film"', "/static/video/hero-3up.mp4", "/static/video/hero-1up.jpg",
+                     # client changes, 11 Dec 2026: dates in the cover, every inclusion + the note, film and week wording
+                     'class="lp-dt"', "Yoga and Sound Meditation Sessions", "<b>Please note:</b>", "Founder’s Message",
+                     "Festival <em>Highlight</em>", "Hear what SoulSki is all about, straight from the founder of Social Ski Club.",
+                     "Know what happens each day, from the Srinagar airport to the last après ski.", 'class="lp-more"',
+                     "Visit Phase-1 Gondola", "Extra Ski Day / Snowmobile / ATV Ride / Ice Skating", "Grand Après Ski Party"]:
             self.assertContains(r, text, html=False)
+        # 6th February is the same in both weeks
+        self.assertContains(r, "Visit Phase-1 Gondola", count=2)
+        for gone in ["Begin your festival with an Après Ski Party", "The most awaited Après Ski Party", "The SoulSki <em>film</em>"]:
+            self.assertNotContains(r, gone)
         self.assertNotContains(r, 'id="barfi"')  # no site chrome on the landing page
         text = re.sub(r"<[^>]+>", " ", re.sub(r"(?s)<(script|style)\b.*?</\1>", " ", r.content.decode()))
+        # the pass's "Please note" is the client's own wording ("Guests staying outside…"), shown verbatim as on the site
+        text = text.replace(Package.objects.get(slug="freeride").note, "")
         self.assertNotRegex(text, r"(?i)\bstay|places left|24 hours")
 
     def test_other_paths_go_to_main_site(self):
