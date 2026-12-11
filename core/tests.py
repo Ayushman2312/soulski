@@ -706,6 +706,15 @@ class LandingTests(TestCase):
         self.assertContains(r, "Visit Phase-1 Gondola", count=2)
         for gone in ["Begin your festival with an Après Ski Party", "The most awaited Après Ski Party", "The SoulSki <em>film</em>"]:
             self.assertNotContains(r, gone)
+        # no prices in the planner's Book now bar, the booking form, the Included box or the phone bar (client, 11 Dec 2026)
+        html = r.content.decode()
+        for start, end in [('class="lp-more"', '</section>'), ('id="book"', '</form>'), ('class="col yes"', '</div>'),
+                           ('id="dock"', '</div>')]:
+            part = html[html.index(start):]
+            self.assertNotIn("₹", part[:part.index(end)], start)
+        self.assertContains(r, 'Estimated total', count=0)
+        home = self.client.get("/", HTTP_HOST="socialskiclub.com").content.decode()
+        self.assertRegex(home, r'class="col yes"><h3>Included <small>.*₹63,500 pp')  # the website keeps its price
         self.assertNotContains(r, 'id="barfi"')  # no site chrome on the landing page
         text = re.sub(r"<[^>]+>", " ", re.sub(r"(?s)<(script|style)\b.*?</\1>", " ", r.content.decode()))
         # the pass's "Please note" is the client's own wording ("Guests staying outside…"), shown verbatim as on the site

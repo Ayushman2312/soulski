@@ -9,7 +9,7 @@
       </div>
       {% for p in packages %}
       <div class="incx-p" data-p="{{ p.slug }}" role="tabpanel" aria-label="{{ p.name }}"{% if not p.is_popular %} hidden{% endif %}>
-        <div class="col yes"><h3>Included <small>{% if p.on_offer %}<s>{{ p.price_per_person|inr }}</s> {% endif %}{{ p.price_now|inr }} pp</small></h3><ul>{% for i in p.all_includes %}<li>{% icon 'check' %}<span>{{ i }}</span></li>{% endfor %}</ul></div>
+        <div class="col yes"><h3>Included{% if not no_price %} <small>{% if p.on_offer %}<s>{{ p.price_per_person|inr }}</s> {% endif %}{{ p.price_now|inr }} pp</small>{% endif %}</h3><ul>{% for i in p.all_includes %}<li>{% icon 'check' %}<span>{{ i }}</span></li>{% endfor %}</ul></div>
         <div class="col no"><h3>Not included</h3><ul>{% for x in p.excludes_list %}<li>{% icon 'x' %}<span>{{ x }}</span></li>{% endfor %}</ul></div>
       </div>
       {% endfor %}

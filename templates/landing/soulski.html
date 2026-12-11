@@ -146,7 +146,6 @@ src="https://www.facebook.com/tr?id=1159803936755978&ev=PageView&noscript=1"
     {% endfor %}
     <div class="lp-more">
       <div class="lp-more-t">{% for w in weeks %}<p data-more="{{ w.n }}"{% if not forloop.first %} hidden{% endif %}><small>Week {{ w.n }}</small><b>{{ w.start|frange:w.end }} {{ w.end|date:"Y" }}</b></p>{% endfor %}</div>
-      <p class="lp-more-p"><b>{{ pkg.price_now|inr }}</b> <span>per person</span></p>
       <a class="btn dk" href="#book" data-cta="plan">Book now <span class="arrow"></span></a>
     </div>
   </div>
@@ -166,7 +165,7 @@ src="https://www.facebook.com/tr?id=1159803936755978&ev=PageView&noscript=1"
       </ol>
     </div>
 
-    <form class="lp-form" id="book" action="{{ book }}" method="get" data-price="{{ pkg.price_now }}" data-deposit="{{ pkg.deposit_per_person }}" data-name="{{ pkg.name }}">
+    <form class="lp-form" id="book" action="{{ book }}" method="get" data-name="{{ pkg.name }}">
       <input type="hidden" name="package" value="{{ pkg.slug }}">
       <div class="bstep lp-pick">
         <fieldset>
@@ -186,11 +185,9 @@ src="https://www.facebook.com/tr?id=1159803936755978&ev=PageView&noscript=1"
       </div>
 
       <div class="lp-sum" aria-live="polite">
-        <div class="idx"><span>Your booking</span><i></i><span>Estimate</span></div>
-        <div class="lp-row"><span><b data-out="n">2</b> <span data-out="passes">{{ pkg.name }}es</span></span><span data-out="each">{{ pkg.price_now|inr }} each</span></div>
-        <div class="total"><span>Estimated total</span><b data-out="total">{{ pkg.price_now|inr }}</b></div>
-        <p class="dep">Reserve with {{ pkg.deposit_per_person|inr }} per person · <b data-out="deposit">{{ pkg.deposit_per_person|inr }}</b></p>
-        {% if presale %}<p class="acc-offer">{% icon 'check' %}<span><b>Pre-sale:</b> {{ presale|inr }} off each {{ pkg.name }} when you add accommodation by {{ ends }}.</span></p>{% endif %}
+        {# no prices here (client, 11 Dec 2026): just the week and the number of passes chosen #}
+        <div class="idx"><span>Your booking</span><i></i></div>
+        <div class="lp-row"><span><b data-out="n">2</b> <span data-out="passes">{{ pkg.name }}es</span></span>{% for w in weeks %}<span data-sum="{{ w.n }}"{% if not forloop.first %} hidden{% endif %}>Week {{ w.n }} · {{ w.start|frange:w.end }} {{ w.end|date:"Y" }}</span>{% endfor %}</div>
         <button class="btn block" type="submit" data-cta="form">Start my booking <span class="arrow"></span></button>
         <p class="muted lp-fine"><a class="lnk" href="{{ urls.cancellation }}">Cancellation policy</a></p>
       </div>
@@ -199,7 +196,7 @@ src="https://www.facebook.com/tr?id=1159803936755978&ev=PageView&noscript=1"
 </section>
 
 <!-- 5 · Inclusions & exclusions: the site's own section (catalog/_incx.html), then the accommodation, word for word -->
-{% include "catalog/_incx.html" with packages=packages %}
+{% include "catalog/_incx.html" with packages=packages no_price=True %}
 
 {% if stay %}
 <section class="sec stone lp-acc" id="accommodation" aria-labelledby="acc-h">
@@ -282,7 +279,7 @@ src="https://www.facebook.com/tr?id=1159803936755978&ev=PageView&noscript=1"
 
 <!-- phones: Book now stays in reach once the cover is gone -->
 <div class="lp-dock" id="dock" aria-hidden="true">
-  <p><small>{{ pkg.name }} from</small><b>{{ pkg.price_now|inr }}</b> <span>per person</span></p>
+  <p><small>{{ festival.name }} · Gulmarg</small><b>{{ weeks.0.start|date:"F Y" }}</b></p>
   <a class="btn gold" href="#book" data-cta="dock" tabindex="-1">Book now <span class="arrow"></span></a>
 </div>
 

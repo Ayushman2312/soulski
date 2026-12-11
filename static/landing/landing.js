@@ -4,10 +4,6 @@
   var d = document;
   var $ = function (s, el) { return (el || d).querySelector(s); };
   var $$ = function (s, el) { return Array.prototype.slice.call((el || d).querySelectorAll(s)); };
-  var inr = function (n) {
-    var s = String(Math.round(n)), last = s.slice(-3), head = s.slice(0, -3);
-    return '₹' + (head ? head.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + last : last);
-  };
   var form = $('#book');
 
   /* ---- hero film, as on the home page (static/js/ui.js): 3 clips on desktop, 2 on tablets, 1 on phones ---- */
@@ -41,21 +37,19 @@
     });
     $$('.lp-wk[data-panel]').forEach(function (p) { p.hidden = p.dataset.panel !== n; });
     $$('[data-more]').forEach(function (p) { p.hidden = p.dataset.more !== n; });
+    $$('[data-sum]').forEach(function (p) { p.hidden = p.dataset.sum !== n; });
     var r = form && $('input[name=w][value="' + n + '"]', form); if (r) r.checked = true;
   }
   sw.forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); showWeek(a.dataset.week); }); });
   if (form) $$('input[name=w]', form).forEach(function (r) { r.addEventListener('change', function () { showWeek(r.value); }); });
 
-  /* ---- booking form: live summary (site.js's stepper fires "change" on #guests) ---- */
+  /* ---- booking form: the summary shows the passes and week chosen, no prices (site.js's stepper fires "change" on #guests) ---- */
   if (form) {
-    var g = $('#guests', form), price = +form.dataset.price, dep = +form.dataset.deposit;
+    var g = $('#guests', form);
     var paint = function () {
       var n = Math.max(1, Math.min(+g.max || 12, parseInt(g.value, 10) || 1));
       $('[data-out=n]', form).textContent = n;
       $('[data-out=passes]', form).textContent = form.dataset.name + (n === 1 ? '' : 'es');  // 1 Festival Pass, 2 Festival Passes (as on Book Now)
-      $('[data-out=each]', form).textContent = inr(price) + ' each';
-      $('[data-out=total]', form).textContent = inr(n * price);
-      $('[data-out=deposit]', form).textContent = inr(n * dep);
     };
     g.addEventListener('change', paint);
     paint();
