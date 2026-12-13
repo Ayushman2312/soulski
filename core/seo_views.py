@@ -109,10 +109,12 @@ def webmanifest(request):
         "description": f"{name}: a Himalayan ski festival in Gulmarg, Kashmir, by {BRAND}.",
         "display": "standalone", "background_color": "#12261F", "theme_color": "#12261F", "lang": "en-IN",
         "icons": [
-            {"src": static("img/brand/icon-192.png"), "sizes": "192x192", "type": "image/png", "purpose": "any"},
-            {"src": static("img/brand/icon-512.png"), "sizes": "512x512", "type": "image/png", "purpose": "any"},
+            # the circle icon, as in the page's own icon links (templates/partials/favicons.html). The maskable one stays
+            # full-bleed: Android crops it to its own shape, so it needs no circle of its own.
+            {"src": static("img/brand/icon-round-192.png"), "sizes": "192x192", "type": "image/png", "purpose": "any"},
+            {"src": static("img/brand/icon-round-512.png"), "sizes": "512x512", "type": "image/png", "purpose": "any"},
             {"src": static("img/brand/icon-maskable-512.png"), "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
-            {"src": static("img/brand/favicon.svg"), "sizes": "any", "type": "image/svg+xml"},
+            {"src": static("img/brand/favicon-round.svg"), "sizes": "any", "type": "image/svg+xml"},
         ],
     }
     return HttpResponse(json.dumps(data, ensure_ascii=False), content_type="application/manifest+json")
@@ -129,8 +131,10 @@ def _brand_file(name, content_type):
     return view
 
 
-favicon_ico = _brand_file("favicon.ico", "image/x-icon")
-apple_touch_icon = _brand_file("apple-touch-icon.png", "image/png")
+# browsers and search engines ask for these root files on both the main site and the landing page, whatever the
+# page links to: they serve the circle icon too (the square originals stay in static/img/brand/)
+favicon_ico = _brand_file("favicon-round.ico", "image/x-icon")
+apple_touch_icon = _brand_file("apple-touch-icon-round.png", "image/png")
 
 
 @require_GET

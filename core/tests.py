@@ -5,6 +5,7 @@ Run:  python manage.py test
 import json
 import re
 
+from django.conf import settings
 from django.core import mail
 from django.core.management import call_command
 from django.test import TestCase, override_settings
@@ -717,6 +718,26 @@ class LandingTests(TestCase):
     def test_main_site_untouched(self):
         r = self.client.get("/", HTTP_HOST="socialskiclub.com")
         self.assertTemplateUsed(r, "core/home.html")
+
+    def test_same_circle_icons_as_the_main_site(self):
+        """The landing page links the main site's circle icons, and both hosts serve circle root icons (13 Dec 2026)."""
+        def icon_links(html):
+            return re.findall(r'<link rel="(?:icon|apple-touch-icon|manifest)"[^>]*>', html)
+
+        main = icon_links(self.client.get("/", HTTP_HOST="socialskiclub.com").content.decode())
+        land = icon_links(self.client.get("/", HTTP_HOST=self.HOST).content.decode())
+        self.assertEqual(land, main)
+        self.assertTrue(any("favicon-round.svg" in link for link in land))
+        self.assertFalse([link for link in land if re.search(r"favicon\.svg|/favicon\.ico|/apple-touch-icon\.png", link)])
+        brand = settings.BASE_DIR / "static" / "img" / "brand"
+        for host in ("socialskiclub.com", self.HOST):
+            for path, name in (("/favicon.ico", "favicon-round.ico"), ("/apple-touch-icon.png", "apple-touch-icon-round.png")):
+                r = self.client.get(path, HTTP_HOST=host)
+                self.assertEqual(r.status_code, 200, (host, path))
+                self.assertEqual(b"".join(r.streaming_content), (brand / name).read_bytes(), (host, path))
+            manifest = json.loads(self.client.get("/site.webmanifest", HTTP_HOST=host).content)
+            srcs = [i["src"] for i in manifest["icons"] if i.get("purpose") != "maskable"]
+            self.assertTrue(srcs and all("round" in s for s in srcs), srcs)
 
     def test_schema_matches_the_three_passes(self):
         """Structured data (main site, landing page) and llms.txt describe the three passes as the pages do (13 Dec 2026)."""

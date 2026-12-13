@@ -1,0 +1,12 @@
+{% load static %}{% comment %}The browser-tab and home-screen icons, shared by the main site (partials/seo_head.html) and the landing page
+   (landing/soulski.html), so both always show the same icon. All built from the designer's circle logo,
+   static/img/brand/logo-circle.png (green goggle on a white circle, the same for light and dark browser themes).
+   The root files /favicon.ico and /apple-touch-icon.png (core/seo_views.py) and the web manifest serve the same circle.
+   To go back to the original square icons, restore: favicon.ico, favicon.svg, favicon-light-32.png, favicon-dark-32.png,
+   apple-touch-icon.png, icon-192.png, icon-512.png. Those files are untouched.{% endcomment %}
+<link rel="icon" href="{% static 'img/brand/favicon-round.ico' %}" sizes="48x48">
+<link rel="icon" href="{% static 'img/brand/favicon-round.svg' %}" type="image/svg+xml">
+<link rel="icon" href="{% static 'img/brand/favicon-round-light-32.png' %}" type="image/png" sizes="32x32" media="(prefers-color-scheme: light)">
+<link rel="icon" href="{% static 'img/brand/favicon-round-dark-32.png' %}" type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="{% static 'img/brand/apple-touch-icon-round.png' %}" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest">

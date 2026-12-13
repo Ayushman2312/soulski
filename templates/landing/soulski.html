@@ -25,9 +25,7 @@
 <meta property="og:url" content="{{ canonical }}">
 <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'img/brand/og-social-ski-club.jpg' %}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="{% static 'img/brand/favicon.svg' %}" type="image/svg+xml">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+{% include "partials/favicons.html" %}{# the same circle icons as the main site #}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&family=Public+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">

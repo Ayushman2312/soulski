@@ -10,14 +10,7 @@
 <meta name="geo.region" content="IN-JK"><meta name="geo.placename" content="Gulmarg"><meta name="geo.position" content="34.0484;74.3805"><meta name="ICBM" content="34.0484, 74.3805">
 {% if seo.google_verify %}<meta name="google-site-verification" content="{{ seo.google_verify }}">{% endif %}
 {% if seo.bing_verify %}<meta name="msvalidate.01" content="{{ seo.bing_verify }}">{% endif %}
-{% comment %}icons (circular copies): all built from the designer's circle logo, static/img/brand/logo-circle.png (green goggle on a white circle, same for light and dark browser themes).
-   To go back to the original square icons, restore: /favicon.ico, favicon.svg, favicon-light-32.png, favicon-dark-32.png, apple-touch-icon.png — those files are untouched.{% endcomment %}
-<link rel="icon" href="{% static 'img/brand/favicon-round.ico' %}" sizes="48x48">
-<link rel="icon" href="{% static 'img/brand/favicon-round.svg' %}" type="image/svg+xml">
-<link rel="icon" href="{% static 'img/brand/favicon-round-light-32.png' %}" type="image/png" sizes="32x32" media="(prefers-color-scheme: light)">
-<link rel="icon" href="{% static 'img/brand/favicon-round-dark-32.png' %}" type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)">
-<link rel="apple-touch-icon" href="{% static 'img/brand/apple-touch-icon-round.png' %}" sizes="180x180">
-<link rel="manifest" href="/site.webmanifest">
+{% include "partials/favicons.html" %}
 <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable summary">
 {# social cards: the Social Ski Club logo on brand green #}
 <meta property="og:type" content="{{ seo.og_type }}">
