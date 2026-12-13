@@ -65,7 +65,7 @@ or a custom amount). UPI takes at most {{ upi_max }} per payment, so above it on
             {% for pl in plans %}
             <label class="pamt-opt">
               <input type="radio" name="plan" value="{{ pl.plan }}" data-amount="{{ pl.amount|inr }}" data-value="{{ pl.amount }}"{% if chosen == pl.plan %} checked{% endif %}>
-              <span class="pamt-box"><span class="pamt-l">{{ pl.label }}{% if pl.plan == 'deposit' %}<small>{{ b.deposit_unit|inr }} per Festival Pass{% if b.amount_paid %}, rest of{% endif %}</small>{% elif pl.plan == 'request' %}<small>Sent by our team</small>{% elif pl.plan == 'full' %}<small>{% if b.amount_paid %}Everything left to pay{% else %}Pay the whole booking now{% endif %}</small>{% endif %}</span><b>{{ pl.amount|inr }}</b></span>
+              <span class="pamt-box"><span class="pamt-l">{{ pl.label }}{% if pl.plan == 'deposit' %}<small>{{ b.deposit_unit|inr }} per {{ b.package.name|default:"pass" }}{% if b.amount_paid %}, rest of{% endif %}</small>{% elif pl.plan == 'request' %}<small>Sent by our team</small>{% elif pl.plan == 'full' %}<small>{% if b.amount_paid %}Everything left to pay{% else %}Pay the whole booking now{% endif %}</small>{% endif %}</span><b>{{ pl.amount|inr }}</b></span>
             </label>
             {% endfor %}
             <label class="pamt-opt">

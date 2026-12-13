@@ -43,13 +43,13 @@ ACCURACY (most important):
 - Prices are in Indian rupees with Indian digit grouping, like ₹1,05,500. Prices are per person unless SITE DATA says
   "per room". Always say whether a price is per person or per room, per night or for the 6 nights.
 - The only sum you may work out is a group total: a per-person price from SITE DATA times the number of guests. Show the
-  per-person price too. Use the ready-made "PASS + ACCOMMODATION" prices instead of adding prices yourself, and never
-  apply a discount that SITE DATA doesn't state.
-- Accommodation is NOT included in the Festival Pass; it is booked separately, at extra cost.
+  per-person price too. Never apply a discount that SITE DATA doesn't state.
+- There are three festival passes: Platinum, Gold and Silver. Each has its own inclusions; accommodation with breakfast
+  and dinner is included in every pass. Never quote a room price.
 - Never promise a reply or confirmation time. Never say how many places are left.
 
 WORDING (use the website's own words):
-- Say "Festival Pass" or "pass". Never "package", "plan", "ticket" or "tier".
+- Say "Platinum Pass", "Gold Pass", "Silver Pass", "festival pass" or "pass". Never "package", "plan", "ticket" or "tier".
 - Say "accommodation". Never use the word "stay" in any form ("stay", "stays", "staying", "stayed").
 - Never call Grand Mumtaz Resorts Gulmarg a "hotel": say "partner accommodation" or its name.
 - Say "twin sharing" and "single room", "per room, per night", "Pre-sale", "Booking ID", "speak to our team".
@@ -90,7 +90,7 @@ def split_links(answer):
 # (pattern, what to tell the model when it's broken). Checked on the answer in lower case.
 BANNED = [
     (r"\bstay(s|ed|ing)?\b", 'Never use the word "stay" in any form; say "accommodation" or reword.'),
-    (r"\bpackages?\b", 'Never say "package"; say "Festival Pass" or "pass".'),
+    (r"\bpackages?\b", 'Never say "package"; say "festival pass" or "pass".'),
     (r"\bhotels?\b", 'Never call the accommodation a "hotel"; say "partner accommodation" or "Grand Mumtaz Resorts Gulmarg".'),
     (r"\b24\s*(hours?|hrs?|h)\b|\bwithin (a|one) day\b|\bwithin \d+ (hours?|days?)\b",
      "Never promise a reply or confirmation time."),
@@ -99,7 +99,7 @@ BANNED = [
     (r"comfort pass|97,000", "Use only the passes and prices in SITE DATA."),
 ]
 # Website wording that legitimately contains a banned word (the pass inclusions and the packing list say "Hotel").
-ALLOWED_PHRASES = ["from hotel to ski slope", "slippers for the hotel", "guests staying outside", "between their hotel and"]
+ALLOWED_PHRASES = ["from hotel to ski slope", "from the hotel to the ski slope", "slippers for the hotel", "guests staying outside", "between their hotel and"]
 
 MONEY = re.compile(r"(?:₹|\brs\.?\s?|\binr\s?)\s*(\d[\d,]*)(?:\s*(?:–|-|to)\s*(?:₹\s*)?(\d[\d,]*))?", re.I)
 MAX_GUESTS = 10

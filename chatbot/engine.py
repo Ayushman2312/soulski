@@ -169,7 +169,7 @@ class Barfi:
     def __init__(self, ctx=None):
         self.ctx = ctx or {}
         self.fest = Festival.current()
-        self.packages = list(Package.objects.all())
+        self.packages = list(Package.objects.active())
         self.activities = list(Activity.objects.filter(is_active=True))
         self.addons = [a for a in self.activities if a.is_addon]
         self.stays = list(Stay.objects.all())
@@ -368,7 +368,7 @@ class Barfi:
                 "suggestions": (suggestions or self._default_suggestions())[:4], "ctx": ctx}
 
     def _default_suggestions(self):
-        return ["What's in the Festival Pass?", "Show adventure activities", "What happens on day 1?", "How do I book?"]
+        return ["Compare the festival passes", "Show adventure activities", "What happens on day 1?", "How do I book?"]
 
     # ---------------- answers ----------------
     def welcome(self):
@@ -376,9 +376,9 @@ class Barfi:
         when = self._when()
         return self._reply("welcome", [
             {"type": "text", "text": f"Hi! I'm **Barfi**, your snow buddy from {f.location if f else 'Gulmarg'} ❄"},
-            {"type": "text", "text": f"Ask me about the Festival Pass, activities, the {f.days if f else 7}-day plan, accommodation or booking. "
+            {"type": "text", "text": f"Ask me about the festival passes, activities, the {f.days if f else 7}-day plan, accommodation or booking. "
                                      f"Say **compare**, **list** or **short** and I'll answer that way." + (f" The festival runs {when}." if when else "")},
-        ], ["What's in the Festival Pass?", "Show all activities", "How much does it cost?", "How do I book?"])
+        ], ["Compare the festival passes", "Show all activities", "How much does it cost?", "How do I book?"])
 
     def _pass_aspect(self, text, words):
         """"excludes" or "includes" when the guest asks for that list, else None. A yes/no question about one thing
@@ -399,30 +399,30 @@ class Barfi:
             items = p.excludes_list()
             if not items:
                 return self._reply("excludes", [{"type": "text", "text": f"Everything listed in the **{p.name}** inclusions is covered."}],
-                                   [f"What's in the {p.name}?", "How much is accommodation?"], p.slug, ctx)
+                                   [f"What's in the {p.name}?", "Is accommodation included?"], p.slug, ctx)
             blocks = [{"type": "text", "text": f"**Not included** in the {p.name}:"}, {"type": "list", "items": items}]
             if p.note:
                 blocks.append({"type": "text", "text": "**Please note:** " + p.note})
-            return self._reply("excludes", blocks, [f"What's in the {p.name}?", "How much is accommodation?", "Show activities to add"], p.slug, ctx)
+            return self._reply("excludes", blocks, [f"What's in the {p.name}?", "Is accommodation included?", "Show activities to add"], p.slug, ctx)
         items = p.includes_list()
         if fmt == "short":
             blocks = [{"type": "text", "text": f"**{p.name}** ({inr(p.price_now)} per person) includes: " + "; ".join(items) + "."}]
         else:
             blocks = [{"type": "text", "text": f"The **{p.name}** ({inr(p.price_now)} per person) includes:"}, {"type": "list", "items": items}]
-        return self._reply("includes", blocks, ["What's not included?", "How much is accommodation?", "Show activities to add", "How do I book?"], p.slug, ctx)
+        return self._reply("includes", blocks, ["What's not included?", "Is accommodation included?", "Show activities to add", "How do I book?"], p.slug, ctx)
 
     def answer_packages(self, pkgs, fmt, text):
         if fmt == "table" or (len(pkgs) != 1 and fmt in ("auto", "long")):
             pk = pkgs if len(pkgs) > 1 else self.packages
             return self._reply("packages", [
-                {"type": "text", "text": "Here's the Festival Pass. Prices are per person; extra activities are paid add-ons."},
+                {"type": "text", "text": "Here are the festival passes. Prices are per person; each pass has its own inclusions, and extra activities are paid add-ons."},
                 self._pkg_table(pk),
             ], ["Show all activities", "How does payment work?", "Book now"], ", ".join(p.slug for p in pk))
         if fmt == "short":
             p = pkgs[0] if pkgs else None
             if p:
                 return self._reply("package", [{"type": "text", "text": f"**{p.name}**: {self._pkg_price(p)} per person, {inr(p.deposit_per_person)} deposit{f" ({inr(p.stay_deposit_per_person)} with accommodation)" if p.has_stay_deposit else ""}. {p.tagline}."}],
-                                   [f"What's in {p.name}?", "What's in the Festival Pass?", "Book now"], p.slug, {"package": p.slug, "activity": None})
+                                   [f"What's in {p.name}?", "Compare the festival passes", "Book now"], p.slug, {"package": p.slug, "activity": None})
             return self._reply("packages", [{"type": "list", "items": [f"**{p.name}**: {self._pkg_price(p)} pp" for p in self.packages]}])
         if fmt == "list" and not pkgs:
             return self._reply("packages", [{"type": "list", "items": [f"**{p.name}** · {self._pkg_price(p)} per person · {p.tagline}" for p in self.packages]}])
@@ -432,7 +432,7 @@ class Barfi:
             blocks.append({"type": "text", "text": "**Not included:** " + "; ".join(p.excludes_list())})
         if p.note:
             blocks.append({"type": "text", "text": "**Please note:** " + p.note})
-        return self._reply("package", blocks, ["What's in the Festival Pass?", "Show activities to add", "How does payment work?", "Book now"], p.slug, {"package": p.slug, "activity": None})
+        return self._reply("package", blocks, ["Compare the festival passes", "Show activities to add", "How does payment work?", "Book now"], p.slug, {"package": p.slug, "activity": None})
 
     def answer_activities(self, acts, fmt, text, cat=None):
         price_q = self._any(text, PRICE)
@@ -443,7 +443,7 @@ class Barfi:
                 link = ({"label": f"Add {a.name} to my booking", "url": reverse('bookings:builder') + f'?add={a.slug}'} if a.is_addon
                         else {"label": "See what's in the pass", "url": reverse("bookings:builder")})
                 return self._reply("activity", [{"type": "text", "text": body}, {"type": "links", "items": [link]}],
-                                   [f"Tell me more about {a.name}", f"Show {a.get_category_display().lower()} activities", "What's in the Festival Pass?"], a.slug, {"activity": a.slug, "package": None})
+                                   [f"Tell me more about {a.name}", f"Show {a.get_category_display().lower()} activities", "Compare the festival passes"], a.slug, {"activity": a.slug, "package": None})
             link = ({"label": f"Add {a.name} to my booking", "url": reverse('bookings:builder') + f'?add={a.slug}'} if a.is_addon
                     else {"label": "See what's in the pass", "url": reverse("bookings:builder")})
             blocks = [{"type": "cards", "items": [self._act_card(a, long=True)]}, {"type": "links", "items": [link]}]
@@ -451,7 +451,7 @@ class Barfi:
         if not acts:
             acts = [a for a in self.activities if a.category == cat] if cat else self.activities
         label = dict(Activity.CATEGORIES).get(cat, "All") if cat else "All"
-        intro = f"{label} activities" if cat else "Here's everything on offer: paid add-ons you can book with the Festival Pass, plus experiences included in the Festival Pass"
+        intro = f"{label} activities" if cat else "Here's everything on offer: paid add-ons you can book with any festival pass, plus experiences included in the passes"
         if fmt == "table" or price_q:
             return self._reply("activities", [{"type": "text", "text": intro + ":"}, self._act_table(acts)],
                                ["Show wellness activities", "Show adventure activities", "How do I book?"], cat or "all", None)
@@ -521,7 +521,7 @@ class Barfi:
         url = reverse("catalog:week") + (f"?w={wk}" if others else "")
         blocks.append({"type": "links", "items": [{"label": f"See {label} in full" if others else "See the full week", "url": url}]})
         tag = f"week {wk} " if others else ""
-        sugg = [f"What happens on {tag}day 1?"] + [f"Show week {w}" for w in others] + [f"What happens on {tag}day 4?", "What's in the Festival Pass?"]
+        sugg = [f"What happens on {tag}day 1?"] + [f"Show week {w}" for w in others] + [f"What happens on {tag}day 4?", "Compare the festival passes"]
         return self._reply("itinerary", blocks, sugg, f"week {wk}" if others else "week")
 
     def answer_packing(self, fmt):
@@ -533,7 +533,7 @@ class Barfi:
             blocks = [{"type": "text", "text": "Gulmarg gets freezing cold in February, so make sure you pack warm and layer up! Here's what to carry:"},
                       {"type": "steps", "items": [{"title": g.title, "text": "; ".join(g.item_list())} for g in self.packing]}]
         blocks.append({"type": "links", "items": [{"label": "Open the packing checklist", "url": reverse("core:faq") + "#pack"}]})
-        return self._reply("packing", blocks, ["What happens on day 1?", "What's the weather like?", "What's in the Festival Pass?"], "packing")
+        return self._reply("packing", blocks, ["What happens on day 1?", "What's the weather like?", "Compare the festival passes"], "packing")
 
     def _rooms(self):
         return [r for r in rooms_with_prices() if r["rate"]]
@@ -550,42 +550,36 @@ class Barfi:
         return (f"**Pre-sale:** {inr(combo['off'])} off each {combo['pass'].name} booked with accommodation. "
                 f"Book by {nice(self.fest.early_bird_ends)}.")
 
+    def _acc_lines(self):
+        """Each pass's accommodation line, from its inclusions, e.g. "Gold Pass: 6-night accommodation in a 4-star property"."""
+        out = []
+        for p in self.packages:
+            ln = next((i for i in p.includes_list() if "accommodation" in i.lower()), "")
+            if ln:
+                out.append(f"**{p.name}**: {ln}")
+        return out
+
     def answer_stay(self, fmt):
-        rooms = self._rooms()
-        n = rooms[0]["nights"] if rooms else (self.fest.nights if self.fest else 6)
-        if fmt in ("list", "short"):
-            blocks = [{"type": "list", "items": [f"**{r['name']}** · {inr(r['rate'])} per room, per night" for r in rooms]}]
-        else:
-            blocks = [{"type": "text", "text": "Accommodation is **not included** in the Festival Pass. You can book a room at "
-                                               + (self.stays[0].name if self.stays else "our partner accommodation")
-                                               + " separately, at extra cost, with breakfast and dinner."},
-                      {"type": "table", "columns": ["Room", "Per room, per night", f"Twin sharing, per person, {n} nights", f"Single room, {n} nights"],
-                       "rows": [[r["name"], inr(r["rate"]), inr(r["shared"]), inr(r["solo"])] for r in rooms]}]
-            combo = self._combo()
-            if combo["rows"]:
-                now = "_now" if combo["off"] else ""
-                blocks.append({"type": "text", "text": f"**{combo['pass'].name} + Accommodation**, per person for {n} nights"
-                                                       + (" (with the Pre-sale discount):" if combo["off"] else ":")})
-                blocks.append({"type": "table", "columns": ["Room", "Twin sharing", "Single room"],
-                               "rows": [[r["name"], inr(r["twin" + now]), inr(r["single" + now])] for r in combo["rows"]]})
-            if fmt != "table" and not combo["rows"]:
-                blocks.append({"type": "cards", "items": [{"title": s.name, "subtitle": s.summary, "badge": s.kind, "price": s.nights, "image": static(s.image),
-                                                           "meta": [s.distance] + s.amenity_list()[:3], "url": reverse("catalog:stay"), "cta": "See the accommodation"} for s in self.stays]})
-            blocks.append({"type": "links", "items": [{"label": "See the accommodation", "url": reverse("catalog:stay")}]})
-        if self._presale_line():
-            blocks.append({"type": "text", "text": self._presale_line()})
+        """Accommodation is in every festival pass (client, 13 Dec 2026); no room prices are quoted."""
+        n = self.fest.nights if self.fest else 6
+        blocks = [{"type": "text", "text": f"Accommodation is **included in every festival pass**: {n} nights with breakfast and dinner."},
+                  {"type": "list", "items": self._acc_lines()}]
+        if fmt not in ("list", "short", "table"):
+            blocks.append({"type": "cards", "items": [{"title": s.name, "subtitle": s.summary, "badge": s.kind, "price": s.nights, "image": static(s.image),
+                                                       "meta": [s.distance] + s.amenity_list()[:3], "url": reverse("catalog:stay"), "cta": "See the accommodation"} for s in self.stays]})
+        blocks.append({"type": "links", "items": [{"label": "See the accommodation", "url": reverse("catalog:stay")}]})
         blocks.append({"type": "text", "text": EXTEND_NOTE})
-        return self._reply("stay", blocks, ["Can I get a private room?", "What's in the Festival Pass?", "How do I get to Gulmarg?"], "stay")
+        return self._reply("stay", blocks, ["Can I get a private room?", "Compare the festival passes", "How do I get to Gulmarg?"], "stay")
 
     def answer_book(self):
         steps = [{"title": "1 · Build your booking", "text": "Pick a pass, number of guests and any activities."},
                  {"title": "2 · Sign in with your email", "text": "We send a 6-digit code. No password needed."},
-                 {"title": "3 · Pay the deposit", "text": (f"Reserve with {inr(self.packages[0].deposit_per_person)} per person. " if self.packages else "")
+                 {"title": "3 · Pay the deposit", "text": ("Reserve with " + ", ".join(f"{inr(p.deposit_per_person)} per person for the {p.name}" for p in self.packages) + ". " if self.packages else "")
                   + f"The balance is due {self.fest.balance_due_days if self.fest else 20} days before the festival begins."},
                  {"title": "4 · Upload your payment screenshot", "text": "Upload it on your private payment page and we email you once it's verified."}]
         return self._reply("book", [{"type": "steps", "items": steps},
                                     {"type": "links", "items": [{"label": "Start my booking", "url": reverse("bookings:builder")}]}],
-                           ["How does payment work?", "What is the cancellation policy?", "What's in the Festival Pass?"], "book")
+                           ["How does payment work?", "What is the cancellation policy?", "Compare the festival passes"], "book")
 
     def answer_dates(self):
         f = self.fest
@@ -595,7 +589,7 @@ class Barfi:
                if n > 1 else f"**{f.name} {f.edition}** runs **{self._when()}** in {f.location}: {f.days} days, {f.nights} nights.")
         if left > 0:
             txt += f" That's **{left} days** from today."
-        return self._reply("dates", [{"type": "text", "text": txt}], ["What happens on day 1?", "What's in the Festival Pass?", "How do I book?"], "dates")
+        return self._reply("dates", [{"type": "text", "text": txt}], ["What happens on day 1?", "Compare the festival passes", "How do I book?"], "dates")
 
     TRAVEL_WORDS = ["airport", "fly", "flight", "flights", "reach", "get there", "get to", "getting there", "getting to",
                     "travel", "transfer", "transfers", "how to go", "how do i go", "nearest", "srinagar", "pick up", "pickup"]
@@ -609,10 +603,10 @@ class Barfi:
             if travel:
                 return self.answer_faq(travel)
             return self._reply("location", [{"type": "text", "text": f"Fly into {f.airport}. {f.location.split(',')[0]} is {f.transfer_time} from the airport by road, "
-                                                                      "and the Festival Pass includes 4x4 transfers from the airport."}],
+                                                                      "and airport transfers are included in every festival pass."}],
                                ["Do prepaid SIM cards work in Kashmir?", "What is the weather like?"], "location")
         items = [f"**Where:** {f.location}", f"**Nearest airport:** {f.airport}, then {f.transfer_time} by road",
-                 "**Airport transfers:** 4x4 transfers from the airport are included in the Festival Pass"]
+                 "**Airport transfers:** included in every festival pass (4x4 vehicles with the Platinum and Gold Passes)"]
         if self._any(text, ["altitude", "height", "how high", "elevation"]):
             items.append(f"**Top of the gondola:** {f.top_altitude_m:,} m")
         return self._reply("location", [{"type": "list", "items": items}], ["How do I get to Gulmarg?", "Do prepaid SIM cards work in Kashmir?", "What is the weather like?"], "location")
@@ -631,14 +625,13 @@ class Barfi:
 
     def answer_help(self):
         """What Barfi can help with, built from the site's data so it never promises something the site doesn't have."""
-        p = self.packages[0] if self.packages else None
         addons = ", ".join(a.name for a in self.addons[:3])
         stay = self.stays[0].name if self.stays else "our partner accommodation"
         items = []
-        if p:
-            items.append(f"**The {p.name}**: what's included, what's not, and the price ({inr(p.price_now)} per person)")
-        items.append(f"**Accommodation** at {stay}: rooms, per-night prices and the Pass + Accommodation prices"
-                     + (" with the Pre-sale offer" if self._presale_line() else ""))
+        if self.packages:
+            items.append("**The festival passes** (" + ", ".join(f"{p.name} {inr(p.price_now)}" for p in self.packages)
+                         + " per person): what's included in each and what's not")
+        items.append(f"**Accommodation**: included in every pass; {stay} and its rooms")
         if addons:
             items.append(f"**Activities and add-ons** like {addons}, with prices")
         items.append(f"**The festival week**: dates ({self._when()}) and what happens each day" if self.fest else "**The festival week**: what happens each day")
@@ -649,7 +642,7 @@ class Barfi:
             {"type": "text", "text": f"I'm **Barfi**, the {self.fest.name if self.fest else 'SOULSKI'} snow buddy. I can help you with:"},
             {"type": "list", "items": items},
             {"type": "text", "text": "Ask me in your own words, or tap a question below. For anything else, I'll put you in touch with our team."},
-        ], ["What's in the Festival Pass?", "How much is accommodation?", "What happens on day 1?", "How do I book?"], "help")
+        ], ["Compare the festival passes", "Is accommodation included?", "What happens on day 1?", "How do I book?"], "help")
 
     def answer_recommend(self, profile):
         pk = {p.slug: p for p in self.packages}
@@ -659,13 +652,13 @@ class Barfi:
             return [pk[s] for s in slugs if s in pk]
 
         if profile == "nonskier":
-            p, extra, why = pick("freeride"), ["snowmobile", "atv", "ice-skating"], "There's plenty beyond the slopes: the Festival Pass includes yoga and sound meditation, the Wazwan dinner, the bonfire and the grand Après Ski Party, and you can add a snowmobile or ATV ride."
+            p, extra, why = pick("platinum"), ["snowmobile", "atv", "ice-skating"], "There's plenty beyond the slopes: the Platinum Pass includes yoga and sound meditation, the Kashmiri Sufi Night, the Kashmiri Wazwan Dinner, the bonfire and the Après-Ski Party, and you can add a snowmobile or ATV ride."
         elif profile == "beginner":
-            p, extra, why = pick("freeride"), ["ski-snowboard", "ice-skating", "snowmobile"], "Four days of skiing with a personal instructor and full gear take you from zero to linking turns. Accommodation isn't included: you can book a room at Grand Mumtaz Resorts separately."
+            p, extra, why = pick("gold"), ["ice-skating", "snowmobile"], "Five days of skiing with a personal instructor and full gear take you from zero to linking turns, with six nights in a 4-star property, the Kashmiri Wazwan Dinner and the Après-Ski Party."
         elif profile == "advanced":
-            p, extra, why = pick("freeride"), ["ski-snowboard", "snowmobile", "atv"], "Four days with a personal instructor and a Phase 1 gondola ride. Want more time up high? Contact us directly for an extra ski or snowboard day."
+            p, extra, why = pick("gold"), ["snowmobile", "atv"], "Five days on the snow with a personal instructor and a Phase 1 Gondola pass. Want more time up high? Contact us directly for an extra ski or snowboard day."
         elif profile == "own_stay":
-            p, extra, why = pick("freeride"), ["ski-snowboard", "snowmobile"], "You already have a bed, so book the Festival Pass without accommodation: the whole festival, no accommodation needed."
+            p, extra, why = pick("silver"), ["snowmobile", "atv"], "Every festival pass includes accommodation. The Silver Pass is the lightest: six nights in a 3-star property with breakfast and dinner, five ski or snowboard days and the bonfire."
         else:
             return self._reply("recommend", [{"type": "text", "text": "Happy to help you choose. Which sounds most like you?"}],
                                ["I've never skied", "I already ski well", "I won't ski, just here for the vibe", "I have my own accommodation"], "ask-profile")
@@ -674,7 +667,7 @@ class Barfi:
         if add:
             blocks.append({"type": "text", "text": "Add-ons people like you usually pick:"})
             blocks.append({"type": "list", "items": [f"**{a.name}** · {self._price(a)}" for a in add]})
-        return self._reply("recommend", blocks, ["What's in the Festival Pass?", "How do I book?", "What happens on day 1?"], profile, {"package": p[0].slug, "activity": None})
+        return self._reply("recommend", blocks, ["Compare the festival passes", "How do I book?", "What happens on day 1?"], profile, {"package": p[0].slug, "activity": None})
 
     def answer_price(self, fmt):
         day_addons = [a for a in self.addons if not a.per_night]
@@ -685,11 +678,10 @@ class Barfi:
         return self._reply("price", [
             {"type": "text", "text": "Prices are per person. Pick a pass, then add the extras you want."},
             {"type": "table", "columns": ["Festival pass", "Price", "Deposit"], "rows": [[p.name, inr(p.price_now), inr(p.deposit_per_person) + (f" ({inr(p.stay_deposit_per_person)} with a room)" if p.has_stay_deposit else "")] for p in self.packages]},
-            {"type": "text", "text": "Accommodation is booked separately, at extra cost: "
-                                     + "; ".join(f"**{r['name']}** {inr(r['rate'])} per room, per night" for r in self._rooms()) + "."},
+            {"type": "text", "text": f"Every festival pass includes {self.fest.nights if self.fest else 6} nights of accommodation with breakfast and dinner."},
             *([{"type": "text", "text": self._presale_line()}] if self._presale_line() else []),
             {"type": "text", "text": f"Add-ons range from **{inr(lo)}** to **{inr(hi)}**. Ask \"compare activity prices\" for the full list."},
-        ], ["Compare activity prices", "How much is accommodation?", "How does payment work?"], "price")
+        ], ["Compare activity prices", "Is accommodation included?", "How does payment work?"], "price")
 
     def answer_faq(self, f):
         blocks = [{"type": "text", "text": f.answer}]
@@ -705,42 +697,21 @@ class Barfi:
             out.append(f"FESTIVAL: {f.name} {f.edition} ({f.tagline}) by {f.organiser}, {f.location}. "
                        f"Dates: {self._when()} ({len(f.batches()) or 1} separate weeks to choose from), each {f.days} days / {f.nights} nights. "
                        f"Only {f.batch_size} guests per week. "
-                       f"Nearest airport {f.airport}, then {f.transfer_time} by road (4x4 airport transfers are included in the Festival Pass). "
+                       f"Nearest airport {f.airport}, then {f.transfer_time} by road (airport transfers are included in every pass: 4x4 vehicles with the Platinum and Gold Passes). "
                        f"Never mention the altitude of Gulmarg village. Never say 'a real person'. Balance due {f.balance_due_days} days before the festival. "
                        f"Speak to our team: " + ", ".join(x for x in (f.whatsapp and f"WhatsApp {f.whatsapp}", f.phone and f"phone {f.phone}",
                                                                      f.email and f"email {f.email}") if x))
         for p in self.packages:
-            out.append(f"PASS {p.name}: {inr(p.price_now)} per person (without accommodation); deposit {inr(p.deposit_per_person)} per person"
+            out.append(f"PASS {p.name}: {inr(p.price_now)} per person (accommodation included); deposit {inr(p.deposit_per_person)} per person"
                        + (f" ({inr(p.stay_deposit_per_person)} with accommodation)" if p.has_stay_deposit else "")
                        + f". {p.tagline}. {p.description} Includes: {'; '.join(p.includes_list())}."
                        + (f" Not included: {'; '.join(p.excludes_list())}." if p.excludes_list() else "")
                        + (f" Please note: {p.note}" if p.note else ""))
-        rooms = self._rooms()
-        if rooms:
-            n = rooms[0]["nights"]
-            stay_name = self.stays[0].name if self.stays else "the partner accommodation"
-            out.append(f"ACCOMMODATION PRICES at {stay_name} (booked separately from the pass, at extra cost; breakfast and dinner included). "
-                       f"Rooms are priced per room, per night. Twin sharing = 2 guests share a room and each pays half; single room = one guest pays the whole room.")
-            for r in rooms:
-                out.append(f"ROOM {r['name']}" + (f" ({r['note']})" if r.get("note") else "")
-                           + f": {inr(r['rate'])} per room, per night. Twin sharing: {inr(r['twin_night'])} per person, per night = {inr(r['shared'])} per person for {n} nights. "
-                           f"Single room: {inr(r['rate'])} per night = {inr(r['solo'])} for {n} nights.")
-            combo = self._combo()
-            if combo["rows"]:
-                name = combo["pass"].name
-                out.append(f"PASS + ACCOMMODATION ({name} plus a room for {n} nights, per person):")
-                for r in combo["rows"]:
-                    if combo["off"]:
-                        out.append(f"- {r['name']}, twin sharing: {inr(r['twin_now'])} per person with the Pre-sale discount (normally {inr(r['twin'])}). "
-                                   f"Single room: {inr(r['single_now'])} with the Pre-sale discount (normally {inr(r['single'])}).")
-                    else:
-                        out.append(f"- {r['name']}: twin sharing {inr(r['twin'])} per person; single room {inr(r['single'])}.")
-                if combo["off"] and f and f.early_bird_ends:
-                    out.append(f"PRE-SALE: {inr(combo['off'])} off each {name} booked together with accommodation (single room or twin sharing), "
-                               f"for bookings made on or before {nice(f.early_bird_ends, year=True)} (\"Book by {nice(f.early_bird_ends)}\"). "
-                               f"There is no discount on the pass without accommodation.")
-                else:
-                    out.append("PRE-SALE: there is no pre-sale discount running now.")
+        # accommodation is in every pass (client, 13 Dec 2026): room prices are no longer quoted
+        out.append(f"ACCOMMODATION: included in every festival pass, {f.nights if f else 6} nights with breakfast and dinner. "
+                   + " ".join(x.replace("**", "") + "." for x in self._acc_lines())
+                   + " There is no pass without accommodation, and room prices are not quoted: for a private room, speak to our team.")
+        out.append("PRE-SALE: there is no pre-sale discount running now.")
         out.append(f"EXTRAS NOT SOLD ONLINE: {EXTEND_NOTE}")
         for a in self.activities:
             out.append(f"ACTIVITY {a.name} ({a.get_category_display()}): {self._price(a)}; {a.duration}; level {a.level}; "
@@ -767,7 +738,7 @@ class Barfi:
         if links:
             blocks.append({"type": "links", "items": links})
         return self._reply("ai", blocks,
-                           ["What's in the Festival Pass?", "How much is accommodation?", "How do I book?", "Speak to our team"],
+                           ["Compare the festival passes", "Is accommodation included?", "How do I book?", "Speak to our team"],
                            source or "ai")
 
     def _rules_sure(self, raw, text, words, reply):
@@ -795,10 +766,10 @@ class Barfi:
         best, _ = self._faq(text)
         sugg = [best.question] if best else []
         return self._reply("fallback", [
-            {"type": "text", "text": "I'm not sure I understood that. I can answer questions about the Festival Pass, activities, the 7-day plan, accommodation, travel, prices and booking."},
+            {"type": "text", "text": "I'm not sure I understood that. I can answer questions about the festival passes, activities, the 7-day plan, accommodation, travel, prices and booking."},
             {"type": "text", "text": "Or speak to our team directly."},
             {"type": "links", "items": [{"label": "Contact the team", "url": reverse("core:contact")}]},
-        ], sugg + ["What's in the Festival Pass?", "Show all activities", "How do I book?"])
+        ], sugg + ["Compare the festival passes", "Show all activities", "How do I book?"])
 
     # ---------------- router ----------------
     def respond(self, message):

@@ -43,15 +43,24 @@
   sw.forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); showWeek(a.dataset.week); }); });
   if (form) $$('input[name=w]', form).forEach(function (r) { r.addEventListener('change', function () { showWeek(r.value); }); });
 
-  /* ---- booking form: the summary shows the passes and week chosen, no prices (site.js's stepper fires "change" on #guests) ---- */
+  /* ---- booking form: the summary shows the pass, how many and the week chosen, no prices (site.js's stepper fires "change" on #guests) ---- */
   if (form) {
     var g = $('#guests', form);
     var paint = function () {
       var n = Math.max(1, Math.min(+g.max || 12, parseInt(g.value, 10) || 1));
+      var p = $('input[name=package]:checked', form);
       $('[data-out=n]', form).textContent = n;
-      $('[data-out=passes]', form).textContent = form.dataset.name + (n === 1 ? '' : 'es');  // 1 Festival Pass, 2 Festival Passes (as on Book Now)
+      $('[data-out=passes]', form).textContent = (p ? p.dataset.name : 'Pass') + (n === 1 ? '' : 'es');  // 1 Gold Pass, 2 Gold Passes (as on Book Now)
     };
     g.addEventListener('change', paint);
+    $$('input[name=package]', form).forEach(function (r) { r.addEventListener('change', paint); });
+    /* "Choose <pass>" on a pass card picks that pass in the form, then the link scrolls to it */
+    $$('[data-pick]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        var r = $('input[name=package][value="' + a.dataset.pick + '"]', form);
+        if (r) { r.checked = true; paint(); }
+      });
+    });
     paint();
   }
 
@@ -102,10 +111,10 @@
     play.replaceWith(f);
   });
 
-  /* ---- phones: the Book now bar shows once the pass card has gone, hides over the form and the closing band ---- */
+  /* ---- phones: the Book now bar shows once the cover has gone, hides over the form and the closing band ---- */
   var dock = $('#dock');
   if (dock && 'IntersectionObserver' in window) {
-    var seen = {}, targets = [$('.lp-pass'), form, $('#go')].filter(Boolean);
+    var seen = {}, targets = [$('.lp-hero'), form, $('#go')].filter(Boolean);
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { seen[targets.indexOf(e.target)] = e.isIntersecting; });
       var on = !seen[0] && !seen[1] && !seen[2] && window.scrollY > 200;

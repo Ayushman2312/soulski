@@ -9,7 +9,6 @@ class PageSitemap(Sitemap):
 
     PAGES = [  # (url name, priority, change frequency)
         ("core:home", 1.0, "weekly"),
-        ("bookings:builder", 0.9, "weekly"),
         ("catalog:week", 0.8, "weekly"),
         ("catalog:stay", 0.7, "monthly"),
         ("core:faq", 0.8, "weekly"),

@@ -3,7 +3,7 @@ from catalog.models import Festival, Package
 
 def site(request):
     fest = Festival.current()
-    cheapest = Package.objects.order_by("price_per_person").first()
+    cheapest = Package.objects.active().order_by("price_per_person").first()
     return {
         "festival": fest,
         "from_price": cheapest.price_per_person if cheapest else None,

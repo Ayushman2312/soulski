@@ -14,7 +14,7 @@ How it stays private:
   * a payment link the team emails from the admin (PaymentLink, 3 Dec 2026) is signed, works for
     PAYMENT_REQUEST_DAYS, only for the booking's owner once signed in, and only opens a fresh private page as above
 
-Amounts (3 Dec 2026): the deposit (₹30,000 per Festival Pass) is chosen by default; the guest can also pay the full
+Amounts (3 Dec 2026): the deposit (₹50,000 per Platinum or Gold Pass, ₹30,000 per Silver Pass, 13 Dec 2026) is chosen by default; the guest can also pay the full
 balance or a custom amount. UPI takes at most PAYMENT_UPI_MAX (₹1,00,000) per payment, so larger amounts are paid by
 bank transfer only. The amount always comes from the booking (or the guest's custom amount checked against it here).
 """

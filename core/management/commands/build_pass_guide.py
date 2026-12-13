@@ -58,7 +58,7 @@ class Command(BaseCommand):
                           # the week's après days, shown as feature cards in the v3 design
                           "features": [d for d in rows if "après" in d.title.lower()][:2]})
 
-        packages = list(Package.objects.all())
+        packages = list(Package.objects.active())
         wa = re.sub(r"[^\d]", "", fest.whatsapp or "")
         terms = LegalPage.objects.filter(slug="terms").first()
 

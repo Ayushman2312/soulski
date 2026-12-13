@@ -57,6 +57,27 @@ def plain(text, limit=None):
     return t
 
 
+def passes_summary(packages):
+    """What the festival passes hold, in one or two sentences for structured data and llms.txt. The three passes
+    (client, 13 Dec 2026) share the core of the week; the extras differ, so no festival-wide text may promise them."""
+    slugs = {p.slug for p in packages}
+    if not {"platinum", "gold", "silver"} <= slugs:
+        return ""
+    return ("Three festival passes: Platinum, Gold and Silver. Every pass includes six nights of accommodation with "
+            "breakfast and dinner (a 4-star property with Platinum and Gold, a 3-star property with Silver), 5 days of "
+            "skiing or snowboarding with a personal instructor, all the gear, airport and daily slope transfers, a Gondola "
+            "pass and a bonfire. The Platinum and Gold Passes add a Kashmiri Wazwan dinner, the après ski party and a "
+            "dedicated trip captain; the Platinum Pass also adds the Kashmiri Sufi Night and yoga and sound meditation.")
+
+
+def pass_offer_text(p):
+    """One pass as an Offer's description: what it includes, what it leaves out and how to reserve it."""
+    out = f"{p.tagline}. Includes: {'; '.join(p.all_includes())}."
+    if p.excludes_list():
+        out += f" Not included: {'; '.join(p.excludes_list())}."
+    return out + f" Reserve with {inr(p.deposit_per_person)} per person; the balance is due 30 days before the festival."
+
+
 def _social_url(url):
     """Only real profile links (not a bare https://instagram.com/ placeholder) go into sameAs."""
     if not url:
@@ -72,7 +93,7 @@ class Facts:
         from catalog.models import Package
 
         self.fest = fest
-        self.packages = list(Package.objects.all())
+        self.packages = list(Package.objects.active())
         self.batches = fest.batches() if fest else []
         if self.batches:
             self.start, self.end = min(b["start"] for b in self.batches), max(b["end"] for b in self.batches)
@@ -114,13 +135,13 @@ def _pages(f, ctx):
             None),
         "catalog:week": (
             f"{f.days}-Day Gulmarg Ski Itinerary · {f.festival}",
-            f"Day by day at {f.festival} in Gulmarg: 4 days of ski or snowboard lessons, snow yoga, bonfires, "
+            f"Day by day at {f.festival} in Gulmarg: 5 days of ski or snowboard lessons, snow yoga, bonfires, "
             f"a Wazwan dinner, the après ski party and a packing list.",
             "Festival Highlight"),
         "catalog:stay": (
             f"Accommodation in Gulmarg · Grand Mumtaz Resorts · {f.name}",
-            f"Rooms at Grand Mumtaz Resorts Gulmarg, booked separately by {f.name} Festival Pass guests at extra cost: "
-            f"six nights, breakfast and dinner, sharing or single.",
+            f"Accommodation in Gulmarg for {f.name}: six nights with breakfast and dinner, included in every festival pass "
+            f"(Platinum, Gold and Silver). Grand Mumtaz Resorts Gulmarg and its rooms.",
             "Accommodation"),
         "core:about": (
             f"About {BRAND} · Founded by Mihir Golani · {f.name}",
@@ -135,7 +156,7 @@ def _pages(f, ctx):
         "core:contact": (
             f"Contact {BRAND} · {f.name} Gulmarg Ski Festival",
             f"Questions about {f.festival}? Contact {BRAND} by email{' or WhatsApp' if f.fest and f.fest.whatsapp else ''}. "
-            f"Ask us about the Festival Pass, dates, rooms and group bookings.",
+            f"Ask us about the festival passes, dates, rooms and group bookings.",
             "Contact"),
         "core:legal": (
             f"{page.title} · {BRAND}" if page else "",
@@ -147,10 +168,10 @@ def _pages(f, ctx):
         "accounts:booking": (f"Your booking · {f.name}", "", None),
         "accounts:login": (f"Sign in · {f.name}", "", None),
         "accounts:verify": (f"Enter your code · {f.name}", "", None),
-        # Book Now replaced the Passes page (27 Nov 2026): it shows the Festival Pass and the room cost table, so it is indexed
-        "bookings:builder": (f"Book the {f.name} Festival Pass · Gulmarg Ski Festival {f.year}",
-                             f"The {f.name} Festival Pass{' ' + price if price else ''}: 4 ski or snowboard days with instructor and gear. "
-                             f"Rooms at Grand Mumtaz Resorts are booked separately, at extra cost. Pay the deposit by UPI or bank transfer.",
+        # Book Now replaced the Passes page (27 Nov 2026): it shows the Platinum, Gold and Silver passes (13 Dec 2026), so it is indexed
+        "bookings:builder": (f"Book a {f.name} Festival Pass · Gulmarg Ski Festival {f.year}",
+                             f"{f.name} Platinum, Gold and Silver passes{' from ' + price if price else ''}: six nights' accommodation with "
+                             f"breakfast and dinner, 5 ski or snowboard days with instructor and gear. Pay the deposit by UPI or bank transfer.",
                              "Book now"),
     }
 
@@ -207,7 +228,7 @@ def place(ids):
 def offers(request, f):
     out = []
     for p in f.packages:
-        o = {"@type": "Offer", "name": p.name, "description": p.tagline, "price": p.price_now, "priceCurrency": "INR",
+        o = {"@type": "Offer", "name": p.name, "description": pass_offer_text(p), "price": p.price_now, "priceCurrency": "INR",
              "url": absolute(request, reverse("bookings:builder")) + f"?package={p.slug}",
              "availability": "https://schema.org/InStock" if (f.places_left > 0 or not p.needs_batch) else "https://schema.org/SoldOut",
              "category": "primary"}
@@ -224,9 +245,10 @@ def festival_event(request, f, ids, detailed=True):
     ev = {
         "@type": "Festival", "@id": ids["event"], "name": f"{f.festival}: Himalayan Ski Festival in Gulmarg",
         "alternateName": [f.festival, f"{f.name} Ski Festival"],
-        "description": (f"A {f.days}-day ski and snow festival in {f.location}, India, by {BRAND}: ski or snowboard lessons "
-                        f"with a personal instructor, gear, snow yoga and sound meditation, bonfires, live music, a Kashmiri "
-                        f"Wazwan dinner and the grand après ski party. {f.size} guests per week."),
+        # what each guest gets depends on the pass (13 Dec 2026), so the description says which pass holds what
+        "description": " ".join(filter(None, (
+            f"A {f.days}-day ski and snow festival in {f.location}, India, by {BRAND}, for {f.size} guests per week.",
+            passes_summary(f.packages)))),
         "startDate": f.start.isoformat(), "endDate": f.end.isoformat(),
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
@@ -329,7 +351,7 @@ def page_meta(context):
         title, desc = f"Page not found · {f.name}", ""
     title = title or f"{f.festival} · {BRAND}"
     desc = desc or _pages(f, context)["core:home"][1]
-    noindex = private or not_found or (view.startswith(NOINDEX_PREFIXES) and view != "bookings:builder")
+    noindex = private or not_found or view.startswith(NOINDEX_PREFIXES)
 
     page_type = {"core:about": "AboutPage", "core:contact": "ContactPage", "core:faq": "FAQPage"}.get(view, "WebPage")
     page_id = canonical + "#webpage"

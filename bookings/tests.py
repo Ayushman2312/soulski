@@ -102,7 +102,7 @@ class PaymentTests(TestCase):
         # forged tokens
         self.assertEqual(self.client.get(url[:-6] + "abcdef/").status_code, 404)
         self.assertEqual(self.client.get(reverse("bookings:pay", args=["nope"])).status_code, 404)
-        self.assertIn("Disallow: /book/pay/", self.client.get("/robots.txt").content.decode())
+        self.assertIn("Disallow: /book/\n", self.client.get("/robots.txt").content.decode())
 
     def test_bad_links_are_refused_after_a_while(self):
         for _ in range(20):
@@ -412,8 +412,8 @@ class PaymentTests(TestCase):
         self.assertEqual(r.status_code, 302)
         self.assertIn("noindex", r["X-Robots-Tag"])
         robots = self.client.get("/robots.txt").content.decode()
-        self.assertIn("Disallow: /book/pay/", robots)
-        self.assertIn("Disallow: /book/review/", robots)
+        self.assertIn("Disallow: /book/\n", robots)
+        self.assertIn("Disallow: /account/\n", robots)
 
     def test_booking_again_updates_the_unpaid_booking_instead_of_a_new_lead(self):
         from catalog.models import Package

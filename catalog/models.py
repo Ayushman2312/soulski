@@ -87,9 +87,21 @@ class Festival(models.Model):
         return cls.objects.order_by("-start_date").first()
 
 
+class PackageQuerySet(models.QuerySet):
+    def active(self):
+        """Passes on sale. Retired passes (the Festival Pass, replaced on 13 Dec 2026) stay in the table for the
+        bookings that point to them, but are never shown or sold."""
+        return self.filter(is_active=True)
+
+
 class Package(models.Model):
+    # the pass's colour on its card comes from its slug: .tier-platinum, .tier-gold, .tier-silver (client, 13 Dec 2026)
+    TIERS = ("platinum", "gold", "silver")
+
     slug = models.SlugField(unique=True)
     name = models.CharField(max_length=80)
+    badge = models.CharField(max_length=40, blank=True, help_text="Small label on the pass card, e.g. Most Popular")
+    is_active = models.BooleanField(default=True, help_text="On sale. Untick to retire a pass that bookings still point to")
     tagline = models.CharField(max_length=160)
     description = models.TextField()
     best_for = models.CharField(max_length=160)
@@ -118,11 +130,18 @@ class Package(models.Model):
     aliases = models.CharField(max_length=200, blank=True, help_text="Comma-separated words the chatbot should match")
     order = models.PositiveSmallIntegerField(default=0)
 
+    objects = PackageQuerySet.as_manager()
+
     class Meta:
         ordering = ["order", "price_per_person"]
 
     def __str__(self):
         return self.name
+
+    @property
+    def tier(self):
+        """platinum / gold / silver: the colour of the pass card, or "" for any other pass."""
+        return self.slug if self.slug in self.TIERS else ""
 
     @property
     def on_offer(self):

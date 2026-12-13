@@ -480,6 +480,11 @@
 .pf-off{color:var(--mute)}
 .pfull:has(input:checked) .pf-on{display:inline-flex}
 .pfull:has(input:checked) .pf-off{display:none}
+/* Platinum, Gold and Silver cards (13 Dec 2026): the chosen one gets a thick pine ring */
+.pfull.tier:has(input:checked){border-color:var(--moss);box-shadow:0 0 0 3px var(--moss),0 30px 60px -44px rgba(18,38,31,.55)}
+.pfull.tier .pf-sel{border-top-color:var(--rl)}
+.pfull.tier .pf-off{color:var(--t2)}
+.pfull.tier .pf-on{color:var(--t)}
 /* Book Now, step 2 accommodation (client, 1 Dec 2026): one choice, every option carries its own prices */
 .acc-lede{margin:-6px 0 14px;color:var(--mute)}
 .acc-how{display:flex;gap:10px;align-items:flex-start;margin:0 0 18px;padding:12px 16px;border-radius:14px;background:#EEF3EF;font-size:14.5px;line-height:1.5;color:#33463D}

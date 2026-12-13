@@ -2,7 +2,7 @@
 {% comment %}
   SOULSKI landing page · soulski.socialskiclub.com (core/landing.py, 9 Dec 2026).
   Theme (client, 10 Dec 2026): exactly the website's own look. It loads the site's stylesheets (site, editorial, inner, nav)
-  and site.js, and is built from the site's own components and partials: the cover (.h2o), pass card (.pkc), week switch
+  and site.js, and is built from the site's own components and partials: the cover (.h2o), pass cards (.pkc), week switch
   (.wksw) and day timeline (catalog/_days.html), booking steps (.hsteps), Book Now's week options and stepper, inclusions
   (catalog/_incx.html), the FAQ page's layout (.fgroups), the closing band (.reserve) and the footer.
   static/landing/landing.css only lays these out for this page (one-screen hero and form, phone dock).
@@ -63,6 +63,7 @@ src="https://www.facebook.com/tr?id=1159803936755978&ev=PageView&noscript=1"
 <nav class="nav" id="nav" aria-label="Main">
   <a class="logo" href="#top" aria-label="{{ festival.name }} by Social Ski Club, back to top"><img src="{% static 'img/brand/logo-cream.png' %}" alt="Social Ski Club" width="600" height="136" fetchpriority="high"></a>
   <ul id="navlist">
+    <li><a href="#passes">Passes</a></li>
     <li><a href="#week">The Week</a></li>
     <li><a href="#inclusions">Inclusions &amp; exclusions</a></li>
     <li><a href="#faq">FAQ</a></li>
@@ -74,7 +75,7 @@ src="https://www.facebook.com/tr?id=1159803936755978&ev=PageView&noscript=1"
 
 <main id="main">
 
-<!-- 1 · Cover: the home page's cover, word for word, with the Festival Pass beside it -->
+<!-- 1 · Cover: the home page's cover, word for word. The passes follow in their own section (13 Dec 2026) -->
 <section class="h2o lp-hero" id="top" aria-label="{{ festival.name }}">
   <!-- the home page's hero film: three 9:16 clips on desktop, two on tablets, one on phones (static/video/hero-*).
        The picture is the poster and stays until the film plays (and for reduced motion). landing.js picks and swaps the film. -->
@@ -93,24 +94,37 @@ src="https://www.facebook.com/tr?id=1159803936755978&ev=PageView&noscript=1"
       <span class="idx lp-idx" style="margin:0;color:var(--mint)"><span>{{ festival.name }}</span><i></i><span class="lp-dt">{{ dates }}</span></span>
       <h1><span class="ln">{{ festival.batch_size }} really cool people, {{ festival.days }} days</span> <span class="ln">and <em>the mighty Himalayas</em></span></h1>
       <p class="lede">It’s time to redefine the ski culture in India. A week of skiing, snowboarding, music, wellness and après ski in Gulmarg.</p>
-      <div class="row"><a class="btn" href="#book" data-cta="hero">Book now <span class="arrow"></span></a><a class="btn gl" href="#week">The Week</a></div>
+      <div class="row"><a class="btn" href="#book" data-cta="hero">Book now <span class="arrow"></span></a><a class="btn gl" href="#passes">Festival Passes</a></div>
       <dl class="meta">
         <div><dt>Dates</dt><dd>{{ dates }}</dd></div>
         <div class="loc"><dt><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 22s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Location</dt><dd>{{ festival.location }}</dd></div>
       </dl>
     </div>
 
-    <article class="pkc pop lp-pass" aria-labelledby="pass-h">
-      <h3 id="pass-h">{{ pkg.name }}</h3><p class="tg">{{ pkg.tagline }}</p>
-      <div class="price"><b>{{ pkg.price_now|inr }}</b><span>per person</span></div>
-      <p class="dep">Reserve with {{ pkg.deposit_per_person|inr }} per person</p>
-      {% if presale %}<p class="presale"><span>Pre-sale</span><em>{{ presale|inr }} off each {{ pkg.name }} booked with accommodation · Book by {{ ends }}</em></p>{% endif %}
-      <p class="inc-h">Inclusions</p>
-      <ul>{% for i in pkg.all_includes %}<li>{% icon 'check' %}<span>{{ i }}</span></li>{% endfor %}</ul>
-      {% if pkg.note %}<p class="pnote">{% icon 'pin' %}<span><b>Please note:</b> {{ pkg.note }}</span></p>{% endif %}
-      <a class="btn dk block" href="#book" data-cta="pass">Book now <span class="arrow"></span></a>
-    </article>
   </div></div>
+</section>
+
+<!-- 1b · Festival Passes: the home page's section, word for word. Platinum, Gold and Silver, each in its own metal (13 Dec 2026).
+     "Choose" picks that pass in the booking form below (landing.js) -->
+<section class="sec deep home-pk lp-passes" id="passes" aria-labelledby="passes-h">
+  <div class="wrap">
+    <div class="split"><div><h2 class="h-xl" id="passes-h">Festival Passes</h2></div>
+      <p>Reserve with a deposit and pay the balance {{ festival.balance_due_days }} days before the festival. Extra activities are optional add-ons.</p></div>
+    <div class="pk n{{ packages|length }}">
+      {% for p in packages %}
+      <article class="pkc{% if p.tier %} tier tier-{{ p.tier }}{% elif p.is_popular %} pop{% endif %}">
+        {% if p.badge %}<span class="badge">{{ p.badge }}</span>{% endif %}
+        <h3>{{ p.name }}</h3><p class="tg">{{ p.tagline }}</p>
+        <div class="price"><b>{{ p.price_now|inr }}</b><span>per person</span></div>
+        <p class="dep">Reserve with {{ p.deposit_per_person|inr }} per person</p>
+        <p class="inc-h">Inclusions</p>
+        <ul>{% for i in p.all_includes %}<li>{% icon 'check' %}<span>{{ i }}</span></li>{% endfor %}</ul>
+        {% if p.note %}<p class="pnote">{% icon 'pin' %}<span><b>Please note:</b> {{ p.note }}</span></p>{% endif %}
+        <a class="btn dk block" href="#book" data-pick="{{ p.slug }}" data-cta="pass">Choose {{ p.name }} <span class="arrow"></span></a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
 </section>
 
 <!-- 2 · Video -->
@@ -165,9 +179,18 @@ src="https://www.facebook.com/tr?id=1159803936755978&ev=PageView&noscript=1"
       </ol>
     </div>
 
-    <form class="lp-form" id="book" action="{{ book }}" method="get" data-name="{{ pkg.name }}">
-      <input type="hidden" name="package" value="{{ pkg.slug }}">
+    <form class="lp-form" id="book" action="{{ book }}" method="get">
       <div class="bstep lp-pick">
+        {# the pass (13 Dec 2026): names only, no prices in the form (client, 11 Dec 2026) #}
+        <fieldset class="lp-passpick">
+          <legend class="sh"><h3>Choose your pass</h3></legend>
+          <div class="popts n{{ packages|length }}">
+            {% for p in packages %}
+            <label class="popt lp-tier{% if p.tier %} tier-{{ p.tier }}{% endif %}"><input type="radio" name="package" value="{{ p.slug }}" data-name="{{ p.name }}"{% if p == pkg %} checked{% endif %} required>
+              <b>{{ p.name }}</b>{% if p.badge %}<span>{{ p.badge }}</span>{% endif %}</label>
+            {% endfor %}
+          </div>
+        </fieldset>
         <fieldset>
           <legend class="sh"><h3>Choose your week</h3></legend>
           <p class="lp-note">Each batch is capped at {{ festival.batch_size }} guests.</p>
@@ -201,16 +224,15 @@ src="https://www.facebook.com/tr?id=1159803936755978&ev=PageView&noscript=1"
 {% if stay %}
 <section class="sec stone lp-acc" id="accommodation" aria-labelledby="acc-h">
   <div class="wrap">
-    <div class="split"><div><div class="idx"><span>Booked separately</span><i></i></div><h2 class="h-xl" id="acc-h">Book your room <em>separately.</em></h2></div>
-      <p>Accommodation isn't included in the {{ pkg.name }} and is charged separately. Only {{ pkg.name }} guests can book it: choose a Premium Room or a Premium Executive Room, then twin sharing (each guest pays half the room rate) or a single room, for six nights with breakfast and dinner.</p></div>
+    <div class="split"><div><div class="idx"><span>In every pass</span><i></i></div><h2 class="h-xl" id="acc-h">Included in your <em>festival pass.</em></h2></div>
+      <p>Every festival pass includes six nights of accommodation with breakfast and dinner. The Platinum Pass and the Gold Pass include a 4-star property; the Silver Pass includes a 3-star property (for the property name and photos, contact our team).</p></div>
     <div class="lp-acc-card">
       <div class="ph"><img src="{% static stay.image %}" alt="{{ stay.name }}" loading="lazy" decoding="async"></div>
       <div class="lp-acc-tx">
         <h3>{{ stay.name }}</h3>
         <p class="lp-acc-d">{{ stay.description }}</p>
-        {% if room_types %}<ul class="lp-rooms">{% for r in room_types %}<li><span><b>{{ r.name }}</b>{% if r.note %}<small>{{ r.note }}</small>{% endif %}</span><span class="rnight"><b>{{ r.price_per_night|inr }}</b> per room / night</span></li>{% endfor %}</ul>{% endif %}
-        {% if presale %}<p class="acc-offer">{% icon 'check' %}<span><b>Pre-sale:</b> {{ presale|inr }} off each {{ pkg.name }} when you add accommodation by {{ ends }}.</span></p>{% endif %}
-        <a class="btn dk" href="#book" data-cta="accommodation">Book the {{ pkg.name }} and a room <span class="arrow"></span></a>
+        {% if room_types %}<ul class="lp-rooms">{% for r in room_types %}<li><span><b>{{ r.name }}</b>{% if r.note %}<small>{{ r.note }}</small>{% endif %}</span></li>{% endfor %}</ul>{% endif %}
+        <a class="btn dk" href="#book" data-cta="accommodation">Book your festival pass <span class="arrow"></span></a>
       </div>
     </div>
   </div>

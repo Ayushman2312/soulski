@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static soulski %}
 {% comment %}Book Now in three pages (client, 28 Nov 2026), one template:
-  step 1 · passes and week   step 2 · accommodation and add-ons   step 3 · sign in, guest details, book.
+  step 1 · passes and week   step 2 · add-ons (accommodation is in every pass since 13 Dec 2026)   step 3 · sign in, guest details, book.
 Choices from other steps ride along as hidden inputs, only so the live summary (site.js) can price them;
 the server reads them from the session draft, never from these hidden fields.{% endcomment %}
 {% block bodyclass %}has-cart{% endblock %}
@@ -15,7 +15,7 @@ the server reads them from the session draft, never from these hidden fields.{% 
     {# client wording (27 Nov 2026) #}
     <div class="idx"><span>Booking</span><i></i></div>
     <h1>Costings and <em>Booking Process</em></h1>
-    <p class="lede">Choose your festival pass with or without accommodation, select your group size, and add any extra activities to customise your SoulSki experience.</p>
+    <p class="lede">Choose your festival pass, select your group size, and add any extra activities to customise your SoulSki experience.</p>
     {# smaller screens: the same tag under the intro. Only while the pre-sale runs (Package.stay_discount_now) #}
     {% if combo.off %}<div class="presale-at">{% include "bookings/_presale_tag.html" %}</div>{% endif %}
   </div>
@@ -60,12 +60,13 @@ the server reads them from the session draft, never from these hidden fields.{% 
       <div>
         {% if step == 1 %}
         <fieldset class="bstep" style="margin:0">
-          <legend class="sr">Festival Pass</legend>
+          <legend class="sr">Festival passes</legend>
           <div class="sh"><i>1</i><h2>Your festival pass</h2></div>
           <div class="pfulls">
             {% for p in packages %}
-            <label class="pfull pkc pop"><input type="radio" name="package" value="{{ p.slug }}"{% if draft.package == p.slug %} checked{% endif %}>
-
+            {# Platinum, Gold and Silver (client, 13 Dec 2026): each card in its own metal #}
+            <label class="pfull pkc{% if p.tier %} tier tier-{{ p.tier }}{% else %} pop{% endif %}"><input type="radio" name="package" value="{{ p.slug }}"{% if draft.package == p.slug %} checked{% endif %}>
+              {% if p.badge %}<span class="badge">{{ p.badge }}</span>{% endif %}
               <h3>{{ p.name }}</h3>
               <p class="tg">{{ p.tagline }}</p>
               {% include "catalog/_pass_price.html" %}
@@ -73,6 +74,7 @@ the server reads them from the session draft, never from these hidden fields.{% 
               <p class="inc-h">Inclusions</p>
               <ul>{% for i in p.all_includes %}<li>{% icon 'check' %}<span>{{ i }}</span></li>{% endfor %}</ul>
               {% if p.note %}<p class="pnote">{% icon 'pin' %}<span><b>Please note:</b> {{ p.note }}</span></p>{% endif %}
+              {% if packages|length > 1 %}<p class="pf-sel"><span class="pf-on">{% icon 'check' %} Selected</span><span class="pf-off">Choose the {{ p.name }}</span></p>{% endif %}
             </label>
             {% endfor %}
           </div>
@@ -94,43 +96,11 @@ the server reads them from the session draft, never from these hidden fields.{% 
             {% endfor %}
           </div>
         </fieldset>
-        <div class="bnav end"><button class="btn dk" type="submit">Continue to accommodation &amp; add-ons <span class="arrow"></span></button></div>
+        <div class="bnav end"><button class="btn dk" type="submit">Continue to add-ons <span class="arrow"></span></button></div>
 
         {% elif step == 2 %}
-        {% comment %}Accommodation (client, 1 Dec 2026): one choice, "No accommodation" or a room with its sharing, each option
-           carrying its own prices (per night and for the festival's nights). The radio "acc" is "<room slug>:<shared|solo>",
-           or "" for none; the server splits it into room and occupancy (_apply_step2). Only with a pass that allows
-           accommodation (the Festival Pass): site.js hides it otherwise and prices the choice in the summary.{% endcomment %}
-        <fieldset class="bstep" id="staystep" style="margin:0">
-          <legend class="sr">Accommodation</legend>
-          <div class="sh"><h2>Your accommodation</h2></div>
-          <p class="acc-lede">Accommodation is not included in the Festival Pass. Add it here for {{ nights }} nights at Grand Mumtaz Resorts Gulmarg with breakfast and dinner, or arrange your own.</p>
-          <p class="acc-how">{% icon 'info' %}<span><b>Twin sharing</b> means 2 guests share one room, so each pays half the room rate. A <b>single room</b> is yours alone, at the full room rate.</span></p>
-          <div class="accs">
-            <label class="aco aco-none"><input type="radio" name="acc" value=""{% if not draft.room %} checked{% endif %}>
-              <span class="aco-t"><b>No accommodation</b><small>I'll arrange my own</small></span><span class="aco-p"><b>₹0</b></span></label>
-            {% for x in rooms %}
-            <div class="acr">
-              {# phones: name, then note, then rate, each on its own line (client, 1 Dec 2026); wider screens keep the rate on the right #}
-              <div class="acr-h"><span class="acr-n">{{ x.r.name }}</span>{% if x.r.note %}<span class="acr-note">{{ x.r.note }}</span>{% endif %}<span class="acr-rate"><b>{{ x.r.price_per_night|inr }}</b> per room, per night</span></div>
-              <div class="acr-opts">
-                <label class="aco"><input type="radio" name="acc" value="{{ x.r.slug }}:shared"{% if draft.room == x.r.slug and draft.occupancy != "solo" %} checked{% endif %}>
-                  <span class="aco-t"><b>Twin sharing</b><small>{{ x.shared_night|inr }} per person, per night</small></span>
-                  <span class="aco-p"><b>{{ x.shared|inr }}</b><small>per person · {{ nights }} nights</small></span></label>
-                <label class="aco"><input type="radio" name="acc" value="{{ x.r.slug }}:solo"{% if draft.room == x.r.slug and draft.occupancy == "solo" %} checked{% endif %}>
-                  <span class="aco-t"><b>Single room</b><small>{{ x.r.price_per_night|inr }} per night</small></span>
-                  <span class="aco-p"><b>{{ x.solo|inr }}</b><small>per person · {{ nights }} nights</small></span></label>
-              </div>
-            </div>
-            {% endfor %}
-          </div>
-          {% if combo.off %}<p class="acc-offer">{% icon 'check' %}<span><b>Pre-sale:</b> {{ combo.off|inr }} off each {{ combo.pass.name }} when you add accommodation by {{ festival.early_bird_ends|fdate }}.</span></p>{% endif %}
-          <p class="acc-conf" id="accconf" aria-live="polite" hidden></p>
-          {% if festival.phone %}<a class="acc-call" href="tel:{{ festival.phone|cut:' '|cut:'-' }}">{% icon 'phone' %}<span>Click here to contact us for any queries</span></a>
-          {% else %}<a class="acc-call" href="{% url 'core:contact' %}">{% icon 'phone' %}<span>Click here to contact us for any queries</span></a>{% endif %}
-        </fieldset>
-
-        <div class="bstep">
+        {# no accommodation question any more: every festival pass includes accommodation (client, 13 Dec 2026) #}
+        <div class="bstep" style="margin:0">
           <div class="sh"><h2>Add activities</h2></div>
           <p style="margin:-6px 0 18px;color:var(--mute)">Enhance your SoulSki experience with additional snow adventures. Select your preferred activities and the number of participants for each.</p>
           <div class="alist">
@@ -156,7 +126,7 @@ the server reads them from the session draft, never from these hidden fields.{% 
         <div class="bnav"><a class="btn gl" href="{% url 'bookings:builder' %}#steps"><span aria-hidden="true">←</span> Back</a><button class="btn dk" type="submit">Continue to your details <span class="arrow"></span></button></div>
 
         {% else %}
-        {# step 3, signed in: one details form per Festival Pass #}
+        {# step 3, signed in: one details form per pass #}
         <div class="bstep" style="margin:0">
           <div class="sh"><i>3</i><h2>Guest details</h2></div>
           <p style="margin:-6px 0 6px;color:var(--mute)">Signed in as <b>{{ user.email }}</b>. Add the details for {% if draft.guests == 1 %}your pass{% else %}each of your {{ draft.guests }} passes{% endif %}: they help us match instructors, gear sizes and meals.</p>
@@ -190,12 +160,12 @@ the server reads them from the session draft, never from these hidden fields.{% 
     {% endif %}
   </div>
 </section>
-{# pass counter: how many Festival Passes are chosen; - / + only on step 1, where passes are chosen #}
+{# pass counter: how many passes are chosen; - / + only on step 1, where passes are chosen #}
 <div class="cart" id="cart" aria-live="polite">
   <div class="cart-in{% if step != 1 %} ro{% endif %}">
-    {% if step == 1 %}<button type="button" class="cart-b" data-cart="-1" aria-label="One Festival Pass fewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>{% endif %}
-    <span class="cart-ic" aria-hidden="true">{% icon 'ticket' %}</span><span class="cart-t"><b id="cartn">{{ draft.guests }}</b> <span id="cartw">Festival Pass{{ draft.guests|pluralize:"es" }}</span></span>
-    {% if step == 1 %}<button type="button" class="cart-b" data-cart="1" aria-label="One Festival Pass more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>{% endif %}
+    {% if step == 1 %}<button type="button" class="cart-b" data-cart="-1" aria-label="One pass fewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>{% endif %}
+    <span class="cart-ic" aria-hidden="true">{% icon 'ticket' %}</span><span class="cart-t"><b id="cartn">{{ draft.guests }}</b> <span id="cartw">{{ pkg.name|default:"Pass" }}{{ draft.guests|pluralize:"es" }}</span></span>
+    {% if step == 1 %}<button type="button" class="cart-b" data-cart="1" aria-label="One pass more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>{% endif %}
   </div>
 </div>
 <script type="application/json" id="bdata">{{ data_json|safe }}</script>

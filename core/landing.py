@@ -19,7 +19,6 @@ from django.views.decorators.cache import cache_control
 from django.views.decorators.http import require_GET
 
 from catalog.models import FAQ, Festival, ItineraryDay, Package, RoomType, Stay
-from catalog.views import pass_with_rooms
 
 # The explainer film: the SOULSKI announcement on YouTube (sent by the user, 10 Dec 2026, youtu.be/lYqaZHxmngk).
 #   src    a self-hosted file instead: "landing/video/explainer.mp4" (static path, 16:9, H.264)
@@ -119,8 +118,9 @@ def _site_meta(fest):
     return title, desc
 
 
-def _schema(request, fest, pkg, weeks, faqs, about):
-    """JSON-LD: one Event per festival week (with the pass as its offer) and the FAQ page."""
+def _schema(request, fest, packages, weeks, faqs, about):
+    """JSON-LD: one Event per festival week (with the passes as its offers) and the FAQ page."""
+    from core.seo import pass_offer_text, passes_summary
     origin, book = landing_origin(request), main_site(request) + _book_path()
     events = []
     for w in weeks:
@@ -128,7 +128,9 @@ def _schema(request, fest, pkg, weeks, faqs, about):
             continue
         events.append({
             "@type": "Event", "name": f"SOULSKI 2027 · Week {w['n']}",
-            "description": about,
+            "description": " ".join(filter(None, (  # the page's about text promises every extra; the passes differ
+                f"SOULSKI is a Himalayan ski festival in Gulmarg, Kashmir, created by Social Ski Club, for "
+                f"{fest.batch_size if fest else 25} guests per week. Beginners are welcome.", passes_summary(packages)))),
             "startDate": w["start"].isoformat(), "endDate": w["end"].isoformat(),
             "eventStatus": "https://schema.org/EventScheduled",
             "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
@@ -136,8 +138,8 @@ def _schema(request, fest, pkg, weeks, faqs, about):
                          "address": {"@type": "PostalAddress", "addressLocality": "Gulmarg", "addressRegion": "Jammu and Kashmir", "addressCountry": "IN"}},
             "image": [origin + static("img/brand/og-social-ski-club.jpg")],
             "organizer": {"@type": "Organization", "name": "Social Ski Club", "url": main_site(request)},
-            "offers": {"@type": "Offer", "name": pkg.name, "price": pkg.price_now, "priceCurrency": "INR",
-                       "availability": "https://schema.org/InStock", "url": f"{book}?package={pkg.slug}&w={w['n']}"} if pkg else None,
+            "offers": [{"@type": "Offer", "name": p.name, "description": pass_offer_text(p), "price": p.price_now, "priceCurrency": "INR",
+                        "availability": "https://schema.org/InStock", "url": f"{book}?package={p.slug}&w={w['n']}"} for p in packages],
         })
     graph = events + [{"@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": f.question, "acceptedAnswer": {"@type": "Answer", "text": f.answer}} for f in faqs]}]
@@ -147,9 +149,10 @@ def _schema(request, fest, pkg, weeks, faqs, about):
 @require_GET
 def landing(request):
     fest = Festival.current()
-    pkg = Package.objects.filter(is_popular=True).first() or Package.objects.order_by("price_per_person").first()
+    # Platinum, Gold and Silver (client, 13 Dec 2026): all three are on the page; the form starts on the most popular
+    packages = list(Package.objects.active())
+    pkg = next((p for p in packages if p.is_popular), packages[0] if packages else None)
     weeks, faqs = _weeks(), _faqs()
-    rooms = pass_with_rooms(pkg)
     site = main_site(request)
     book = site + _book_path()
     title, desc = _site_meta(fest)
@@ -157,12 +160,12 @@ def landing(request):
     return render(request, "landing/soulski.html", {
         "festival": fest, "pkg": pkg, "weeks": weeks, "faqs": faqs,
         "video": {**VIDEO, "poster": _asset(VIDEO.get("poster")), "poster_fallback": _asset(VIDEO.get("poster_fallback") or VIDEO.get("poster"))},
-        "presale": rooms["off"], "stay": Stay.objects.first(), "room_types": RoomType.objects.all(),
+        "stay": Stay.objects.first(), "room_types": RoomType.objects.all(),
         "site": site, "book": book, "book_pass": f"{book}?package={pkg.slug}" if pkg else book,
         "meta_title": title, "meta_desc": desc,
-        "canonical": landing_origin(request) + "/", "schema": _schema(request, fest, pkg, weeks, faqs, what.answer if what else desc),
+        "canonical": landing_origin(request) + "/", "schema": _schema(request, fest, packages, weeks, faqs, what.answer if what else desc),
         "max_guests": 12,
-        "packages": [pkg] if pkg else [],
+        "packages": packages,
         "urls": {k: site + reverse(n, args=args, urlconf=settings.ROOT_URLCONF) for k, n, args in (
             ("week", "catalog:week", ()), ("stay", "catalog:stay", ()), ("faq", "core:faq", ()), ("about", "core:about", ()),
             ("contact", "core:contact", ()), ("terms", "core:legal", ("terms",)), ("privacy", "core:legal", ("privacy",)),

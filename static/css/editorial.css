@@ -293,7 +293,7 @@ svg.fb .arm.off{stroke:var(--leaf);opacity:.5}
 @media (max-width:860px){.faq2{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- packages on the homepage: quieter cards ---------- */
-.home-pk .pkc:not(.pop){background:transparent}
+.home-pk .pkc:not(.pop):not(.tier){background:transparent}
 .home-pk .pkc ul{margin-bottom:20px}
 
 /* ---------- activities marquee under the hero ---------- */

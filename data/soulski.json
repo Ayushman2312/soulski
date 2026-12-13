@@ -28,8 +28,77 @@
   },
   "packages": [
     {
-      "slug": "freeride",
+      "slug": "platinum",
       "order": 1,
+      "name": "Platinum Pass",
+      "badge": "",
+      "tagline": "Festival Experience · 6 nights in a 4-star property",
+      "description": "The whole festival with six nights in a 4-star property, breakfast and dinner, five days of skiing or snowboarding with a personal instructor for beginners and intermediates and all the equipment, 4x4 airport transfers and daily transfers to the slopes, a Phase 1 Gondola pass, the Kashmiri Wazwan Dinner, the Kashmiri Sufi Night, the Après-Ski Party, the bonfire, yoga and sound meditation, and a dedicated Trip Captain.",
+      "best_for": "Everyone who wants every festival experience",
+      "price_per_person": 105000,
+      "deposit_per_person": 50000,
+      "includes": "6-night accommodation in a 4-star property\nMeals: Breakfast and dinner\n5 days of skiing/snowboarding\nPersonal instructor for beginners and intermediate skiers/snowboarders\nEquipment: Helmet, goggles, snowboard/skis, ski poles, gloves and boots\n4x4 vehicle airport transfers\nDaily transfers from the hotel to the ski slope/Gondola and back\nOne-time complimentary Gondola pass for Phase 1\nKashmiri Wazwan Dinner\nKashmiri Sufi Night\nAprès-Ski Party\nBonfire\nYoga and Sound Meditation Sessions\nDedicated Trip Captain",
+      "excludes": "Lunch\nInstructor pass for Gondola / Chair Car / Phase 2\nInstructor fee for Pro Skiers / Snowboarders for Phase 2 / Backcountry\nExtra activities: Snowmobile, ATV, Ice Skating, Sightseeing, Hiking etc.\nSpa & Massage\nAnything not mentioned in the inclusions",
+      "note": "",
+      "is_popular": false,
+      "image": "img/photos/s-powder.jpg",
+      "aliases": "platinum, platinum pass, top pass, best pass, all inclusive, everything",
+      "early_bird": false,
+      "needs_batch": true,
+      "stay_optional": false,
+      "stay_deposit_per_person": null,
+      "stay_discount_per_person": null,
+      "is_active": true
+    },
+    {
+      "slug": "gold",
+      "order": 2,
+      "name": "Gold Pass",
+      "badge": "Most Popular",
+      "tagline": "Festival Experience · 6 nights in a 4-star property",
+      "description": "Six nights in a 4-star property with breakfast and dinner, five days of skiing or snowboarding with a personal instructor for beginners and intermediates and all the equipment, 4x4 airport transfers and daily transfers to the slopes, a Phase 1 Gondola pass, the Kashmiri Wazwan Dinner, the Après-Ski Party, the bonfire and a dedicated Trip Captain.",
+      "best_for": "Most guests: the festival's most popular pass",
+      "price_per_person": 95000,
+      "deposit_per_person": 50000,
+      "includes": "6-night accommodation in a 4-star property\nMeals: Breakfast and dinner\n5 days of skiing/snowboarding\nPersonal instructor for beginners and intermediate skiers/snowboarders\nEquipment: Helmet, goggles, snowboard/skis, ski poles, gloves and boots\n4x4 vehicle airport transfers\nDaily transfers from the hotel to the ski slope/Gondola and back\nOne-time complimentary Gondola pass for Phase 1\nKashmiri Wazwan Dinner\nAprès-Ski Party\nBonfire\nDedicated Trip Captain",
+      "excludes": "Kashmiri Sufi Night\nYoga and Sound Meditation Sessions\nLunch\nInstructor pass for Gondola / Chair Car / Phase 2\nInstructor fee for Pro Skiers / Snowboarders for Phase 2 / Backcountry\nExtra activities: Snowmobile, ATV, Ice Skating, Sightseeing, Hiking etc.\nSpa & Massage\nAnything not mentioned in the inclusions",
+      "note": "",
+      "is_popular": true,
+      "image": "img/photos/s-powder.jpg",
+      "aliases": "gold, gold pass, most popular, popular pass",
+      "early_bird": false,
+      "needs_batch": true,
+      "stay_optional": false,
+      "stay_deposit_per_person": null,
+      "stay_discount_per_person": null,
+      "is_active": true
+    },
+    {
+      "slug": "silver",
+      "order": 3,
+      "name": "Silver Pass",
+      "badge": "Newly Introduced",
+      "tagline": "Festival Experience · 6 nights in a 3-star property",
+      "description": "Six nights in a 3-star property with breakfast and dinner, five days of skiing or snowboarding with a personal instructor for beginners and intermediates and all the equipment, airport transfers and daily transfers to the slopes, a Phase 1 Gondola pass and the bonfire.",
+      "best_for": "Guests who want the slopes and the essentials",
+      "price_per_person": 65000,
+      "deposit_per_person": 30000,
+      "includes": "6-night accommodation in a 3-star property (for property name and photos, contact our team)\nMeals: Breakfast and dinner\n5 days of skiing/snowboarding\nPersonal instructor for beginners and intermediate skiers/snowboarders\nEquipment: Helmet, goggles, snowboard/skis, ski poles, gloves and boots\nAirport transfers\nDaily transfers from the hotel to the ski slope/Gondola and back\nOne-time complimentary Gondola pass for Phase 1\nBonfire",
+      "excludes": "Kashmiri Wazwan Dinner\nKashmiri Sufi Night\nAprès-Ski Party\nYoga and Sound Meditation Sessions\nDedicated Trip Captain\nLunch\nInstructor pass for Gondola / Chair Car / Phase 2\nInstructor fee for Pro Skiers / Snowboarders for Phase 2 / Backcountry\nExtra activities: Snowmobile, ATV, Ice Skating, Sightseeing, Hiking etc.\nSpa & Massage\nAnything not mentioned in the inclusions",
+      "note": "Contact our team for any add-ons in this pass (for example, the Après-Ski Party).",
+      "is_popular": false,
+      "image": "img/photos/s-powder.jpg",
+      "aliases": "silver, silver pass, new pass, cheapest, budget, basic, lowest price",
+      "early_bird": false,
+      "needs_batch": true,
+      "stay_optional": false,
+      "stay_deposit_per_person": null,
+      "stay_discount_per_person": null,
+      "is_active": true
+    },
+    {
+      "slug": "freeride",
+      "order": 9,
       "name": "Festival Pass",
       "tagline": "Festival Experience · Accommodation not included",
       "description": "The full festival on the mountain (accommodation is not included and can be booked separately, at extra cost): 4x4 airport transfers and daily transfers to the slopes, four days of skiing or snowboarding with full gear and a personal instructor for beginners and intermediates, a Phase 1 gondola ride, yoga and sound meditation, the Wazwan dinner, the bonfire and the après ski party.",
@@ -37,7 +106,7 @@
       "price_per_person": 63500,
       "deposit_per_person": 30000,
       "stay_discount_per_person": 5000,
-      "is_popular": true,
+      "is_popular": false,
       "image": "img/photos/s-powder.jpg",
       "aliases": "free ride, free ride pass, freeride, freeride pass, alpine, alpine pass, festival pass, the pass, without stay, no stay, own stay, with stay, accommodation",
       "includes": "4 days of Skiing / Snowboarding\nPersonal instructor for beginners and Intermediate Skiers / Snowboarders\nEquipment: Helmet, Goggles, Snowboard/Ski, Ski poles, Gloves, Boots\n4x4 Vehicle Airport transfers\nDaily transfer from Hotel to ski slope/ Gondola and back\n1-time complimentary Gondola pass for Phase 1\nKashmiri Wazwan Dinner\nKashmiri Sufi Night\nAprès Ski Party\nBonfire\nYoga and Sound Meditation Sessions",
@@ -46,7 +115,9 @@
       "early_bird": false,
       "needs_batch": true,
       "stay_optional": true,
-      "stay_deposit_per_person": null
+      "stay_deposit_per_person": null,
+      "is_active": false,
+      "badge": ""
     }
   ],
   "rooms": [
@@ -167,7 +238,7 @@
       "when": "Most mornings · see The Week",
       "image": "img/photos/c-snowyoga-sq.webp",
       "aliases": "yoga, snow yoga, stretch, stretching, meditation, sunrise",
-      "included_in": "freeride",
+      "included_in": "platinum",
       "is_addon": false,
       "per_night": false,
       "room": null
@@ -188,7 +259,7 @@
       "when": "Week 1: Day 4 · Week 2: Day 3",
       "image": "img/photos/c-yoga-sq.webp",
       "aliases": "sound meditation, meditation, sound healing, sound bath, singing bowls, gong, healing, relax, relaxation",
-      "included_in": "freeride",
+      "included_in": "platinum",
       "is_addon": false,
       "per_night": false,
       "room": null
@@ -231,7 +302,7 @@
       "when": "Week 1: Day 4 · Week 2: Day 6",
       "image": "img/photos/c-wazwan-sq.webp",
       "aliases": "wazwan, dinner, food, kashmiri food, feast, rogan josh, culture, cuisine, meal",
-      "included_in": "freeride",
+      "included_in": "platinum,gold",
       "is_addon": false,
       "per_night": false,
       "room": null
@@ -252,7 +323,7 @@
       "when": "Week 1: Days 2, 5, 6 · Week 2: Days 2, 4, 5",
       "image": "img/photos/c-apres-sq.webp",
       "aliases": "apres party, apres ski party, party, dj, music, night, nightlife, concert, lineup, rave",
-      "included_in": "freeride",
+      "included_in": "platinum,gold",
       "is_addon": false,
       "per_night": false,
       "room": null
@@ -271,7 +342,7 @@
       "order": 1,
       "name": "Extra Night · Premium Room",
       "summary": "One more night at Grand Mumtaz Resorts Gulmarg, in a Premium Room.",
-      "description": "Arrive early or extend your festival with an extra night in a Premium Room at Grand Mumtaz Resorts Gulmarg. The room is ₹14,000 per night: twin sharing, each guest pays half (₹7,000 per person, per night); in a single room you pay the full ₹14,000. Bookable only by Festival Pass guests who book accommodation (not included in the Festival Pass).",
+      "description": "Arrive early or extend your festival with an extra night in a Premium Room at Grand Mumtaz Resorts Gulmarg. The room is ₹14,000 per night: twin sharing, each guest pays half (₹7,000 per person, per night); in a single room you pay the full ₹14,000.",
       "highlights": "Premium Room\nGrand Mumtaz Resorts Gulmarg\nTwin sharing ₹7,000 per person, per night\nSolo room ₹14,000 per night\nBefore or after your week",
       "price_per_person": 14000,
       "image": "img/stay/rooms/premium-2-wardrobe.webp",
@@ -293,7 +364,7 @@
       "order": 2,
       "name": "Extra Night · Premium Executive Room",
       "summary": "One more night at Grand Mumtaz Resorts Gulmarg, in a Premium Executive Room.",
-      "description": "Arrive early or extend your festival with an extra night in a Premium Executive Room at Grand Mumtaz Resorts Gulmarg. The room is ₹16,500 per night: twin sharing, each guest pays half (₹8,250 per person, per night); in a single room you pay the full ₹16,500. Bookable only by Festival Pass guests who book accommodation (not included in the Festival Pass).",
+      "description": "Arrive early or extend your festival with an extra night in a Premium Executive Room at Grand Mumtaz Resorts Gulmarg. The room is ₹16,500 per night: twin sharing, each guest pays half (₹8,250 per person, per night); in a single room you pay the full ₹16,500.",
       "highlights": "Premium Executive Room\nGrand Mumtaz Resorts Gulmarg\nTwin sharing ₹8,250 per person, per night\nSolo room ₹16,500 per night\nBefore or after your week",
       "price_per_person": 16500,
       "image": "img/stay/rooms/executive-1-bedroom.webp",
@@ -309,11 +380,11 @@
       "name": "Grand Mumtaz Resorts Gulmarg",
       "kind": "Resort",
       "location": "Gulmarg",
-      "summary": "Not included in the Festival Pass: Festival Pass guests can book a room separately, at extra cost, with breakfast and dinner.",
+      "summary": "Six nights with breakfast and dinner, included in every festival pass.",
       "description": "Grand Mumtaz Resorts Gulmarg is our partner accommodation for the SoulSki festival. It is located approximately 850 metres from the Gulmarg Gondola and 800 metres from the slopes where you’ll be training every day. Guests get 6 Nights of accommodation with Breakfast and Dinner meals every day. All Wellness activities and Après Ski nights will happen at our partner accommodation only.",
       "room_types": "Premium Room · Single or Twin sharing\nPremium Executive Room (with bathtub) · Single or Twin sharing",
-      "amenities": "Breakfast and dinner daily\nKashmiri Wazwan dinner night",
-      "distance": "Gulmarg · booked separately, at extra cost",
+      "amenities": "Breakfast and dinner daily",
+      "distance": "Gulmarg",
       "nights": "6 Nights",
       "image": "img/stay/grand-mumtaz-exterior-1.webp",
       "gallery": ""
@@ -478,7 +549,7 @@
       "home_order": 0,
       "question": "Who organises SOULSKI?",
       "keywords": "organiser, organizer, social ski club, socialski club, who runs, company",
-      "answer": "SOULSKI is organised by Social Ski Club. The team plans your whole festival week: instructors and ski gear, the festival programme and, if you book it separately, your accommodation at Grand Mumtaz Resorts Gulmarg. Write to soulski@socialskiclub.com with any question."
+      "answer": "SOULSKI is organised by Social Ski Club. The team plans your whole festival week: instructors and ski gear, the festival programme and your accommodation. Write to soulski@socialskiclub.com with any question."
     },
     {
       "category": "booking",
@@ -494,7 +565,7 @@
       "order": 1,
       "question": "I've never skied. Can I still come?",
       "keywords": "never skied, beginner, first time, learn, new to skiing, cant ski",
-      "answer": "Yes. Most of our guests are first-timers. The Festival Pass includes four days of skiing or snowboarding with a personal instructor for beginners and intermediates, and all the gear.",
+      "answer": "Yes. Most of our guests are first-timers. Every festival pass includes five days of skiing or snowboarding with a personal instructor for beginners and intermediates, and all the gear.",
       "placement": "pages",
       "home_order": 0
     },
@@ -503,16 +574,16 @@
       "order": 2,
       "question": "Do I need my own ski gear?",
       "keywords": "gear, equipment, skis, boots, helmet, rent, rental, bring",
-      "answer": "No. The Festival Pass includes a helmet, goggles, skis or a snowboard, poles, gloves and boots. For hygiene purpose, we would still recommend you to get your own gloves and goggles from Decathlon.",
+      "answer": "No. Every festival pass includes a helmet, goggles, skis or a snowboard, ski poles, gloves and boots. For hygiene purpose, we would still recommend you to get your own gloves and goggles from Decathlon.",
       "placement": "pages",
       "home_order": 0
     },
     {
       "category": "skiing",
       "order": 3,
-      "question": "Does the Festival Pass include accommodation?",
-      "keywords": "festival pass, free ride, accommodation, stay, hotel, room, with stay, without stay, which pass",
-      "answer": "Festival Pass is a festival experience pass which include everything other than accomodation, meals and transfers for experiences which happen at SoulSki’s Partner Accomodation like, Bonfire, Après Ski, Yoga amd Meditation sessions. Accommodation is not included: you can book it separately, at an extra cost, at Grand Mumtaz Resorts Gulmarg: a Premium Room or a Premium Executive Room, twin sharing or single, with breakfast and dinner.",
+      "question": "Do the festival passes include accommodation?",
+      "keywords": "festival pass, platinum, gold, silver, accommodation, stay, hotel, room, which pass, 4 star, 3 star",
+      "answer": "Yes. Every festival pass includes six nights of accommodation with breakfast and dinner. The Platinum Pass and the Gold Pass include a 4-star property; the Silver Pass includes a 3-star property (for the property name and photos, contact our team).",
       "placement": "pages",
       "home_order": 0
     },
@@ -521,7 +592,7 @@
       "order": 1,
       "question": "Are activities included in the passes?",
       "keywords": "activities included, add on, addon, extra, paid, cost extra",
-      "answer": "The Festival Pass includes skiing or snowboarding with a personal instructor, yoga and sound meditation, the Wazwan dinner, the après ski party and the bonfire. Paid add-ons are Ice Skating, ATV and Snowmobile. For an extra ski or snowboard day or an extra night, please contact us directly. You can add the activities while booking, or later from your account, as long as places are left.",
+      "answer": "Each pass has its own inclusions. Every pass includes five days of skiing or snowboarding with a personal instructor, a one-time Phase 1 Gondola pass and the bonfire. The Gold Pass adds the Kashmiri Wazwan Dinner, the Après-Ski Party and a dedicated Trip Captain, and the Platinum Pass adds the Kashmiri Sufi Night and the Yoga and Sound Meditation Sessions as well. Paid add-ons are Ice Skating, ATV and Snowmobile. For an extra ski or snowboard day or an extra night, please contact us directly. You can add the activities while booking, or later from your account, as long as places are left.",
       "placement": "pages",
       "home_order": 0
     },
@@ -530,7 +601,7 @@
       "order": 2,
       "question": "Can non-skiers enjoy SOULSKI?",
       "keywords": "non skier, dont ski, not skiing, partner, without skiing",
-      "answer": "Yes. Beyond the slopes, the Festival Pass includes yoga and sound meditation, the Kashmiri Wazwan dinner, the bonfire and the Après Ski Party, and you can add a snowmobile ride, an ATV ride or ice skating.",
+      "answer": "Yes. Beyond the slopes, the Platinum Pass includes yoga and sound meditation, the Kashmiri Sufi Night, the Kashmiri Wazwan Dinner, the bonfire and the Après-Ski Party; the Gold Pass includes the Wazwan Dinner, the bonfire and the Après-Ski Party; the Silver Pass includes the bonfire. With any pass you can add a snowmobile ride, an ATV ride or ice skating.",
       "placement": "pages",
       "home_order": 0
     },
@@ -539,7 +610,7 @@
       "order": 1,
       "question": "How do I get to Gulmarg?",
       "keywords": "get there, reach, airport, flight, srinagar, transfer, travel, how to reach",
-      "answer": "Fly into Srinagar (SXR). Gulmarg is about two hours from the airport by road. The Festival Pass includes 4x4 vehicle transfers from the airport, and daily transfers from the hotel to the ski slopes / Gondola.",
+      "answer": "Fly into Srinagar (SXR). Gulmarg is about two hours from the airport by road. The Platinum Pass and the Gold Pass include 4x4 vehicle airport transfers, and the Silver Pass includes airport transfers. Every pass includes daily transfers from the hotel to the ski slopes / Gondola and back.",
       "placement": "pages",
       "home_order": 0
     },
@@ -548,7 +619,7 @@
       "order": 1,
       "question": "Where will my accommodation be?",
       "keywords": "stay, hotel, room, accommodation, chalet, sleep",
-      "answer": "Accommodation isn't included in the Festival Pass. It is booked separately, at an extra cost, and only Festival Pass guests can book it: six nights at Grand Mumtaz Resorts Gulmarg with breakfast and dinner, in a Premium Room or a Premium Executive Room (with bathtub), twin sharing or single. Or arrange your own accommodation.",
+      "answer": "Accommodation is included in every festival pass: six nights with breakfast and dinner. The Platinum Pass and the Gold Pass include a 4-star property; the Silver Pass includes a 3-star property (for the property name and photos, contact our team).",
       "placement": "pages",
       "home_order": 0
     },
@@ -557,7 +628,7 @@
       "order": 2,
       "question": "Can I get a private room?",
       "keywords": "private room, single room, couple, double room, alone room",
-      "answer": "Yes, you can opt for a private room at an additional cost of ₹7000 per night for premium room and Rs. 8250 for Premium executive room.",
+      "answer": "Yes. Please contact our team to arrange a private room, at an additional cost.",
       "placement": "pages",
       "home_order": 0
     },
@@ -565,8 +636,8 @@
       "category": "money",
       "order": 1,
       "question": "How much does it cost?",
-      "keywords": "price, cost, how much, rates, fees, budget, cheap, expensive",
-      "answer": "The Festival Pass is ₹63,500 per person. Accommodation is not included: Festival Pass guests can book it separately, at extra cost, for six nights with breakfast and dinner: Premium Room ₹42,000 per person twin sharing (₹7,000 a night) or ₹84,000 single (₹14,000 a night); Premium Executive Room ₹49,500 per person twin sharing (₹8,250 a night) or ₹99,000 single (₹16,500 a night). So the Festival Pass with a shared Premium Room is ₹63,500 + ₹42,000 = ₹1,05,500 per person. Add-ons are priced separately, from ₹1,500.",
+      "keywords": "price, cost, how much, rates, fees, budget, cheap, expensive, platinum, gold, silver",
+      "answer": "There are three festival passes, priced per person: the Platinum Pass ₹1,05,000, the Gold Pass ₹95,000 and the Silver Pass ₹65,000. Every pass includes six nights of accommodation with breakfast and dinner; each pass has its own set of inclusions, so please read them before you book. Add-ons are priced separately, from ₹1,500.",
       "placement": "pages",
       "home_order": 0
     },
@@ -574,8 +645,8 @@
       "category": "money",
       "order": 2,
       "question": "How does payment work?",
-      "keywords": "payment, pay, deposit, installment, balance, upi, card, how much is the deposit, deposit amount, advance, advance payment, 30000, 30,000",
-      "answer": "Pay in full, or reserve with an advance of ₹30,000 per person for the Festival Pass. After you book, you pay the deposit by UPI or bank transfer on your private payment page. The balance is due 30 days before the festival begins.",
+      "keywords": "payment, pay, deposit, installment, balance, upi, card, how much is the deposit, deposit amount, advance, advance payment, 30000, 30,000, 50000, 50,000",
+      "answer": "Pay in full, or reserve with an advance of ₹50,000 per person for the Platinum Pass or the Gold Pass, or ₹30,000 per person for the Silver Pass. After you book, you pay by UPI or bank transfer on your private payment page. The balance is due 30 days before the festival begins.",
       "placement": "pages",
       "home_order": 0
     },
@@ -620,7 +691,7 @@
       "order": 51,
       "question": "How many days will I learn skiing or snowboarding?",
       "keywords": "days, how long, lessons, learn, training, instructor, ski days",
-      "answer": "The Festival Pass includes 4 days of skiing or snowboarding with a personal instructor and all the equipment. Want more time on the snow? For an extra ski or snowboard day or an extra night, please contact us directly.",
+      "answer": "Every festival pass includes 5 days of skiing or snowboarding with a personal instructor and all the equipment. Want more time on the snow? For an extra ski or snowboard day or an extra night, please contact us directly.",
       "placement": "both",
       "home_order": 1
     },
@@ -817,7 +888,7 @@
     {
       "slug": "terms",
       "title": "Terms & Conditions",
-      "body": "## About These Terms\n\nThese Terms & Conditions (\"Terms\") apply to every booking, ticket and pass for the Soul Ski Himalayan Ski Festival (the \"Festival\"), held at Gulmarg, Jammu & Kashmir, India, from 1–7 February and 5–11 February 2027. The Festival is organised by SocialSkiClub (\"we\", \"us\"). By booking, paying for, or attending the Festival, you (\"Guest\") accept these Terms and our Privacy Policy. If you book for others, you confirm you have their authority to accept these Terms on their behalf and you will share them with each member of your group.\n\n## What Your Ticket Includes\n\nYour pass is described on our website at the time of booking and may include lift/gondola access, lessons, equipment, wellness and yoga sessions, après-ski events and adventure activities. Accommodation is not included in the Festival Pass: Festival Pass guests can book it separately, at extra cost, with breakfast and dinner. Anything not listed in the inclusions is not included, so please read the Inclusions and Exclusions carefully. Add-ons (ATV, snowmobile, extra private lessons, extra nights) are priced and booked separately and may have their own conditions.\n\n## Booking, Pricing & Payment\n\n• A booking is confirmed only when we receive full payment, or an advance of INR 30,000 per person with the remaining payment made no later than 30 days before the festival begins.\n• Missed payments may lead to cancellation of the booking and forfeiture of amounts paid.\n• You must check your booking details (names as per photo ID, dates, pass) at the time of purchase.\n• Foreign cards and international payments may attract bank charges, which are your responsibility.\n• All payments for the Festival are received by Trip N Tonic, a business run by the same team as Social Ski Club, on our behalf. \"Trip N Tonic\" is the name you will see in your UPI app and on your bank statement, and a payment made to Trip N Tonic against your Booking ID counts as payment to us.\n• Pay only to the UPI ID or bank account shown on your booking's payment page or in a payment link sent from soulski@socialskiclub.com. We never ask you to pay into any other account; if anyone does, contact us before you pay.\n• Any refund due under these Terms is paid from Trip N Tonic's account.\n• How we and Trip N Tonic handle your payment details is explained in our Privacy Policy.\n\n## Changes, Transfers & Cancellations by You\n\nCancellations must be sent in writing to soulski@socialskiclub.com with your booking reference. Refunds are calculated on the date we receive your request:\n• 45 days or more before the festival begins: 100% refund\n• 30 to 44 days before the festival begins: 50% refund\n• Fewer than 30 days before the festival begins: no refund\n\n## Changes or Cancellation by Us\n\nWe may adjust the programme, timings, activities, artists, instructors or venues because of weather, snow conditions, safety, permits, or circumstances beyond our control. This alone does not entitle you to a refund. If we cancel the whole Festival, we will offer you a choice of (a) transfer to new dates, or (b) credit toward a future Soul Ski event. If we cancel before the Festival starts for reasons within our control, you receive a full refund.\n\n## Health, Fitness & Altitude\n\nSkiing, snowboarding and mountain activities carry real risk, including serious injury or death. Gulmarg sits at roughly 2,650 metres, and the upper gondola stage goes much higher, so altitude sickness, cold-related illness and dehydration are possible. By booking, you confirm that you:\n• are medically fit to take part, and have disclosed any relevant condition (heart, respiratory, pregnancy, recent surgery, epilepsy, etc.) to us before your booking is confirmed;\n• will provide accurate height, weight, shoe size and skill level for equipment fitting;\n• will follow instructions from instructors, guides, ski patrol and safety staff at all times, and accept that we or they may stop you from taking part in any activity if we believe it is unsafe for you or others;\n• will carry valid travel and medical insurance that covers snow sports, high-altitude activity, evacuation and medical treatment. We strongly recommend it.\n\n## Adventure Activities & Waivers\n\nActivities such as skiing, snowboarding, ATV rides, snowmobiling, gondola rides and trekking are run by us or by third-party operators. You may be asked to sign a separate waiver or indemnity form before taking part, and you must do so to participate. Minimum age, weight, ability and equipment rules apply to each activity. Helmets are mandatory for skiing and snowboarding. Off-piste skiing outside marked areas is not part of the Festival, is done entirely at your own risk, and may result in removal from the programme.\n\n## Eligibility & Children\n\nThe Festival is open to adults aged 18 and above. Children under 18 may attend with a guardian at an extra charge. Valid government photo ID confirming age and identity must be shown at check-in. Foreign nationals must carry a valid passport and visa, and are responsible for any permits or registration required for travel in Jammu & Kashmir.\n\n## Private Experience & Public Events\n\nSoulSki is an exclusive, private experience reserved for registered festival participants. However, the Grand Après-Ski party on 6th February will be open to participants from both batches, as well as guests who purchase separate event tickets.\n\n## Accommodation\n\nAccommodation is not included in the Festival Pass. It is booked separately, at extra cost, and only by Festival Pass guests. Accommodation is provided by partner hotels in Gulmarg and nearby, subject to availability. Maximum 2 adults per room; extra beds may be available at extra cost. We may substitute comparable or better accommodation where needed. Hotels may ask for ID and a security deposit and may charge you directly for damage, which is between you and the hotel. Any special requirements must be raised before booking.\n\n## Third-Party Services\n\nWe arrange lifts, lessons, transfers, food and activities through partner hotels, operators and suppliers. Where these are independently run, they are governed by their own terms and safety rules and we act as your agent in booking them. We will use reasonable care in choosing partners, but we are not responsible for a third party's acts or omissions except where the law says we are.\n\n## Conduct, Safety & Prohibited Items\n\nEntry is subject to reasonable security checks, and wristbands/tickets must be worn or shown with photo ID. The following are not allowed: illegal drugs, weapons, fireworks, glass containers, unauthorised drones and professional recording equipment (drone use in Jammu & Kashmir needs government permission). Alcohol, where served, is available only to adults and only at licensed or permitted venues and in line with local law.\n\nWe operate a zero-tolerance policy for harassment, discrimination, violence, drug use and dangerous behaviour. Guests may be removed from the Festival and accommodation without refund, and matters may be reported to local authorities. Please also respect local culture, dress sensibly in non-venue public areas and treat the environment with care: no littering, no damage to the mountains.\n\n## Equipment & Personal Belongings\n\nRented gear remains our (or the supplier's) property. You are responsible for loss or damage beyond normal wear and may be charged replacement cost. You are responsible for your own belongings and valuables at all times, including on slopes, in gondolas and at venues.\n\n## Photography, Video & Media\n\nBy attending, you agree that we and our media partners may photograph, film and record you as part of the audience and use that content for promotion and marketing in any media, worldwide, without payment. Your own photos and videos are for personal, non-commercial use only; commercial use, influencer or brand shoots need our prior written consent.\n\n## Liability\n\nTo the fullest extent permitted by law, SocialSkiClub is not liable for loss, injury, damage or expense connected with the Festival except where caused by our negligence or breach of duty. Our total liability to you will not exceed the amount you paid us for your booking, except where the law requires otherwise. Guests are responsible for their own actions and for the actions of anyone in their group.\n\n## Force Majeure\n\nWe are not liable for failure or delay caused by events outside our reasonable control, including extreme weather, heavy snowfall, avalanche risk, landslides, natural disaster, epidemic, Khelo India delays or amendment in the accommodation, government or administrative orders, shutdowns, security situations, road or airport closures, power or utility failure, and third-party operator closures.\n\n## Data Privacy\n\nWe collect and use your personal information, including emergency contacts and any medical or dietary information you give us for safety, in line with our Privacy Policy and the Digital Personal Data Protection Act, 2023. By booking, you consent to relevant details being shared with hotels, activity operators, insurers, medical responders and authorities where reasonably needed to run the Festival safely and meet legal requirements. You can ask to access, correct or delete your data by writing to soulski@socialskiclub.com.\n\n## Complaints & Disputes\n\nIf something goes wrong during the Festival, tell our team on site immediately so we can fix it there and then. Other complaints should be sent to soulski@socialskiclub.com within 7 days of the end of the Festival. We will respond within 4 working days. Disputes that cannot be resolved informally will be referred to arbitration under the Arbitration and Conciliation Act, 1996, seated in Bhopal, Madhya Pradesh. These Terms are governed by the laws of India, and courts/tribunals in Bhopal have jurisdiction, subject to any rights you have under the Consumer Protection Act, 2019.",
+      "body": "## About These Terms\n\nThese Terms & Conditions (\"Terms\") apply to every booking, ticket and pass for the Soul Ski Himalayan Ski Festival (the \"Festival\"), held at Gulmarg, Jammu & Kashmir, India, from 1–7 February and 5–11 February 2027. The Festival is organised by SocialSkiClub (\"we\", \"us\"). By booking, paying for, or attending the Festival, you (\"Guest\") accept these Terms and our Privacy Policy. If you book for others, you confirm you have their authority to accept these Terms on their behalf and you will share them with each member of your group.\n\n## What Your Ticket Includes\n\nYour pass is described on our website at the time of booking and may include lift/gondola access, lessons, equipment, wellness and yoga sessions, après-ski events and adventure activities. Each festival pass has a different set of inclusions. Anything not listed in the inclusions is not included, so please read the Inclusions and Exclusions carefully. Add-ons (ATV, snowmobile, extra private lessons, extra nights) are priced and booked separately and may have their own conditions.\n\n## Booking, Pricing & Payment\n\n• A booking is confirmed only when we receive full payment, or an advance of INR 50,000 per person for the Platinum Pass or the Gold Pass (INR 30,000 per person for the Silver Pass) with the remaining payment made no later than 30 days before the festival begins.\n• Missed payments may lead to cancellation of the booking and forfeiture of amounts paid.\n• You must check your booking details (names as per photo ID, dates, pass) at the time of purchase.\n• Foreign cards and international payments may attract bank charges, which are your responsibility.\n• All payments for the Festival are received by Trip N Tonic, a business run by the same team as Social Ski Club, on our behalf. \"Trip N Tonic\" is the name you will see in your UPI app and on your bank statement, and a payment made to Trip N Tonic against your Booking ID counts as payment to us.\n• Pay only to the UPI ID or bank account shown on your booking's payment page or in a payment link sent from soulski@socialskiclub.com. We never ask you to pay into any other account; if anyone does, contact us before you pay.\n• Any refund due under these Terms is paid from Trip N Tonic's account.\n• How we and Trip N Tonic handle your payment details is explained in our Privacy Policy.\n\n## Changes, Transfers & Cancellations by You\n\nCancellations must be sent in writing to soulski@socialskiclub.com with your booking reference. Refunds are calculated on the date we receive your request:\n• 45 days or more before the festival begins: 100% refund\n• 30 to 44 days before the festival begins: 50% refund\n• Fewer than 30 days before the festival begins: no refund\n\n## Changes or Cancellation by Us\n\nWe may adjust the programme, timings, activities, artists, instructors or venues because of weather, snow conditions, safety, permits, or circumstances beyond our control. This alone does not entitle you to a refund. If we cancel the whole Festival, we will offer you a choice of (a) transfer to new dates, or (b) credit toward a future Soul Ski event. If we cancel before the Festival starts for reasons within our control, you receive a full refund.\n\n## Health, Fitness & Altitude\n\nSkiing, snowboarding and mountain activities carry real risk, including serious injury or death. Gulmarg sits at roughly 2,650 metres, and the upper gondola stage goes much higher, so altitude sickness, cold-related illness and dehydration are possible. By booking, you confirm that you:\n• are medically fit to take part, and have disclosed any relevant condition (heart, respiratory, pregnancy, recent surgery, epilepsy, etc.) to us before your booking is confirmed;\n• will provide accurate height, weight, shoe size and skill level for equipment fitting;\n• will follow instructions from instructors, guides, ski patrol and safety staff at all times, and accept that we or they may stop you from taking part in any activity if we believe it is unsafe for you or others;\n• will carry valid travel and medical insurance that covers snow sports, high-altitude activity, evacuation and medical treatment. We strongly recommend it.\n\n## Adventure Activities & Waivers\n\nActivities such as skiing, snowboarding, ATV rides, snowmobiling, gondola rides and trekking are run by us or by third-party operators. You may be asked to sign a separate waiver or indemnity form before taking part, and you must do so to participate. Minimum age, weight, ability and equipment rules apply to each activity. Helmets are mandatory for skiing and snowboarding. Off-piste skiing outside marked areas is not part of the Festival, is done entirely at your own risk, and may result in removal from the programme.\n\n## Eligibility & Children\n\nThe Festival is open to adults aged 18 and above. Children under 18 may attend with a guardian at an extra charge. Valid government photo ID confirming age and identity must be shown at check-in. Foreign nationals must carry a valid passport and visa, and are responsible for any permits or registration required for travel in Jammu & Kashmir.\n\n## Private Experience & Public Events\n\nSoulSki is an exclusive, private experience reserved for registered festival participants. However, the Grand Après-Ski party on 6th February will be open to participants from both batches, as well as guests who purchase separate event tickets.\n\n## Third-Party Services\n\nWe arrange lifts, lessons, transfers, food and activities through partner hotels, operators and suppliers. Where these are independently run, they are governed by their own terms and safety rules and we act as your agent in booking them. We will use reasonable care in choosing partners, but we are not responsible for a third party's acts or omissions except where the law says we are.\n\n## Conduct, Safety & Prohibited Items\n\nEntry is subject to reasonable security checks, and wristbands/tickets must be worn or shown with photo ID. The following are not allowed: illegal drugs, weapons, fireworks, glass containers, unauthorised drones and professional recording equipment (drone use in Jammu & Kashmir needs government permission). Alcohol, where served, is available only to adults and only at licensed or permitted venues and in line with local law.\n\nWe operate a zero-tolerance policy for harassment, discrimination, violence, drug use and dangerous behaviour. Guests may be removed from the Festival and accommodation without refund, and matters may be reported to local authorities. Please also respect local culture, dress sensibly in non-venue public areas and treat the environment with care: no littering, no damage to the mountains.\n\n## Equipment & Personal Belongings\n\nRented gear remains our (or the supplier's) property. You are responsible for loss or damage beyond normal wear and may be charged replacement cost. You are responsible for your own belongings and valuables at all times, including on slopes, in gondolas and at venues.\n\n## Photography, Video & Media\n\nBy attending, you agree that we and our media partners may photograph, film and record you as part of the audience and use that content for promotion and marketing in any media, worldwide, without payment. Your own photos and videos are for personal, non-commercial use only; commercial use, influencer or brand shoots need our prior written consent.\n\n## Liability\n\nTo the fullest extent permitted by law, SocialSkiClub is not liable for loss, injury, damage or expense connected with the Festival except where caused by our negligence or breach of duty. Our total liability to you will not exceed the amount you paid us for your booking, except where the law requires otherwise. Guests are responsible for their own actions and for the actions of anyone in their group.\n\n## Force Majeure\n\nWe are not liable for failure or delay caused by events outside our reasonable control, including extreme weather, heavy snowfall, avalanche risk, landslides, natural disaster, epidemic, Khelo India delays or amendment in the accommodation, government or administrative orders, shutdowns, security situations, road or airport closures, power or utility failure, and third-party operator closures.\n\n## Data Privacy\n\nWe collect and use your personal information, including emergency contacts and any medical or dietary information you give us for safety, in line with our Privacy Policy and the Digital Personal Data Protection Act, 2023. By booking, you consent to relevant details being shared with hotels, activity operators, insurers, medical responders and authorities where reasonably needed to run the Festival safely and meet legal requirements. You can ask to access, correct or delete your data by writing to soulski@socialskiclub.com.\n\n## Complaints & Disputes\n\nIf something goes wrong during the Festival, tell our team on site immediately so we can fix it there and then. Other complaints should be sent to soulski@socialskiclub.com within 7 days of the end of the Festival. We will respond within 4 working days. Disputes that cannot be resolved informally will be referred to arbitration under the Arbitration and Conciliation Act, 1996, seated in Bhopal, Madhya Pradesh. These Terms are governed by the laws of India, and courts/tribunals in Bhopal have jurisdiction, subject to any rights you have under the Consumer Protection Act, 2019.",
       "accordion": true,
       "intro": "Please read these carefully before you book. Open any section to read it in full."
     },
@@ -839,37 +910,37 @@
       "order": 1,
       "title": "Festival pass",
       "body": "All seven days in the festival village, fire circles and events.",
-      "packages": "freeride"
+      "packages": "platinum,gold,silver"
     },
     {
       "order": 2,
       "title": "Festival nights",
       "body": "Bonfires, the Kashmiri Sufi Night and the grand après ski party.",
-      "packages": "freeride"
+      "packages": "platinum,gold"
     },
     {
       "order": 3,
       "title": "The mountain",
       "body": "Time on Gulmarg's slopes, with gondola access up Apharwat.",
-      "packages": "freeride"
+      "packages": "platinum,gold,silver"
     },
     {
       "order": 4,
       "title": "Instructor & gear",
       "body": "A personal instructor and full gear: helmet, goggles, skis or board, poles, gloves and boots.",
-      "packages": "freeride"
+      "packages": "platinum,gold,silver"
     },
     {
       "order": 5,
       "title": "Accommodation & meals",
-      "body": "Six nights at Grand Mumtaz Resorts Gulmarg, with breakfast and dinner daily.",
-      "packages": ""
+      "body": "Six nights with breakfast and dinner daily.",
+      "packages": "platinum,gold,silver"
     },
     {
       "order": 6,
       "title": "Transfers",
       "body": "4x4 airport transfers and daily rides between the hotel and the slopes or gondola.",
-      "packages": ""
+      "packages": "platinum,gold,silver"
     }
   ],
   "packing": [

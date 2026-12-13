@@ -21,7 +21,7 @@ HINTS = {
     503: "The provider's model is overloaded right now (not your key). Barfi moves on to the backup.",
 }
 
-CHAT = ["How much is the Festival Pass with a Premium Room on twin sharing?", "And for 2 people?"]
+CHAT = ["How much is the Gold Pass?", "And for 2 people?"]
 
 
 class Command(BaseCommand):

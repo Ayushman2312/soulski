@@ -138,7 +138,7 @@
   addEventListener("resize", keepClear);
 
   /* the speech bubble pops up with a new line every few seconds */
-  const lines = ["Hi! I'm Barfi ❄ Ask me anything.", "Never skied? Tap me, I'll explain 🎿", "What's in the Festival Pass? 📋", "Snowmobile, ATV or spa? I know the prices ✨", "What happens on day 1? Ask me!"];
+  const lines = ["Hi! I'm Barfi ❄ Ask me anything.", "Never skied? Tap me, I'll explain 🎿", "What's in the Gold Pass? 📋", "Snowmobile, ATV or spa? I know the prices ✨", "What happens on day 1? Ask me!"];
   let li = 0, stop = false;
   const cycle = () => {
     if (stop || !chat.classList.contains("off")) return;

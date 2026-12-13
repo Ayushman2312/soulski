@@ -11,43 +11,15 @@ html{scroll-padding-top:calc(var(--nav-h) + 20px)}
   .lp .nav .nav-cta{margin-left:auto}
 }
 
-/* ---------- 1 · cover: the home page's cover, the Festival Pass card on the right ---------- */
+/* ---------- 1 · cover: the home page's cover; the passes have their own section below it (13 Dec 2026) ---------- */
 .lp-idx .lp-dt sup{font-size:.7em;vertical-align:.45em;line-height:0}
 .lp-hero .meta{max-width:440px;margin-top:28px}
-.lp-hero .bg picture{display:block;height:100%}   /* on the home page this sits on the right; here the pass card does */
-.lp-pass{padding:22px 24px 24px;border-radius:24px}
-.lp-pass h3{font-size:30px}
-.lp-pass .tg{margin:6px 0 12px;font-size:14px}
-.lp-pass .price{padding:12px 0}
-.lp-pass .price b{font-size:46px}
-.lp-pass .dep{margin:10px 0 0}
-.lp-pass .presale{margin:10px 0 0;gap:6px 10px}
-.lp-pass .presale em{flex-basis:auto;flex:1 1 200px;line-height:1.4}
-.lp-pass .inc-h{margin:16px 0 10px}
-.lp-pass ul{gap:8px;margin-bottom:18px}
-.lp-pass li{font-size:14px;line-height:1.4}
-.lp-pass .pnote{margin:0 0 18px;font-size:12.5px}
-/* Desktop + tablet landscape: the card lists every inclusion and the pass's note (client, 11 Dec 2026). A tighter card with
-   the inclusions in two columns keeps all of it on one screen; if a screen is shorter still, the cover grows with it. */
+.lp-hero .bg picture{display:block;height:100%}
 @media (min-width:861px){
   .lp-hero{height:auto;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end}
   .lp-hero .content{position:relative;bottom:auto;width:100%;padding:calc(var(--nav-h) + 28px) 0 clamp(24px,6vh,80px)}
-  .lp-hero .content .wrap{grid-template-columns:minmax(0,1fr) minmax(440px,480px);align-items:end}
-  .lp-pass ul{grid-template-columns:1fr 1fr;column-gap:18px}
-  .lp-pass{padding:16px 22px 18px}
-  .lp-pass h3{font-size:26px}
-  .lp-pass .tg{margin:2px 0 6px;font-size:13px}
-  .lp-pass .price{padding:4px 0}
-  .lp-pass .price b{font-size:36px}
-  .lp-pass .dep,.lp-pass .presale{margin-top:6px;font-size:12.5px}
-  .lp-pass .inc-h{margin:10px 0 6px}
-  .lp-pass ul{gap:4px;margin-bottom:10px}
-  .lp-pass li{font-size:13px;line-height:1.35}
-  .lp-pass li .ico{width:16px;height:16px;margin-top:1px}
-  .lp-pass .pnote{margin-bottom:10px;padding:9px 12px;font-size:11.5px;line-height:1.45}
-  .lp-pass .btn{min-height:42px}
+  .lp-hero .content .wrap{grid-template-columns:minmax(0,760px)}
 }
-@media (min-width:1200px){.lp-hero .content .wrap{grid-template-columns:minmax(0,1fr) minmax(540px,600px)}}
 @media (min-width:861px) and (max-height:760px){   /* laptop screens */
   .lp-hero .content{padding:calc(var(--nav-h) + 14px) 0 16px}
   .lp-hero .lede{margin:16px 0 22px}
@@ -58,8 +30,10 @@ html{scroll-padding-top:calc(var(--nav-h) + 20px)}
   .lp-hero{height:auto;min-height:0}
   .lp-hero .bg{bottom:auto;height:82svh;-webkit-mask:linear-gradient(#000 80%,transparent);mask:linear-gradient(#000 80%,transparent)}
   .lp-hero .content{position:relative;bottom:auto;padding:max(300px,40svh) 0 40px}
-  .lp-pass{max-width:560px}
 }
+
+/* ---------- 1b · Festival Passes: the home page's cards (Platinum, Gold, Silver) ---------- */
+.lp-passes .pkc .btn{margin-top:auto}
 
 /* ---------- 2 · film ---------- */
 .lp-film .film{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:var(--pine);box-shadow:0 30px 60px -38px rgba(18,38,31,.45)}
@@ -108,6 +82,17 @@ html{scroll-padding-top:calc(var(--nav-h) + 20px)}
 .lp-note{margin:0 0 12px;font-size:14px;color:var(--mute)}
 .lp-pick .popt{padding:14px 16px;gap:4px}
 .lp-pick .pqty{margin-top:14px;padding:14px 16px}
+/* the pass choice: three tiles in a row on every screen, each with its metal as a strip down the left (13 Dec 2026) */
+.lp-passpick{margin-bottom:14px!important}
+.lp-passpick .popts{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lp-tier{padding:12px 12px 12px 18px!important;overflow:hidden;justify-content:center}
+.lp-tier::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:#D9DCDF}
+.lp-tier.tier-platinum::before{background:linear-gradient(180deg,#FCFCFB,#D9DCDF 60%,#ECEBE7)}
+.lp-tier.tier-gold::before{background:linear-gradient(180deg,#F8E8B2,#CDA246 60%,#F0D992)}
+.lp-tier.tier-silver::before{background:linear-gradient(180deg,#EEEFF0,#AEB2B6 60%,#E1E3E5)}
+.lp-tier b{font-size:17px}
+.lp-tier span{font:600 10px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+@media (max-width:420px){.lp-tier b{font-size:15px}.lp-tier span{font-size:9px;letter-spacing:.06em}}
 .lp-pick .pqty-t{flex:1 1 220px}
 .lp-pick .pqty-t b{font-size:21px}
 .lp-pick .pqty-t span{font-size:13px}

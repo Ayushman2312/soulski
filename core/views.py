@@ -82,12 +82,12 @@ def home_addons():
 def home(request):
     cats = activity_groups(addons_only=True)
     plan = week_plan(request)
-    packages = list(Package.objects.all())
+    packages = list(Package.objects.active())
     return render(request, "core/home.html", {
         "packages": packages,
         "offer_pkg": next((p for p in packages if p.early_bird), None),
         "terms": LegalPage.objects.filter(slug="terms").first(),
-        "full": Package.objects.filter(is_popular=True).first() or Package.objects.order_by("-price_per_person").first(),
+        "full": Package.objects.active().filter(is_popular=True).first() or Package.objects.active().order_by("-price_per_person").first(),
         "categories": cats,
         "addons": home_addons(),
         "highlights": HIGHLIGHTS,

@@ -1,7 +1,7 @@
 """Book Now, in three pages (client, 28 Nov 2026):
 
-  1 · /book/          the Festival Pass: how many passes and which week
-  2 · /book/extras/   accommodation (optional) and paid add-ons
+  1 · /book/          the pass (Platinum, Gold or Silver): how many passes and which week
+  2 · /book/extras/   paid add-ons (accommodation is in every pass since 13 Dec 2026, so it is no longer asked)
   3 · /book/guests/   sign in with an email code, then one details form per pass, then Pay now
       → /book/pay/…   the private payment page (UPI QR or bank transfer + screenshot), see pay_views.py
 
@@ -73,7 +73,7 @@ def _fresh_visit(request, d):
 
 def _clean_acts(d):
     """Drop add-ons the pass already includes, and extra hotel nights without accommodation."""
-    pkg = Package.objects.filter(slug=d["package"]).first()
+    pkg = Package.objects.active().filter(slug=d["package"]).first()
     valid = {a.slug: a for a in Activity.objects.filter(is_active=True, is_addon=True)}
     acts = {}
     for slug, n in d["acts"].items():
@@ -87,9 +87,9 @@ def _clean_acts(d):
 def _batch_problem(draft, user=None):
     """Why this draft can't be booked into its week, or "" when it can. The places held by the guest's own unpaid
     booking for the same pass and week count as free: booking again updates that booking (see _create)."""
-    pkg = Package.objects.filter(slug=draft["package"]).first()
+    pkg = Package.objects.active().filter(slug=draft["package"]).first()
     if not pkg:
-        return "Choose your Festival Pass."
+        return "Choose your festival pass."
     if not pkg.needs_batch:
         return ""
     fest = Festival.current()
@@ -109,7 +109,7 @@ def _batch_problem(draft, user=None):
 
 def _context(request, step, draft, **extra):
     """Everything the shared template needs: the step, the draft, prices for the live summary."""
-    packages = list(Package.objects.all())
+    packages = list(Package.objects.active())
     activities = list(Activity.objects.filter(is_active=True, is_addon=True).select_related("room"))
     groups = []
     for key, label in Activity.CATEGORIES:
@@ -119,7 +119,7 @@ def _context(request, step, draft, **extra):
     fest = Festival.current()
     rooms = list(RoomType.objects.all())
     nights = fest.nights if fest else 6
-    pkg = Package.objects.filter(slug=draft["package"]).first()
+    pkg = Package.objects.active().filter(slug=draft["package"]).first()
     data = {
         "nights": nights,
         "rooms": {r.slug: {"name": r.name, "rate": r.price_per_night} for r in rooms},
@@ -137,7 +137,7 @@ def _context(request, step, draft, **extra):
         # the pass guests add a room to: the one picked in step 1, else the first that allows accommodation
         "combo": pass_with_rooms(pkg if pkg and pkg.stay_optional else next((p for p in packages if p.stay_optional), None)),
         "batches": fest.batches() if fest else [],
-        "steps": [(1, "Passes"), (2, "Accom\u00admodation & add-ons"), (3, "Your details")],
+        "steps": [(1, "Passes"), (2, "Add-ons"), (3, "Your details")],
         **extra,
     }
 
@@ -153,7 +153,7 @@ def _apply_step1(d, data, packages):
 
 def _apply_step2(d, data):
     """Accommodation, sharing, add-ons and notes, from step 2's form."""
-    pkg = Package.objects.filter(slug=d["package"]).first()
+    pkg = Package.objects.active().filter(slug=d["package"]).first()
     if "acc" in data:  # the step 2 page sends one choice, "<room slug>:<shared|solo>" or "" for none
         room, _, occ = (data.get("acc") or "").partition(":")
     else:
@@ -173,7 +173,7 @@ def autosave(request):
     d = _draft(request)
     step = request.POST.get("step")
     if step == "1":
-        _save(request, _apply_step1(d, request.POST, list(Package.objects.all())))
+        _save(request, _apply_step1(d, request.POST, list(Package.objects.active())))
     elif step == "2" and not _batch_problem(d, request.user):
         _save(request, _apply_step2(d, request.POST))
     return HttpResponse(status=204)
@@ -186,7 +186,7 @@ def _to_step(name):
 
 # ---------------------------------------------------------------- 1 · passes
 def builder(request):
-    packages = list(Package.objects.all())
+    packages = list(Package.objects.active())
     d = _draft(request)
     if request.method == "POST":
         _save(request, _apply_step1(d, request.POST, packages))
@@ -215,7 +215,7 @@ def builder(request):
     return render(request, "bookings/builder.html", _context(request, 1, d))
 
 
-# ---------------------------------------------------------------- 2 · accommodation and add-ons
+# ---------------------------------------------------------------- 2 · add-ons
 def extras(request):
     d = _draft(request)
     if _batch_problem(d, request.user):
@@ -269,7 +269,7 @@ def _unpaid_twin(user, pkg, week, lock=True):
 def _create(user, draft, people):
     """The booking from the draft. Returns (booking, created): an unpaid booking for the same pass and week is
     reused (same ref, new details), so the CRM keeps one lead per booking."""
-    pkg = Package.objects.filter(slug=draft["package"]).first()
+    pkg = Package.objects.active().filter(slug=draft["package"]).first()
     fields = dict(package=pkg, guests=draft["guests"], notes=draft.get("notes", ""),
                   week=draft.get("week") if pkg and pkg.needs_batch else None,
                   package_unit_price=pkg.price_now if pkg else 0, deposit_unit=pkg.deposit_per_person if pkg else 0,

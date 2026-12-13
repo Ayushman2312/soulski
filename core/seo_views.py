@@ -8,9 +8,9 @@ from django.urls import reverse
 from django.views.decorators.cache import cache_control
 from django.views.decorators.http import require_GET
 
-from catalog.models import FAQ, Activity, Festival, ItineraryDay, LegalPage, Package, RoomType, Stay
+from catalog.models import FAQ, Activity, Festival, ItineraryDay, LegalPage, Package, Stay
 
-from .seo import BRAND, Facts, inr, origin, plain
+from .seo import BRAND, Facts, inr, origin, passes_summary, plain
 
 BRAND_DIR = settings.BASE_DIR / "static" / "img" / "brand"
 
@@ -20,7 +20,9 @@ AI_AND_SEARCH_BOTS = [
     "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User",
     "PerplexityBot", "Perplexity-User", "Meta-ExternalAgent", "Amazonbot", "CCBot",
 ]
-RULES = ["Allow: /", "Disallow: /admin/", "Disallow: /account/", "Disallow: /api/", "Disallow: /book/pay/", "Disallow: /book/review/", "Disallow: /book/proof/"]
+# Book Now (/book/, with its payment and review pages) and the guest Account pages (/account/) are kept out of
+# search and AI crawlers (client, 12 Dec 2026); every other page may be crawled.
+RULES = ["Allow: /", "Disallow: /book/", "Disallow: /account/", "Disallow: /admin/", "Disallow: /api/"]
 
 
 @require_GET
@@ -44,8 +46,7 @@ def llms_txt(request):
         f"# {f.name} by {BRAND}",
         "",
         f"> {f.festival} is a {f.days}-day Himalayan ski festival in {f.location}, India, created and run by {BRAND}. "
-        f"Each festival week hosts {f.size} guests for ski or snowboard lessons with a personal instructor, all the gear, "
-        f"snow yoga and sound meditation, bonfires, live music, a Kashmiri Wazwan dinner and the grand après ski party. "
+        f"Each festival week hosts {f.size} guests. {passes_summary(f.packages)} "
         f"Beginners are welcome: most guests are first-timers.",
         "",
         "## Key facts",
@@ -59,20 +60,16 @@ def llms_txt(request):
     if fest and fest.email:
         out.append(f"- Contact: {fest.email}")
     out += ["", "## Passes (price per person, INR)"]
-    for p in Package.objects.all():
+    for p in Package.objects.active():
         price = inr(p.price_per_person)
         if p.on_offer:
             price = f"{inr(p.price_now)} {p.offer_kind.lower()} price for bookings made by {fest.early_bird_ends:%d %B %Y}, regular {inr(p.price_per_person)}"
         if p.accommodation_price:
             price += f" (festival pass {inr(p.festival_price)} + accommodation {inr(p.accommodation_price)})"
         out.append(f"- **{p.name}**: {price}. {p.tagline}. Includes: {'; '.join(p.all_includes())}.")
-    rooms = list(RoomType.objects.all())
-    if rooms:
-        n = fest.nights if fest else 6
-        out += ["", f"## Accommodation (not included in the Festival Pass; booked separately at extra cost, only by Festival Pass guests; {n} nights at Grand Mumtaz Resorts Gulmarg with breakfast and dinner)",
-                "Priced per room, per night. Twin sharing: each guest pays half the room rate. Solo: the guest pays the whole rate."]
-        out += [f"- **{r.name}**{' (' + r.note + ')' if r.note else ''}: {inr(r.price_per_night)} per room per night. "
-                f"Per person for {n} nights: {inr(r.per_guest(RoomType.SHARED, n))} twin sharing, {inr(r.per_guest(RoomType.SOLO, n))} solo." for r in rooms]
+    # accommodation is in every pass (13 Dec 2026): no separate room prices
+    out += ["", f"Every pass includes {fest.nights if fest else 6} nights of accommodation with breakfast and dinner: "
+            "a 4-star property with the Platinum and Gold Passes, a 3-star property with the Silver Pass."]
     out += ["", "## Paid add-ons"]
     out += [f"- [{a.name}]({o}{a.get_absolute_url()}): {inr(a.price_per_person)} {a.price_unit}. {a.summary}"
             for a in Activity.objects.filter(is_active=True, is_addon=True)]
@@ -86,7 +83,7 @@ def llms_txt(request):
     out += [
         "", "## Pages",
         f"- [Home]({o}/): the festival at a glance",
-        f"- [Book now]({url('bookings:builder')}): the Festival Pass, accommodation costs and add-ons",
+        f"- [Book now]({url('bookings:builder')}): the Platinum, Gold and Silver passes and add-ons",
         f"- [Festival Highlight]({url('catalog:week')}): the four elements of the festival, the day-by-day itinerary and packing list",
         f"- [Accommodation]({url('catalog:stay')}): Grand Mumtaz Resorts Gulmarg and room types",
         f"- [FAQ]({url('core:faq')}): cost, lessons, gear, weather, travel, payment and cancellation",

@@ -7,7 +7,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'core:home' %}">Home</a><span>/</span><span>FAQ</span></nav>
     <div class="idx"><span>Questions &amp; answers</span><i></i><span>{{ groups|length }} topics</span></div>
     <h1>Everything <em>you asked</em></h1>
-    <p class="lede">Search below, or ask Barfi in the corner. He answers in seconds and can explain the Festival Pass, list activities or walk you through any day.</p>
+    <p class="lede">Search below, or ask Barfi in the corner. He answers in seconds and can explain the festival passes, list activities or walk you through any day.</p>
     <div class="search">{% icon 'search' %}<label for="faqsearch" class="sr">Search questions</label><input id="faqsearch" type="search" placeholder="Search: gear, lessons, payment, SIM…" autocomplete="off"></div>
     <nav class="chips" aria-label="Topics">{% for g in groups %}<a href="#{{ g.key }}">{{ g.label }}</a>{% endfor %}</nav>
   </div>
