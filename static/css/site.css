@@ -22,6 +22,11 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{touch-action:manipulation}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
 [hidden]{display:none!important}
+/* Justified text everywhere (client, 13 Dec 2026): every paragraph, list item, quote and caption on the website and the
+   landing page. :where() keeps this rule's weight at zero, so a component that sets its own alignment keeps it; a
+   centred or right-aligned block passes its alignment to the last line through text-align-last (set beside each
+   text-align:center;text-align-last:center / right in these style sheets), so a one-line paragraph there still sits centred or right. */
+:where(main,.foot) :where(p,li,blockquote,figcaption,details .a){text-align:justify;text-justify:inter-word;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip{position:absolute;left:12px;top:-60px;z-index:100;padding:10px 14px;border-radius:10px;background:var(--paper);color:var(--pine)}
 .skip:focus{top:12px}
@@ -56,7 +61,7 @@ h1 em,h2 em,h3 em{font-style:italic;color:var(--sage)}
 .head>div{max-width:760px}
 .head p{margin:0;max-width:44ch;color:var(--dmute);line-height:1.65}
 .light .head p,.stone .head p{color:var(--mute)}
-.head.center{flex-direction:column;align-items:center;text-align:center}
+.head.center{flex-direction:column;align-items:center;text-align:center;text-align-last:center}
 .head.center p{margin-top:14px}
 .grid{display:grid;gap:16px}
 .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -138,7 +143,7 @@ h1 em,h2 em,h3 em{font-style:italic;color:var(--sage)}
 .hero .bg img{object-position:50% 62%}
 .hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,38,31,.3),rgba(18,38,31,0) 38%,rgba(18,38,31,.35))}
 .hero .veil{position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 45%,#24453A,#12261F);opacity:0}
-.hero .copy{position:absolute;left:0;right:0;top:max(128px,17vh);text-align:center;padding:0 20px;z-index:3}
+.hero .copy{position:absolute;left:0;right:0;top:max(128px,17vh);text-align:center;text-align-last:center;padding:0 20px;z-index:3}
 .hero .copy .eyebrow{color:var(--pine);opacity:.8}
 .hero h1{margin:18px auto;color:var(--pine);max-width:13ch}
 .hero h1 em{color:var(--moss)}
@@ -343,17 +348,22 @@ h1 em,h2 em,h3 em{font-style:italic;color:var(--sage)}
 .pkc .btn{margin-top:auto}
 @media (max-width:980px){.pk{grid-template-columns:minmax(0,1fr);max-width:560px;margin:0 auto}}
 /* Platinum, Gold and Silver passes (client, 13 Dec 2026): each card in the metal it is named after.
-   Two layers: a soft diagonal sheen over the metal's own gradient. --t is the card's text colour, --t2 its quieter text. */
+   Two layers: a soft diagonal sheen over the metal's own gradient. --t is the card's text colour, --t2 its quieter text.
+   Platinum and Silver must look clearly different (client, 13 Dec 2026, from a jeweller's metal chart): Platinum is the
+   deeper, cool grey metal; Silver is the bright, near-white one. The landing page's pass picker uses the same metals. */
+:root{
+  --metal-platinum:linear-gradient(118deg,rgba(255,255,255,0) 28%,rgba(255,255,255,.42) 44%,rgba(255,255,255,0) 60%),
+    linear-gradient(160deg,#DADDE1 0%,#B0B5BB 30%,#8F959C 62%,#C3C7CC 100%);
+  --metal-gold:linear-gradient(118deg,rgba(255,255,255,0) 28%,rgba(255,248,222,.55) 44%,rgba(255,255,255,0) 60%),
+    linear-gradient(160deg,#F8E8B2 0%,#E4C36F 30%,#CDA246 62%,#F0D992 100%);
+  --metal-silver:linear-gradient(118deg,rgba(255,255,255,0) 28%,rgba(255,255,255,.8) 44%,rgba(255,255,255,0) 60%),
+    linear-gradient(160deg,#FFFFFF 0%,#F3F4F5 30%,#E0E2E5 62%,#F9F9FA 100%);
+}
 .pkc.tier{--t:var(--ink);--t2:rgba(20,34,28,.7);--rl:rgba(20,34,28,.16);color:var(--t);border:1px solid rgba(255,255,255,.75);
   box-shadow:0 40px 80px -40px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.8)}
-.pkc.tier-platinum{background:linear-gradient(118deg,rgba(255,255,255,0) 28%,rgba(255,255,255,.6) 44%,rgba(255,255,255,0) 60%),
-  linear-gradient(160deg,#FCFCFB 0%,#ECEBE7 30%,#D9DCDF 62%,#F3F4F5 100%)}
-.pkc.tier-gold{--t:#2A1F08;--t2:rgba(42,31,8,.74);--rl:rgba(42,31,8,.2);border-color:rgba(255,244,214,.85);
-  background:linear-gradient(118deg,rgba(255,255,255,0) 28%,rgba(255,248,222,.55) 44%,rgba(255,255,255,0) 60%),
-  linear-gradient(160deg,#F8E8B2 0%,#E4C36F 30%,#CDA246 62%,#F0D992 100%)}
-.pkc.tier-silver{--t2:rgba(20,34,28,.72);--rl:rgba(20,34,28,.2);
-  background:linear-gradient(118deg,rgba(255,255,255,0) 28%,rgba(255,255,255,.5) 44%,rgba(255,255,255,0) 60%),
-  linear-gradient(160deg,#EEEFF0 0%,#CDD0D3 30%,#AEB2B6 62%,#E1E3E5 100%)}
+.pkc.tier-platinum{--t2:rgba(20,34,28,.82);--rl:rgba(20,34,28,.24);border-color:rgba(255,255,255,.55);background:var(--metal-platinum)}
+.pkc.tier-gold{--t:#2A1F08;--t2:rgba(42,31,8,.74);--rl:rgba(42,31,8,.2);border-color:rgba(255,244,214,.85);background:var(--metal-gold)}
+.pkc.tier-silver{--t2:rgba(20,34,28,.68);--rl:rgba(20,34,28,.14);border-color:#fff;background:var(--metal-silver)}
 .pkc.tier .tg,.pkc.tier .price span,.pkc.tier .dep,.pkc.tier .inc-h{color:var(--t2)}
 .pkc.tier .price{border-color:var(--rl)}
 .pkc.tier li .ico{color:var(--t);opacity:.8}
@@ -363,7 +373,7 @@ h1 em,h2 em,h3 em{font-style:italic;color:var(--sage)}
   text-transform:uppercase;white-space:nowrap;box-shadow:0 10px 22px -12px rgba(0,0,0,.6)}
 .cmp-wrap{overflow-x:auto;border-radius:22px;border:1px solid var(--line-l);background:#fff}
 table.cmp{width:100%;min-width:720px;border-collapse:collapse;color:var(--ink);font-size:15px}
-.cmp th,.cmp td{padding:15px 18px;border-bottom:1px solid var(--line-l);text-align:center}
+.cmp th,.cmp td{padding:15px 18px;border-bottom:1px solid var(--line-l);text-align:center;text-align-last:center}
 .cmp th:first-child,.cmp td:first-child{text-align:left}
 .cmp thead th{font:400 22px/1.1 var(--serif);vertical-align:bottom}
 .cmp thead th small{display:block;font:600 12px var(--sans);color:var(--mute);margin-top:6px}
@@ -462,7 +472,7 @@ table.cmp{width:100%;min-width:720px;border-collapse:collapse;color:var(--ink);f
 .auth h1{font-size:clamp(40px,4.4vw,60px);margin:14px 0 12px}
 .auth .box>p{color:var(--mute);margin:0 0 28px;line-height:1.6}
 .otp{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
-.otp input{min-height:64px;text-align:center;font:500 28px var(--mono);border-radius:14px;border:1px solid var(--line-l);background:#fff;color:var(--ink);padding:0}
+.otp input{min-height:64px;text-align:center;text-align-last:center;font:500 28px var(--mono);border-radius:14px;border:1px solid var(--line-l);background:#fff;color:var(--ink);padding:0}
 .otp input:focus{outline:2px solid var(--moss);border-color:transparent}
 .auth .alt{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px;font-size:14px;color:var(--mute)}
 .auth .alt button{border:0;background:none;padding:0;cursor:pointer;font-weight:600;color:var(--moss);text-decoration:underline}
@@ -490,7 +500,7 @@ table.cmp{width:100%;min-width:720px;border-collapse:collapse;color:var(--ink);f
 .bk .ph{aspect-ratio:4/3;border-radius:14px}
 .bk h3{font-size:24px}
 .bk .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--mute);margin-top:6px}
-.bk .tot{text-align:right}
+.bk .tot{text-align:right;text-align-last:right}
 .bk .tot b{display:block;font:400 26px/1 var(--serif)}
 .status{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:99px;font:600 12px/1 var(--sans)}
 .status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
@@ -503,9 +513,9 @@ table.cmp{width:100%;min-width:720px;border-collapse:collapse;color:var(--ink);f
 .progress li.done::before{background:var(--moss)}
 .lines{width:100%;border-collapse:collapse;font-size:15px}
 .lines td,.lines th{padding:14px 0;border-bottom:1px solid var(--line-l);text-align:left}
-.lines td:last-child,.lines th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.lines td:last-child,.lines th:last-child{text-align:right;text-align-last:right;font-variant-numeric:tabular-nums}
 .lines tfoot td{font:400 24px var(--serif);border-bottom:0}
-.empty{padding:40px;border-radius:24px;text-align:center;background:#fff;border:1px dashed var(--line-l)}
+.empty{padding:40px;border-radius:24px;text-align:center;text-align-last:center;background:#fff;border:1px dashed var(--line-l)}
 .empty p{color:var(--mute);margin:10px auto 22px;max-width:40ch}
 @media (max-width:900px){.acct{grid-template-columns:minmax(0,1fr)}.side{position:static}.kpis{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){.bk{grid-template-columns:minmax(0,1fr)}.bk .ph{aspect-ratio:16/9}.bk .tot{text-align:left}}
@@ -530,7 +540,7 @@ table.cmp{width:100%;min-width:720px;border-collapse:collapse;color:var(--ink);f
 .stepper{display:inline-flex;align-items:center;gap:6px;padding:5px;border-radius:14px;background:var(--stone)}
 .stepper button{width:40px;height:40px;border:0;border-radius:10px;background:var(--pine);color:var(--paper);font-size:20px;line-height:1;cursor:pointer}
 .stepper button:disabled{opacity:.35;cursor:default}
-.stepper output,.stepper input{min-width:44px;width:44px;text-align:center;font:600 18px var(--sans);border:0;background:transparent;color:var(--ink);padding:0}
+.stepper output,.stepper input{min-width:44px;width:44px;text-align:center;text-align-last:center;font:600 18px var(--sans);border:0;background:transparent;color:var(--ink);padding:0}
 .stepper.sm button{width:34px;height:34px;font-size:18px}
 .stepper.sm output{min-width:32px;font-size:16px}
 .alist{display:grid;gap:10px}
@@ -546,7 +556,7 @@ table.cmp{width:100%;min-width:720px;border-collapse:collapse;color:var(--ink);f
 .summary h2{font-size:30px;margin-bottom:16px}
 .summary table{width:100%;border-collapse:collapse;font-size:14.5px}
 .summary td{padding:10px 0;border-bottom:1px solid var(--glass-line);vertical-align:top}
-.summary td:last-child{text-align:right;white-space:nowrap;padding-left:10px;font-variant-numeric:tabular-nums}
+.summary td:last-child{text-align:right;text-align-last:right;white-space:nowrap;padding-left:10px;font-variant-numeric:tabular-nums}
 .summary td small{display:block;color:var(--dmute);font-size:12.5px}
 .summary .total{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 6px}
 .summary .total b{font:400 38px/1 var(--serif);font-variant-numeric:lining-nums}
@@ -560,7 +570,7 @@ table.cmp{width:100%;min-width:720px;border-collapse:collapse;color:var(--ink);f
 .facts-l dl{margin:0 0 22px;display:grid;gap:0}
 .facts-l dl div{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid var(--glass-line);font-size:15px}
 .facts-l dt{color:var(--dmute)}
-.facts-l dd{margin:0;text-align:right;font-weight:600}
+.facts-l dd{margin:0;text-align:right;text-align-last:right;font-weight:600}
 .facts-l .big{font:400 46px/1 var(--serif);margin:6px 0 2px}
 .hl{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .hl li{display:flex;gap:10px;align-items:flex-start;padding:16px;border-radius:16px;background:rgba(242,243,238,.06);border:1px solid var(--glass-line);line-height:1.45;min-width:0}
@@ -662,7 +672,7 @@ table.cmp{width:100%;min-width:720px;border-collapse:collapse;color:var(--ink);f
 @media (max-width:520px){.say{display:none}.buddy{width:78px;height:86px}.chat{bottom:calc(max(14px,env(safe-area-inset-bottom,0px)) + 96px);height:min(640px,calc(100svh - 200px))}}
 
 /* ---------- 404 ---------- */
-.nf{min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;padding:120px 20px 80px;background:radial-gradient(60% 60% at 50% 40%,rgba(46,88,72,.7),transparent 70%),var(--pine)}
+.nf{min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;text-align-last:center;padding:120px 20px 80px;background:radial-gradient(60% 60% at 50% 40%,rgba(46,88,72,.7),transparent 70%),var(--pine)}
 .nf b{display:block;font:300 clamp(120px,20vw,240px)/1 var(--serif);color:var(--sage)}
 
 /* ---------- motion helpers ---------- */
@@ -702,7 +712,7 @@ table.cmp{width:100%;min-width:720px;border-collapse:collapse;color:var(--ink);f
 @media (max-width:760px){.sgal,.sgal.n5{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px}.sgal.n5 figure:first-child{grid-column:span 2;grid-row:span 1}}
 .sec .sgal-h{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin:clamp(40px,5vw,64px) 0 18px}
 .sgal-h h3{margin:0}
-.sgal-meta{display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:right}
+.sgal-meta{display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:right;text-align-last:right}
 .sgal-h .rnight{display:inline-flex;align-items:baseline;gap:6px;font:500 14px/1.1 var(--sans);color:inherit;white-space:nowrap}
 .sgal-h .rnight b{font-size:19px;font-weight:700}
 .sgal-h .rnote{font:600 12px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}

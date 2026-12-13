@@ -41,9 +41,9 @@ html:not(.js) .ppanel+.ppanel{margin-top:28px;padding-top:28px;border-top:1px so
 .qr-code svg{display:block;width:100%;height:auto;shape-rendering:crispEdges}
 .qr-logo{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:22%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--pine);box-shadow:0 0 0 5px #fff}
 .qr-logo img{width:72%;height:auto}
-.qr figcaption{margin-top:14px;text-align:center;font-size:13px;color:var(--dmute)}
+.qr figcaption{margin-top:14px;text-align:center;text-align-last:center;font-size:13px;color:var(--dmute)}
 .js .nojs-only{display:none}
-.upi-app{display:none;white-space:normal;text-align:center;line-height:1.25;min-width:0}
+.upi-app{display:none;white-space:normal;text-align:center;text-align-last:center;line-height:1.25;min-width:0}
 .upi-app .ico{width:19px;height:19px}
 @media (hover:none),(max-width:760px){.upi-app{display:inline-flex}.js .upi-app:not(.on){display:none}}
 
@@ -52,7 +52,7 @@ html:not(.js) .ppanel+.ppanel{margin-top:28px;padding-top:28px;border-top:1px so
 .pdl>div{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line-l);min-width:0}
 .pdl>div:last-child{border-bottom:0}
 .pdl dt{flex-shrink:0;font:600 10.5px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
-.pdl dd{margin:0;display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px 10px;min-width:0;font-size:15.5px;color:var(--ink);text-align:right;overflow-wrap:anywhere}
+.pdl dd{margin:0;display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px 10px;min-width:0;font-size:15.5px;color:var(--ink);text-align:right;text-align-last:right;overflow-wrap:anywhere}
 .pdl dd .mono{font-size:14.5px;font-weight:600;letter-spacing:.02em}
 .pdl dd[data-amount]{font:400 24px/1 var(--serif);font-variant-numeric:lining-nums}
 .copy{flex-shrink:0;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:99px;border:1px solid var(--line-l);background:var(--paper);cursor:pointer;font:600 12px/1 var(--sans);color:var(--moss);transition:background .2s,color .2s,border-color .2s}
@@ -68,7 +68,7 @@ html:not(.js) .ppanel+.ppanel{margin-top:28px;padding-top:28px;border-top:1px so
 .pempty span{font-size:14.5px;line-height:1.55;color:var(--mute)}
 
 /* I've paid → upload */
-.paid-cta{margin-top:30px;padding-top:26px;border-top:1px solid var(--line-l);text-align:center}
+.paid-cta{margin-top:30px;padding-top:26px;border-top:1px solid var(--line-l);text-align:center;text-align-last:center}
 .paid-cta p{margin:12px 0 0;font-size:13.5px;color:var(--mute)}
 html:not(.js) .paid-cta{display:none}
 .paybox .btn .ico{width:19px;height:19px}
@@ -83,7 +83,7 @@ html:not(.js) .paid-cta{display:none}
 .drop:hover,.drop.over{border-color:var(--moss);background:#F3F8F5}
 .drop:focus-within{outline:2px solid var(--moss);outline-offset:2px}
 .drop.invalid{border-color:var(--bad);background:#FBF3F1}
-.drop-empty{display:grid;justify-items:center;gap:8px;padding:36px 20px;text-align:center;pointer-events:none}
+.drop-empty{display:grid;justify-items:center;gap:8px;padding:36px 20px;text-align:center;text-align-last:center;pointer-events:none}
 .drop-empty .ico{width:36px;height:36px;color:var(--moss)}
 .drop-empty b{font:400 22px/1.2 var(--serif);color:var(--ink)}
 .drop-empty small{font-size:13px;color:var(--mute)}
@@ -208,7 +208,7 @@ html:not(.js) .paid-cta{display:none}
 .pamt-upi .ico{color:#8A6A1F}
 .ptabs [role=tab][aria-disabled=true]{opacity:.42;cursor:not-allowed}
 .ptabs [role=tab][aria-disabled=true]::after{display:none}
-.qr-wait{margin:0;padding:40px 16px;text-align:center;font-size:14px;color:var(--dmute,#9DB5AA);border:1px dashed rgba(220,233,226,.3)}
+.qr-wait{margin:0;padding:40px 16px;text-align:center;text-align-last:center;font-size:14px;color:var(--dmute,#9DB5AA);border:1px dashed rgba(220,233,226,.3)}
 .qr-svg{display:block}.qr-svg svg{display:block;width:100%;height:auto}
 .upi-app[aria-disabled=true]{pointer-events:none;opacity:.5}
 @media (max-width:520px){.pamt-box{padding:14px 14px 14px 46px}.pamt-box::before{left:14px}}

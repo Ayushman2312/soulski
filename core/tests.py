@@ -141,20 +141,22 @@ class SiteTests(TestCase):
     def test_platinum_gold_and_silver_passes(self):
         """Client, 13 Dec 2026: three passes replace the Festival Pass, each card in its own metal."""
         self.assertEqual(list(Package.objects.active().values_list("slug", "name", "price_per_person", "deposit_per_person", "badge")),
-                         [("platinum", "Platinum Pass", 105000, 50000, ""), ("gold", "Gold Pass", 95000, 50000, "Most Popular"),
-                          ("silver", "Silver Pass", 65000, 30000, "Newly Introduced")])
+                         [("platinum", "Platinum Pass", 105000, 50000, ""), ("gold", "Gold Pass", 95000, 50000, ""),
+                          ("silver", "Silver Pass", 65000, 30000, "")])
         self.assertFalse(Package.objects.get(slug="freeride").is_active)  # kept only for the bookings made with it
         self.assertFalse(Package.objects.active().filter(stay_optional=True).exists())
         for url in ("/", reverse("bookings:builder")):
             page = self.client.get(url)
             for t in ("tier tier-platinum", "tier tier-gold", "tier tier-silver", "₹1,05,000", "₹95,000", "₹65,000",
                       "Reserve with ₹50,000 per person", "Reserve with ₹30,000 per person",
-                      '<span class="badge">Most Popular</span>', '<span class="badge">Newly Introduced</span>',
                       "6-night accommodation in a 3-star property (for property name and photos, contact our team)",
                       "Dedicated Trip Captain", "Contact our team for any add-ons in this pass"):
                 self.assertContains(page, t, html=False, msg_prefix=url)
             self.assertNotContains(page, "₹63,500")
             self.assertNotContains(page, "Festival Pass</h3>")
+            # client, 13 Dec 2026: no tags on the passes ("Most Popular", "Newly Introduced"), even if one is set in /admin/
+            self.assertNotContains(page, 'class="badge"')
+            self.assertNotContains(page, "Most Popular")
         home = self.client.get("/").content.decode()
         self.assertLess(home.index("tier-platinum"), home.index("tier-gold"))
         self.assertLess(home.index("tier-gold"), home.index("tier-silver"))
@@ -661,6 +663,27 @@ class LandingTests(TestCase):
     @classmethod
     def setUpTestData(cls):
         call_command("load_soulski", verbosity=0)
+
+    def test_client_changes_dec13(self):
+        """Client, 13 Dec 2026: no pass tags, the pass picker in each pass's metal, the dates on one line, and the
+        FAQ answers in the client's words, on the landing page and the FAQ page."""
+        Package.objects.filter(slug="gold").update(badge="Most Popular")       # even one set in /admin/ is not shown
+        landing = self.client.get("/", HTTP_HOST=self.HOST)
+        faq = self.client.get("/faq/")
+        for page in (landing, faq):
+            self.assertNotContains(page, "Decathlon")
+            self.assertContains(page, "we would still recommend you to get your own gloves and goggles.")
+            self.assertContains(page, "Absolutely! SOULSKI goes beyond skiing and snowboarding")
+        self.assertNotContains(landing, "Most Popular")
+        self.assertNotContains(landing, "Newly Introduced")
+        self.assertContains(landing, '<label class="popt lp-tier tier-gold">', html=False)
+        self.assertContains(faq, "Does the festival pass include accommodation?")
+        self.assertNotContains(faq, "Do the festival passes include accommodation?")
+        self.assertContains(faq, "Each festival pass has its own inclusions. Please check the inclusions of your preferred pass.")
+        css = (settings.BASE_DIR / "static" / "landing" / "landing.css").read_text(encoding="utf-8")
+        self.assertIn(".lp-idx{white-space:nowrap;flex-wrap:nowrap", css)
+        site = (settings.BASE_DIR / "static" / "css" / "site.css").read_text(encoding="utf-8")
+        self.assertIn(":where(main,.foot) :where(p,li,blockquote,figcaption,details .a){text-align:justify", site)
 
     def test_landing_page(self):
         r = self.client.get("/", HTTP_HOST=self.HOST)

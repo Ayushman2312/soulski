@@ -13,6 +13,11 @@ html{scroll-padding-top:calc(var(--nav-h) + 20px)}
 
 /* ---------- 1 · cover: the home page's cover; the passes have their own section below it (13 Dec 2026) ---------- */
 .lp-idx .lp-dt sup{font-size:.7em;vertical-align:.45em;line-height:0}
+/* the dates always on one line (client, 13 Dec 2026): the line is 33.5em wide (name, rule, dates; gaps and rule in em),
+   so its type shrinks with the screen below 12px. Phones get a shorter rule. 44px = the page's side padding + slack */
+.lp-idx{white-space:nowrap;flex-wrap:nowrap;gap:1.1667em;font-size:min(12px,calc((100vw - 44px) / 34.5))}
+.lp-idx i{flex:0 0 4.667em}
+@media (max-width:600px){.lp-idx{font-size:min(12px,calc((100vw - 44px) / 31.6))}.lp-idx i{flex-basis:2em}}
 .lp-hero .meta{max-width:440px;margin-top:28px}
 .lp-hero .bg picture{display:block;height:100%}
 @media (min-width:861px){
@@ -82,14 +87,21 @@ html{scroll-padding-top:calc(var(--nav-h) + 20px)}
 .lp-note{margin:0 0 12px;font-size:14px;color:var(--mute)}
 .lp-pick .popt{padding:14px 16px;gap:4px}
 .lp-pick .pqty{margin-top:14px;padding:14px 16px}
-/* the pass choice: three tiles in a row on every screen, each with its metal as a strip down the left (13 Dec 2026) */
+/* the pass choice: three tiles in a row on every screen, each tile in the same metal as its pass card (client,
+   13 Dec 2026). The chosen tile gets a pine ring and a tick in its corner. */
 .lp-passpick{margin-bottom:14px!important}
 .lp-passpick .popts{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.lp-tier{padding:12px 12px 12px 18px!important;overflow:hidden;justify-content:center}
-.lp-tier::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:#D9DCDF}
-.lp-tier.tier-platinum::before{background:linear-gradient(180deg,#FCFCFB,#D9DCDF 60%,#ECEBE7)}
-.lp-tier.tier-gold::before{background:linear-gradient(180deg,#F8E8B2,#CDA246 60%,#F0D992)}
-.lp-tier.tier-silver::before{background:linear-gradient(180deg,#EEEFF0,#AEB2B6 60%,#E1E3E5)}
+.lp-tier{padding:14px 12px!important;overflow:hidden;justify-content:center;color:var(--ink);
+  border-color:rgba(20,34,28,.14)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+.lp-tier.tier-platinum{background:var(--metal-platinum)}
+.lp-tier.tier-gold{background:var(--metal-gold);color:#2A1F08}
+.lp-tier.tier-silver{background:var(--metal-silver)}
+.lp-tier:has(input:checked){border-color:var(--pine)!important;box-shadow:inset 0 0 0 1.5px var(--pine),0 10px 22px -14px rgba(0,0,0,.55)}
+.lp-tier.tier-platinum:has(input:checked){background:var(--metal-platinum)}
+.lp-tier.tier-gold:has(input:checked){background:var(--metal-gold)}
+.lp-tier.tier-silver:has(input:checked){background:var(--metal-silver)}
+.lp-tier:has(input:checked)::after{content:"";position:absolute;top:7px;right:7px;width:16px;height:16px;border-radius:50%;
+  background:var(--pine) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d99a3a' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/10px no-repeat}
 .lp-tier b{font-size:17px}
 .lp-tier span{font:600 10px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase}
 @media (max-width:420px){.lp-tier b{font-size:15px}.lp-tier span{font-size:9px;letter-spacing:.06em}}
@@ -102,7 +114,7 @@ html{scroll-padding-top:calc(var(--nav-h) + 20px)}
 .lp-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;margin:0 0 16px;padding:0 0 12px;border-bottom:1px solid var(--glass-line);font-size:14.5px}
 .lp-row [data-sum]{color:var(--dmute)}
 .lp-row [data-sum][hidden]{display:none}
-.lp-fine{margin:10px 0 0;font-size:13px;text-align:center}
+.lp-fine{margin:10px 0 0;font-size:13px;text-align:center;text-align-last:center}
 @media (min-width:1000px){.lp-book-in{grid-template-columns:minmax(0,1fr) minmax(440px,540px);gap:clamp(40px,6vw,96px)}}
 @media (min-width:1000px) and (max-height:760px){
   .lp-pick{padding:16px 22px}
@@ -140,7 +152,7 @@ html{scroll-padding-top:calc(var(--nav-h) + 20px)}
 @media (min-width:861px){.lp-faq .gt{position:sticky;top:calc(var(--nav-h) + 30px);align-self:start}}
 
 /* ---------- 7 · reserve ---------- */
-.lp-rc-alt{margin:14px 0 0;text-align:center;font-size:14px}
+.lp-rc-alt{margin:14px 0 0;text-align:center;text-align-last:center;font-size:14px}
 
 /* ---------- phones: Book now stays in reach (the site's glass nav look) ---------- */
 .lp-dock{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:55;display:flex;align-items:center;justify-content:space-between;gap:12px;
