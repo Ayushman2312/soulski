@@ -677,6 +677,11 @@ class LandingTests(TestCase):
         self.assertNotContains(landing, "Most Popular")
         self.assertNotContains(landing, "Newly Introduced")
         self.assertContains(landing, '<label class="popt lp-tier tier-gold">', html=False)
+        # the client's note under the pass cards, highlighted, on the landing page and the home page
+        note = "<b>Each festival pass has a different set of inclusions.</b> We request all guests to carefully review"
+        for page in (landing, self.client.get("/")):
+            self.assertContains(page, '<aside class="pk-note" aria-label="Please note">', html=False)
+            self.assertContains(page, note, html=False)
         self.assertContains(faq, "Does the festival pass include accommodation?")
         self.assertNotContains(faq, "Do the festival passes include accommodation?")
         self.assertContains(faq, "Each festival pass has its own inclusions. Please check the inclusions of your preferred pass.")
@@ -684,6 +689,7 @@ class LandingTests(TestCase):
         self.assertIn(".lp-idx{white-space:nowrap;flex-wrap:nowrap", css)
         site = (settings.BASE_DIR / "static" / "css" / "site.css").read_text(encoding="utf-8")
         self.assertIn(":where(main,.foot) :where(p,li,blockquote,figcaption,details .a){text-align:justify", site)
+        self.assertIn("animation:plat-sweep", site)   # the Platinum card shines (a sweep of light), on both sites
 
     def test_landing_page(self):
         r = self.client.get("/", HTTP_HOST=self.HOST)

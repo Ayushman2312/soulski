@@ -93,7 +93,8 @@ html{scroll-padding-top:calc(var(--nav-h) + 20px)}
 .lp-passpick .popts{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .lp-tier{padding:14px 12px!important;overflow:hidden;justify-content:center;color:var(--ink);
   border-color:rgba(20,34,28,.14)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
-.lp-tier.tier-platinum{background:var(--metal-platinum)}
+.lp-tier.tier-platinum{background:var(--metal-platinum);border-color:rgba(255,255,255,.85)!important}   /* its shine: site.css */
+.lp-tier>*{position:relative;z-index:1}
 .lp-tier.tier-gold{background:var(--metal-gold);color:#2A1F08}
 .lp-tier.tier-silver{background:var(--metal-silver)}
 .lp-tier:has(input:checked){border-color:var(--pine)!important;box-shadow:inset 0 0 0 1.5px var(--pine),0 10px 22px -14px rgba(0,0,0,.55)}

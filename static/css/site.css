@@ -352,8 +352,13 @@ h1 em,h2 em,h3 em{font-style:italic;color:var(--sage)}
    Platinum and Silver must look clearly different (client, 13 Dec 2026, from a jeweller's metal chart): Platinum is the
    deeper, cool grey metal; Silver is the bright, near-white one. The landing page's pass picker uses the same metals. */
 :root{
-  --metal-platinum:linear-gradient(118deg,rgba(255,255,255,0) 28%,rgba(255,255,255,.42) 44%,rgba(255,255,255,0) 60%),
-    linear-gradient(160deg,#DADDE1 0%,#B0B5BB 30%,#8F959C 62%,#C3C7CC 100%);
+  /* Platinum, the most premium pass (client, 13 Dec 2026): polished and shiny. A soft glow in the top corner, two
+     mirror-bright bands, a fine brushed-metal grain, over the deep cool platinum grey */
+  --metal-platinum:radial-gradient(120% 70% at 12% 0%,rgba(255,255,255,.78),rgba(255,255,255,0) 55%),
+    linear-gradient(112deg,rgba(255,255,255,0) 16%,rgba(255,255,255,.72) 29%,rgba(255,255,255,0) 40%,
+      rgba(255,255,255,0) 60%,rgba(255,255,255,.5) 71%,rgba(255,255,255,0) 82%),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,rgba(24,32,40,.05) 1px 2px,rgba(255,255,255,0) 2px 4px),
+    linear-gradient(160deg,#E6E9EC 0%,#B3B8BE 26%,#8C9299 52%,#CBCFD4 74%,#9AA0A7 100%);
   --metal-gold:linear-gradient(118deg,rgba(255,255,255,0) 28%,rgba(255,248,222,.55) 44%,rgba(255,255,255,0) 60%),
     linear-gradient(160deg,#F8E8B2 0%,#E4C36F 30%,#CDA246 62%,#F0D992 100%);
   --metal-silver:linear-gradient(118deg,rgba(255,255,255,0) 28%,rgba(255,255,255,.8) 44%,rgba(255,255,255,0) 60%),
@@ -361,7 +366,28 @@ h1 em,h2 em,h3 em{font-style:italic;color:var(--sage)}
 }
 .pkc.tier{--t:var(--ink);--t2:rgba(20,34,28,.7);--rl:rgba(20,34,28,.16);color:var(--t);border:1px solid rgba(255,255,255,.75);
   box-shadow:0 40px 80px -40px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.8)}
-.pkc.tier-platinum{--t2:rgba(20,34,28,.82);--rl:rgba(20,34,28,.24);border-color:rgba(255,255,255,.55);background:var(--metal-platinum)}
+.pkc.tier-platinum{--t2:rgba(20,34,28,.84);--rl:rgba(20,34,28,.24);border-color:rgba(255,255,255,.9);background:var(--metal-platinum);
+  overflow:hidden;isolation:isolate;
+  box-shadow:0 0 0 1px rgba(255,255,255,.28),0 40px 90px -36px rgba(214,224,236,.55),0 40px 80px -40px rgba(0,0,0,.7),
+    inset 0 1px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.45)}
+.pkc.tier-platinum>*{position:relative;z-index:1}
+/* a band of light that sweeps across the card, and a few glints that twinkle (none with reduced motion) */
+.pkc.tier-platinum::after,.lp-tier.tier-platinum::before{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:60%;z-index:0;
+  pointer-events:none;background:linear-gradient(100deg,rgba(255,255,255,0) 20%,rgba(255,255,255,.75) 50%,rgba(255,255,255,0) 80%);
+  transform:skewX(-18deg);animation:plat-sweep 5.5s ease-in-out infinite}
+.pkc.tier-platinum::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(circle at 86% 9%,#fff 0 1.5px,rgba(255,255,255,.6) 2.5px,rgba(255,255,255,0) 9px),
+    radial-gradient(circle at 18% 38%,#fff 0 1px,rgba(255,255,255,.5) 2px,rgba(255,255,255,0) 7px),
+    radial-gradient(circle at 74% 62%,#fff 0 1.2px,rgba(255,255,255,.5) 2px,rgba(255,255,255,0) 8px),
+    radial-gradient(circle at 30% 88%,#fff 0 1px,rgba(255,255,255,.45) 2px,rgba(255,255,255,0) 6px);
+  animation:plat-twinkle 3.2s ease-in-out infinite alternate}
+@keyframes plat-sweep{0%,35%{left:-60%}75%,100%{left:130%}}
+@keyframes plat-twinkle{from{opacity:.35}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.pkc.tier-platinum::after,.lp-tier.tier-platinum::before{animation:none;left:55%;opacity:.5}
+  .pkc.tier-platinum::before{animation:none}}
+/* its price in polished metal lettering */
+.pkc.tier-platinum .price b{background:linear-gradient(100deg,#14221c 0%,#3d4852 38%,#76818c 50%,#3d4852 62%,#14221c 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
 .pkc.tier-gold{--t:#2A1F08;--t2:rgba(42,31,8,.74);--rl:rgba(42,31,8,.2);border-color:rgba(255,244,214,.85);background:var(--metal-gold)}
 .pkc.tier-silver{--t2:rgba(20,34,28,.68);--rl:rgba(20,34,28,.14);border-color:#fff;background:var(--metal-silver)}
 .pkc.tier .tg,.pkc.tier .price span,.pkc.tier .dep,.pkc.tier .inc-h{color:var(--t2)}
@@ -371,6 +397,16 @@ h1 em,h2 em,h3 em{font-style:italic;color:var(--sage)}
 .pkc.tier .pnote .ico{color:var(--t)}
 .pkc .badge{padding:8px 13px;border-radius:999px;background:var(--pine);color:var(--gold);font:600 11px/1 var(--mono);letter-spacing:.14em;
   text-transform:uppercase;white-space:nowrap;box-shadow:0 10px 22px -12px rgba(0,0,0,.6)}
+/* the client's note under the pass cards, highlighted (13 Dec 2026; templates/catalog/_pass_note.html) */
+.pk-note{display:grid;grid-template-columns:24px minmax(0,1fr);gap:16px;align-items:start;max-width:900px;margin:36px auto 0;
+  padding:22px 26px;border-radius:18px;border:1px solid rgba(217,154,58,.5);border-left:5px solid var(--gold);
+  background:linear-gradient(120deg,rgba(217,154,58,.2),rgba(217,154,58,.07));color:var(--paper);
+  box-shadow:0 30px 60px -36px rgba(0,0,0,.8)}
+.pk-note>.ico{width:24px;height:24px;color:var(--gold)}
+.pk-note .k{display:block;margin-bottom:9px;font:600 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.pk-note p{margin:0;font-size:16px;line-height:1.65}
+.pk-note b{color:#fff;font-weight:700}
+@media (max-width:600px){.pk-note{grid-template-columns:minmax(0,1fr);gap:10px;padding:18px 18px 18px 20px;margin-top:26px}.pk-note p{font-size:15px}}
 .cmp-wrap{overflow-x:auto;border-radius:22px;border:1px solid var(--line-l);background:#fff}
 table.cmp{width:100%;min-width:720px;border-collapse:collapse;color:var(--ink);font-size:15px}
 .cmp th,.cmp td{padding:15px 18px;border-bottom:1px solid var(--line-l);text-align:center;text-align-last:center}

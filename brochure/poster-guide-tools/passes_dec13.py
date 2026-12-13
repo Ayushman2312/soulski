@@ -362,34 +362,53 @@ remove_art[6].append(pymupdf.Rect(28.0, 751.5, 567.5, 753.6))
 rm(6, 41.5, 175.32, 781.5, 12.0); rm(6, 336.38, 553.98, 781.5, 12.0)
 nextup(6, "SEVEN DAYS", ((364.32, 395.49), (415.49, 565.97)), pymupdf.Rect(403.0, 824.3, 410.0, 831.2))
 
-# the Grand Mumtaz rooms, large: three photos a row, each row under its gold label (client, 13 Dec 2026)
+# the room names highlighted (client, 13 Dec 2026): gold capitals on a black label, as the guide's photo tags
+PILL_SIZE, PILL_H, PILL_PAD = 6.4, 14.0, 7.0
+
+
+def label_pill(p, x, base, label):
+    """A black label with gold mono capitals, its text on baseline `base`; returns the label's right edge."""
+    w = tw(label, "mono6", PILL_SIZE, LS["monoE"]) + 2 * PILL_PAD
+    box(p, x, base - 0.36 * PILL_SIZE - PILL_H / 2, w, PILL_H, f"background:{INK2}")
+    text(p, x + PILL_PAD, base, label, "mono6", PILL_SIZE, GOLD, LS["monoE"], max_lines=1)
+    return x + w
+
+
+# the Grand Mumtaz rooms, large: three photos a row, each row under its label (client, 13 Dec 2026)
 ROOM_H = 134.0
 ROOM = IMG / "stay" / "rooms"
 ROOM_ROWS = [
-    ("PREMIUM ROOM", 318.0, 326.0, [("premium-0-bedroom.webp", dict(fx=0.55), -0.8), ("premium-2-wardrobe.webp", dict(fx=0.45), 0.9),
+    ("PREMIUM ROOM", 315.0, 326.0, [("premium-0-bedroom.webp", dict(fx=0.55), -0.8), ("premium-2-wardrobe.webp", dict(fx=0.45), 0.9),
                                     ("premium-1-bathroom.webp", dict(fy=0.55), -0.6)]),
     ("PREMIUM EXECUTIVE ROOM", 486.0, 518.0, [("executive-1-bedroom.webp", dict(fx=0.5), 0.7), ("executive-2-bedroom.webp", dict(fx=0.5), -0.9),
                                               ("executive-4-bathtub.webp", dict(fy=0.55), 0.8)]),
 ]
 for _label, _lb, _top, _shots in ROOM_ROWS:
-    text(6, X0, _lb, _label, "mono", 6.4, GOLD, LS["monoE"])
+    label_pill(6, X0, _lb, _label)
     for _k, (_f, _kw, _deg) in enumerate(_shots):
         photo(6, X0 + _k * (CW + GAP), _top, CW, ROOM_H, 891, ROOM / _f, _deg, **_kw)
-# under the Premium Executive Room label: a WhatsApp button to ask for the upgrade, the message already written
+# under the Premium Executive Room label: a WhatsApp link to ask for the upgrade, the message already written. Plain
+# black capitals with an underline and an arrow (client, 13 Dec 2026: not a gold button), still clickable
 _wa = re.sub(r"\D", "", DATA["festival"]["whatsapp"])
 WA_MSG = ("Hello Social Ski Club, I would like to upgrade my accommodation to the Premium Executive Room for SOULSKI 2027. "
           "Could you please share the availability and the additional cost?")
 WA_URI = f"https://wa.me/{_wa}?text={urllib.parse.quote(WA_MSG)}"
-_bx, _bw = button(6, X0, 501.0, 16.0, "UPGRADE TO THIS CATEGORY AT EXTRA COST  →", 8.4, 9.0, WA_URI, seed=21)
-print(f"p6 upgrade button {_bw:.1f}pt wide -> {WA_URI[:60]}…")
+UP_LABEL, UP_SIZE, UP_B = "UPGRADE TO THIS CATEGORY AT EXTRA COST  →", 9.6, 506.0
+_bw = tw(UP_LABEL, "b900", UP_SIZE, 0.02)
+text(6, X0, UP_B, UP_LABEL, "b900", UP_SIZE, INK2, 0.02, max_lines=1)
+hline(6, X0, X0 + _bw, UP_B + 2.2, INK2, 0.8)
+LINKS[6].append((pymupdf.Rect(X0 - 2.0, UP_B - 9.5, X0 + _bw + 2.0, UP_B + 5.0), WA_URI))
+print(f"p6 upgrade link {_bw:.1f}pt wide -> {WA_URI[:60]}…")
 
 # the Silver Pass's 3-star property: smaller, one row, every photo in its own full frame (no cropping)
-SILVER = ["room-1-bed.jpg", "room-2-tv.jpg", "dining-hall.jpg", "window-view.webp"]
+SILVER = ["room-1-bed.jpg", "room-2-tv.jpg", "window-view.webp", "dining-hall.jpg"]   # window before dining (client)
 _asp = [Image.open(IMG3 / f).size for f in SILVER]
 _asp = [a / b for a, b in _asp]
 H3 = (X1 - X0 - (len(SILVER) - 1) * GAP) / sum(_asp)
 assert H3 < ROOM_H - 20.0 and 684.0 + H3 < 790.0, H3                                          # smaller than the Grand Mumtaz rooms
-text(6, X0, 676.0, "SILVER PASS · 3-STAR PROPERTY", "mono", 6.4, GOLD, LS["monoE"])
+_pr = label_pill(6, X0, 674.0, "SILVER PASS · 3-STAR PROPERTY")
+# the property's name beside its label (client, 13 Dec 2026)
+text(6, _pr + 9.0, 674.0 - 0.36 * PILL_SIZE + 0.36 * 12.0, "HOTEL FLUORESCENCE", "b800", 12.0, INK2, LS["b800"], max_lines=1)
 _x = X0
 for _f, _a, _deg in zip(SILVER, _asp, (-0.6, 0.7, -0.5, 0.6)):
     photo(6, _x, 684.0, H3 * _a, H3, 893, IMG3 / _f, _deg)
@@ -409,7 +428,7 @@ STEPS = [("cal", "BUILD YOUR WEEK", "Pick your pass, select the number of guests
          ("mail", "SIGN IN WITH YOUR EMAIL", "We send a 6-digit code. No password to remember."),
          ("wallet", "PAY AND PACK", "Pay the booking amount now, by UPI or bank transfer. Remaining balance due 30 days "
                                     "before the festival.")]
-ST_TOP, ST_H = 192.0, 172.0
+ST_TOP, ST_H = 192.0, 180.0
 for _i, (_ic, _t, _d) in enumerate(STEPS):
     _x = X0 + _i * (CW + GAP)
     box(7, _x, ST_TOP, CW, ST_H, f"background:{TILE};clip-path:polygon(0 0,calc(100% - {NOTCH}pt) 0,100% {NOTCH}pt,100% 100%,0 100%)")
@@ -420,9 +439,14 @@ for _i, (_ic, _t, _d) in enumerate(STEPS):
     assert _db + 12.0 < ST_TOP + ST_H, (_t, _db)
     if _i < 2:   # a pine link with a gold arrow between this step and the next
         badge_icon(7, _x + CW + GAP / 2 - 9.0, ST_TOP + ST_H / 2 - 9.0, 18.0, "arrow", 0.62)
-# a photo of the week itself, torn-edge like the guide's others, with its tag
-PH7_TOP, PH7_H = 390.0, 322.0
-photo(7, X0, PH7_TOP, X1 - X0, PH7_H, 628, IMG / "photos" / "c-bonfire-wide.webp", -0.4, tag="BONFIRE NIGHT", fy=0.55)
+# three photos of the week in a row (client, 13 Dec 2026): the Kashmiri Sufi Night, First Tracks (from the Seven Days
+# page) and the Kashmiri Wazwan Dinner; torn-edge like the guide's others (the Snow Yoga photo's edge), each tagged
+PH7_TOP, PH7_H = 398.0, 304.0
+PH7 = [("c-sufi-tall.webp", "KASHMIRI SUFI NIGHT", dict(fx=0.5), -0.7),
+       ("day-first-tracks.jpg", "FIRST TRACKS", dict(fx=0.5, fy=0.4), 0.6),
+       ("c-wazwan-sq.webp", "KASHMIRI WAZWAN DINNER", dict(fx=0.5), -0.5)]
+for _k, (_f, _tag, _kw, _deg) in enumerate(PH7):
+    photo(7, X0 + _k * (CW + GAP), PH7_TOP, CW, PH7_H, 622, IMG / "photos" / _f, _deg, tag=_tag, **_kw)
 # the rule and the two buttons that were on the accommodation page (rounds 8 to 10)
 hline(7, 28.5, 567.0, 752.2, INK, 0.8)
 button(7, 28.5, 777.4, 28.0, "CLICK HERE TO BOOK NOW  →", 12.0, 13.0, SITE + "/book/", seed=11)

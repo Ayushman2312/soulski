@@ -24,8 +24,8 @@ def _cover(src, w, h, fx=0.5, fy=0.5, zoom=1.0):
     sw, sh = im.size
     s = max(w / sw, h / sh) * zoom
     cw, ch = w / s, h / s
-    x0 = min(max(fx * sw - cw / 2, 0), sw - cw)
-    y0 = min(max(fy * sh - ch / 2, 0), sh - ch)
+    x0 = max(min(max(fx * sw - cw / 2, 0), sw - cw), 0)   # the outer max: a full-size side can be a hair over by rounding
+    y0 = max(min(max(fy * sh - ch / 2, 0), sh - ch), 0)
     return im.resize((w, h), Image.LANCZOS, box=(x0, y0, x0 + cw, y0 + ch))
 
 
