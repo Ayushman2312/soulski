@@ -3,6 +3,7 @@
 Run:  python manage.py test bookings
 """
 import io
+import re
 import shutil
 import tempfile
 
@@ -125,8 +126,6 @@ class EventPassTests(TestCase):
         self.assertContains(r, 'value="/pass/details/#steps"', html=False)
 
     def test_sign_in_returns_to_the_details(self):
-        import re
-
         self._choose()
         self.client.post(reverse("accounts:login"), {"email": "new@x.co", "next": "/pass/details/#steps"})
         code = re.search(r"\b(\d{6})\b", mail.outbox[-1].subject).group(1)
@@ -212,26 +211,20 @@ class EventPassTests(TestCase):
             self.assertTrue(any(a.get("Content-ID") == "<payment-proof>" for a in m.attachments), m.to)
             for text in (html, m.body, m.subject):
                 self.assertNotIn("SOULSKI", text)
-        # the guest only sees a thank-you, nothing about waiting or verifying (client, 28 Dec 2026)
-        guest = next(m for m in mail.outbox if m.to == ["buyer@x.co"])
-        page = self.client.get(reverse("accounts:booking", args=[b.ref])).content.decode()
-        for text in (page, self.client.get(reverse("accounts:dashboard")).content.decode(), guest.alternatives[0][0], guest.body):
-            self.assertIn("Thank you for making the", text)
-            for word in ("await", "verif", "under review", "Requested"):
-                self.assertNotIn(word, text)
-        for text in (page, guest.alternatives[0][0], guest.body):
-            self.assertIn("Our team will reach out to you shortly.", text)
-        self.assertRedirects(self.client.get(url), reverse("accounts:booking", args=[b.ref]))  # the used link says the same
-        # the sales email has no approve / reject (client, 28 Dec 2026): the payment is approved in the admin
-        for m in mail.outbox:
-            for text in (m.alternatives[0][0], m.body):
-                for word in ("approve", "reject", "/book/review/"):
-                    self.assertNotIn(word, text.lower())
+        # from here on the same as a festival booking (client, 28 Dec 2026): awaiting verification, then approve from the sales email
+        page = self.client.get(reverse("accounts:booking", args=[b.ref]))
+        self.assertContains(page, "Awaiting verification")
+        self.assertContains(page, "Our team is verifying your payment screenshot")
+        self.assertContains(self.client.get(reverse("accounts:dashboard")), "Payment: awaiting verification")
+        sales = next(m for m in mail.outbox if m.to == ["sales1@x.co"])
+        self.assertIn("Verify payment", sales.subject)
+        for text in ("Approve now", "Reject"):
+            self.assertIn(text, sales.alternatives[0][0])
+        link = re.search(r"(/book/review/[^?\s\"]+)\?action=approve", sales.body).group(1)
+        self.assertContains(self.client.get(link), "Alpha Pass × 2, Beta Pass × 1")
         mail.outbox.clear()
-        staff = self.client_class()
-        staff.force_login(User.objects.create_superuser("boss@x.co", "pw"))
         with self.captureOnCommitCallbacks(execute=True):
-            staff.post(reverse("admin:bookings_payment_changelist"), {"action": "approve_selected", "_selected_action": [Payment.objects.get().pk]})
+            self.client.post(link, {"decision": "approve"})
         b.refresh_from_db()
         self.assertEqual((b.status, b.payment_status, b.balance), (Booking.PAID, Booking.PAY_APPROVED, 0))
         self.assertEqual([m.to for m in mail.outbox], [["buyer@x.co"]])

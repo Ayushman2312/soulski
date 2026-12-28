@@ -117,8 +117,7 @@ def _proof(p):
 
 @shared_task(**RETRY)
 def send_payment_for_review(payment_id, email, base):
-    """To one sales team address: the screenshot (embedded and attached) with Approve now / Reject links for them alone.
-    A /pass order has no such links (client, 28 Dec 2026): the team decides it in the admin."""
+    """To one sales team address: the screenshot (embedded and attached) with Approve now / Reject links for them alone."""
     from django.urls import reverse
 
     from bookings.models import Payment
@@ -126,27 +125,26 @@ def send_payment_for_review(payment_id, email, base):
 
     p = Payment.objects.select_related("booking__user", "booking__package").get(pk=payment_id)
     b = p.booking
+    url = base + reverse("bookings:review", args=[review_token(p, email)])
     lead = b.lead
     ctx = {"p": p, "b": b, "reviewer": email, "days": settings.PAYMENT_REVIEW_DAYS,
-           "guest": (lead and lead.name) or b.user.full_name or b.user.email, "phone": (lead and lead.phone) or b.user.phone}
-    if not b.is_pass_order:
-        url = base + reverse("bookings:review", args=[review_token(p, email)])
-        ctx |= {"approve_url": f"{url}?action=approve", "reject_url": f"{url}?action=reject"}
+           "guest": (lead and lead.name) or b.user.full_name or b.user.email, "phone": (lead and lead.phone) or b.user.phone,
+           "approve_url": f"{url}?action=approve", "reject_url": f"{url}?action=reject"}
 
-    _send(f"[{_brand(b)}] {'Pass payment' if b.is_pass_order else 'Verify payment'} · {b.ref} · ₹{p.amount:,}", email, "payment_review", ctx,
+    _send(f"[{_brand(b)}] Verify payment · {b.ref} · ₹{p.amount:,}", email, "payment_review", ctx,
           reply_to=[b.user.email], extra=_proof(p))
 
 
 @shared_task(**RETRY)
 def send_payment_received(payment_id, base):
-    """To the guest who paid for event passes: a thank-you, with a copy of their screenshot (client, 28 Dec 2026)."""
+    """To the guest who paid for event passes: we have your screenshot, with a copy of it (client, 28 Dec 2026)."""
     from django.urls import reverse
 
     from bookings.models import Payment
 
     p = Payment.objects.select_related("booking__user").get(pk=payment_id)
     b = p.booking
-    _send(f"Thank you for making the payment · {b.ref}", b.user.email, "payment_received",
+    _send(f"We've received your payment screenshot · {b.ref}", b.user.email, "payment_received",
           {"p": p, "b": b, "user": b.user, "url": base + reverse("accounts:booking", args=[b.ref])},
           reply_to=[settings.TEAM_EMAIL], extra=_proof(p))
 

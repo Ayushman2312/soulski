@@ -179,8 +179,7 @@ class BookingAdmin(PassOrderInlinesMixin, PayLinkAdminMixin, admin.ModelAdmin):
 
 @admin.register(Payment)
 class PaymentAdmin(SafeDateHierarchy, admin.ModelAdmin):
-    """Every payment a guest has sent. Decide here too, or from the Approve now / Reject buttons in the email
-    (festival bookings only: the email for a /pass order has no buttons, so those are decided here)."""
+    """Every payment a guest has sent. Decide here too, or from the Approve now / Reject buttons in the email."""
     list_display = ("booking", "guest", "amount_display", "plan", "method", "reference", "status_pill", "submitted_at", "reviewed_by")
     list_filter = ("status", "method", "plan")
     search_fields = ("booking__ref", "booking__user__email", "reference")
@@ -268,8 +267,7 @@ class EventPassAdmin(admin.ModelAdmin):
 
 @admin.register(SalesTeamEmail)
 class SalesTeamEmailAdmin(admin.ModelAdmin):
-    """Each active address gets its own 'please verify this payment' email with Approve now / Reject buttons
-    (no buttons for a /pass order)."""
+    """Each active address gets its own 'please verify this payment' email with Approve now / Reject buttons."""
     list_display = ("email", "name", "is_active", "added_at")
     list_editable = ("is_active",)
     search_fields = ("email", "name")

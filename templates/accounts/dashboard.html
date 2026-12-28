@@ -26,7 +26,7 @@
       <div class="bk">
         <a class="bk-link" href="{% url 'accounts:booking' b.ref %}" aria-label="Booking {{ b.ref }}: {{ b.items_label }}"></a>
         <div class="ph"><img src="{% if b.is_pass_order %}{{ b.passes.all.0.event_pass.image.url }}{% else %}{% static b.package.image|default:'img/photos/s-powder.jpg' %}{% endif %}" alt="" loading="lazy"></div>
-        <div style="min-width:0">{% if b.pass_thanks %}<span class="status p-approved">Thank you for making the payment</span>{% else %}<span class="status s-{{ b.status }}">{{ b.get_status_display }}</span> <span class="status p-{{ b.payment_status }}">Payment: {{ b.get_payment_status_display|lower }}</span>{% endif %}
+        <div style="min-width:0"><span class="status s-{{ b.status }}">{{ b.get_status_display }}</span> <span class="status p-{{ b.payment_status }}">Payment: {{ b.get_payment_status_display|lower }}</span>
           <h3 style="margin-top:8px">{% if b.is_pass_order %}{{ b.items_label }}{% else %}{{ b.package.name|default:"Activities only" }}{% endif %}</h3>
           <div class="meta"><span class="mono">{{ b.ref }}</span><span>{{ b.guests }} guest{{ b.guests|pluralize }}</span>{% if b.week %}<span>Week {{ b.week }}</span>{% endif %}{% if b.room %}<span>{{ b.room_label }}</span>{% endif %}{% if not b.is_pass_order %}<span>{{ b.lines.all|length }} activit{{ b.lines.all|length|pluralize:"y,ies" }}</span>{% endif %}<span>{{ b.created_at|fdate:"y" }}</span></div></div>
         <div class="tot"><b>{{ b.total|inr }}</b><span class="muted" style="font-size:13px">{% if b.amount_paid %}{{ b.amount_paid|inr }} paid{% else %}total{% endif %}</span>

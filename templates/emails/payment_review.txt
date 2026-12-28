@@ -1,4 +1,4 @@
-{% load soulski %}{% if b.is_pass_order %}A guest has paid for passes and sent the screenshot.{% else %}A guest has sent a payment screenshot. Please verify it.{% endif %}
+{% load soulski %}A guest has sent a payment screenshot. Please verify it.
 
 Booking: {{ b.ref }} · {{ b.items_label }}{% if b.week %} · Week {{ b.week }}{% endif %}
 Guest: {{ guest }} <{{ b.user.email }}>{% if phone %} · {{ phone }}{% endif %}
@@ -9,9 +9,9 @@ Booking total: {{ b.total|inr }}{% if b.amount_paid %} · {{ b.amount_paid|inr }
 Guests:
 {% for g in b.people.all %}{{ forloop.counter }}. {{ g.name }} · {{ g.phone }} · {{ g.age }} yrs{% if g.event_pass %} · {{ g.event_pass.name }}{% endif %}
 {% endfor %}{% endif %}
-The screenshot is attached.{% if approve_url %}
+The screenshot is attached.
 
 Approve now: {{ approve_url }}
 Reject: {{ reject_url }}
 
-Each link opens a secure page where you confirm the decision. The links expire in {{ days }} days.{% endif %}
+Each link opens a secure page where you confirm the decision. The links expire in {{ days }} days.

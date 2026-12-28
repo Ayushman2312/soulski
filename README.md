@@ -85,7 +85,7 @@ A separate page with its own passes, apart from the festival passes on Book Now.
 - Pass image: 1080 × 1350 px (portrait) is recommended, but any size and shape is accepted and shown whole, never cropped. JPG, PNG or WebP, up to 8 MB.
 - A pass has no quantity limit. One order can hold up to 300 passes in all (`ORDER_MAX` in `bookings/pass_views.py`): each pass needs a guest's details, and Django refuses a form with more than 1,000 fields.
 - The guest picks quantities, signs in with an email code, adds a name, number and age for each pass, agrees to each pass's terms (shown in a popup) and pays the full amount on the usual payment page.
-- Once they upload the payment screenshot, it is emailed to the guest and to every address in *Admin → Bookings → Sales team emails*, with the names, numbers and ages. The sales email for a pass order has no Approve / Reject buttons: decide it in *Admin → Bookings → Payments* (tick the payment, then choose the action), and the guest is emailed the result.
+- Once they upload the payment screenshot, it is emailed to the guest and to every address in *Admin → Bookings → Sales team emails*, with the names, numbers and ages. From there it is the same as for festival bookings: the order shows *Awaiting verification* and the sales email has the Approve / Reject buttons.
 - Orders are in Bookings and the CRM with the type *Event pass order*.
 
 ## Tests
