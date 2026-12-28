@@ -3,7 +3,7 @@
 .pass-card{display:flex;flex-direction:column;min-width:0;border-radius:22px;overflow:hidden;background:#fff;border:1.5px solid var(--line-l);
   box-shadow:0 30px 60px -44px rgba(18,38,31,.55);transition:border-color .25s,box-shadow .25s}
 .pass-card.on{border-color:var(--moss);box-shadow:inset 0 0 0 1px var(--moss),0 30px 60px -44px rgba(18,38,31,.55)}
-.pass-card img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:var(--stone)}
+.pass-card img{display:block;width:100%;height:auto;background:var(--stone)}
 .pass-b{display:flex;flex-direction:column;flex:1;padding:clamp(16px,1.8vw,22px)}
 .pass-b h3{margin:0;font-size:clamp(23px,2vw,28px);overflow-wrap:anywhere}
 .pass-p{margin:8px 0 18px;text-align:left}

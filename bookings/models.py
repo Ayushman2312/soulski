@@ -290,7 +290,7 @@ class PaymentLink(models.Model):
         return "Open" if self.booking.can_pay else "Closed"
 
 
-PASS_IMAGE_W, PASS_IMAGE_H = 1080, 1350  # what the admin asks for: portrait, 4:5 (the page shows the image at this shape)
+PASS_IMAGE_W, PASS_IMAGE_H = 1080, 1350  # what the admin suggests; any size is accepted
 
 
 class PassImageStorage(PrivateStorage):
@@ -320,8 +320,8 @@ class EventPass(models.Model):
     name = models.CharField(max_length=80)
     image = models.ImageField(
         "Pass image", storage=pass_image_storage, upload_to=pass_image_path, max_length=120,
-        help_text=f"Size: {PASS_IMAGE_W} × {PASS_IMAGE_H} px (portrait, 4:5). JPG, PNG or WebP, up to 8 MB. "
-                  "Another size is accepted only if it is larger and has the same 4:5 shape.")
+        help_text=f"Recommended size: {PASS_IMAGE_W} × {PASS_IMAGE_H} px (portrait). Any other size works too and is shown whole. "
+                  "JPG, PNG or WebP, up to 8 MB. Use the same shape for both passes so their cards line up.")
     price = models.PositiveIntegerField("Pass price (₹)", validators=[MinValueValidator(1)], help_text="Per pass, in rupees. The guest pays the full amount.")
     terms = models.TextField("Terms of this pass", help_text="Opens in a popup. The guest must agree to it before paying. Leave an empty line between paragraphs.")
     is_active = models.BooleanField("Show on /pass", default=True)

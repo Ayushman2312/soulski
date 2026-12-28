@@ -82,7 +82,7 @@ A booking is a **request** (no online payment yet). The team confirms it in `/ad
 
 A separate page with its own passes, apart from the festival passes on Book Now. Set them up in *Admin → Bookings → Event passes (/pass page)*: name, image, price and the terms. Every pass with *Show on /pass* ticked is shown; if there are none, the page says passes are not on sale.
 
-- **Pass image size: 1080 × 1350 px** (portrait, 4:5), JPG, PNG or WebP, up to 8 MB. The admin refuses other shapes, so an image is never cropped.
+- Pass image: 1080 × 1350 px (portrait) is recommended, but any size and shape is accepted and shown whole, never cropped. JPG, PNG or WebP, up to 8 MB.
 - A pass has no quantity limit. One order can hold up to 300 passes in all (`ORDER_MAX` in `bookings/pass_views.py`): each pass needs a guest's details, and Django refuses a form with more than 1,000 fields.
 - The guest picks quantities, signs in with an email code, adds a name, number and age for each pass, agrees to each pass's terms (shown in a popup) and pays the full amount on the usual payment page.
 - Once they upload the payment screenshot, it is emailed to the guest and to every address in *Admin → Bookings → Sales team emails*, with the names, numbers and ages. The sales email for a pass order has no Approve / Reject buttons: decide it in *Admin → Bookings → Payments* (tick the payment, then choose the action), and the guest is emailed the result.

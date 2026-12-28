@@ -3,7 +3,7 @@ import re
 from core.templatetags.soulski import inr
 from django import forms
 
-from .models import PASS_IMAGE_H, PASS_IMAGE_W, BookingGuest, EventPass, Payment
+from .models import BookingGuest, EventPass, Payment
 
 
 class GuestChecks:
@@ -81,7 +81,7 @@ class PassTermsForm(forms.Form):
 
 
 class EventPassAdminForm(forms.ModelForm):
-    """Checks the image's shape, so a pass never shows cropped or stretched on the page."""
+    """Any width, height and shape of image is accepted (client, 28 Dec 2026); it only has to be a real image file."""
 
     class Meta:
         model = EventPass
@@ -90,15 +90,11 @@ class EventPassAdminForm(forms.ModelForm):
     def clean_image(self):
         from .payments import BadImage, redraw
 
-        def size(w, h):
-            if w < PASS_IMAGE_W or h < PASS_IMAGE_H or abs(w / h - PASS_IMAGE_W / PASS_IMAGE_H) > 0.01:
-                raise BadImage(f"This image is {w} × {h} px. Please upload one of {PASS_IMAGE_W} × {PASS_IMAGE_H} px (portrait, 4:5).")
-
         upload = self.cleaned_data["image"]
         if "image" not in self.changed_data:
             return upload
         try:
-            return redraw(upload, "image", size, quality=90)
+            return redraw(upload, "image", quality=90)
         except BadImage as e:
             raise forms.ValidationError(str(e))
 

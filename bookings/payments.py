@@ -266,9 +266,9 @@ def clean_screenshot(upload):
     return redraw(upload, "screenshot")
 
 
-def redraw(upload, what, check=None, quality=86):
+def redraw(upload, what, quality=86):
     """Check the upload is a real image and re-draw it as a fresh JPEG (max 2000px): nothing but pixels survive.
-    what: the word used in the messages; check(width, height) may raise BadImage for a wrong size."""
+    what: the word used in the messages."""
     from PIL import Image, ImageOps, UnidentifiedImageError
 
     limit = settings.PAYMENT_MAX_UPLOAD_MB * 1024 * 1024
@@ -287,8 +287,6 @@ def redraw(upload, what, check=None, quality=86):
         with Image.open(upload) as img:
             img.load()
             img = ImageOps.exif_transpose(img)
-            if check:
-                check(*img.size)
             if img.mode not in ("RGB", "L"):
                 bg = Image.new("RGB", img.size, (255, 255, 255))
                 rgba = img.convert("RGBA")

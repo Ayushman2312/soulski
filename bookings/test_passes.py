@@ -64,13 +64,14 @@ class EventPassTests(TestCase):
         return self.client.post(reverse("admin:bookings_eventpass_add"), {
             "name": "Gamma", "price": 999, "terms": "T", "is_active": "on", "order": 3, "image": image})
 
-    def test_admin_upload_checks_the_size(self):
+    def test_admin_upload_takes_any_size(self):
         self.client.force_login(User.objects.create_superuser("root@x.co", "pw"))
         self.assertContains(self.client.get(reverse("admin:bookings_eventpass_add")), "1080 × 1350 px")
-        for size in ((1350, 1080), (540, 675), (1080, 1080)):
-            r = self._admin_post(png(size))
-            self.assertContains(r, f"This image is {size[0]} × {size[1]} px")
-        self.assertFalse(EventPass.objects.filter(name="Gamma").exists())
+        for size in ((1350, 1080), (200, 300), (1080, 1080), (3000, 500)):
+            self.assertEqual(self._admin_post(png(size)).status_code, 302, size)
+        r = self._admin_post(SimpleUploadedFile("x.png", b"not an image", content_type="image/png"))
+        self.assertEqual(r.status_code, 200)  # still has to be an image
+        EventPass.objects.filter(name="Gamma").delete()
         self.assertEqual(self._admin_post(png((1080, 1350))).status_code, 302)
         p = EventPass.objects.get(name="Gamma")
         r = self.client.get(p.image.url)

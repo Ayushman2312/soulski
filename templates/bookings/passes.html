@@ -60,7 +60,7 @@ Pay now opens the same private payment page as Book Now (pay.html). See bookings
           <div class="pass-grid">
             {% for x in lines %}
             <article class="pass-card" data-pass="{{ x.p.pk }}" data-price="{{ x.p.price }}">
-              <img src="{{ x.p.image.url }}" alt="{{ x.p.name }}" width="1080" height="1350" decoding="async">
+              <img src="{{ x.p.image.url }}" alt="{{ x.p.name }}" decoding="async">
               <div class="pass-b">
                 <h3>{{ x.p.name }}</h3>
                 <p class="pass-p"><b>{{ x.p.price|inr }}</b> <span>per pass</span></p>
