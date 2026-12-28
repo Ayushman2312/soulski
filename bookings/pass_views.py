@@ -18,12 +18,15 @@ from .forms import PassGuestForm, PassTermsForm, guest_formset
 from .models import Booking, BookingGuest, BookingPass, EventPass
 
 DRAFT = "pass_draft"  # {event pass id (as text): quantity}
+# A pass has no limit of its own (client, 28 Dec 2026). This is only what one details form can carry (3 fields a guest,
+# and Django refuses a form over 1,000 fields); it also stops a made-up number like 999999999 from bringing the site down.
+ORDER_MAX = 300
 STEPS = [(1, "Passes"), (2, "Your details"), (3, "Payment")]
 
 
-def _qty(value, p):
+def _qty(value):
     try:
-        return max(0, min(p.max_qty, int(value)))
+        return max(0, int(value))
     except (TypeError, ValueError):
         return 0
 
@@ -33,7 +36,7 @@ def _lines(request):
     draft = request.session.get(DRAFT) or {}
     out = []
     for p in EventPass.objects.filter(is_active=True):
-        qty = _qty(draft.get(str(p.pk)), p)
+        qty = _qty(draft.get(str(p.pk)))
         out.append({"p": p, "qty": qty, "total": qty * p.price})
     return out
 
@@ -50,8 +53,12 @@ def _to(name):
 # ---------------------------------------------------------------- 1 · passes
 def choose(request):
     if request.method == "POST":
-        request.session[DRAFT] = {str(p.pk): _qty(request.POST.get(f"qty_{p.pk}"), p) for p in EventPass.objects.filter(is_active=True)}
-        if not any(request.session[DRAFT].values()):
+        draft = {str(p.pk): _qty(request.POST.get(f"qty_{p.pk}")) for p in EventPass.objects.filter(is_active=True)}
+        if sum(draft.values()) > ORDER_MAX:
+            messages.error(request, f"To buy more than {ORDER_MAX} passes together, please place more than one order or speak to our team.")
+            return _to("passes:choose")
+        request.session[DRAFT] = draft
+        if not any(draft.values()):
             messages.error(request, "Choose at least one pass to continue.")
             return _to("passes:choose")
         return _to("passes:details")

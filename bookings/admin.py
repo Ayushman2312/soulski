@@ -246,11 +246,11 @@ class PaymentLinkAdmin(SafeDateHierarchy, admin.ModelAdmin):
 class EventPassAdmin(admin.ModelAdmin):
     """The passes on the /pass page: upload each pass's image here and set its price and terms."""
     form = EventPassAdminForm
-    list_display = ("thumb", "name", "price", "max_qty", "is_active", "order")
+    list_display = ("thumb", "name", "price", "is_active", "order")
     list_display_links = ("thumb", "name")
     list_editable = ("price", "is_active", "order")
     readonly_fields = ("preview",)
-    fields = ("name", "image", "preview", "price", "max_qty", "terms", "is_active", "order")
+    fields = ("name", "image", "preview", "price", "terms", "is_active", "order")
 
     def _img(self, obj, height):
         if not obj.image:

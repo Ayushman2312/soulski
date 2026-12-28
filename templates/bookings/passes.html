@@ -66,7 +66,7 @@ Pay now opens the same private payment page as Book Now (pay.html). See bookings
                 <p class="pass-p"><b>{{ x.p.price|inr }}</b> <span>per pass</span></p>
                 <div class="pass-q">
                   <span id="ql-{{ x.p.pk }}">Quantity</span>
-                  <div class="stepper" data-min="0" data-max="{{ x.p.max_qty }}"><button type="button" aria-label="One {{ x.p.name }} fewer">−</button><input type="number" name="qty_{{ x.p.pk }}" value="{{ x.qty }}" min="0" max="{{ x.p.max_qty }}" readonly aria-labelledby="ql-{{ x.p.pk }}"><button type="button" aria-label="One {{ x.p.name }} more">+</button></div>
+                  <div class="stepper" data-min="0" data-max="Infinity"><button type="button" aria-label="One {{ x.p.name }} fewer">−</button><input type="number" name="qty_{{ x.p.pk }}" value="{{ x.qty }}" min="0" step="1" inputmode="numeric" aria-labelledby="ql-{{ x.p.pk }}"><button type="button" aria-label="One {{ x.p.name }} more">+</button></div>
                 </div>
               </div>
             </article>

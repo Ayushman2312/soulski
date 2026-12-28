@@ -39,7 +39,7 @@ class EventPassTests(TestCase):
 
         cache.clear()
         self.a = EventPass.objects.create(name="Alpha Pass", price=2500, terms="Alpha terms.\n\n<b>No refunds</b>", image=png((1080, 1350)), order=1)
-        self.b = EventPass.objects.create(name="Beta Pass", price=4000, terms="Beta terms.", image=png((1080, 1350)), order=2, max_qty=3)
+        self.b = EventPass.objects.create(name="Beta Pass", price=4000, terms="Beta terms.", image=png((1080, 1350)), order=2)
         self.user = User.objects.create_user("buyer@x.co")
 
     def _choose(self, a=2, b=1):
@@ -62,7 +62,7 @@ class EventPassTests(TestCase):
     def _admin_post(self, image):
         self.client.force_login(User.objects.create_superuser(f"boss{User.objects.count()}@x.co", "pw"))
         return self.client.post(reverse("admin:bookings_eventpass_add"), {
-            "name": "Gamma", "price": 999, "max_qty": 5, "terms": "T", "is_active": "on", "order": 3, "image": image})
+            "name": "Gamma", "price": 999, "terms": "T", "is_active": "on", "order": 3, "image": image})
 
     def test_admin_upload_checks_the_size(self):
         self.client.force_login(User.objects.create_superuser("root@x.co", "pw"))
@@ -79,7 +79,7 @@ class EventPassTests(TestCase):
         r.close()
         # saving again without a new image keeps the current one
         self.client.post(reverse("admin:bookings_eventpass_change", args=[p.pk]), {
-            "name": "Gamma 2", "price": 999, "max_qty": 5, "terms": "T", "is_active": "on", "order": 3})
+            "name": "Gamma 2", "price": 999, "terms": "T", "is_active": "on", "order": 3})
         self.assertEqual(EventPass.objects.get(pk=p.pk).image.name, p.image.name)
         self.assertEqual(EventPass.objects.get(pk=p.pk).name, "Gamma 2")
 
@@ -108,9 +108,16 @@ class EventPassTests(TestCase):
     def test_quantities(self):
         self.assertRedirects(self._choose(0, 0), "/pass/#steps", fetch_redirect_response=False)
         self.assertRedirects(self.client.get("/pass/details/"), "/pass/#steps", fetch_redirect_response=False)
-        self._choose(2, 99)  # over the most per order: capped
+        self._choose(2, 99)  # a pass has no limit of its own
         r = self.client.get("/pass/")
-        self.assertEqual((r.context["count"], r.context["total"]), (5, 2 * 2500 + 3 * 4000))
+        self.assertEqual((r.context["count"], r.context["total"]), (101, 2 * 2500 + 99 * 4000))
+        self._choose(1, 999999999)  # more than one form can carry: refused, and the last choice is kept
+        r = self.client.get("/pass/")
+        self.assertContains(r, "To buy more than 300 passes together")
+        self.assertEqual(r.context["count"], 101)
+        self._choose("abc", -4)
+        self.assertEqual(self.client.get("/pass/").context["count"], 0)
+        self._choose()
         # signed out: sign in first, then straight back here
         r = self.client.get("/pass/details/")
         self.assertContains(r, "Sign in with your email")
@@ -167,6 +174,14 @@ class EventPassTests(TestCase):
         Booking.objects.create(user=self.user, guests=1, package_unit_price=95000)
         self._order()
         self.assertEqual(Booking.objects.count(), 2)
+
+    def test_the_largest_order(self):
+        self.client.force_login(self.user)
+        self._choose(100, 200)
+        data = self._people(300, **{f"g-{i}-age": 30 for i in range(300)}, **{f"g-{i}-phone": "+91 90000 00000" for i in range(300)})
+        self.assertEqual(self.client.post("/pass/details/", data).status_code, 302)
+        b = Booking.objects.get(kind=Booking.PASS)
+        self.assertEqual((b.guests, b.people.count(), b.total), (300, 300, 100 * 2500 + 200 * 4000))
 
     # ---------------------------------------------------------------- payment
     def test_pay_screenshot_and_emails(self):

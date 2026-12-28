@@ -12,7 +12,7 @@ import secrets
 
 from django.conf import settings
 from django.core.files.storage import FileSystemStorage
-from django.core.validators import MaxValueValidator, MinValueValidator
+from django.core.validators import MinValueValidator
 from django.db import models
 
 from catalog.models import Activity, ItineraryDay, Package, RoomType
@@ -323,8 +323,6 @@ class EventPass(models.Model):
         help_text=f"Size: {PASS_IMAGE_W} × {PASS_IMAGE_H} px (portrait, 4:5). JPG, PNG or WebP, up to 8 MB. "
                   "Another size is accepted only if it is larger and has the same 4:5 shape.")
     price = models.PositiveIntegerField("Pass price (₹)", validators=[MinValueValidator(1)], help_text="Per pass, in rupees. The guest pays the full amount.")
-    max_qty = models.PositiveSmallIntegerField("Most per order", default=10, validators=[MinValueValidator(1), MaxValueValidator(10)],
-                                               help_text="How many of this pass one guest can buy at once (1 to 10)")
     terms = models.TextField("Terms of this pass", help_text="Opens in a popup. The guest must agree to it before paying. Leave an empty line between paragraphs.")
     is_active = models.BooleanField("Show on /pass", default=True)
     order = models.PositiveSmallIntegerField(default=0, help_text="Lowest first")
