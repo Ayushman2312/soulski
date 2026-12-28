@@ -78,6 +78,15 @@ Barfi replies in the format the guest asks for: "compare …" or "… in a table
 
 A booking is a **request** (no online payment yet). The team confirms it in `/admin/` by changing the status: Requested → Confirmed → Deposit paid → Paid in full. Guests see the progress in their account. A payment gateway (Razorpay etc.) can be added later on the confirmation step.
 
+## Event passes (/pass)
+
+A separate page with its own passes, apart from the festival passes on Book Now. Set them up in *Admin → Bookings → Event passes (/pass page)*: name, image, price, the most per order, and the terms. Every pass with *Show on /pass* ticked is shown; if there are none, the page says passes are not on sale.
+
+- **Pass image size: 1080 × 1350 px** (portrait, 4:5), JPG, PNG or WebP, up to 8 MB. The admin refuses other shapes, so an image is never cropped.
+- The guest picks quantities, signs in with an email code, adds a name, number and age for each pass, agrees to each pass's terms (shown in a popup) and pays the full amount on the usual payment page.
+- Once they upload the payment screenshot, it is emailed to the guest and to every address in *Admin → Bookings → Sales team emails*, with the names, numbers and ages. The sales email for a pass order has no Approve / Reject buttons: decide it in *Admin → Bookings → Payments* (tick the payment, then choose the action), and the guest is emailed the result.
+- Orders are in Bookings and the CRM with the type *Event pass order*.
+
 ## Tests
 
 ```powershell

@@ -1,0 +1,15 @@
+{% load soulski %}Hi {{ user.first_name }},
+
+Thank you. We've received your payment screenshot for {{ p.amount|inr }} (booking {{ b.ref }}). Our team is verifying it and will email you once it's confirmed.
+
+{% for l in b.passes.all %}{{ l.event_pass.name }} · {{ l.unit_price|inr }} × {{ l.qty }} = {{ l.line_total|inr }}
+{% endfor %}Total: {{ b.total|inr }}
+
+Guests:
+{% for g in b.people.all %}{{ forloop.counter }}. {{ g.name }} · {{ g.phone }} · {{ g.age }} yrs{% if g.event_pass %} · {{ g.event_pass.name }}{% endif %}
+{% endfor %}
+A copy of your screenshot is attached.
+
+View your booking: {{ url }}
+
+The {{ festival.organiser|default:"Social Ski Club" }} team

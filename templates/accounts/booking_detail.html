@@ -22,7 +22,7 @@
         <p class="rule-note" style="margin:0;padding:0;border:0">{% icon 'clock' %}<span>Thank you. Our team is verifying your payment screenshot and will email you once it is verified.</span></p>
         {% elif b.can_pay %}
         <div class="paypanel-row">
-          <p>{% if b.payment_status == 'rejected' %}We couldn't verify your last payment. Please try again or upload a clearer screenshot.{% elif b.deposit_due %}Pay your deposit of <b>{{ b.deposit_due|inr }}</b> by UPI or bank transfer to confirm your booking. You can also pay the full amount or any amount you choose.{% else %}Your place is secured. The balance of <b>{{ b.balance|inr }}</b> can be paid here, in full or in parts, by UPI or bank transfer.{% endif %}</p>
+          <p>{% if b.payment_status == 'rejected' %}We couldn't verify your last payment. Please try again or upload a clearer screenshot.{% elif b.is_pass_order %}Pay <b>{{ b.balance|inr }}</b> by UPI or bank transfer to confirm your passes.{% elif b.deposit_due %}Pay your deposit of <b>{{ b.deposit_due|inr }}</b> by UPI or bank transfer to confirm your booking. You can also pay the full amount or any amount you choose.{% else %}Your place is secured. The balance of <b>{{ b.balance|inr }}</b> can be paid here, in full or in parts, by UPI or bank transfer.{% endif %}</p>
           <a class="btn dk" href="{% url 'bookings:pay_start' b.ref %}">{% icon 'lock' %} Pay now <span class="arrow"></span></a>
         </div>
         {% else %}
@@ -34,7 +34,7 @@
       <div class="panel"><div class="idx"><span>01</span><i></i><span>Progress</span></div>
         <ol class="progress">
           <li class="{% if b.step >= 1 %}done{% endif %}">Requested</li><li class="{% if b.step >= 2 %}done{% endif %}">Confirmed</li>
-          <li class="{% if b.step >= 3 %}done{% endif %}">Deposit paid</li><li class="{% if b.step >= 4 %}done{% endif %}">Paid in full</li>
+          {% if not b.is_pass_order %}<li class="{% if b.step >= 3 %}done{% endif %}">Deposit paid</li>{% endif %}<li class="{% if b.step >= 4 %}done{% endif %}">Paid in full</li>
         </ol></div>
       {% endif %}
       <div class="panel">
@@ -43,11 +43,12 @@
           <thead><tr><th>Item</th><th>Amount</th></tr></thead>
           <tbody>
             {% if b.package %}<tr><td><b>{{ b.package.name }}</b><br><span class="muted" style="font-size:13.5px">{{ b.package_unit_price|inr }} × {{ b.guests }} guest{{ b.guests|pluralize }}{% if b.week %} · {{ b.week_label }}{% endif %}</span></td><td>{{ b.package_total|inr }}</td></tr>{% endif %}
+            {% for l in b.passes.all %}<tr><td><b>{{ l.event_pass.name }}</b><br><span class="muted" style="font-size:13.5px">{{ l.unit_price|inr }} × {{ l.qty }}</span></td><td>{{ l.line_total|inr }}</td></tr>{% endfor %}
             {% if b.room %}<tr><td><b>{{ b.room_label }}</b><br><span class="muted" style="font-size:13.5px">{{ b.room_night_rate|inr }} × {{ b.room_nights }} nights × {{ b.guests }} guest{{ b.guests|pluralize }} · breakfast and dinner</span></td><td>{{ b.room_total|inr }}</td></tr>{% endif %}
             {% if b.stay_discount_total %}<tr><td><b>Pre-sale discount</b><br><span class="muted" style="font-size:13.5px">{{ b.stay_discount_unit|inr }} off × {{ b.guests }} pass{{ b.guests|pluralize:"es" }} booked with accommodation</span></td><td>−{{ b.stay_discount_total|inr }}</td></tr>{% endif %}
             {% for l in b.lines.all %}<tr><td><b>{{ l.activity.name }}</b><br><span class="muted" style="font-size:13.5px">{{ l.unit_price|inr }} {{ l.activity.price_unit }} {{ l.qty_label }}</span></td><td>{{ l.line_total|inr }}</td></tr>{% endfor %}
           </tbody>
-          <tfoot><tr><td>Estimated total</td><td>{{ b.total|inr }}</td></tr></tfoot>
+          <tfoot><tr><td>{% if b.is_pass_order %}Total{% else %}Estimated total{% endif %}</td><td>{{ b.total|inr }}</td></tr></tfoot>
         </table>
         {% if b.deposit_total %}<p class="rule-note" style="margin-top:22px">{% icon 'ticket' %}<span>Deposit to reserve: <b>{{ b.deposit_total|inr }}</b>. Balance due {{ festival.balance_due_days }} days before the festival begins.</span></p>{% endif %}
         {% if b.notes %}<p style="margin:18px 0 0"><b>Your notes:</b> {{ b.notes }}</p>{% endif %}
@@ -57,13 +58,13 @@
         <div class="idx"><span>03</span><i></i><span>Guests</span></div>
         <ol class="glist">
           {% for g in b.people.all %}
-          <li><span class="gc-n">{{ forloop.counter|stringformat:"02d" }}</span><div><b>{{ g.name }}</b><span>{{ g.get_gender_display }} · {{ g.phone }} · {{ g.email }}</span><span>{{ g.summary }}{% if g.allergies %} · Allergies: {{ g.allergies }}{% endif %}</span></div></li>
+          <li><span class="gc-n">{{ forloop.counter|stringformat:"02d" }}</span><div><b>{{ g.name }}</b><span>{% if b.is_pass_order %}{{ g.event_pass.name }} · {{ g.phone }}{% else %}{{ g.get_gender_display }} · {{ g.phone }} · {{ g.email }}{% endif %}</span><span>{{ g.summary }}{% if g.allergies %} · Allergies: {{ g.allergies }}{% endif %}</span></div></li>
           {% endfor %}
         </ol>
       </div>
       {% endif %}
       <div style="display:flex;gap:12px;flex-wrap:wrap">
-        <a class="btn dk" href="{% url 'bookings:builder' %}?package={{ b.package.slug|default:'' }}&guests={{ b.guests }}">Add more activities</a>
+        {% if b.is_pass_order %}<a class="btn dk" href="{% url 'passes:choose' %}">Buy more passes</a>{% else %}<a class="btn dk" href="{% url 'bookings:builder' %}?package={{ b.package.slug|default:'' }}&guests={{ b.guests }}">Add more activities</a>{% endif %}
         <a class="btn gl" href="{% url 'core:contact' %}">Ask about this booking</a>
       </div>
     </div>

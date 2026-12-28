@@ -1,6 +1,6 @@
 {% extends "emails/_base.html" %}{% load soulski %}
 {% block title %}New booking {{ b.ref }}{% endblock %}
-{% block preheader %}{{ user.full_name|default:user.email }} booked {{ b.package.name|default:"activities" }} × {{ b.guests }}. Payment pending.{% endblock %}
+{% block preheader %}{{ user.full_name|default:user.email }} booked {{ b.items_label }}. Payment pending.{% endblock %}
 {% block eyebrow %}New booking · {{ b.ref }}{% endblock %}
 {% block heading %}{{ user.full_name|default:user.email }} has booked{% endblock %}
 {% block body %}
@@ -9,7 +9,7 @@
 {% if b.people.all %}
 <p style="margin:22px 0 8px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#5F7369;font-weight:bold">Guests</p>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:13.5px;border-collapse:collapse">
-{% for g in b.people.all %}<tr><td style="padding:9px 0;border-top:1px solid #E4E9E1;line-height:1.5"><b>{{ forloop.counter }}. {{ g.name }}</b>{% if g.gender %} · {{ g.get_gender_display }}{% endif %}<br><span style="color:#5F7369">{{ g.phone }} · {{ g.email }}<br>{{ g.summary }}{% if g.allergies %} · Allergies: {{ g.allergies }}{% endif %}</span></td></tr>{% endfor %}
+{% for g in b.people.all %}<tr><td style="padding:9px 0;border-top:1px solid #E4E9E1;line-height:1.5"><b>{{ forloop.counter }}. {{ g.name }}</b>{% if g.gender %} · {{ g.get_gender_display }}{% endif %}{% if g.event_pass %} · {{ g.event_pass.name }}{% endif %}<br><span style="color:#5F7369">{{ g.phone }}{% if g.email %} · {{ g.email }}{% endif %}<br>{{ g.summary }}{% if g.allergies %} · Allergies: {{ g.allergies }}{% endif %}</span></td></tr>{% endfor %}
 </table>
 {% endif %}
 {% if b.notes %}<p style="margin:18px 0 0;font-size:14px;line-height:1.6"><b>Notes:</b> {{ b.notes }}</p>{% endif %}

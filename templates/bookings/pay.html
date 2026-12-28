@@ -34,7 +34,7 @@ or a custom amount). UPI takes at most {{ upi_max }} per payment, so above it on
         <span class="pstate-ic ok">{% icon 'check' %}</span>
         <div class="idx"><span>Payment</span><i></i><span>Received</span></div>
         <h2>You're all <em>paid</em></h2>
-        <p>We've received and verified {{ b.amount_paid|inr }} for booking {{ b.ref }}. Nothing more is due. See you on the snow.</p>
+        <p>We've received and verified {{ b.amount_paid|inr }} for booking {{ b.ref }}. Nothing more is due.{% if not b.is_pass_order %} See you on the snow.{% endif %}</p>
         <div class="pstate-row"><a class="btn dk" href="{% url 'accounts:booking' b.ref %}">View my booking <span class="arrow"></span></a></div>
       </div>
       {% else %}
@@ -45,7 +45,7 @@ or a custom amount). UPI takes at most {{ upi_max }} per payment, so above it on
       <div class="pnotice ok">{% icon 'check' %}<div><b>{{ b.amount_paid|inr }} received and verified.</b><span>The balance on your booking is {{ b.balance|inr }}.</span></div></div>
       {% endif %}
       {% if link %}
-      <div class="pnotice wait">{% icon 'mail' %}<div><b>Payment requested by our team: {{ link.amount|inr }}</b><span>{% if link.note %}{{ link.note }} {% endif %}This amount is chosen below; you can also pay the full balance or a different amount.</span></div></div>
+      <div class="pnotice wait">{% icon 'mail' %}<div><b>Payment requested by our team: {{ link.amount|inr }}</b><span>{% if link.note %}{{ link.note }} {% endif %}This amount is chosen below{% if b.is_pass_order %}{% if link.amount < b.balance %}; you can also pay the full balance{% endif %}{% else %}; you can also pay the full balance or a different amount{% endif %}.</span></div></div>
       {% endif %}
 
       {# shown by pay.js when the link runs out; the server refuses an expired link anyway #}
@@ -59,7 +59,7 @@ or a custom amount). UPI takes at most {{ upi_max }} per payment, so above it on
         {# ---- 01 · how much (3 Dec 2026): deposit by default, full balance, the emailed link's amount, or a custom amount ---- #}
         <fieldset class="pamt" id="pamt" data-upi-max="{{ upi_max }}" data-min="{{ custom_min }}" data-max="{{ b.balance }}" data-qr-url="{% url 'bookings:pay_qr' token %}">
           <legend class="sr">How much would you like to pay?</legend>
-          <div class="pupload-h" aria-hidden="true"><span class="gc-n">01</span><div><h3>How much would you like to pay?</h3><p>Balance on this booking: {{ b.balance|inr }}</p></div></div>
+          <div class="pupload-h" aria-hidden="true"><span class="gc-n">01</span><div>{% if b.is_pass_order %}<h3>Amount to pay</h3><p>{{ b.items_label }}</p>{% else %}<h3>How much would you like to pay?</h3><p>Balance on this booking: {{ b.balance|inr }}</p>{% endif %}</div></div>
           {% if form.non_field_errors %}<div class="pnotice bad slim">{% icon 'x' %}<div><span>{{ form.non_field_errors|join:" " }}</span></div></div>{% endif %}
           <div class="pamt-opts">
             {% for pl in plans %}
@@ -68,17 +68,21 @@ or a custom amount). UPI takes at most {{ upi_max }} per payment, so above it on
               <span class="pamt-box"><span class="pamt-l">{{ pl.label }}{% if pl.plan == 'deposit' %}<small>{{ b.deposit_unit|inr }} per {{ b.package.name|default:"pass" }}{% if b.amount_paid %}, rest of{% endif %}</small>{% elif pl.plan == 'request' %}<small>Sent by our team</small>{% elif pl.plan == 'full' %}<small>{% if b.amount_paid %}Everything left to pay{% else %}Pay the whole booking now{% endif %}</small>{% endif %}</span><b>{{ pl.amount|inr }}</b></span>
             </label>
             {% endfor %}
+            {% if not b.is_pass_order %}
             <label class="pamt-opt">
               <input type="radio" name="plan" value="custom" data-amount="" data-value=""{% if chosen == 'custom' %} checked{% endif %}>
               <span class="pamt-box"><span class="pamt-l">Custom amount<small>Any amount from {{ custom_min|inr }} to {{ b.balance|inr }}</small></span><b class="pamt-c">Your choice</b></span>
             </label>
+            {% endif %}
           </div>
+          {% if not b.is_pass_order %}
           <div class="field pamt-custom{% if form.custom_amount.errors %} invalid{% endif %}" id="pamt-custom"{% if chosen != 'custom' %} data-collapsed{% endif %}>
             <label for="id_custom_amount">Amount you are paying (₹)</label>
             <input type="number" name="custom_amount" id="id_custom_amount" min="{{ custom_min }}" max="{{ b.balance }}" step="1" inputmode="numeric" placeholder="e.g. 50000" value="{{ form.custom_amount.value|default_if_none:'' }}">
             {% if form.custom_amount.errors %}<p class="err">{{ form.custom_amount.errors|join:" " }}</p>{% endif %}
             <p class="err" id="pamt-err" hidden></p>
           </div>
+          {% endif %}
           <p class="pfine pamt-upi" id="pamt-upi" hidden>{% icon 'bank' %}<span>UPI payments are limited to {{ upi_max|inr }} per transaction, so please pay <b data-amount></b> by <b>bank transfer</b> (NEFT, RTGS or IMPS).</span></p>
         </fieldset>
 
@@ -162,6 +166,7 @@ or a custom amount). UPI takes at most {{ upi_max }} per payment, so above it on
       <h2>Summary</h2>
       <table>
         {% if b.package %}<tr><td>{{ b.package.name }}<small>{{ b.package_unit_price|inr }} × {{ b.guests }}{% if b.week %} · {{ b.week_label }}{% endif %}</small></td><td>{{ b.package_total|inr }}</td></tr>{% endif %}
+        {% for l in b.passes.all %}<tr><td>{{ l.event_pass.name }}<small>{{ l.unit_price|inr }} × {{ l.qty }}</small></td><td>{{ l.line_total|inr }}</td></tr>{% endfor %}
         {% if b.room %}<tr><td>{{ b.room_label }}<small>{{ b.room_nights }} nights × {{ b.guests }}</small></td><td>{{ b.room_total|inr }}</td></tr>{% endif %}
         {% if b.stay_discount_total %}<tr><td>Pre-sale discount<small>{{ b.stay_discount_unit|inr }} off × {{ b.guests }} with accommodation</small></td><td>−{{ b.stay_discount_total|inr }}</td></tr>{% endif %}
         {% for l in b.lines.all %}<tr><td>{{ l.activity.name }}<small>{{ l.unit_price|inr }} {{ l.qty_label }}</small></td><td>{{ l.line_total|inr }}</td></tr>{% endfor %}

@@ -30,7 +30,7 @@ if [[ "${1:-}" == "--content" ]]; then
   .venv/bin/python manage.py load_soulski
 fi
 
-echo "==> Private folder for payment screenshots (written by the website, never served by Nginx)"
+echo "==> Private folder for payment screenshots and pass images (written by the website, never served by Nginx)"
 mkdir -p "$APP/private_media"
 chown -R www-data:www-data "$APP/private_media"
 chmod 750 "$APP/private_media"

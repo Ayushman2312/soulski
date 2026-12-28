@@ -3,10 +3,29 @@ import re
 from core.templatetags.soulski import inr
 from django import forms
 
-from .models import BookingGuest, Payment
+from .models import PASS_IMAGE_H, PASS_IMAGE_W, BookingGuest, EventPass, Payment
 
 
-class GuestForm(forms.ModelForm):
+class GuestChecks:
+    """The checks every guest form shares."""
+
+    def clean_phone(self):
+        v = self.cleaned_data["phone"].strip()
+        if not 7 <= len(re.sub(r"\D", "", v)) <= 15 or re.search(r"[^\d+\-\s()]", v):
+            raise forms.ValidationError("Enter a valid mobile number.")
+        return v
+
+    def _range(self, field, lo, hi, label):
+        v = self.cleaned_data[field]
+        if v is None or not lo <= v <= hi:
+            raise forms.ValidationError(f"Enter {label} between {lo} and {hi}.")
+        return v
+
+    def clean_age(self):
+        return self._range("age", 5, 90, "an age")
+
+
+class GuestForm(GuestChecks, forms.ModelForm):
     """One guest's details on step 3 of Book Now; one form per Festival Pass."""
 
     class Meta:
@@ -30,21 +49,6 @@ class GuestForm(forms.ModelForm):
         for name, field in self.fields.items():  # the model allows gaps (offline imports); the website doesn't
             field.required = name != "allergies"
 
-    def clean_phone(self):
-        v = self.cleaned_data["phone"].strip()
-        if not 7 <= len(re.sub(r"\D", "", v)) <= 15 or re.search(r"[^\d+\-\s()]", v):
-            raise forms.ValidationError("Enter a valid mobile number.")
-        return v
-
-    def _range(self, field, lo, hi, label):
-        v = self.cleaned_data[field]
-        if v is None or not lo <= v <= hi:
-            raise forms.ValidationError(f"Enter {label} between {lo} and {hi}.")
-        return v
-
-    def clean_age(self):
-        return self._range("age", 5, 90, "an age")
-
     def clean_weight_kg(self):
         return self._range("weight_kg", 15, 200, "a weight in kg")
 
@@ -52,9 +56,56 @@ class GuestForm(forms.ModelForm):
         return self._range("height_cm", 90, 230, "a height in cm")
 
 
-def guest_formset(n, *args, **kwargs):
+class PassGuestForm(GuestChecks, forms.ModelForm):
+    """One guest on a /pass order: name, number and age (client, 28 Dec 2026)."""
+
+    class Meta:
+        model = BookingGuest
+        fields = ["name", "phone", "age"]
+        widgets = {k: GuestForm.Meta.widgets[k] for k in fields}
+
+    def __init__(self, *a, **kw):
+        super().__init__(*a, **kw)
+        for field in self.fields.values():
+            field.required = True
+
+
+class PassTermsForm(forms.Form):
+    """One "I agree to the terms" box for each pass type in the order."""
+
+    def __init__(self, *a, passes=(), **kw):
+        super().__init__(*a, **kw)
+        for p in passes:
+            self.fields[f"terms_{p.pk}"] = forms.BooleanField(
+                label=p.name, error_messages={"required": f"Please agree to the terms of the {p.name} to continue."})
+
+
+class EventPassAdminForm(forms.ModelForm):
+    """Checks the image's shape, so a pass never shows cropped or stretched on the page."""
+
+    class Meta:
+        model = EventPass
+        fields = "__all__"
+
+    def clean_image(self):
+        from .payments import BadImage, redraw
+
+        def size(w, h):
+            if w < PASS_IMAGE_W or h < PASS_IMAGE_H or abs(w / h - PASS_IMAGE_W / PASS_IMAGE_H) > 0.01:
+                raise BadImage(f"This image is {w} × {h} px. Please upload one of {PASS_IMAGE_W} × {PASS_IMAGE_H} px (portrait, 4:5).")
+
+        upload = self.cleaned_data["image"]
+        if "image" not in self.changed_data:
+            return upload
+        try:
+            return redraw(upload, "image", size, quality=90)
+        except BadImage as e:
+            raise forms.ValidationError(str(e))
+
+
+def guest_formset(n, *args, form=GuestForm, **kwargs):
     """Exactly n guest forms, all required."""
-    cls = forms.formset_factory(GuestForm, extra=0, min_num=n, max_num=n, validate_min=True, validate_max=True)
+    cls = forms.formset_factory(form, extra=0, min_num=n, max_num=n, validate_min=True, validate_max=True)
     return cls(*args, prefix="g", **kwargs)
 
 
@@ -75,7 +126,7 @@ class PaymentForm(forms.Form):
         super().__init__(*a, **kw)
         self.booking, self.requested = booking, requested
         choices = [(p, label) for p, label, _ in options]
-        if booking is not None and booking.balance > 0:
+        if booking is not None and booking.balance > 0 and not booking.is_pass_order:  # event passes are paid in full
             choices.append((Payment.CUSTOM, "Custom amount"))
         self.fields["plan"].choices = choices
         if choices:

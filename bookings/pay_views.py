@@ -122,7 +122,7 @@ def pay(request, token):
 def pay_qr(request, token):
     """The UPI QR and app link for a custom amount typed on the payment page (same private link as the page)."""
     booking, state, _, _ = payments.booking_from_pay_token(request, token)
-    if state != payments.OK:
+    if state != payments.OK or booking.is_pass_order:  # event passes are paid in full: no custom amount
         raise Http404
     try:
         amount = int(request.GET.get("amount", ""))

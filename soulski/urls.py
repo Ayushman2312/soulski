@@ -23,6 +23,7 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("account/", include("accounts.urls")),
     path("book/", include("bookings.urls")),
+    path("pass/", include("bookings.pass_urls")),  # event passes, apart from the festival (28 Dec 2026)
     path("api/chat/", include("chatbot.urls")),
     path("", include("catalog.urls")),
     path("", include("core.urls")),

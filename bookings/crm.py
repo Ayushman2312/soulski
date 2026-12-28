@@ -11,6 +11,9 @@ Import: the same layout. Rows are matched to bookings by "Booking ref" and to gu
     That person can then sign in on the website with that email and a one-time code, and sees the booking.
   * columns marked (read only), such as totals, are worked out by the site and ignored on import.
 No emails are sent by an import.
+
+Event pass orders from the /pass page (28 Dec 2026) are exported too. Importing one back updates its guests, statuses,
+amount paid and notes; what was bought stays as the guest ordered it, and new ones can't be added from Excel.
 """
 import io
 import re
@@ -34,6 +37,7 @@ BOOKING_COLS = [
 GUEST_COLS = [
     ("Guest no.", True), ("Guest name", True), ("Mobile", True), ("Guest email", True), ("Gender", True), ("Sport", True),
     ("Skill level", True), ("Age", True), ("Weight (kg)", True), ("Height (cm)", True), ("Dietary", True), ("Allergies", True),
+    ("Guest pass", False),  # /pass orders: which event pass this guest holds
 ]
 COLUMNS = BOOKING_COLS + GUEST_COLS
 GUEST_FIELDS = {"Guest name": "name", "Mobile": "phone", "Guest email": "email", "Gender": "gender", "Sport": "sport",
@@ -51,7 +55,8 @@ def _booking_cells(b):
     last = next((p for p in b.payments.all() if p.reference), None)
     return [
         b.ref, b.get_payment_status_display(), b.get_status_display(), b.get_source_display(),
-        timezone.localtime(b.created_at).replace(tzinfo=None), b.user.email, b.package.name if b.package else "",
+        timezone.localtime(b.created_at).replace(tzinfo=None), b.user.email,
+        b.items_label if b.is_pass_order else b.package.name if b.package else "",
         b.week or "", b.guests, b.room.name if b.room else "",
         ("Twin sharing" if b.occupancy == RoomType.SHARED else "Single room") if b.room else "",
         "; ".join(f"{l.activity.name} {l.qty_label}" for l in b.lines.all()),
@@ -63,7 +68,8 @@ def _guest_cells(g):
     if not g:
         return [""] * len(GUEST_COLS)
     return [g.order, g.name, g.phone, g.email, g.get_gender_display(), g.get_sport_display(), g.get_level_display(),
-            g.age or "", g.weight_kg or "", g.height_cm or "", g.get_dietary_display(), g.allergies]
+            g.age or "", g.weight_kg or "", g.height_cm or "", g.get_dietary_display(), g.allergies,
+            g.event_pass.name if g.event_pass else ""]
 
 
 def export_workbook(queryset):
@@ -88,7 +94,7 @@ def export_workbook(queryset):
             c.comment = Comment("Worked out by the website. Ignored on import.", "SOULSKI")
     ws.row_dimensions[1].height = 34
 
-    qs = queryset.select_related("user", "package", "room").prefetch_related("people", "lines__activity", "payments")
+    qs = queryset.select_related("user", "package", "room").prefetch_related("people__event_pass", "lines__activity", "passes__event_pass", "payments")
     band = PatternFill("solid", fgColor="F2F3EE")
     for n, b in enumerate(qs):
         people = list(b.people.all()) or [None]
@@ -122,6 +128,7 @@ def export_workbook(queryset):
         "  Without a ref, a booking with the same Account email and lead guest name is updated instead of added again.",
         "  That person can then sign in on the website with their email and a one-time code to see the booking.",
         "• Columns marked (read only) are worked out by the website and ignored.",
+        "• Event pass orders (/pass page): the passes bought can't be changed here; guests, statuses, amount paid and notes can.",
         "• Pass and Accommodation: use the names shown on the website. Room sharing: Twin sharing or Single room.",
         "• Payment status: Pending, Awaiting verification, Approved or Rejected. No emails are sent by an import.",
     ]
@@ -266,7 +273,7 @@ def _import_booking(group, result):
         email = (_text(_first(group, "Account email")) or _text(_first(group, "Guest email"))).lower()
         lead = next((_text(d.get("Guest name")) for _, d in group if _text(d.get("Guest name"))), "")
         if email and lead:
-            booking = (Booking.objects.filter(user__email__iexact=email, people__order=1, people__name__iexact=lead)
+            booking = (Booking.objects.filter(kind=Booking.FESTIVAL, user__email__iexact=email, people__order=1, people__name__iexact=lead)
                        .order_by("-created_at").first())
     created = booking is None
     if created:
@@ -280,6 +287,8 @@ def _import_booking(group, result):
         if ref and not re.fullmatch(r"[A-Z0-9][A-Z0-9-]{2,11}", ref):
             raise ValueError(f"Booking ref “{ref}” should be up to 12 letters, digits or dashes")
         booking = Booking(user=user, ref=ref or new_ref(), source=Booking.OFFLINE, guests=1)
+    if booking.is_pass_order:  # what was bought on /pass isn't edited from Excel
+        group = [(n, {k: v for k, v in d.items() if k not in ("Pass", "Week", "Passes", "Accommodation", "Room sharing")}) for n, d in group]
 
     pkg = _find(Package, _first(group, "Pass"), "Pass")
     if pkg and (created or pkg.pk != booking.package_id):

@@ -1,0 +1,11 @@
+{% load soulski %}{# the order so far; pass.js keeps it live on step 1 #}
+<aside class="summary" id="passsum" aria-live="polite">
+  <div class="idx" style="color:var(--dmute);margin-bottom:14px"><span>Your order</span><i></i></div>
+  <h2>Summary</h2>
+  <table>
+    {% for x in lines %}<tr data-row="{{ x.p.pk }}"{% if not x.qty %} hidden{% endif %}><td>{{ x.p.name }}<small>{{ x.p.price|inr }} × <span data-q>{{ x.qty }}</span></small></td><td data-t>{{ x.total|inr }}</td></tr>{% endfor %}
+  </table>
+  <p class="empty-s" data-empty{% if count %} hidden{% endif %}>No passes chosen yet.</p>
+  <div class="total"><span>Total</span><b data-total>{{ total|inr }}</b></div>
+  <p class="muted" style="font-size:13px;margin:14px 0 0;line-height:1.55">Pay securely by UPI or bank transfer on the next page. Our team verifies every payment and confirms by email.</p>
+</aside>

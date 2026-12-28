@@ -87,8 +87,8 @@ def verify(request):
             login(request, user, backend="django.contrib.auth.backends.ModelBackend")
             nxt = request.session.pop(SESSION_NEXT, None)
             request.session.pop(SESSION_EMAIL, None)
-            # mid-booking, the guest details on step 3 stand in for the profile form
-            if (created or not user.profile_complete) and not (nxt or "").startswith("/book/"):
+            # mid-booking, the guest details step stands in for the profile form
+            if (created or not user.profile_complete) and not (nxt or "").startswith(("/book/", "/pass/")):
                 messages.success(request, "You're in. Add your name and phone so we can plan your festival.")
                 return redirect(f"{_url('accounts:profile')}?{urlencode({'next': nxt})}" if nxt else "accounts:profile")
             messages.success(request, f"Welcome back, {user.first_name}.")
@@ -123,7 +123,7 @@ def logout_view(request):
 
 @login_required
 def dashboard(request):
-    bookings = Booking.objects.filter(user=request.user).prefetch_related("lines__activity").select_related("package")
+    bookings = Booking.objects.filter(user=request.user).prefetch_related("lines__activity", "passes__event_pass").select_related("package")
     return render(request, "accounts/dashboard.html", {"bookings": bookings})
 
 

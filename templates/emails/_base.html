@@ -9,7 +9,7 @@ Blocks: title, preheader, eyebrow, heading, body, footer_note.{% endcomment %}<!
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:580px;background:#ffffff;border-radius:18px;overflow:hidden;border:1px solid #E4E9E1">
       <tr><td style="background:#12261F;padding:28px 32px 24px">
         <img src="cid:ssc-logo" alt="Social Ski Club" width="180" height="41" style="display:block;border:0;width:180px;height:auto;max-width:180px">
-        <p style="margin:14px 0 0;font-family:Georgia,'Times New Roman',serif;font-size:14px;letter-spacing:3px;color:#B9D3C6">{{ festival.name|default:"SOULSKI" }} · {{ festival.tagline|default:"Himalayan Ski Festival" }}</p>
+        {% if not b.is_pass_order %}<p style="margin:14px 0 0;font-family:Georgia,'Times New Roman',serif;font-size:14px;letter-spacing:3px;color:#B9D3C6">{{ festival.name|default:"SOULSKI" }} · {{ festival.tagline|default:"Himalayan Ski Festival" }}</p>{% endif %}
       </td></tr>
       <tr><td style="height:4px;background:#D6BE8A;font-size:0;line-height:0">&nbsp;</td></tr>
       <tr><td style="padding:32px 32px 30px">
@@ -19,7 +19,7 @@ Blocks: title, preheader, eyebrow, heading, body, footer_note.{% endcomment %}<!
       </td></tr>
       <tr><td style="padding:20px 32px;background:#E4E9E1;font-size:12px;line-height:1.6;color:#5F7369">
         {% block footer_note %}{% endblock %}
-        <b style="color:#24453A">{{ festival.name|default:"SOULSKI" }} by {{ festival.organiser|default:"Social Ski Club" }}</b> · {{ festival.location|default:"Gulmarg, Kashmir" }}{% if festival.whatsapp %} · WhatsApp {{ festival.whatsapp }}{% endif %}{% if festival.email %} · {{ festival.email }}{% endif %}
+        <b style="color:#24453A">{% if not b.is_pass_order %}{{ festival.name|default:"SOULSKI" }} by {% endif %}{{ festival.organiser|default:"Social Ski Club" }}</b>{% if not b.is_pass_order %} · {{ festival.location|default:"Gulmarg, Kashmir" }}{% endif %}{% if festival.whatsapp %} · WhatsApp {{ festival.whatsapp }}{% endif %}{% if festival.email %} · {{ festival.email }}{% endif %}
       </td></tr>
     </table>
   </td></tr>

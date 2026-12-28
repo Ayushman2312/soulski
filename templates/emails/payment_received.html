@@ -1,0 +1,19 @@
+{% extends "emails/_base.html" %}{% load soulski %}
+{% comment %}To the guest, as soon as they upload the screenshot for a /pass order (28 Dec 2026). The payment is not verified
+yet: payment_approved.html or payment_rejected.html follows once the sales team decides.{% endcomment %}
+{% block title %}Payment screenshot received · {{ b.ref }}{% endblock %}
+{% block preheader %}We've received your screenshot for {{ p.amount|inr }}. Our team is verifying it.{% endblock %}
+{% block eyebrow %}Payment under review · {{ b.ref }}{% endblock %}
+{% block heading %}Thank you, {{ user.first_name }}. We have your payment screenshot.{% endblock %}
+{% block body %}
+<p style="margin:0 0 18px;font-size:15px;line-height:1.65">You sent a payment of <b>{{ p.amount|inr }}</b> by {{ p.get_method_display }}{% if p.reference %} (transaction ID {{ p.reference }}){% endif %}. Our team is verifying it and will email you once it's confirmed.</p>
+{% include "emails/_lines.html" %}
+<p style="margin:22px 0 8px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#5F7369;font-weight:bold">Guests</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;border-collapse:collapse;margin:0 0 20px">
+{% for g in b.people.all %}<tr><td style="padding:9px 0;border-top:1px solid #E4E9E1;line-height:1.5"><b>{{ g.name }}</b>{% if g.event_pass %} · {{ g.event_pass.name }}{% endif %}<br><span style="color:#5F7369">{{ g.phone }} · {{ g.age }} yrs</span></td></tr>{% endfor %}
+</table>
+{% include "emails/_button.html" with href=url label="View my booking" bg="#24453A" %}
+<p style="margin:26px 0 8px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#5F7369;font-weight:bold">Your payment screenshot</p>
+<img src="cid:payment-proof" alt="Your payment screenshot" width="516" style="display:block;width:100%;max-width:516px;height:auto;border:1px solid #E4E9E1;border-radius:10px">
+{% endblock %}
+{% block footer_note %}This is not a confirmation yet: we'll email you once your payment is verified.<br>{% endblock %}

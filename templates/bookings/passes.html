@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% load static soulski %}
+{% comment %}The event passes page, /pass (client, 28 Dec 2026): the Book Now template with its own passes.
+  step 1 · each pass's image (uploaded in the admin), price and quantity
+  step 2 · sign in, then name, number and age per pass, and the terms of each pass (in a popup)
+Pay now opens the same private payment page as Book Now (pay.html). See bookings/pass_views.py.{% endcomment %}
+{% block head %}<link rel="stylesheet" href="{% static 'css/pass.css' %}">{% endblock %}
+{% block content %}
+<section class="ihero short">
+  {% include "partials/mark.html" %}
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'core:home' %}">Home</a><span>/</span><span>Passes</span></nav>
+    <div class="idx"><span>Booking</span><i></i></div>
+    <h1>Get your <em>passes</em></h1>
+    <p class="lede">Choose your passes, add the details of each guest and pay securely by UPI or bank transfer.</p>
+  </div>
+</section>
+
+<section class="sec light">
+  <div class="wrap">
+    {% if not lines %}
+    <div class="pass-none" id="steps">
+      <h2>Passes are not on sale right now</h2>
+      <p>Please check again soon, or speak to our team.</p>
+      <a class="btn dk" href="{% url 'core:contact' %}">Contact us <span class="arrow"></span></a>
+    </div>
+    {% else %}
+    <ol class="bprog" id="steps" aria-label="Booking steps">
+      {% for n, label in steps %}
+      <li class="{% if n < step %}done{% elif n == step %}on{% endif %}"{% if n == step %} aria-current="step"{% endif %}>
+        {% if n < step %}<a href="{% url 'passes:choose' %}#steps">{% endif %}
+        <span class="bp-n">{% if n < step %}{% icon 'check' %}{% else %}{{ n }}{% endif %}</span><span class="bp-t"><small>Step {{ n }}</small>{{ label }}</span>
+        {% if n < step %}</a>{% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+
+    {% if signin %}
+    <div class="builder">
+      <div class="bstep bsign" style="margin:0">
+        <div class="sh"><i>2</i><h2>Sign in with your email</h2></div>
+        <p class="bsign-l">We'll email you a 6-digit code to confirm it's you. Your payment confirmation goes to this address.</p>
+        <form class="form" method="post" action="{% url 'accounts:login' %}">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ next_url }}">
+          <div class="field"><label for="bs-email">Email address</label><input id="bs-email" type="email" name="email" required autocomplete="email" placeholder="you@example.com"></div>
+          <div class="bnav"><a class="btn gl" href="{% url 'passes:choose' %}#steps"><span aria-hidden="true">←</span> Back</a><button class="btn dk" type="submit">Email me a code <span class="arrow"></span></button></div>
+        </form>
+      </div>
+      {% include "bookings/_pass_summary.html" %}
+    </div>
+
+    {% elif step == 1 %}
+    <form class="builder" id="passform" method="post" autocomplete="off" action="{% url 'passes:choose' %}">
+      {% csrf_token %}
+      <div>
+        <fieldset class="bstep" style="margin:0">
+          <legend class="sr">Passes</legend>
+          <div class="sh"><i>1</i><h2>Choose your passes</h2></div>
+          <div class="pass-grid">
+            {% for x in lines %}
+            <article class="pass-card" data-pass="{{ x.p.pk }}" data-price="{{ x.p.price }}">
+              <img src="{{ x.p.image.url }}" alt="{{ x.p.name }}" width="1080" height="1350" decoding="async">
+              <div class="pass-b">
+                <h3>{{ x.p.name }}</h3>
+                <p class="pass-p"><b>{{ x.p.price|inr }}</b> <span>per pass</span></p>
+                <div class="pass-q">
+                  <span id="ql-{{ x.p.pk }}">Quantity</span>
+                  <div class="stepper" data-min="0" data-max="{{ x.p.max_qty }}"><button type="button" aria-label="One {{ x.p.name }} fewer">−</button><input type="number" name="qty_{{ x.p.pk }}" value="{{ x.qty }}" min="0" max="{{ x.p.max_qty }}" readonly aria-labelledby="ql-{{ x.p.pk }}"><button type="button" aria-label="One {{ x.p.name }} more">+</button></div>
+                </div>
+              </div>
+            </article>
+            {% endfor %}
+          </div>
+        </fieldset>
+        <div class="bnav end"><button class="btn dk" type="submit">Continue to your details <span class="arrow"></span></button></div>
+      </div>
+      {% include "bookings/_pass_summary.html" %}
+    </form>
+
+    {% else %}
+    <form class="builder" id="passdetails" method="post" autocomplete="on" action="{% url 'passes:details' %}">
+      {% csrf_token %}
+      <div>
+        <div class="bstep" style="margin:0">
+          <div class="sh"><i>2</i><h2>Your details</h2></div>
+          <p style="margin:-6px 0 6px;color:var(--mute)">Signed in as <b>{{ user.email }}</b>. Add the details of the guest for {% if count == 1 %}your pass{% else %}each of your {{ count }} passes{% endif %}.</p>
+          {{ formset.management_form }}
+          {% if formset.non_form_errors %}<div class="errorlist">{{ formset.non_form_errors }}</div>{% endif %}
+          {% for f, p in guests %}
+          <fieldset class="gcard">
+            <legend><span class="gc-n">{{ forloop.counter|stringformat:"02d" }}</span>Guest {{ forloop.counter }} <small>{{ p.name }}</small></legend>
+            <div class="ggrid">
+              <div class="field gf-full{% if f.name.errors %} invalid{% endif %}"><label for="{{ f.name.id_for_label }}">Name *</label>{{ f.name }}{{ f.name.errors }}</div>
+              <div class="field{% if f.phone.errors %} invalid{% endif %}"><label for="{{ f.phone.id_for_label }}">Mobile number *</label>{{ f.phone }}{{ f.phone.errors }}</div>
+              <div class="field{% if f.age.errors %} invalid{% endif %}"><label for="{{ f.age.id_for_label }}">Age *</label><div class="unit">{{ f.age }}<span>yrs</span></div>{{ f.age.errors }}</div>
+            </div>
+          </fieldset>
+          {% endfor %}
+        </div>
+
+        <div class="bstep">
+          <div class="sh"><h2>Terms</h2></div>
+          <ul class="pass-terms">
+            {% for p, box in terms %}
+            <li{% if box.errors %} class="invalid"{% endif %}>
+              <label><input type="checkbox" name="{{ box.html_name }}" id="{{ box.id_for_label }}" required{% if box.value %} checked{% endif %}><span>I agree to the terms of the <b>{{ p.name }}</b></span></label>
+              <button type="button" class="lnk" data-terms="terms-{{ p.pk }}" aria-haspopup="dialog">View the terms</button>
+              {{ box.errors }}
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div class="bnav"><a class="btn gl" href="{% url 'passes:choose' %}#steps"><span aria-hidden="true">←</span> Back</a><button class="btn dk" type="submit">{% icon 'lock' %} Pay now <span class="arrow"></span></button></div>
+      </div>
+      {% include "bookings/_pass_summary.html" %}
+    </form>
+
+    {% for p, box in terms %}
+    <dialog class="pass-dlg" id="terms-{{ p.pk }}" aria-labelledby="terms-h-{{ p.pk }}">
+      <div class="pass-dlg-h"><h2 id="terms-h-{{ p.pk }}">{{ p.name }}: terms</h2><button type="button" data-close aria-label="Close">{% icon 'x' %}</button></div>
+      <div class="pass-dlg-b" tabindex="0">{{ p.terms|linebreaks }}</div>
+      <div class="pass-dlg-f"><button type="button" class="btn gl" data-close>Close</button><button type="button" class="btn dk" data-agree="{{ box.id_for_label }}">I agree</button></div>
+    </dialog>
+    {% endfor %}
+    {% endif %}
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/pass.js' %}" defer></script>{% endblock %}

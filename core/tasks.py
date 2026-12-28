@@ -71,6 +71,11 @@ def _booking(booking_id):
     return Booking.objects.select_related("user", "package", "room").get(pk=booking_id)
 
 
+def _brand(b):
+    """Whose name the subject carries: event passes (/pass) aren't part of the festival."""
+    return "Social Ski Club" if b.is_pass_order else "SOULSKI"
+
+
 @shared_task(**RETRY)
 def send_otp_email(email, code):
     _send(f"{code} is your SOULSKI sign-in code", email, "otp",
@@ -81,14 +86,14 @@ def send_otp_email(email, code):
 def send_booking_confirmation(booking_id, url, pay_url=None):
     """The guest's 'booking received, complete your payment' email."""
     b = _booking(booking_id)
-    _send(f"Your SOULSKI booking {b.ref} · complete your payment", b.user.email, "booking",
+    _send(f"Your {_brand(b)} booking {b.ref} · complete your payment", b.user.email, "booking",
           {"b": b, "user": b.user, "url": url, "pay_url": pay_url or url})
 
 
 @shared_task(**RETRY)
 def send_team_booking_alert(booking_id):
     b = _booking(booking_id)
-    _send(f"[SOULSKI] New booking {b.ref}", settings.TEAM_EMAIL, "booking_team", {"b": b, "user": b.user},
+    _send(f"[{_brand(b)}] New {'pass order' if b.is_pass_order else 'booking'} {b.ref}", settings.TEAM_EMAIL, "booking_team", {"b": b, "user": b.user},
           reply_to=[b.user.email])
 
 
@@ -102,9 +107,18 @@ def send_contact_email(message_id):
 
 
 # ---------------------------------------------------------------- payments (29 Nov 2026)
+def _proof(p):
+    """Adds the payment screenshot to an email, shown in it as cid:payment-proof."""
+    def attach(msg):
+        with p.proof.open("rb") as f:
+            _inline_image(msg, f.read(), "payment-proof", f"{p.booking.ref}-payment.jpg", "jpeg")
+    return attach
+
+
 @shared_task(**RETRY)
 def send_payment_for_review(payment_id, email, base):
-    """To one sales team address: the screenshot (embedded and attached) with Approve now / Reject links for them alone."""
+    """To one sales team address: the screenshot (embedded and attached) with Approve now / Reject links for them alone.
+    A /pass order has no such links (client, 28 Dec 2026): the team decides it in the admin."""
     from django.urls import reverse
 
     from bookings.models import Payment
@@ -112,18 +126,29 @@ def send_payment_for_review(payment_id, email, base):
 
     p = Payment.objects.select_related("booking__user", "booking__package").get(pk=payment_id)
     b = p.booking
-    url = base + reverse("bookings:review", args=[review_token(p, email)])
     lead = b.lead
     ctx = {"p": p, "b": b, "reviewer": email, "days": settings.PAYMENT_REVIEW_DAYS,
-           "guest": (lead and lead.name) or b.user.full_name or b.user.email, "phone": (lead and lead.phone) or b.user.phone,
-           "approve_url": f"{url}?action=approve", "reject_url": f"{url}?action=reject"}
+           "guest": (lead and lead.name) or b.user.full_name or b.user.email, "phone": (lead and lead.phone) or b.user.phone}
+    if not b.is_pass_order:
+        url = base + reverse("bookings:review", args=[review_token(p, email)])
+        ctx |= {"approve_url": f"{url}?action=approve", "reject_url": f"{url}?action=reject"}
 
-    def attach_proof(msg):
-        with p.proof.open("rb") as f:
-            _inline_image(msg, f.read(), "payment-proof", f"{b.ref}-payment.jpg", "jpeg")
+    _send(f"[{_brand(b)}] {'Pass payment' if b.is_pass_order else 'Verify payment'} · {b.ref} · ₹{p.amount:,}", email, "payment_review", ctx,
+          reply_to=[b.user.email], extra=_proof(p))
 
-    _send(f"[SOULSKI] Verify payment · {b.ref} · ₹{p.amount:,}", email, "payment_review", ctx,
-          reply_to=[b.user.email], extra=attach_proof)
+
+@shared_task(**RETRY)
+def send_payment_received(payment_id, base):
+    """To the guest who paid for event passes: we have your screenshot, with a copy of it (client, 28 Dec 2026)."""
+    from django.urls import reverse
+
+    from bookings.models import Payment
+
+    p = Payment.objects.select_related("booking__user").get(pk=payment_id)
+    b = p.booking
+    _send(f"We've received your payment screenshot · {b.ref}", b.user.email, "payment_received",
+          {"p": p, "b": b, "user": b.user, "url": base + reverse("accounts:booking", args=[b.ref])},
+          reply_to=[settings.TEAM_EMAIL], extra=_proof(p))
 
 
 @shared_task(**RETRY)
@@ -162,7 +187,7 @@ def send_payment_link(link_id, base):
     link = PaymentLink.objects.select_related("booking__user", "booking__package", "booking__room").get(pk=link_id)
     b = link.booking
     lead = b.lead
-    _send(f"Payment link for your SOULSKI booking {b.ref} · ₹{link.amount:,}", link.sent_to, "payment_link",
+    _send(f"Payment link for your {_brand(b)} booking {b.ref} · ₹{link.amount:,}", link.sent_to, "payment_link",
           {"link": link, "b": b, "user": b.user, "name": (lead and lead.name.split()[0]) or b.user.first_name or "there",
            "pay_url": base + reverse("bookings:pay_link", args=[link_token(link)]),
            "booking_url": base + reverse("accounts:booking", args=[b.ref]),

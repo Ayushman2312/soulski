@@ -10,7 +10,8 @@ from django.utils import timezone
 from django.utils.html import format_html
 
 from . import crm, payments
-from .models import Booking, BookingActivity, BookingGuest, CRMBooking, Payment, PaymentLink, SalesTeamEmail
+from .forms import EventPassAdminForm
+from .models import Booking, BookingActivity, BookingGuest, BookingPass, CRMBooking, EventPass, Payment, PaymentLink, SalesTeamEmail
 
 PAY_COLOURS = {"pending": ("#F1F3EF", "#5F7369"), "submitted": ("#FBF4E2", "#8A6A1F"),
                "approved": ("#E2F2E8", "#2E7D4F"), "rejected": ("#F8E5E1", "#A2412E")}
@@ -29,6 +30,13 @@ class GuestInline(admin.StackedInline):
 class LineInline(admin.TabularInline):
     model = BookingActivity
     extra = 0
+
+
+class PassLineInline(admin.TabularInline):
+    model = BookingPass
+    extra = 0
+    fields = ("event_pass", "qty", "unit_price", "terms")
+    readonly_fields = ("terms",)
 
 
 class PaymentInline(admin.TabularInline):
@@ -96,6 +104,10 @@ class PayLinkAdminMixin:
         return JsonResponse({"ok": True, "message": f"Payment link for {inr(link.amount)} emailed to {link.sent_to}.",
                              "expires": f"{timezone.localtime(link.expires_at):%d %b %Y}"})
 
+    @admin.display(description="Passes", ordering="package")
+    def booked(self, obj):
+        return obj.items_label if obj.is_pass_order else (obj.package or "-")
+
     @admin.display(description="Payment link")
     def pay_link_button(self, obj):
         return paylink_button(obj, reverse(f"admin:{self._link_url_name()}", args=[obj.pk]))
@@ -118,6 +130,14 @@ def paylink_button(b, url, big=False):
         "1" if b.payment_status == Booking.PAY_SUBMITTED else "")
 
 
+class PassOrderInlinesMixin:
+    """A /pass order shows its event passes; a festival booking shows its add-ons."""
+
+    def get_inlines(self, request, obj):
+        hide = LineInline if obj and obj.is_pass_order else PassLineInline
+        return [i for i in self.inlines if i is not hide]
+
+
 def _decide(modeladmin, request, queryset, approve):
     base = payments.site_base(request)
     done = 0
@@ -130,19 +150,19 @@ def _decide(modeladmin, request, queryset, approve):
 
 
 @admin.register(Booking)
-class BookingAdmin(PayLinkAdminMixin, admin.ModelAdmin):
+class BookingAdmin(PassOrderInlinesMixin, PayLinkAdminMixin, admin.ModelAdmin):
     change_list_template = "admin/bookings/booking/change_list.html"
     change_form_template = "admin/bookings/booking/change_form.html"
-    list_display = ("ref", "user", "package", "week", "room", "occupancy", "guests", "total_display", "paid_display", "payment_pill", "status",
+    list_display = ("ref", "user", "booked", "week", "room", "occupancy", "guests", "total_display", "paid_display", "payment_pill", "status",
                     "pay_link_button", "created_at")
-    list_filter = ("payment_status", "status", "package", "week", "source")
+    list_filter = ("kind", "payment_status", "status", "package", "week", "source")
     list_editable = ("status",)
     search_fields = ("ref", "user__email", "user__full_name", "people__name", "people__phone", "people__email")
     readonly_fields = ("ref", "created_at", "updated_at")
-    inlines = [GuestInline, LineInline, PaymentInline, PaymentLinkInline]
+    inlines = [GuestInline, LineInline, PassLineInline, PaymentInline, PaymentLinkInline]
 
     def get_queryset(self, request):
-        return super().get_queryset(request).select_related("user", "package", "room").prefetch_related("lines")
+        return super().get_queryset(request).select_related("user", "package", "room").prefetch_related("lines", "passes__event_pass")
 
     @admin.display(description="Total (₹)")
     def total_display(self, obj):
@@ -159,7 +179,8 @@ class BookingAdmin(PayLinkAdminMixin, admin.ModelAdmin):
 
 @admin.register(Payment)
 class PaymentAdmin(SafeDateHierarchy, admin.ModelAdmin):
-    """Every payment a guest has sent. Decide here too, or from the Approve now / Reject buttons in the email."""
+    """Every payment a guest has sent. Decide here too, or from the Approve now / Reject buttons in the email
+    (festival bookings only: the email for a /pass order has no buttons, so those are decided here)."""
     list_display = ("booking", "guest", "amount_display", "plan", "method", "reference", "status_pill", "submitted_at", "reviewed_by")
     list_filter = ("status", "method", "plan")
     search_fields = ("booking__ref", "booking__user__email", "reference")
@@ -221,9 +242,34 @@ class PaymentLinkAdmin(SafeDateHierarchy, admin.ModelAdmin):
         return obj.state
 
 
+@admin.register(EventPass)
+class EventPassAdmin(admin.ModelAdmin):
+    """The passes on the /pass page: upload each pass's image here and set its price and terms."""
+    form = EventPassAdminForm
+    list_display = ("thumb", "name", "price", "max_qty", "is_active", "order")
+    list_display_links = ("thumb", "name")
+    list_editable = ("price", "is_active", "order")
+    readonly_fields = ("preview",)
+    fields = ("name", "image", "preview", "price", "max_qty", "terms", "is_active", "order")
+
+    def _img(self, obj, height):
+        if not obj.image:
+            return "-"
+        return format_html('<img src="{}" style="height:{}px;border:1px solid #ddd;border-radius:6px" alt="">', obj.image.url, height)
+
+    @admin.display(description="Image")
+    def thumb(self, obj):
+        return self._img(obj, 70)
+
+    @admin.display(description="Current image")
+    def preview(self, obj):
+        return self._img(obj, 320)
+
+
 @admin.register(SalesTeamEmail)
 class SalesTeamEmailAdmin(admin.ModelAdmin):
-    """Each active address gets its own 'please verify this payment' email with Approve now / Reject buttons."""
+    """Each active address gets its own 'please verify this payment' email with Approve now / Reject buttons
+    (no buttons for a /pass order)."""
     list_display = ("email", "name", "is_active", "added_at")
     list_editable = ("is_active",)
     search_fields = ("email", "name")
@@ -255,22 +301,22 @@ class ImportForm(forms.Form):
 
 
 @admin.register(CRMBooking)
-class CRMAdmin(PayLinkAdminMixin, admin.ModelAdmin):
+class CRMAdmin(PassOrderInlinesMixin, PayLinkAdminMixin, admin.ModelAdmin):
     """The CRM: every booking and its guests. Filter by payment status, export to Excel, import from Excel."""
     change_list_template = "admin/bookings/crmbooking/change_list.html"
     change_form_template = "admin/bookings/booking/change_form.html"
-    list_display = ("ref", "lead_name", "account", "phone", "package", "week", "guests", "total_display", "paid_display",
+    list_display = ("ref", "lead_name", "account", "phone", "booked", "week", "guests", "total_display", "paid_display",
                     "payment_pill", "status", "pay_link_button", "source", "created_at")
     list_display_links = ("ref", "lead_name")
-    list_filter = (PaymentFilter, "status", "package", "week", "source", ("created_at", admin.DateFieldListFilter))
+    list_filter = ("kind", PaymentFilter, "status", "package", "week", "source", ("created_at", admin.DateFieldListFilter))
     search_fields = ("ref", "user__email", "user__full_name", "user__phone", "people__name", "people__phone", "people__email")
     readonly_fields = ("ref", "created_at", "updated_at")
-    inlines = [GuestInline, LineInline, PaymentInline, PaymentLinkInline]
+    inlines = [GuestInline, LineInline, PassLineInline, PaymentInline, PaymentLinkInline]
     actions = ["export_selected"]
     list_per_page = 50
 
     def get_queryset(self, request):
-        return super().get_queryset(request).select_related("user", "package", "room").prefetch_related("people", "lines")
+        return super().get_queryset(request).select_related("user", "package", "room").prefetch_related("people", "lines", "passes__event_pass")
 
     @admin.display(description="Lead guest")
     def lead_name(self, obj):

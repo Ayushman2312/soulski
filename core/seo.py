@@ -28,7 +28,7 @@ LOGO = ("img/brand/logo-square.png", 600, 600)
 HERO = "img/photos/b01-hero.jpg"
 
 # Pages that should never appear in search results: account, booking flow, sign-in, admin.
-NOINDEX_PREFIXES = ("accounts:", "bookings:", "admin:")
+NOINDEX_PREFIXES = ("accounts:", "bookings:", "passes:", "admin:")
 
 
 def inr(n):
@@ -173,6 +173,9 @@ def _pages(f, ctx):
                              f"{f.name} Platinum, Gold and Silver passes{' from ' + price if price else ''}: six nights' accommodation with "
                              f"breakfast and dinner, 5 ski or snowboard days with instructor and gear. Pay the deposit by UPI or bank transfer.",
                              "Book now"),
+        # event passes, apart from the festival (28 Dec 2026)
+        "passes:choose": (f"Get your passes · {BRAND}", f"Choose your passes from {BRAND} and pay securely by UPI or bank transfer.", None),
+        "passes:details": (f"Your details · {BRAND}", "", None),
     }
 
 

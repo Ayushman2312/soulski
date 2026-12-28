@@ -1,6 +1,6 @@
 {% load soulski %}Hi {{ name }},
 
-Our team has created a secure payment link for your {{ festival.name|default:"SOULSKI" }} booking {{ b.ref }}.
+Our team has created a secure payment link for your {% if b.is_pass_order %}pass order{% else %}{{ festival.name|default:"SOULSKI" }} booking{% endif %} {{ b.ref }}.
 
 Amount to pay: {{ link.amount|inr }}
 {% if after %}Left to pay after this: {{ after|inr }}{% else %}This clears your balance.{% endif %}
@@ -12,7 +12,7 @@ Pay now: {{ pay_url }}
 How to pay:
 - UPI: scan the QR code on the payment page, for payments up to {{ upi_max|inr }}.
 - Bank transfer (NEFT, RTGS or IMPS): for any amount, and the only option above {{ upi_max|inr }}.
-- You can also choose to pay the full balance, or a different amount, on the same page.
+- {% if b.is_pass_order %}You can also choose to pay the full balance on the same page.{% else %}You can also choose to pay the full balance, or a different amount, on the same page.{% endif %}
 
 Upload your payment screenshot on the same page and we'll email you once it's verified.
 
@@ -24,5 +24,5 @@ View your booking: {{ booking_url }}
 
 This link is private to your account (sign in with {{ link.sent_to }}) and works for {{ days }} days. We never ask for your UPI PIN or card details.
 
-See you on the snow,
+{% if b.is_pass_order %}Thank you,{% else %}See you on the snow,{% endif %}
 The {{ festival.organiser|default:"Social Ski Club" }} team

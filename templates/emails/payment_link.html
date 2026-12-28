@@ -2,11 +2,11 @@
 {% comment %}Sent from the admin's Send payment link button (3 Dec 2026): the amount the team asks for, one button to the
 guest's private payment page, the booking summary and how they can pay. Rendered by core.tasks.send_payment_link.{% endcomment %}
 {% block title %}Payment link · booking {{ b.ref }}{% endblock %}
-{% block preheader %}Pay {{ link.amount|inr }} for your SOULSKI booking {{ b.ref }} securely by UPI or bank transfer.{% endblock %}
+{% block preheader %}Pay {{ link.amount|inr }} for your {% if not b.is_pass_order %}SOULSKI {% endif %}booking {{ b.ref }} securely by UPI or bank transfer.{% endblock %}
 {% block eyebrow %}Payment request · {{ b.ref }}{% endblock %}
 {% block heading %}Hi {{ name }}, here's your payment link.{% endblock %}
 {% block body %}
-<p style="margin:0 0 20px;font-size:15px;line-height:1.65">Our team has created a secure payment link for your {{ festival.name|default:"SOULSKI" }} booking. Use the button below to pay the amount shown, and upload your payment screenshot on the same page. We'll verify it and email you a confirmation.</p>
+<p style="margin:0 0 20px;font-size:15px;line-height:1.65">Our team has created a secure payment link for your {% if b.is_pass_order %}pass order{% else %}{{ festival.name|default:"SOULSKI" }} booking{% endif %}. Use the button below to pay the amount shown, and upload your payment screenshot on the same page. We'll verify it and email you a confirmation.</p>
 
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#12261F;border-radius:14px;margin:0 0 22px">
   <tr><td style="padding:22px 24px 8px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#B9D3C6;font-weight:bold">Amount to pay</td></tr>
@@ -27,7 +27,7 @@ guest's private payment page, the booking summary and how they can pay. Rendered
     <b style="display:block;margin:0 0 6px">How to pay</b>
     <span style="color:#5F7369">● <b style="color:#14221C">UPI</b>: scan the QR code on the payment page, for payments up to {{ upi_max|inr }}.<br>
     ● <b style="color:#14221C">Bank transfer</b> (NEFT, RTGS or IMPS): for any amount, and the only option above {{ upi_max|inr }}.<br>
-    ● You can also choose to pay the full balance, or a different amount, on the same page.</span>
+    ● {% if b.is_pass_order %}You can also choose to pay the full balance on the same page.{% else %}You can also choose to pay the full balance, or a different amount, on the same page.{% endif %}</span>
   </td></tr>
 </table>
 

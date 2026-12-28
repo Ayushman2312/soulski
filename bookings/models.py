@@ -2,12 +2,17 @@
 
 Payment (29 Nov 2026): the guest pays by UPI QR or bank transfer on a private payment page and uploads a
 screenshot (a Payment). The sales team approves or rejects it from the email they get; Booking.payment_status
-mirrors the latest outcome so the CRM can filter on it."""
+mirrors the latest outcome so the CRM can filter on it.
+
+Event passes (28 Dec 2026): the /pass page sells its own passes (EventPass, set up in the admin), nothing to do with the
+festival passes. Such an order is a Booking of kind "pass": no festival pass, week or add-ons, one BookingPass line per
+pass type. It uses the same payment page, sales team review and CRM; the guest pays the full amount."""
 import os
 import secrets
 
 from django.conf import settings
 from django.core.files.storage import FileSystemStorage
+from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 
 from catalog.models import Activity, ItineraryDay, Package, RoomType
@@ -26,9 +31,12 @@ class Booking(models.Model):
     PAYMENT_STATUSES = [(PAY_PENDING, "Pending"), (PAY_SUBMITTED, "Awaiting verification"), (PAY_APPROVED, "Approved"), (PAY_REJECTED, "Rejected")]
     WEBSITE, OFFLINE = "website", "offline"
     SOURCES = [(WEBSITE, "Website"), (OFFLINE, "Offline / imported")]
+    FESTIVAL, PASS = "festival", "pass"
+    KINDS = [(FESTIVAL, "Festival booking"), (PASS, "Event pass order (/pass)")]
 
     ref = models.CharField(max_length=12, unique=True, default=new_ref, editable=False)
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="bookings")
+    kind = models.CharField("Type", max_length=10, choices=KINDS, default=FESTIVAL, db_index=True)
     package = models.ForeignKey(Package, on_delete=models.PROTECT, null=True, blank=True)
     guests = models.PositiveSmallIntegerField(default=1)
     week = models.PositiveSmallIntegerField(null=True, blank=True, help_text="Batch (festival week) the guests are coming for")
@@ -84,8 +92,24 @@ class Booking(models.Model):
         return sum(line.line_total for line in self.lines.all())
 
     @property
+    def is_pass_order(self):
+        """Bought on /pass: event passes only, paid in full."""
+        return self.kind == self.PASS
+
+    @property
+    def passes_total(self):
+        return sum(line.line_total for line in self.passes.all()) if self.is_pass_order else 0
+
+    @property
+    def items_label(self):
+        """What was booked, in a few words: "Gold Pass × 2", or "Day Pass × 2, Night Pass × 1" for a /pass order."""
+        if self.is_pass_order:
+            return ", ".join(f"{line.event_pass.name} × {line.qty}" for line in self.passes.all()) or "Event passes"
+        return f"{self.package.name if self.package else 'Activities only'} × {self.guests}"
+
+    @property
     def total(self):
-        return self.package_total + self.room_total + self.activities_total - self.stay_discount_total
+        return self.package_total + self.room_total + self.activities_total + self.passes_total - self.stay_discount_total
 
     @property
     def deposit_total(self):
@@ -266,6 +290,75 @@ class PaymentLink(models.Model):
         return "Open" if self.booking.can_pay else "Closed"
 
 
+PASS_IMAGE_W, PASS_IMAGE_H = 1080, 1350  # what the admin asks for: portrait, 4:5 (the page shows the image at this shape)
+
+
+class PassImageStorage(PrivateStorage):
+    """Pass images uploaded in the admin. They sit in their own folder next to the payment screenshots, because that
+    folder already exists on the server and the website may write to it; only /pass/image/<file> serves them."""
+
+    @property
+    def base_location(self):
+        return os.path.join(settings.PRIVATE_MEDIA_ROOT, "pass-images")
+
+    @property
+    def base_url(self):
+        return "/pass/image/"
+
+
+def pass_image_storage():
+    return PassImageStorage()
+
+
+def pass_image_path(instance, filename):
+    """A new name for every upload, so browsers can keep an image for good and still show a replaced one."""
+    return f"{secrets.token_hex(12)}.jpg"
+
+
+class EventPass(models.Model):
+    """A pass sold on /pass (client, 28 Dec 2026). Every active one is shown, in this order: image, price, quantity."""
+    name = models.CharField(max_length=80)
+    image = models.ImageField(
+        "Pass image", storage=pass_image_storage, upload_to=pass_image_path, max_length=120,
+        help_text=f"Size: {PASS_IMAGE_W} × {PASS_IMAGE_H} px (portrait, 4:5). JPG, PNG or WebP, up to 8 MB. "
+                  "Another size is accepted only if it is larger and has the same 4:5 shape.")
+    price = models.PositiveIntegerField("Pass price (₹)", validators=[MinValueValidator(1)], help_text="Per pass, in rupees. The guest pays the full amount.")
+    max_qty = models.PositiveSmallIntegerField("Most per order", default=10, validators=[MinValueValidator(1), MaxValueValidator(10)],
+                                               help_text="How many of this pass one guest can buy at once (1 to 10)")
+    terms = models.TextField("Terms of this pass", help_text="Opens in a popup. The guest must agree to it before paying. Leave an empty line between paragraphs.")
+    is_active = models.BooleanField("Show on /pass", default=True)
+    order = models.PositiveSmallIntegerField(default=0, help_text="Lowest first")
+
+    class Meta:
+        ordering = ["order", "pk"]
+        verbose_name = "event pass"
+        verbose_name_plural = "event passes (/pass page)"
+
+    def __str__(self):
+        return self.name
+
+
+class BookingPass(models.Model):
+    """One pass type in a /pass order. The price and the terms are kept as they were when the guest agreed to them."""
+    booking = models.ForeignKey(Booking, on_delete=models.CASCADE, related_name="passes")
+    event_pass = models.ForeignKey(EventPass, on_delete=models.PROTECT, related_name="lines")
+    qty = models.PositiveSmallIntegerField("Quantity", default=1)
+    unit_price = models.PositiveIntegerField("Price per pass (₹)")
+    terms = models.TextField("Terms the guest agreed to", blank=True)
+
+    class Meta:
+        ordering = ["pk"]
+        verbose_name = "event pass"
+        verbose_name_plural = "event passes"
+
+    def __str__(self):
+        return f"{self.event_pass} × {self.qty}"
+
+    @property
+    def line_total(self):
+        return self.unit_price * self.qty
+
+
 class SalesTeamEmail(models.Model):
     """Who gets the 'payment screenshot to verify' emails. Add one row per person in the admin."""
     email = models.EmailField(unique=True)
@@ -332,6 +425,8 @@ class BookingGuest(models.Model):
 
     booking = models.ForeignKey(Booking, on_delete=models.CASCADE, related_name="people")
     order = models.PositiveSmallIntegerField(default=1)
+    event_pass = models.ForeignKey(EventPass, on_delete=models.PROTECT, null=True, blank=True, related_name="+",
+                                   help_text="Which pass this guest holds (/pass orders only)")
     name = models.CharField(max_length=120)
     phone = models.CharField("Mobile number", max_length=20, blank=True)
     email = models.EmailField(blank=True)

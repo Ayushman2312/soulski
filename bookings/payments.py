@@ -243,7 +243,8 @@ def payee_name():
 def upi_uri(amount, booking):
     from urllib.parse import quote
 
-    params = {"pa": settings.PAYMENT_UPI_ID, "pn": payee_name(), "am": f"{amount:.2f}", "cu": "INR", "tn": f"SOULSKI {booking.ref}"}
+    params = {"pa": settings.PAYMENT_UPI_ID, "pn": payee_name(), "am": f"{amount:.2f}", "cu": "INR",
+              "tn": f"{'PASS' if booking.is_pass_order else 'SOULSKI'} {booking.ref}"}
     return "upi://pay?" + "&".join(f"{k}={quote(str(v), safe='@.')}" for k, v in params.items())
 
 
@@ -261,7 +262,13 @@ class BadImage(ValueError):
 
 
 def clean_screenshot(upload):
-    """Check the upload is a real image and re-draw it as a fresh JPEG (max 2000px): nothing but pixels survive."""
+    """The payment screenshot as a fresh JPEG, or BadImage."""
+    return redraw(upload, "screenshot")
+
+
+def redraw(upload, what, check=None, quality=86):
+    """Check the upload is a real image and re-draw it as a fresh JPEG (max 2000px): nothing but pixels survive.
+    what: the word used in the messages; check(width, height) may raise BadImage for a wrong size."""
     from PIL import Image, ImageOps, UnidentifiedImageError
 
     limit = settings.PAYMENT_MAX_UPLOAD_MB * 1024 * 1024
@@ -272,14 +279,16 @@ def clean_screenshot(upload):
         with Image.open(upload) as probe:
             fmt = probe.format
             if fmt not in IMAGE_FORMATS:
-                raise BadImage("Please upload a JPG, PNG or WebP screenshot.")
+                raise BadImage(f"Please upload a JPG, PNG or WebP {what}.")
             if probe.width * probe.height > MAX_PIXELS:
-                raise BadImage("That image is too large. Please upload a normal screenshot.")
+                raise BadImage(f"That image is too large. Please upload a normal {what}.")
             probe.verify()
         upload.seek(0)
         with Image.open(upload) as img:
             img.load()
             img = ImageOps.exif_transpose(img)
+            if check:
+                check(*img.size)
             if img.mode not in ("RGB", "L"):
                 bg = Image.new("RGB", img.size, (255, 255, 255))
                 rgba = img.convert("RGBA")
@@ -288,11 +297,11 @@ def clean_screenshot(upload):
             img = img.convert("RGB")
             img.thumbnail((2000, 2000))
             out = io.BytesIO()
-            img.save(out, "JPEG", quality=86, optimize=True)
+            img.save(out, "JPEG", quality=quality, optimize=True)
     except BadImage:
         raise
     except (UnidentifiedImageError, OSError, SyntaxError, ValueError, Image.DecompressionBombError):
-        raise BadImage("That file isn't a readable image. Please upload a JPG, PNG or WebP screenshot.")
+        raise BadImage(f"That file isn't a readable image. Please upload a JPG, PNG or WebP {what}.")
     return ContentFile(out.getvalue(), name="proof.jpg")
 
 
@@ -319,7 +328,7 @@ def _queue_after_commit(task, *args):
 def submit(booking, plan, amount, method, reference, image, ip, base, link=None):
     """Record the guest's payment and email it to every sales team address. Returns the Payment.
     The amount was checked by resolve_amount; above the UPI limit it can only have been a bank transfer."""
-    from core.tasks import send_payment_for_review
+    from core.tasks import send_payment_for_review, send_payment_received
 
     booking = Booking.objects.select_for_update().get(pk=booking.pk)
     amount = min(int(amount), booking.balance)
@@ -332,6 +341,8 @@ def submit(booking, plan, amount, method, reference, image, ip, base, link=None)
     booking.save(update_fields=["payment_status", "updated_at"])
     for email in SalesTeamEmail.recipients():
         _queue_after_commit(send_payment_for_review, payment.pk, email, base)
+    if booking.is_pass_order:  # /pass: the guest gets a copy of what they sent too (client, 28 Dec 2026)
+        _queue_after_commit(send_payment_received, payment.pk, base)
     return payment
 
 

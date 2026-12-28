@@ -33,7 +33,8 @@ button on this page is pressed (a POST), so email link scanners can't approve an
           <div><dt>Guest</dt><dd>{{ b.lead.name|default:b.user.full_name|default:b.user.email }}</dd></div>
           <div><dt>Email</dt><dd>{{ b.user.email }}</dd></div>
           {% if b.lead.phone or b.user.phone %}<div><dt>Mobile</dt><dd>{{ b.lead.phone|default:b.user.phone }}</dd></div>{% endif %}
-          <div><dt>Booking</dt><dd>{{ b.package.name|default:"Activities only" }} × {{ b.guests }}{% if b.week %} · Week {{ b.week }}{% endif %}</dd></div>
+          <div><dt>Booking</dt><dd>{{ b.items_label }}{% if b.week %} · Week {{ b.week }}{% endif %}</dd></div>
+          {% if b.is_pass_order %}{% for g in b.people.all %}<div><dt>Guest {{ forloop.counter }}</dt><dd>{{ g.name }} · {{ g.phone }} · {{ g.age }} yrs{% if g.event_pass %} · {{ g.event_pass.name }}{% endif %}</dd></div>{% endfor %}{% endif %}
           {% if b.room %}<div><dt>Accommodation</dt><dd>{{ b.room_label }}</dd></div>{% endif %}
           <div><dt>Booking total</dt><dd>{{ b.total|inr }}</dd></div>
           <div><dt>Verified so far</dt><dd>{{ b.amount_paid|inr }}</dd></div>
