@@ -19,7 +19,15 @@ or a custom amount). UPI takes at most {{ upi_max }} per payment, so above it on
 <section class="sec light pay-sec">
   <div class="wrap pay">
     <div class="pay-main">
-      {% if b.payment_status == 'submitted' %}
+      {% if b.pass_thanks %}
+      {# ---- a /pass order: only a thank-you ---- #}
+      <div class="pstate">
+        <span class="pstate-ic ok">{% icon 'check' %}</span>
+        <h2>Thank you for making the <em>payment</em></h2>
+        <p>Our team will reach out to you shortly.</p>
+        <div class="pstate-row"><a class="btn dk" href="{% url 'accounts:booking' b.ref %}">View my booking <span class="arrow"></span></a></div>
+      </div>
+      {% elif b.payment_status == 'submitted' %}
       {# ---- under review ---- #}
       <div class="pstate">
         <span class="pstate-ic wait">{% icon 'clock' %}</span>
@@ -177,7 +185,7 @@ or a custom amount). UPI takes at most {{ upi_max }} per payment, so above it on
       <ol class="psteps">
         <li class="{% if b.payment_status != 'pending' and b.payment_status != 'rejected' %}done{% else %}on{% endif %}"><span>1</span>Pay by UPI or bank transfer</li>
         <li class="{% if b.payment_status == 'submitted' or b.payment_status == 'approved' %}done{% endif %}"><span>2</span>Upload your screenshot</li>
-        <li class="{% if b.payment_status == 'approved' %}done{% elif b.payment_status == 'submitted' %}on{% endif %}"><span>3</span>We verify and email you</li>
+        <li class="{% if b.payment_status == 'approved' %}done{% elif b.payment_status == 'submitted' %}on{% endif %}"><span>3</span>{% if b.is_pass_order %}Our team reaches out to you{% else %}We verify and email you{% endif %}</li>
       </ol>
       <p class="paysum-lock">{% icon 'lock' %}<span>This page is private to your account. The link works once and expires in <b id="pay-timer">{{ link_minutes }}:00</b>.</span></p>
     </aside>

@@ -5,16 +5,23 @@
   {% include "partials/mark.html" %}
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'accounts:dashboard' %}">My festival</a><span>/</span><span>{{ b.ref }}</span></nav>
+    {% if b.pass_thanks %}
+    {# a /pass order after the screenshot is in: only a thank-you, no status (28 Dec 2026) #}
+    <div class="idx"><span>Booking ID</span><i></i><span class="mono">{{ b.ref }}</span></div>
+    <h1>Thank you for making the <em>payment</em></h1>
+    <p class="lede">Our team will reach out to you shortly.</p>
+    {% else %}
     <div class="idx"><span>Booking</span><i></i><span class="status s-{{ b.status }}" style="letter-spacing:0;text-transform:none">{{ b.get_status_display }}</span></div>
     <h1>Booking <em class="mono" style="font-style:normal;font-size:.62em;letter-spacing:0">{{ b.ref }}</em></h1>
     <p class="lede">Booked {{ b.created_at|fdate:"y" }}, {{ b.created_at|date:"H:i" }}. Our team verifies every payment and confirms by email.</p>
+    {% endif %}
   </div>
 </section>
 <section class="sec light" style="padding-top:clamp(40px,5vw,70px)">
   <div class="wrap acct">
     {% include "accounts/_side.html" with active="" %}
     <div style="min-width:0">
-      {% if b.status != 'cancelled' %}
+      {% if b.status != 'cancelled' and not b.pass_thanks %}
       {# payment (29 Nov 2026) #}
       <div class="panel paypanel">
         <div class="idx"><span>Payment</span><i></i><span class="status p-{{ b.payment_status }}" style="letter-spacing:0;text-transform:none">{{ b.get_payment_status_display }}</span></div>
@@ -30,7 +37,7 @@
         {% endif %}
       </div>
       {% endif %}
-      {% if b.status != 'cancelled' %}
+      {% if b.status != 'cancelled' and not b.pass_thanks %}
       <div class="panel"><div class="idx"><span>01</span><i></i><span>Progress</span></div>
         <ol class="progress">
           <li class="{% if b.step >= 1 %}done{% endif %}">Requested</li><li class="{% if b.step >= 2 %}done{% endif %}">Confirmed</li>
@@ -38,7 +45,7 @@
         </ol></div>
       {% endif %}
       <div class="panel">
-        <div class="idx"><span>02</span><i></i><span>What you booked</span></div>
+        <div class="idx"><span>{% if b.pass_thanks %}01{% else %}02{% endif %}</span><i></i><span>What you booked</span></div>
         <table class="lines">
           <thead><tr><th>Item</th><th>Amount</th></tr></thead>
           <tbody>
@@ -55,7 +62,7 @@
       </div>
       {% if b.people.all %}
       <div class="panel">
-        <div class="idx"><span>03</span><i></i><span>Guests</span></div>
+        <div class="idx"><span>{% if b.pass_thanks %}02{% else %}03{% endif %}</span><i></i><span>Guests</span></div>
         <ol class="glist">
           {% for g in b.people.all %}
           <li><span class="gc-n">{{ forloop.counter|stringformat:"02d" }}</span><div><b>{{ g.name }}</b><span>{% if b.is_pass_order %}{{ g.event_pass.name }} · {{ g.phone }}{% else %}{{ g.get_gender_display }} · {{ g.phone }} · {{ g.email }}{% endif %}</span><span>{{ g.summary }}{% if g.allergies %} · Allergies: {{ g.allergies }}{% endif %}</span></div></li>

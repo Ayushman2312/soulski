@@ -1,6 +1,6 @@
 {% load soulski %}Hi {{ user.first_name }},
 
-Thank you. We've received your payment screenshot for {{ p.amount|inr }} (booking {{ b.ref }}). Our team is verifying it and will email you once it's confirmed.
+Thank you for making the payment of {{ p.amount|inr }} (Booking ID {{ b.ref }}). Our team will reach out to you shortly.
 
 {% for l in b.passes.all %}{{ l.event_pass.name }} · {{ l.unit_price|inr }} × {{ l.qty }} = {{ l.line_total|inr }}
 {% endfor %}Total: {{ b.total|inr }}

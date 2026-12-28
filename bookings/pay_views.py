@@ -63,6 +63,8 @@ def pay_link(request, token):
 
 
 def _nothing_due(request, booking):
+    if booking.pass_thanks:
+        return  # the order page itself says thank you
     if booking.payment_status == Booking.PAY_SUBMITTED:
         messages.info(request, "Your payment screenshot is with our team for verification. We'll email you once it's verified.")
     else:
@@ -95,8 +97,9 @@ def pay(request, token):
             method = form.cleaned_data["method"] if form.cleaned_data["method"] in ("upi", "bank") else "upi"
             payments.submit(booking, form.cleaned_data["plan"], form.cleaned_data["amount"], method, form.cleaned_data["reference"],
                             form.cleaned_data["proof"], payments.client_ip(request), payments.site_base(request), link=link)
-            # the link is now used up; the booking page shows the payment as under review
-            messages.success(request, "Thank you. Your payment screenshot is with our team for verification. We'll email you once it's verified.")
+            # the link is now used up; the booking page shows the payment as under review (a /pass order: a thank-you)
+            if not booking.is_pass_order:
+                messages.success(request, "Thank you. Your payment screenshot is with our team for verification. We'll email you once it's verified.")
             return redirect("accounts:booking", ref=booking.ref)
 
     last = booking.payments.first()

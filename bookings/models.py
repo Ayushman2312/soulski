@@ -97,6 +97,12 @@ class Booking(models.Model):
         return self.kind == self.PASS
 
     @property
+    def pass_thanks(self):
+        """A /pass order whose screenshot is in: the guest only sees a thank-you, never a waiting or verifying status
+        (client, 28 Dec 2026). The team still sees 'Awaiting verification' in the admin."""
+        return self.is_pass_order and self.payment_status == self.PAY_SUBMITTED and self.status != self.CANCELLED
+
+    @property
     def passes_total(self):
         return sum(line.line_total for line in self.passes.all()) if self.is_pass_order else 0
 

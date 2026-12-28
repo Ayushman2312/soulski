@@ -212,6 +212,16 @@ class EventPassTests(TestCase):
             self.assertTrue(any(a.get("Content-ID") == "<payment-proof>" for a in m.attachments), m.to)
             for text in (html, m.body, m.subject):
                 self.assertNotIn("SOULSKI", text)
+        # the guest only sees a thank-you, nothing about waiting or verifying (client, 28 Dec 2026)
+        guest = next(m for m in mail.outbox if m.to == ["buyer@x.co"])
+        page = self.client.get(reverse("accounts:booking", args=[b.ref])).content.decode()
+        for text in (page, self.client.get(reverse("accounts:dashboard")).content.decode(), guest.alternatives[0][0], guest.body):
+            self.assertIn("Thank you for making the", text)
+            for word in ("await", "verif", "under review", "Requested"):
+                self.assertNotIn(word, text)
+        for text in (page, guest.alternatives[0][0], guest.body):
+            self.assertIn("Our team will reach out to you shortly.", text)
+        self.assertRedirects(self.client.get(url), reverse("accounts:booking", args=[b.ref]))  # the used link says the same
         # the sales email has no approve / reject (client, 28 Dec 2026): the payment is approved in the admin
         for m in mail.outbox:
             for text in (m.alternatives[0][0], m.body):

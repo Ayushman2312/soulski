@@ -139,14 +139,14 @@ def send_payment_for_review(payment_id, email, base):
 
 @shared_task(**RETRY)
 def send_payment_received(payment_id, base):
-    """To the guest who paid for event passes: we have your screenshot, with a copy of it (client, 28 Dec 2026)."""
+    """To the guest who paid for event passes: a thank-you, with a copy of their screenshot (client, 28 Dec 2026)."""
     from django.urls import reverse
 
     from bookings.models import Payment
 
     p = Payment.objects.select_related("booking__user").get(pk=payment_id)
     b = p.booking
-    _send(f"We've received your payment screenshot · {b.ref}", b.user.email, "payment_received",
+    _send(f"Thank you for making the payment · {b.ref}", b.user.email, "payment_received",
           {"p": p, "b": b, "user": b.user, "url": base + reverse("accounts:booking", args=[b.ref])},
           reply_to=[settings.TEAM_EMAIL], extra=_proof(p))
 
